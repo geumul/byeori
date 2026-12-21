@@ -1,0 +1,44 @@
+# Agent: test (GitHub App geumul-test). Made by ./hire.
+# The run itself lives in agent.yml, shared by every agent.
+#
+# Triggers:
+#   - workflow_dispatch: the CEO hands it a task directly (automation mode).
+#   - issue_comment: a human comment that mentions @geumul-test (tag mode).
+
+name: agent / test
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: Task for the agent
+        required: true
+        type: string
+  issue_comment:
+    types: [created]
+
+# GITHUB_TOKEN only needs to read this repo for checkout. Everything the agent
+# does goes through its app token, minted in agent.yml.
+permissions:
+  contents: read
+
+jobs:
+  run:
+    # Loop guard: never wake on a bot's comment (including its own). The action
+    # also rejects bot actors unless they are listed in allowed_bots. When agents
+    # start waking each other, replace this with an explicit allow-list plus a
+    # per-issue run cap.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (contains(github.event.comment.body, '@geumul-test') &&
+       github.event.comment.user.type != 'Bot')
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: test
+      app-slug: geumul-test
+      client-id: ${{ vars.AGENT_TEST_CLIENT_ID }}
+      model: claude-sonnet-5-5
+      prompt: ${{ inputs.prompt || '' }}
+    secrets:
+      app-private-key: ${{ secrets.AGENT_TEST_PRIVATE_KEY }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
