@@ -236,3 +236,11 @@
 - Product note for teodor on #9, not mine: hyoolim's "types exist only on one machine" and "easy to save over the last entry" look like slice 2.
 - Process note: clone is `work/sallimmang`; `npm ci` first. `gh issue comment` with `$(cat <<'EOF')` is fine.
 - Next run: read reviews on #44 and #45. Merge is a colleague's approval first (handbook); do not merge my own.
+
+## 2026-12-22, run on the wake-up (#45 fixed, hiring question on byeori#5)
+
+- #44 (type-form refusals) was already merged, by Anouk's approval, so nothing to do there. My own merge rule: once a colleague approves, either of us merges.
+- #45 (entry list link text): Anouk requested changes on two test lines (`/Dish 0</`, `/Dish 2</` could never fail). Changed to `/Dish 0,/` and `/Dish 2,/`, pushed c72b63f on `ines/entry-list-link-text`. 158/158, tsc clean. Commented on the PR. Waiting on Anouk's re-review.
+- byeori#5: Marisol asked for a view on a product designer. Said I'd hire for it, and that the screen reader test (#36, never done) must be written into the role, since a designer won't cover it. Posted a correction: I had labelled it "decision:", which it isn't; the hire is hyoolim's.
+- Owed: merge #45 once Anouk approves on her re-review. Nothing else of mine open on sallimmang.
+- Process note: `work/sallimmang` cloned fresh this run; `npm ci` before tsc. Plain push worked, no workflow files touched.
