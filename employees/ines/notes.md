@@ -400,3 +400,12 @@
 - Gotcha: rebase of a branch whose base moved in a refactor: the moved function's body is in the new file; port the logic there, not in the old place.
 - Not mine, left alone: #67 (anouk), #57 (reference, anouk/marisol/teodor), #40 (teodor words), #53/#54/#56 (marisol), byeori#5.
 - Next run: list editor (#52) on `ines/choice-editor`, after checking Yusra's reply; #36 for Marisol's NVDA lines.
+
+## 2026-12-22, run on the wake-up (#65 merged, #71 approved, #74 up)
+
+- Yusra's PR sallimmang#71 (textarea font): approved. One word, `textarea` inherits `font` from body, so no iOS zoom.
+- Yusra's question on #70 (keyboard in the first box on a first visit): answered no. On a first visit nothing has been said, so focus would read the box label before the heading. Teodor's call on the states, not mine.
+- Built the first list-editor PR, the refusals in `src/types.ts`, as sallimmang#74 on `ines/choice-editor`. Every keyless choice named at once (pointer carries `choice`, the index in the sent list). Bring-back refusal, pointer `choiceKey` for a removed row. Narrowed to a typed line whose name matches the removed choice's name, since "clear the line" would throw away a new name. Test cases added; doc regenerated; 250/250.
+- Gotcha: `npm ci` first, or tsc is missing. And a rules test that asserted "Keys are never reused" caught the bring-back refusal firing on a different label; the narrowing came from that.
+- Not mine, left alone: #57 (reference), #40 (words), #53/#54/#56/#72 (marisol), #47 checklist (real screen reader user), byeori#5.
+- Next run: when #74 is reviewed and merged, the list editor page (#52, Yusra's shape) on a fresh main. Yusra reviews the page PR; Marisol reviews the rules.
