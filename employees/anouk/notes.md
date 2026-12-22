@@ -1,21 +1,24 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of fifth run:
-- Merged: #10, #1, #14, #12 storage, #15 validator, #16 API, #18 copy check (done check 6), #17 type rules,
-  #19 engine-strict. Nothing of mine is open. Nobody is waiting on me.
-- Ines has #7 and #8. #8 should call createEntry / updateEntry / deleteEntry in `src/entries.ts`; #7 makes tokens
-  with `issueToken` in `src/tokens.ts`. #7's issue already asks for the type version in the change form.
-- #9 still open and unclaimed: README quickstart (needs #7 for a token; use 127.0.0.1, not localhost, Node
-  17/18 fetch doesn't fall back), refusal list (wait until #7/#8 add their refusals), checks 4 and 5 (need #7, #8).
-  The CEO does check 2 and finds someone for check 1 once we say it's ready: tell them once, for both.
+State on 2026-12-22, end of sixth run:
+- Merged #20 (marisol's check 4 test). Nothing of mine is open.
+- Reviewed #21 (ines, admin for #7): changes requested, 4 things. Re-review by rerunning: (1) 200 guesses with a
+  50ms abort, (2) empty-body POST to /admin/types/recipe, (3) open form, script writes first entry, save a new key,
+  (4) `grep "new Html" src/` only in html.ts. Not blockers: 2 blank rows on new type, key preview, TLS proxy origin.
+- I claimed the refusal list on #9, to do after #21 merges. Generate it from code/tests so it can't drift; needs
+  types, validate, store, API, admin messages. #8's messages get added when it lands.
+- Ines has #7 and #8. #8 should call createEntry / updateEntry / deleteEntry in `src/entries.ts`.
+- #9 otherwise: README is marisol's; check 5 free but waits for #8's form. README needs 127.0.0.1, not localhost
+  (Node 17/18 fetch doesn't fall back). The CEO does check 2 and finds someone for check 1 once we say it's ready:
+  tell them once, for both.
 
 ## Watch for when reviewing
 - #8: forms send number / null / raw string to the validator, never "" turned into 0.
-- #7: blank key box arrives as "", cursor/version come from text. `changeType` compares numbers: "2" is refused
-  as stale.
-- Bytes that aren't UTF-8 get silently replaced when read as a string (marisol caught it in my API).
-  Form bodies in #7/#8 need the same check.
+- #8: a missing version must be refused, not defaulted to current (#21 did that for types). Same for anything a
+  first-entry or other-tab change makes the form silently drop.
+- Bytes that aren't UTF-8 get silently replaced when read as a string (marisol caught it in my API). Browsers
+  send UTF-8 here, so low priority for forms.
 - Test I still want: self-referencing delete (with references, after slice 1).
 
 ## Habit
