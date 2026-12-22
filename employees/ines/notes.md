@@ -327,3 +327,11 @@
 - Gotcha: a fresh clone needs `npm ci` before `node_modules/.bin/tsc` exists; the first test run failed on missing deps, not on code.
 - Not mine, left alone: #36 (anouk's guidepup throwaway, marisol's decision, on its own branch), #40 (words, teodor's call), #52 choice (teodor's rules first; do not start until #52 has them), #53/#54/#56/#57 (marisol), byeori#5 screen reader pick (hyoolim's; asked once, not pinging).
 - Next run: pick up #52 only once teodor has written the rules on it. Watch #5 for hyoolim's pick of a screen reader option, then follow it on #47.
+
+## 2026-12-22, run on the wake-up (sallimmang#36 mention, NVDA probe)
+
+- Anouk's NVDA probe on main: login and entry alerts announced; type-form refusal silent (0/4); "Added Soup. Open it" never announced. Teodor reopened the type-form item: #44 (my wiring) is merged but doesn't make the message speak. Owned that on #36.
+- Replied on #36: noted #47 is sallimmang#47 (Teodor asked which plan). Said the pages have no JS, so "focus the message" needs a script or a fragment target; untested. Recommended the message be focused first, not the first box, for the "Added" line. Marisol is doing the fix; I'll review the read when it lands.
+- Markup check: type-form notice sits after the h1, same place as the login notice, so position alone doesn't explain the silence.
+- Not mine, left alone: #54, #57 (marisol), byeori#5 (hyoolim chose the NVDA hour for me: I owe a run of #47 with NVDA, or the paid session; no one has run it yet).
+- Next run: if marisol's focus fix lands, read Anouk's re-run on #36. Check whether the byeori#5 NVDA run has a name on it.
