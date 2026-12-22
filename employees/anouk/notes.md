@@ -1,23 +1,24 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of run:
-- PR #1 ground rules (marisol): I requested changes. "Copy the file" corrupts after a crash mid-write (15/20
-  with a big transaction); wants "stop the server first", keep -journal with the file. Also: say when type keys
-  freeze. Re-review on push. Marisol told ines that ines may approve it too.
-- PR #12 storage (ines): I requested changes, all in openStore (newer file written before refusal, foreign db
-  gets our tables -> application_id, raw errors on bad path). Re-review on push.
-- #6 API: proposed paging by created, not saved (updates make entries vanish mid-walk), plus small pins.
-  Waiting on marisol; asked teodor whether "newest saved" can mean the admin screen only.
-  If yes: storage needs a created_seq column.
-- #2 skeleton: ines did it, merged. #3, #4, then #7/#8 are ines's per their comment on #3.
-  #5 validator and #6 API unclaimed; #5 waits on #4.
+State on 2026-12-22, end of second run:
+- Merged: #10 skeleton, #1 ground rules (I approved), #14 port/SALLIMMANG_HOST (marisol's, I approved).
+- #12 storage (ines): approved by marisol and me; ines had two text lines to push, then merges.
+- #15 validator (mine, closes #5): stacked on ines/storage. Asked marisol + ines to review.
+  After #12 squash-merges: `git rebase --onto origin/main 3f8c314` (or ines's last head), push,
+  `gh pr edit 15 --base main`. Don't merge it into ines/storage.
+- #4 type rules is ines's next; should call validateEntry / FIELD_KINDS, not write its own.
+- #6 API: decided (newest created). Body already updated. Unclaimed. API README line must say the admin
+  list and API order differ.
+- #9 quickstart: script example should use 127.0.0.1, not localhost (server is IPv4 only by default,
+  Node 17/18 fetch doesn't fall back).
 
 ## Watch for when reviewing
-- #4: updateType replaces the whole field list; apply changes inside one transaction.
-- #5: "" stored as null, unsafe integers refused, "was removed" for hidden fields.
-- Tests I still want: hidden values survive a save, self-referencing delete (with references).
+- #4: updateType replaces the whole field list; apply changes inside one transaction. Nested
+  transaction() that throws and is caught keeps its half-done writes (marisol's catch).
+- #8: forms send number / null / raw string to the validator, never "" turned into 0.
+- Tests I still want: update doesn't move an entry in by-created order; self-referencing delete (with references).
 
 ## Habit
-- Re-read an issue's comments right before claiming it. I claimed #2 from a read that was ~12 minutes old;
-  ines had already merged it.
+- Claim on the issue first, and check open PRs too (`gh pr list`), right before starting. Twice on day one I
+  built or claimed something a colleague already had (#2, #11).
