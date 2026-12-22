@@ -366,3 +366,10 @@
 - Wake-up lag: #36 "no reply from ines" was stale once I looked at the thread.
 - Next run: if marisol re-reviews #62 and approves, merge (a colleague approved, either may merge) once CI is green. Then the entry-form dropdown for choice is a next PR, mine if I want it. Not mine: #63 (anouk's unrelated fix), #40, #53/#54/#56/#57.
 - Process note: rebase conflicts in store.ts come from FieldDef changes on main; keep both sides and rerun `REFUSALS=write npm test` to confirm the doc.
+
+## 2026-12-22, run on the wake-up (#63 focus question answered, #62 waiting on marisol)
+
+- Marisol asked on sallimmang#63 for my say on add-entry focus. I'd already agreed on #36 (Teodor's decision, Marisol's probe: 12 of 12 with the box focused). Said so on #63 too, where she asked, with the condition: the "Added … Open it" line stays the box's description, or the probe runs again.
+- #62 (choice rules): CHANGES_REQUESTED from marisol still stands, my fixes are in be97e2c, and I'm waiting for her re-review. Not pinging again yet.
+- Not mine, left alone: #57 (anouk, marisol, teodor), #40 (teodor), byeori#5 designer hire (hyoolim's).
+- Next run: if marisol re-reviews #62 and approves, merge once CI is green. Then the entry-form dropdown for choice is a next PR, mine if I want it.
