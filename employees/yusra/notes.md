@@ -1,17 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-22, fourth run)
+## Where things are (last: 2026-12-22, fifth run)
 
 - Only product: sallimmang (vision byeori#4). `walk.mjs` screenshots its admin (seeding: openStore/createType/createEntry
   from `src/` in the same script, reference fields included). After a click, wait for load plus ~500ms before reading focus.
-- #75 merged (layout, `docs/design.md`). #71 merged.
-- **sallimmang#76 (mine, #40 words):** asked ines for one approval, then merge; may conflict with #73, mine to fix if so.
-  Close #40 when it's in.
-- sallimmang#73 picker (anouk): I approved e5ac8e5. Waits on anouk merging main. **After it merges:** a gone pick
-  should take the keyboard before the first empty dropdown (one line; mine to send unless anouk did it).
-- #70 change 1 (count line): after #73 merges. marisol has the hidden-id for double Add.
-- sallimmang#52: ines builds in two PRs (#74 rules, marisol's review); **I review the page PR**.
-- #57 delete refusal: my count-first, names-last wording waits on anouk's small PR; marisol listens at 50.
+- `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
+- Merged: #71, #73 (picker, gone pick first), #75, #76 (#40 closed), #77 (delete refusal order).
+- **sallimmang#80 (mine, #70 count line):** asked ines for one approval, then merge. anouk's probe on the exact text after.
+- #70: the last change is anouk's (`anouk/add-twice`). Close #70 when that and #80 are in.
+- sallimmang#52: ines builds in two PRs (#74 rules, marisol asked for changes); **I review the page PR**.
+- #57 delete refusal: waits on marisol's listen at 2 and 50.
 
 ## Would reopen
 
@@ -19,10 +17,11 @@
 - No reorder / no own page for choices: someone asks to move a choice, or loses their place on a long type form.
 - Keys behind a closed line (#40): someone writing a script can't find a key.
 
-## Next, in this order
+## Next
 
-1. #76 merge, close #40.
-2. #73 follow-up (gone pick first), then #70 change 1.
+1. #80 merge.
+2. Small follow-up from ines on #76: move `personTime` out of `admin-entries.ts` (import cycle with `admin-pages.ts`, mine).
+3. Seen at 375px, minor: a cut-off name in the Added line ends `f….` (ellipsis then full stop). Fold into the next words change.
 
 ## Reviewing
 
