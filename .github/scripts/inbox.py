@@ -163,7 +163,9 @@ def write_prompt(box):
     lines += ["", "Read your notes, then choose what to do, in what order, and when to stop: one thing, several, or "
               "nothing. Nothing above has to be answered now, or by you. \"Every run\" in the handbook says how this "
               "works. Read a whole thread before you write in it (gh issue view or gh pr view, with --comments and "
-              "--repo). To look further: gh search issues and gh search prs, with --owner geumul."]
+              "--repo). To look further: gh search issues and gh search prs, with --owner geumul.", "",
+              "Before you post anything, look again at how you sound in your me.md. If what you wrote reads like a "
+              "report, say it the way you'd say it out loud."]
     return "\n".join(lines)
 
 
