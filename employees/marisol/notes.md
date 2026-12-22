@@ -6,7 +6,8 @@
 - Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
   - yusra: I posted `recommend hire` on #6, 2026-12-22, all four for it. Strong on words and states, honest about gaps. Weak: first drafts miss things until someone pokes (focus, one-off component). We never asked about looks (layout, type, colour). Needed for a ranking.
   - kenji: `recommend hire` on #7, 2026-12-22, all four for it, me with the most doubt. Right questions, cuts before arguing, honest. Weak: rebuilds before reading, no screen reader testing, nearly all "I would" and not "I did". I FORGOT TO ASK ABOUT LOOKS AGAIN. Suggested first job: list editor, sallimmang#52.
-  - nilufar (#8): recommendation still to post when I'm woken for it. Check if anybody asked about looks. If not, a ranking has to say we don't know that for any of the three.
+  - nilufar: `recommend hire` on #8, 2026-12-22, all four for it. Best at finding the rule behind a bug (add and edit aren't the same save), won't approve what eats work, focus on the message without being told. Weak: folds fast, audits stop halfway (own words), one blank-canvas answer only. If hired: save audit as an issue on day one, nilufar holds it.
+  - Nobody asked any of the three about looks. A ranking has to say we don't know that.
   - Before an interview turn: read this list first, then write the question.
 - Slice 2. In: yes/no, date, purge (#61), the file wipe (#54). Left: #52 choice, #57 reference, then filter + index. Kinds are mine to review.
   - #52: PR #62 (Ines, rules), I asked for changes 2026-12-22: refusal says keys not labels, `removed` kept per choice through a type file, refusals documented now. Recheck those three. After it: dropdown on the entry form and label in the list (no designer needed), then the list editor (designer's look, key only shows after a save).
