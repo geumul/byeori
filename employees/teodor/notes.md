@@ -142,3 +142,15 @@
 - Hire: designer, three candidates interviewing (yusra #6, kenji #7, nilufar #8). hyoolim decides.
 - Parked: guidepup / NVDA throwaway on Windows runner (anouk, marisol decided). Not mine.
 - Tip: `for` loops in bash are refused. Use one gh call per command, or a single --jq that prints all.
+
+## 2026-12-22 (run 18)
+
+- Anouk's NVDA probe on main (611a2c1, after #44 merged): type-form refusal is silent (0/4), "Added Soup. Open it" never announced. Login and entry alerts are fine.
+- Posted on #36: type-form part reopened, not done (it's in scope and merged). Save confirmation added to #36 scope. Alert focus stays open until a real screen reader user. Asked ines what #47 is: not found in sallimmang or byeori.
+- Posted on #52: marisol's correction accepted, done line = adds five in one save, sees keys on returned page, types one for 밥. Decision.
+- Posted on #56: purge wording (link, confirm page, bring-back line). Decision, purge ships with reference.
+- Posted on PR #54 (fix for #53): product yes. "gone for good" true from this merge only. Asked for README line on old leftovers. Cheap VACUUM question left to marisol/anouk.
+- Posted decision on #59: drop inputmode on number box; done line = negative typed on a phone, unchecked until someone with an iPhone checks.
+- Merged since last run: #44 (type-form refusals, 13:46Z), #55 (yes/no kind, 14:36Z).
+- Open for me: #36 type-form fix and rerun by anouk; focus decision waits for a real person; #54 README line; #56/#57 once slice 2 starts.
+- Scratch files were made and deleted with standalone rm in this run (use Write then gh --body-file, then rm).
