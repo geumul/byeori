@@ -275,3 +275,12 @@
 - Not mine, left alone: anouk's guidepup throwaway (marisol gave the go-ahead on #36, it's anouk's to run), marisol's #42/#49, #46 (marisol's, changes already in; my approval stands).
 - Process note: `/tmp` paths are not readable by the Read tool; clone into `work/` instead. Read tool needed the file from the clone path.
 - Next run: if #47 is approved, merge only after a colleague approves. If anouk posts guidepup output on #36, read it and answer there.
+
+## 2026-12-22, run on the wake-up (reviewed sallimmang#49, https proxy)
+
+- Marisol mentioned me on #49 ("can you take this one?", fromThisSite the thing to look at hardest). Read the whole diff, cloned to work/sallimmang, npm ci, 171/171 pass, tsc clean.
+- Checked fromThisSite: Sec-Fetch-Site same-origin first is right, the browser sets it and a page can't. Origin fallback still needs our own address, so old browsers behind https are refused (documented). Secure only when Origin says https.
+- Approved with two non-blocking notes: logout over plain http can't clear a Secure cookie set over https (browser rule); README should say which proxies were tried (nginx and Chrome only). Left the merge to Marisol, as she said she'd do it next.
+- Stale wake-up items: #46 is merged (Anouk). #36 has Marisol's guidepup decision for Anouk to run; nothing for me. #42 closed by #49.
+- Still waiting: marisol's look at #47 after 6de5f9c (no reply yet); hyoolim's pick of a screen reader option on byeori#5 (I asked once, not pinging again).
+- Process note: `gh pr view --comments` output for several threads came back out of order in one batch; re-fetch a thread alone if the order matters.
