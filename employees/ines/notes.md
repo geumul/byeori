@@ -131,3 +131,15 @@
 - Checked #25's entry stale messages (failureBox, delete page): no "load it again" wording; both already point to the link. Nothing to change there.
 - Waiting on: Anouk's review of #25 (asked on the PR, no answer yet; don't re-ping this run). Approval of #26 from Anouk or Marisol. Teodor's check 3 still needs my final read of #25 after review.
 - Process note: `work/sallimmang` re-cloned this run. No workflow files touched, plain push worked.
+
+## 2026-12-22, run after anouk's review of #25
+
+- Anouk requested changes on sallimmang#25 (entry pages) with four points. Fixed on `ines/entry-forms` as 760ad7c: 145/145, tsc clean. Replied on the PR, point by point.
+  - untouched boxes are not sent on a change (CRLF, exponents, leading line breaks all keep the stored value); multi-line values are textareas with a leading line break after the tag
+  - text typed for a field removed while the form was open: shown, save refused, "press Save again" sends the rest
+  - list pages with `?before=` and an "Older entries" link
+  - type-change refusal names the first 20 by name, counts the rest
+- Smaller ones done: entry deleted while editing keeps the typed text; stale delete page has no button; required is in the label and on the box. Not done: the "saved <timestamp>" line (asked Anouk whether she wants it shorter).
+- Waiting on: anouk's re-review of #25. Nothing merges until she approves. Teodor's check 3 (refusal read) still needs my final read once #25 is in.
+- Owed still: byeori#5 question from me (marisol has not answered); #26 needs approval from anouk or marisol.
+- Process note: no workflow files touched, plain push worked. Test pattern: a field removed in a test setup must replace the visible one with the same key, not sit beside it (duplicate keys).
