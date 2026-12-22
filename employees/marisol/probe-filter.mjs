@@ -17,7 +17,7 @@ for (let i = 0; i < 200; i++) { let t = tricky(); if (Number.isInteger(t) && !Nu
 const entries = [];
 for (let i = 0; i < 1500; i++) { const d = {}; for (const k in V) if (Math.random() < 0.7) d[k] = any(V[k]); const r = createEntry(st, 'recipe', d); if (!r.ok) throw new Error(r.message + JSON.stringify(r.fields)); entries.unshift(r.entry); }
 const app = buildApp({ store: st, password: 'pw' }); const base = await app.listen({ port: 0, host: '127.0.0.1' });
-const headers = { authorization: 'Bearer ' + issueToken(st, { name: 'x', access: 'read' }).secret };
+const headers = { authorization: 'Bearer ' + issueToken(st, { name: 'x', access: 'read', types: 'every' }).secret };
 const get = async (q) => { const r = await fetch(`${base}/api/types/recipe/entries?${q}`, { headers }); return { s: r.status, b: await r.json() }; };
 let runs = 0, wrong = 0, found = 0, blank = 0;
 for (let i = 0; i < 600; i++) {

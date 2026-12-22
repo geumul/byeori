@@ -1,16 +1,18 @@
-// node probe-schema2.mjs <new checkout> <old checkout> <empty dir>
+// node probe-schema2.mjs <new checkout> <old checkout> <empty dir>: any migration, the new schema number comes from the checkout. NEW= names what it adds.
 import { copyFileSync, existsSync, statSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { DatabaseSync } from 'node:sqlite';
 import { resolve, join } from 'node:path';
 const [neu, old, dir] = process.argv.slice(2);
 const N = await import(resolve(neu, 'src/store.ts')), O = await import(resolve(old, 'src/store.ts'));
+const V = N.SCHEMA_VERSION, NEW = (process.env.NEW ?? 'token_type').split(',').map((n) => `'${n}'`).join();
 const f = (key, kind, target) => ({ key, label: key, kind, required: false, hidden: false, ...(target ? { target } : {}) });
 // 1. real old file with 20k entries, incl. deletes
 const base = join(dir, 'old.db');
 let s = O.openStore(base);
 s.createType({ key: 'recipe', label: 'R', fields: [f('title', 'text')] });
 s.transaction(() => { for (let i = 0; i < 20000; i++) s.createEntry('recipe', { title: 'x'.repeat(300) + i }); });
+for (let i = 0; i < 3; i++) s.createToken({ name: `t${i}`, hash: `h${i}`, access: i ? 'read' : 'read+write', types: 'every' });
 s.close();
 const q = (p, sql) => { const d = new DatabaseSync(p); try { return d.prepare(sql).all(); } finally { d.close(); } };
 const sum = (p) => JSON.stringify(q(p, 'select count(*) n, sum(length(data)) l, sum(version) v, max(seq) m from entry'));
@@ -19,6 +21,7 @@ const up = join(dir, 'up.db'); copyFileSync(base, up);
 let t = performance.now(); s = N.openStore(up); console.log('migrate ms', (performance.now() - t).toFixed(1)); s.close();
 console.log('same rows', sum(up) === before, q(up, 'pragma user_version')[0], q(up, 'pragma integrity_check')[0], 'fk', q(up, 'pragma foreign_key_check').length);
 try { O.openStore(up); console.log('OLD OPENED IT'); } catch (e) { console.log('old says:', e.message); }
+s = N.openStore(up); console.log('old tokens', JSON.stringify(s.listTokens().map((t) => [t.name, t.access, t.types]))); s.close();
 // 2. wal file
 const wal = join(dir, 'wal.db'); copyFileSync(base, wal); q(wal, 'pragma journal_mode=wal');
 s = N.openStore(wal); s.close(); console.log('wal', q(wal, 'pragma journal_mode')[0], q(wal, 'pragma user_version')[0]);
@@ -30,9 +33,9 @@ for (let i = 0; i < 40; i++) {
   await new Promise((r) => c.stdout.once('data', r));
   await new Promise((r) => setTimeout(r, i * 0.25)); const gone = c.exitCode !== null || c.signalCode !== null ? null : new Promise((r) => c.once('exit', r)); c.kill('SIGKILL'); await gone;
   const j = existsSync(k + '-journal') && statSync(k + '-journal').size > 0;
-  const v = q(k, 'pragma user_version')[0].user_version, has = q(k, "select count(*) n from sqlite_schema where name in ('ref','ref_target')")[0].n;
-  halves[`v${v} ref${has}${j ? ' journal' : ''}`] = (halves[`v${v} ref${has}${j ? ' journal' : ''}`] ?? 0) + 1;
-  N.openStore(k).close(); if (sum(k) !== before || q(k, 'pragma user_version')[0].user_version !== 2) bad++;
+  const v = q(k, 'pragma user_version')[0].user_version, has = q(k, `select count(*) n from sqlite_schema where name in (${NEW})`)[0].n;
+  halves[`v${v} new${has}${j ? ' journal' : ''}`] = (halves[`v${v} new${has}${j ? ' journal' : ''}`] ?? 0) + 1;
+  N.openStore(k).close(); if (sum(k) !== before || q(k, 'pragma user_version')[0].user_version !== V) bad++;
 }
 console.log('killed', halves, 'bad after restart', bad);
 // 4. somebody reading / writing during start

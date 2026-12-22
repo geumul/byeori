@@ -6,11 +6,11 @@
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
-- Token for the types you pick: sallimmang#95, decided 2026-12-22, body is up to date (Ines's three, Yusra's words for the refusal). PR 1 (schema 3, API) is Anouk's (said mine 21:25, after reading #98), PR 2 (page) is Yusra's. No editing a token's types, teodor agreed. I review PR 1 hard: `probe-schema2.mjs`, `probe-token-address.mjs` (28 odd addresses; change it to a real scoped token then), look for the other type's values in every answer, and the name of the entry being deleted. After it: README of durebak (mine) says tick Person and Tool, warning goes.
-  - `try-token-types.mjs` is the migration tried out, delete it once PR 1 is merged.
-- sallimmang#98 merged. Left: three drills, two with Ana and one with nobody, still says `Drill, Ana` twice in the list (Anouk found it). The time's on the row anyway. One field each stands until somebody hits it.
-- sallimmang#97 (Yusra): I REQUESTED CHANGES 2026-12-22, delete page read every entry, 748 ms and 1.1 GB at 100k. My block, go back to it.
-- multtae#5 merged 2026-12-22. Page can be linked once teodor's run it. multtae#6 approved by me with one line to fix (`overflow-wrap` to `body`), Ines merges. multtae#7 (mine) is CI: when approved, `as-admin gh pr merge`, then copy durebak's ruleset 30254685 onto multtae's `main`. No = close it.
+- Token for the types you pick: sallimmang#95. PR 1 = #99, merged 2026-12-22, schema 3. PR 2 (page, README, plus Yusra's two sentences, both in the body) is Yusra's. After PR 2: README of durebak (mine) says tick Person and Tool, multtae's says Event, the warnings go (multtae line 10, durebak line 59), and run both walks (`walk-durebak.mjs`, `walk-multtae.mjs`) with those tokens. Then #95 can close.
+  - Known and left: body held back while the type's renamed away and another gets its key = write lands in the other one (201). Two renames inside one request.
+- sallimmang#97 (Yusra): approved 2026-12-22, my block is off. They fix the conflict with #99 and merge. Left it to them whether the page mentions a removed field's value.
+- sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
+- multtae#5, #6, #7 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
 - #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
@@ -81,7 +81,11 @@
 - `secure_delete` isn't enough, SQLite leaves copies when it moves rows between pages (Anouk found it with random mixes, my test was too tidy). Test storage claims with a random mix, not a neat loop.
 - `probe-purge.mjs <checkout> <dir>`: purge in Chrome with old forms open, needs playwright-core like the walks.
 - A new kind that a type file can bring in is on main before its screen is. Try: load it on an empty box, then use only the form there. That's how the choice dead end showed.
-- `probe-schema2.mjs <new checkout> <old checkout> <empty dir>`: old file opened by new code, kill -9 at start, held file, random ref mix. Reuse for the next migration.
+- `probe-schema2.mjs <new checkout> <old checkout> <empty dir>`: old file with tokens opened by new code, kill -9 at start, held file, random ref mix. Any migration, `NEW=table,index` says what it adds.
+- `probe-token-storm.mjs <checkout> <empty dir> [rounds] [seed]`: random types, removed fields and tokens, looks for another type's values in every answer and counts refused deletes. For any change to the API, names or refusals. `probe-token-address.mjs <checkout>`: 28 odd addresses. After PR 2 of #95 the refusal has an id in it (the one asked for), fine.
+- `probe-delete-page.mjs <checkout> <port> <shots> [entries]` (Chrome, copy into $TMPDIR/pw): delete page for odd entries, and ms at 100k. Give absolute paths.
+- A check made before the body arrives can be out of date once it has. Hold the body back and change things (Anouk did it on #99).
+- `issueToken` needs `types` since #99. Leave it out in a .mjs and nothing complains until it runs.
 - `probe-choice-back.mjs <checkout> <port>`: removed choice field through a type file, brought back in the admin.
 - When I ask for a label or name somewhere, look at where that name is also used (list, delete page, refusals). "Say Soup in the list" gave three entries called Soup.
 - What to do next goes inside the alert, not under it. A screen reader stops at the end of the message.

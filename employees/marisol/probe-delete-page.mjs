@@ -1,0 +1,20 @@
+// node probe-delete-page.mjs <checkout> <port> <shots> [entries]: what the delete page says for odd entries, at 375, and how long it takes with many
+// entries in the type. Chrome, copy into $TMPDIR/pw (playwright-core).
+import { chromium } from 'playwright-core'; import { spawn } from 'node:child_process'; import { mkdtempSync } from 'node:fs'; import { join, resolve } from 'node:path';
+const [co, port, shots, n = 100000] = process.argv.slice(2); const file = join(mkdtempSync(join(process.env.TMPDIR, 'dp-')), 'a.db');
+const at = (f) => import(join(resolve(co), 'src', f)); const { openStore } = await at('store.ts'); const { createType, changeType } = await at('types.ts'); const { createEntry } = await at('entries.ts');
+const must = (r) => { if (!r.ok) throw new Error(JSON.stringify(r)); return r; }; const st = openStore(file); const F = (label, kind = 'text', more = {}) => ({ label, kind, required: false, ...more });
+must(createType(st, { label: 'Guest', fields: [F('Name'), F('Town')] })); must(createType(st, { label: 'Booking', fields: [F('From', 'date'), F('Nights', 'number'), F('Guest', 'reference', { target: 'guest' }), F('Board', 'choice', { choices: [{ label: 'Half board', key: 'half' }] }), F('Paid', 'yes_no'), F('Notes', 'long_text'), F('Old', 'text')] }));
+const add = (t, d) => must(createEntry(st, t, d)).entry; const ana = add('guest', { name: 'Ana', town: 'Busan' }), nobody = add('guest', {});
+const list = { full: add('booking', { from: '2026-12-26', nights: 2, guest: ana.id, board: 'half', paid: false, notes: '<b>Late</b>, after ten\nand a cot\n' + 'x'.repeat(100), old: 'REMOVED' }), empty: add('booking', {}), 'nameless guest': add('booking', { guest: nobody.id, nights: 0 }), emoji: add('booking', { notes: 'a'.repeat(79) + '😀 and more' }), 'only removed': add('booking', { old: 'REMOVED' }) };
+const ty = st.getType('booking'); must(changeType(st, 'booking', { version: ty.version, label: ty.label, fields: ty.fields.filter((f) => f.key !== 'old').map(({ key, label, kind, target, choices }) => ({ from: key, label, kind, required: false, ...(target ? { target } : {}), ...(choices ? { choices: choices.map((c) => ({ from: c.key, key: c.key, label: c.label })) } : {}) })) }));
+st.transaction(() => { for (let i = 0; i < +n; i++) st.createEntry('booking', { notes: 'x'.repeat(1000), guest: ana.id }); }); st.close();
+const s = spawn('node', ['src/main.ts'], { cwd: resolve(co), env: { ...process.env, PORT: port, SALLIMMANG_DB: file, SALLIMMANG_PASSWORD: 'pw' }, stdio: ['ignore', 'ignore', 'inherit'] }); const S = `http://127.0.0.1:${port}`;
+for (let i = 0; i < 60; i++) { try { await fetch(S + '/admin/login'); break; } catch { await new Promise((q) => setTimeout(q, 100)); } }
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }); const x = await b.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 667 } }); const p = await x.newPage(); p.setDefaultTimeout(8000);
+try {
+  await p.goto(S + '/admin/login'); await p.fill('input[type=password]', 'pw'); await p.click('button');
+  for (const [name, e] of Object.entries(list)) { await p.goto(`${S}/admin/types/booking/entries/${e.id}/delete`); const r = await p.evaluate(() => ({ wide: document.documentElement.scrollWidth, button: Math.round([...document.querySelectorAll('main button')].at(-1)?.getBoundingClientRect().top ?? -1) })); console.log(`\n${name} (page ${r.wide} wide, button at ${r.button})\n   ` + (await p.locator('main').innerText()).replace(/\n+/g, '\n   ')); await p.screenshot({ path: join(shots, `delete-${name.replace(' ', '-')}.png`), fullPage: true }); }
+  const cookie = (await x.cookies()).map((c) => `${c.name}=${c.value}`).join('; '); const ts = []; for (let i = 0; i < 6; i++) { const t = performance.now(); await (await fetch(`${S}/admin/types/booking/entries/${list.full.id}/delete`, { headers: { cookie } })).text(); ts.push((performance.now() - t).toFixed(1)); } console.log(`\n${n} entries, delete page ms`, ts.join(' '));
+} catch (e) { console.log('STOPPED', e.message.slice(0, 400), p.url()); }
+await b.close(); s.kill('SIGINT');

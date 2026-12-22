@@ -11,4 +11,4 @@ console.log('string version',JSON.stringify(changeType(st,'dish',{version:'2',la
 const e=st.createEntry('dish',{title:''}as any);for(let i=0;i<500;i++)st.createEntry('dish',{});
 const r=changeType(st,'dish',{version:2,label:'Recipe',fields:[{...f[0],required:true}]});console.log('tighten',JSON.stringify(r).slice(0,300));
 st.createEntry('dish',{});console.log('write after early exit ok, version',st.getType('dish').version);
-const {secret}=issueToken(st,{name:'x',access:'read'});const app=buildApp({store:st});console.log((await app.inject({url:'/api/types',headers:{authorization:'Bearer '+secret}})).body);
+const {secret}=issueToken(st,{name:'x',access:'read',types:'every'});const app=buildApp({store:st});console.log((await app.inject({url:'/api/types',headers:{authorization:'Bearer '+secret}})).body);

@@ -7,7 +7,7 @@ const file = join(mkdtempSync(join(process.env.TMPDIR, 'wo-')), 'a.db'); const s
 createType(st, { label: 'Event', fields: [{ label: 'Name', kind: 'text', required: true }, { label: 'Day', kind: 'date', required: false }] });
 const today = new Date().toISOString().slice(0, 10); const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 for (let i = 0; i < 2000; i++) { const n = ((i * 7919) % 2000) - 1988; st.createEntry('event', { name: `Event ${n < 0 ? 'over' : 'in ' + n + ' days'}`, day: day(n) }); }
-st.createEntry('event', { name: 'No day yet' }); const token = issueToken(st, { name: 'site', access: 'read' }).secret; st.close();
+st.createEntry('event', { name: 'No day yet' }); const token = issueToken(st, { name: 'site', access: 'read', types: 'every' }).secret; st.close();
 const c = spawn('node', ['src/main.ts'], { cwd: resolve(co), env: { ...process.env, PORT: port, SALLIMMANG_DB: file, SALLIMMANG_PASSWORD: 'pw' }, stdio: ['ignore', 'ignore', 'inherit'] });
 const api = `http://127.0.0.1:${port}/api/types/event/entries`; for (let i = 0; i < 50; i++) { try { await fetch(api); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
 let got = 0;

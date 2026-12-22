@@ -6,7 +6,7 @@ const store=openStore(mkdtempSync(process.env.TMPDIR+'/p-')+'/d.sqlite');
 const F=(key,label,kind,required=false,hidden=false)=>({key,label,kind,required,hidden});
 store.createType({key:'recipe',label:'Recipe',fields:[F('name','Name','text',true),F('minutes','Minutes','number')]});
 store.createType({key:'살림',label:'살림',fields:[F('constructor','C','text')]});
-const {secret}=issueToken(store,{name:'x',access:'read+write'});
+const {secret}=issueToken(store,{name:'x',access:'read+write',types:'every'});
 const app=buildApp({store});await app.listen({host:'127.0.0.1',port:0});const port=app.server.address().port;
 function call(label,method,path,body,headers={}){return new Promise(r=>{const q=http.request({port,host:'127.0.0.1',method,path,headers:{authorization:'Bearer '+secret,...headers}},s=>{const c=[];s.on('data',d=>c.push(d));s.on('end',()=>{const t=Buffer.concat(c).toString();console.log(label,'=>',s.statusCode,t.slice(0,300));let j;try{j=JSON.parse(t)}catch{}r(j)})});q.on('error',e=>{console.log(label,'ERR',e.message);r()});if(body!==undefined)q.end(body);else q.end()})}
 const E='/api/types/recipe/entries',J={'content-type':'application/json'};

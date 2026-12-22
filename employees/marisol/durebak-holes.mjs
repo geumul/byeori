@@ -5,7 +5,7 @@ const [sal, dur, p0] = process.argv.slice(2); const P = Number(p0); const m = (f
 const { openStore } = await m('store.ts'), { createType, changeType } = await m('types.ts'), { issueToken } = await m('tokens.ts'), { createEntry } = await m('entries.ts');
 const st = openStore(file); for (const t of JSON.parse(readFileSync(resolve(dur, 'types.json'))).types) { const r = createType(st, { key: t.key, label: t.label, fields: t.fields.map(({ removed, ...f }) => f) }); if (!r.ok) throw new Error(r.message); }
 const people = Array.from({ length: 300 }, (_, i) => createEntry(st, 'person', { name: `Person ${i}` }).entry.id); const tools = Array.from({ length: 40 }, (_, i) => createEntry(st, 'tool', { name: `Tool ${i}`, ...(i % 4 ? {} : { borrowed_by: people[i], since: '2026-12-01' }) }).entry);
-const token = issueToken(st, { name: 'd', access: 'read+write' }).secret; st.close();
+const token = issueToken(st, { name: 'd', access: 'read+write', types: 'every' }).secret; st.close();
 const run = (cwd, env) => spawn('node', ['src/main.ts'], { cwd: resolve(cwd), env: { ...process.env, ...env }, stdio: ['ignore', 'ignore', 'inherit'] }); const s = run(sal, { PORT: P, SALLIMMANG_DB: file, SALLIMMANG_PASSWORD: 'pw' }), c = run(dur, { PORT: P + 1, SALLIMMANG_URL: `http://127.0.0.1:${P}`, SALLIMMANG_TOKEN: token });
 const S = `http://127.0.0.1:${P}`, D = `http://127.0.0.1:${P + 1}`; for (const u of [S, D + '/nope']) for (let i = 0; i < 80; i++) { try { await fetch(u); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
 const me = { cookie: `person=${people[0]}` }; const see = async () => { const t = performance.now(); const h = await (await fetch(D, { headers: me })).text(); return { h, ms: Math.round(performance.now() - t) }; };
