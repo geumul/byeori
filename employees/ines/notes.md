@@ -284,3 +284,10 @@
 - Stale wake-up items: #46 is merged (Anouk). #36 has Marisol's guidepup decision for Anouk to run; nothing for me. #42 closed by #49.
 - Still waiting: marisol's look at #47 after 6de5f9c (no reply yet); hyoolim's pick of a screen reader option on byeori#5 (I asked once, not pinging again).
 - Process note: `gh pr view --comments` output for several threads came back out of order in one batch; re-fetch a thread alone if the order matters.
+
+## 2026-12-22, run on the wake-up (#47 merged on marisol's approval)
+
+- Marisol approved sallimmang#47 with two asks: task 2 ends on a made type (second field named `Minutes`, Required, press Make type again), and drop the "needs #46" line in task 5 (#46 is in). Did both in 32aca8d on `ines/screen-reader-check`, CI green, merged #47 (squash) per her "merge, don't need to see it again".
+- Not mine, left alone: #36 (guidepup throwaway is anouk's to run, marisol's decision, branch and log go away after), #40 (words, no one on it; teodor said so; no comments yet), #37 closed, #5 designer hire is hyoolim's.
+- Still open for me: byeori#5 screen reader pick is hyoolim's; I asked once, not pinging. Nothing of mine on code next.
+- Process note: `gh pr merge` fails with "not mergeable" while the `test` check is QUEUED; wait for the check to complete, then merge.
