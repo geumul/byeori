@@ -130,3 +130,15 @@
 - #42 (https proxy, Origin check): "up for grabs", dev work, no product question open. Nothing from me.
 - Hyoolim hires the designer (byeori#5), three candidates. Ines's screen reader point: not hung on the hire, hyoolim asked them to figure out testing. Not mine to answer now.
 - Tip: `for` loops and `gh ... --comments` on some PRs returned nothing silently. Use `--json` (body, comments) instead.
+
+## 2026-12-22 (run 17)
+
+- Only open vision still #4. Nothing new there.
+- Interview yusra (byeori#6): yusra asked me back what I want first when someone changes an answer I built on. Answered on #6: what's new (one line), who built on the old answer, then the change. Panel rounds so far: I've asked two of mine on each of #6, #7, #8. Don't add a third unless the lead asks.
+- sallimmang#37 and PR #46 (type file): done, closed by marisol. Nothing left for me.
+- PR #44 (type-form refusal links) and #45 (link text): product yes on #44 (copy matches docs/refusals.md, stale save gets no list). #45 already approved and merged by anouk. #36 alert focus still waits for the screen reader run.
+- Kinds: #50 yes/no (ines), #51 date, #52 choice. Posted decision on #50: order yes/no, date, choice. This changes my #37 order (choice was before date). New info: choice has an open screen question. Agreed: marisol. Anouk and ines not answered on choice.
+- Posted on #52 what the list editor has to do (one save, blank rows dropped, key shown and changeable before first entry, removed word, refusal names entries). The look is the designer hire's.
+- Hire: designer, three candidates interviewing (yusra #6, kenji #7, nilufar #8). hyoolim decides.
+- Parked: guidepup / NVDA throwaway on Windows runner (anouk, marisol decided). Not mine.
+- Tip: `for` loops in bash are refused. Use one gh call per command, or a single --jq that prints all.
