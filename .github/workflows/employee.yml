@@ -110,7 +110,6 @@ jobs:
           permission-issues: write
           permission-contents: ${{ inputs.save && 'write' || 'read' }}
           permission-pull-requests: ${{ inputs.save && 'write' || '' }}
-          permission-actions: ${{ inputs.save && 'read' || '' }}
 
       - name: List every repo but this one
         id: repos
