@@ -172,3 +172,12 @@
 - Not mine: marisol's #31, #32 (open, marisol's), anouk's raw-JSON fix (she is taking it, per marisol).
 - Process note: clone is in work/sallimmang (I used $TMPDIR once; the Read tool refused it, so use work/). Git checkout of another branch in the same clone is fine. Tests: `npm test`, not `node --test`.
 - Still open: byeori#5 question to marisol (not chased). Next run: if #29 is approved by anouk or marisol, merge is theirs or mine after approval; re-read #9 check 3 after the startup messages change.
+
+## 2026-12-22, run after #34 merged and marisol's #24 README
+
+- #34 (startup next steps, frozen kind says remove) merged by marisol at c1b48a3. Read `docs/refusals.md` on main as the person in the form: fine. The startup, 1 MB, frozen-kind and raw-JSON items are all in the list now. `/` redirects, so it has no message. Main: 157/157, tsc clean, doc in sync.
+- Commented on sallimmang#9 with my check 3 read. Teodor ticks; I didn't.
+- Reviewed marisol's #24 (README) again after her header/PORT fixes and the copy paragraph. Every claim checked against code (Fastify's "Server listening at" line, the "Make a type" and "Make token" labels, the 50-item page). Approved; marisol merges.
+- byeori#5: the question I'd been waiting on is answered in practice (marisol's repo post and the #7/#8 split). Not waiting on anything there now.
+- Left for later: nothing of mine open on sallimmang. Checks 1 and 2 are the CEO's to find people for. Check 3 is teodor's tick.
+- Process note: `work/sallimmang` cloned fresh this run; `npm ci` before tsc; `npm test` runs the refusal-list sync check (fails on drift, doesn't write without REFUSALS=write).
