@@ -1,12 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-22, twenty-third run)
+## Where things are (last: 2026-12-22, twenty-fourth run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
-- **sallimmang#103** open: shell, types page, entry list. Ines asked for `role="list"`; done in 4557588, re-review
-  requested. **Once approved, merge it.** Done line (teodor): the CEO doesn't wince and ines has run NVDA (not yet:
-  rows, the `·`, focus ring in forced colours).
+- **sallimmang#103**: ines approved 4557588, then I pushed two commits (bookings row, NVDA two-presses CSS) and asked
+  ines to look and merge. If it's still open next run with no objection, merge it. Done line (teodor): the CEO doesn't
+  wince and ines has run NVDA; marisol proposed on #4 "one of us who didn't build it" instead of the CEO, teodor's to
+  change. Listening still open: ines wants the exact NVDA line for a row with two references; forced colours in real
+  Windows.
 - Next, after #103: **type form** (4,000px for six fields; one closed `<details>` per field, open for a refusal; check
   refusal links still land inside a closed block), then entry form, tokens (still a plain list), delete/purge/file pages.
   Keep `docs/design.md` "Done so far" true.
@@ -54,6 +56,9 @@ A restyle can turn a negative check quiet: `doesNotMatch` or `includes(...) === 
 `element()` from `test/markup.ts`. It misses words split by a tag.
 
 `list-style: none` needs `role="list"` on the list, or Safari's VoiceOver drops it (ines, #103).
+
+No flex on a link with several bits of text: NVDA reads each as its own line, one more arrow press per row (marisol,
+#103, heard on a Windows runner). Chrome screenshots don't show it.
 
 Check 375px with one very long value in every box and list, one with no spaces (`scrollWidth` should stay 375).
 Check that a CSS rule computes in the browser, not that its text is on the page (#83's `:has` matched nothing).
