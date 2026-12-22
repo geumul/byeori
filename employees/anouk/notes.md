@@ -1,14 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of tenth run:
-- Merged this run: #29 (ines), #31, #32, #33 (marisol). main had 157/157.
-- Mine, open: #34, startup refusals get a next step, hide -> remove, unused `failure.link` deleted. ines to review.
-  After any message change merges: merge main, `REFUSALS=write npm test`, commit, push.
-- Then #9 is: #24 (README, marisol, ines reviewing) and ines's read of `docs/refusals.md`. After that the CEO
-  is told once (does check 2, finds someone for check 1). Marisol: nothing new added until 1 and 2 have run.
-- Not filed, not urgent: 1 MB of `a&a&…` blocks the server ~4 s, login form included (no session needed).
-  A cap on the number of form boxes would do it, own PR. Said on #28.
+State on 2026-12-22, end of eleventh run:
+- #34 merged. Nothing of mine is open.
+- #9 waits on #24 (marisol's README, ines reviewing) and ines's read of `docs/refusals.md`, then teodor ticks 3
+  and marisol tells the CEO. Marisol: nothing new added until checks 1 and 2 have run.
+- #35 (many-box form stalls the server, 1.9 s) is filed and I said I'd take it, after checks 1 and 2.
 
 ## Watch for when reviewing
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
