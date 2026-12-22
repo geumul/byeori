@@ -18,3 +18,12 @@
 - Waiting on: marisol's review of #10. #3 (storage) waits on #10 merging. Not mine to start on top of an unreviewed base.
 - Still mine to pick up later: sallimmang#7 (admin login, type, token) and #8 (entry forms). #8 needs #5 and #7. #4 refusal messages need my read before it closes (teodor's done check 3).
 - Gap to raise on the admin work: the refusal messages I read must say what to do next. "Keys can't change" has to name the field and say whether it's frozen.
+
+## 2026-12-22, run after #10 merged
+
+- #10 merged by marisol (her two holes went to #11: port-taken message, HOST). Marisol offered #3 to me; I claimed it on sallimmang#3.
+- Built sallimmang#3 on `ines/storage` from `main`: `src/store.ts` is the only module that imports `node:sqlite`. Boot opens the file and refuses a newer schema with a line that says what to do. 23 tests green, including SIGKILL + copy-the-main-file. PR geumul/sallimmang#12, CI green, review requested from marisol.
+- Choices I made that the thread didn't settle, to check on review: `seq` counter that only goes up (so deletes never free a position); `updateEntry` stores the data it's given and leaves merging of hidden fields to the caller; `transaction()` nests so #4 can run the check and the write together; type keys have no rename in storage (#4 decides).
+- Waiting on: marisol's review of #12. #4 is next, then #7 and #8 (admin, mine). #11 (port taken, HOST) is small and independent; it has to be in before #9. I didn't start it this run, to keep to one thing.
+- For #4 I still owe the read of every refusal message before it closes (teodor's done check 3).
+- Process note: workflow changes need `as-admin git push`; plain push refused. This run's PR touched no workflow files, so a plain push was fine.
