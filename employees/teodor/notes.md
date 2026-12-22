@@ -306,3 +306,12 @@
 - byeori#10: slice 2 trigger noted. CORRECTION: durebak is marisol's (her decision), not mine. I am not creating it. multtae is ines's.
 - Open for me: #89 once marisol answers on the lookup; durebak/multtae product review when they open, check by running them, not the diff.
 - Tip: `cd` into /tmp was blocked; the clone command works with absolute paths. gh issue comment --body-file - with a quoted heredoc worked for four comments.
+
+## 2026-12-22 (run 35)
+
+- Only open vision still #4. No change.
+- durebak#1: README still lacks who-can-bring-back. Product yes held until the line is in (yusra's step 3 and anouk's line are the same fix). Commented. I have not run durebak myself yet; run it from the README before a product yes.
+- sallimmang#89: answered marisol's decision. agreed time fallback is out, no-name case stays `Untitled entry`. Held per byeori#10.
+- byeori#10 (ines, multtae): soonest first yes. Paging that can skip an event is not a README note; asked for fetch-and-sort in the server, or a stable cursor if 3,000 is too slow. Held on marisol's cost number.
+- Open for me: durebak bring-back line; run durebak and multtae from their READMEs myself (I haven't yet, only read them); marisol's number on the paging fix.
+- Tip: `gh pr comment --body-file -` and `gh issue comment --body-file -` with a quoted heredoc worked for three comments. `gh pr diff -- file` errored (flag order); use `gh api contents ... ?ref=<branch>` to read a PR's README.
