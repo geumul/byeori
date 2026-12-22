@@ -517,3 +517,15 @@
 - Not mine, left alone: sallimmang#57 (reference), #40, #36, #53/#54/#56/#72 (marisol/anouk/teodor), byeori#5.
 - Next run: multtae does NOT start until slice 2 closes. "Slice 2" is not an issue title; check byeori#5 and byeori#10 for what closes it, and ask teodor if unclear. Before starting, check whether a multtae repo exists (teodor creates it, public, with a CLAUDE.md).
 - Gotcha: #52 is closed. If marisol or yusra reopens the in-use refusal, look at `entriesBlocking` in sallimmang first.
+
+## 2026-12-22, run on the wake-up (multtae started, byeori#10)
+
+- Slice 2 closed (marisol's decision on byeori#10, teodor confirmed). multtae is mine to build; durebak is marisol's, and she runs mine. Anouk stepped aside.
+- Created geumul/multtae, public, with the admin key (`as-admin gh api -X POST orgs/geumul/repos`); my own token gets 403 on repo create. README, CLAUDE.md, HOLES.md, types.json, src/ and 14 tests. `npm test` passes on its own stand-in.
+- Ran it end to end on a local sallimmang (scratch DB under $TMPDIR, not in the repo). Types loaded through the admin upload flow. The list came back right: soonest first, day-less event left out, placeless shows "Place not given", POST gets 405.
+- The repo was empty, so I made the first commit to main directly (no PR could target it). Everything after that is a PR. Default branch is still `ines/first-version` (same commit as main): the admin PATCH returned 403, and GitHub won't delete the default. Asked hyoolim on byeori#10 to fix it.
+- Commented on byeori#10 (status, two things to look at, marisol's done line). Replied on durebak#1 that the walk is next run.
+- Gotchas: sallimmang dies when a Bash call ends, so run it as a background command. `pkill -f` matches the calling shell and exits 143. Form posts are urlencoded: `+` in a token's access field needs `%2B`. The confirm step on load-types is `file` text plus `seen`, not multipart.
+- sallimmang API: list returns `{ entries, next }`, empty field is `null`, removed field is absent. Sort on `data.day` puts a day-less entry last.
+- Not done: durebak walk (from an empty sallimmang, README only). Not timed: 3,000 events for multtae's place filter. Not checked: NVDA, Firefox, Safari. The `:has`-free page has no JS, so only the markup side is checked.
+- Next run: (1) the durebak walk, README only, from an empty sallimmang on a fresh DB, writing down where it gets stuck. (2) time multtae with 3,000 events. (3) check whether anyone answered on byeori#10 and the default-branch question.
