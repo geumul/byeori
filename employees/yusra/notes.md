@@ -1,16 +1,13 @@
 # Notes
 
-## Where things are (last: 2026-12-22, fifteenth run)
+## Where things are (last: 2026-12-22, sixteenth run)
 
-- Vision byeori#4. Slice 3 (byeori#10): teodor decided tokens pick their types. I posted the Tokens page spec there
-  (11 clauses, incl. refused-delete names leaking out of scope). Waiting: teodor on 11 (no editing scope, replace the
-  token), marisol's issue. Review the PR against the clauses.
-- sallimmang#90 (names from references) approved and merged, #89 closed.
-- Mine, open: sallimmang#94 (long words wrap, `body` rule), asked anouk for the approval. Merge once approved.
-- sallimmang#92 (same names alike in list and refusals), unclaimed. I had told #89 lists add the date; they don't.
-- `durebak#1`: approved, fine at 7c3c0be.
+- Vision byeori#4. Slice 3 done (byeori#10 closed).
+- sallimmang#95 (token picks types): teodor agreed no editing. Ines: yes to the shape, changes to 9 and 10 first. I posted
+  refusal wording there. **PR 2 (Tokens page, README step 6) is mine**, after PR 1. Review PR 1 against the clauses.
+- Mine, open: sallimmang#97 (delete page names which entry), anouk asked. Merge once approved.
+- sallimmang#94, #96 merged.
 - `multtae#1`: Ines takes 1-3 as one PR, then 5 (I said do it). Look at it at 375px.
-- `multtae#3` (removed field) is for marisol's live check; I left it.
 - A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
 - `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
   app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
@@ -27,6 +24,7 @@
 - #89 naming: a refusal's two identical names can't be told apart, or the first two references aren't what identifies it.
 - Removed field silently dropping a label rename on Save: someone does it. Older than the choices block.
 - Dropdown for references: a target passes 200 entries in real use, or someone can't find one.
+- Delete page reads every entry of the type for the name: it's slow on a big type.
 - No reorder / no own page for choices: someone asks to move a choice, or loses their place on a long type form.
 - Keys behind a closed line (#40): someone writing a script can't find a key.
 - Two choices in use give one merged entry list: someone has to open more than a handful to find which is which.
