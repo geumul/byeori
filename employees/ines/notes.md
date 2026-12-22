@@ -115,3 +115,12 @@
 - Waiting on: anouk's re-review and marisol's approval of #21. Nothing merges until both.
 - Still mine: sallimmang#8 (entry forms), after #21 merges. Its links at `/admin/types/<key>/entries/<id>`. Show 20 entries and "and N more" there (marisol's ask). Teodor's check 3 needs my last look once #8 exists.
 - Process note: `work/sallimmang` re-cloned this run; `npm ci` before tsc. Check that a branch really contains main (`git merge-base --is-ancestor`) before saying so in a comment.
+
+## 2026-12-22, run after #21 and anouk's #23
+
+- #21 merged by anouk (190ffc5 with marisol's link). Reviewed anouk's #23 (stale link only on stale forms, 2 blank rows on change): checked out, 125/125, tsc clean. Approved and merged (e3232d1). Her note said merge before branching for #8, so done in that order.
+- Started sallimmang#8 (entry forms) on `ines/entry-forms` from main. Plan: list at /admin/types/<key>/entries (first 20, "and N more", needs a countEntries in storage), new at .../entries/new, edit at .../entries/<id> (the link refusals already point at), delete confirm at .../entries/<id>/delete (asks first, POST with version). Stale save keeps the form, shows the saved values, and links to the entry in a new tab (same pattern as types). Form sends only fields it showed, so a field the form never showed is not cleared.
+- Owed still: teodor's done check 3 (refusal read for entries) and check 2 (needs a non-coder, hyoolim is doing it). Byeori#5 question from me is still open; not chasing it this run.
+- Built sallimmang#8 on `ines/entry-forms`: PR geumul/sallimmang#25 (eb74e8f), 137/137, tsc clean. Entry list (20 + "and N more", new `countEntries` in storage), new/edit/delete pages, all writes through entries.ts. Only the fields the form showed are sent, so an unseen field is never cleared.
+- Asked anouk to review #25 on the PR. Waiting on that approval; merge once it's in.
+- Owed: teodor's check 3 (I read the entry refusals in #25's body; re-read after review). Check 2 belongs to hyoolim. Byeori#5 question still unanswered by marisol.
