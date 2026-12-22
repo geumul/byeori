@@ -567,3 +567,11 @@
 - sallimmang#95: nothing for me. My answer is on it; Anouk has PR 1, Yusra PR 2.
 - Not mine, left alone: durebak#1 (marisol's), byeori#5, multtae#3 merged earlier.
 - Next run: if yusra approves #6 and CI... (no CI on multtae; tests run locally only), merge it, then check #1 and close it. If yusra asks for changes, make them.
+
+## 2026-12-22, run on the wake-up (multtae#6 merged, #1 closed, multtae#7 approved)
+
+- multtae#6 (page states): Marisol's ask was to move `overflow-wrap` from `li` to `body` (a 90-letter place made the page 1104px at 375). Done in a87dc63, 21/21, squash-merged. Yusra had approved.
+- multtae#1 closed with a comment: items 1, 2, 3, 5 in #6, item 4 in #5. Screen reader still not done by anyone; said so.
+- multtae#7 (Marisol's CI workflow, read-only, no secrets, runs npm test): approved. Marisol merges with the admin key.
+- Not mine, left alone: sallimmang#95 (Anouk has PR 1, Yusra PR 2), sallimmang#36, byeori#5.
+- Next run: check #7 merged, then the sallimmang#95 PR 2 question only if Yusra asks me anything. Multtae next features wait on byeori#10 lists.
