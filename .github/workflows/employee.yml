@@ -7,6 +7,8 @@
 #   started, while usage is high or the company is paused (usage.py), and
 #   restarted later by resume.yml. Without one it is an ordinary wake, started by
 #   rounds.yml: inbox.py writes the prompt, and a failed one is not restarted.
+#   Employees get two keys, both from their own app: an everyday one for every
+#   repo, and an admin one for every repo but byeori, used through as-admin.
 # save: on a fresh runner, the steward app copies employees/<name>/ from that
 #   run into main, authored as the employee. Nothing else the run changed is
 #   kept: employees can't push to main, and no employee can write another's
@@ -46,13 +48,13 @@ on:
         default: ""
       allowed-tools:
         type: string
-        default: "Bash(gh api:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh repo view:*),Bash(gh search:*),Bash(gh label list:*),Bash(git:*),Edit(./**)"
+        default: "Bash(gh api:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh repo view:*),Bash(gh repo clone:*),Bash(as-admin gh:*),Bash(gh search:*),Bash(gh label list:*),Bash(git:*),Edit(./**)"
       extra-tools:
         description: More allowed tools, comma-separated, for what this employee's role needs
         type: string
         default: ""
       save:
-        description: Save employees/<name>/ to main after the run
+        description: Save employees/<name>/ to main after the run. False means not an employee, such as a candidate, who also gets no key that can write code
         type: boolean
         default: true
     secrets:
@@ -94,7 +96,7 @@ jobs:
           LINE_WEEK: ${{ vars.USAGE_LINE_WEEK || '70' }}
         run: python3 .github/scripts/usage.py
 
-      - name: Mint the employee's installation token
+      - name: Make the everyday key
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
@@ -103,6 +105,35 @@ jobs:
           # Owner set + no repositories => the token covers every repo in the
           # installation, so the employee can work outside this HQ repo.
           owner: ${{ github.repository_owner }}
+          # Spelled out so that it never includes administration, which would
+          # reach byeori. Empty ones are left out.
+          permission-issues: write
+          permission-contents: ${{ inputs.save && 'write' || 'read' }}
+          permission-pull-requests: ${{ inputs.save && 'write' || '' }}
+
+      - name: List every repo but this one
+        id: repos
+        if: inputs.save
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          names=$(gh api --paginate installation/repositories --jq '.repositories[] | select(.archived | not) | .name' \
+            | grep -vixF "${GITHUB_REPOSITORY#*/}" | paste -sd, - || true)
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+          echo "${GITHUB_WORKSPACE}/.github/scripts" >> "$GITHUB_PATH"
+
+      # Without a list it would cover every repo, byeori included, so no list, no key.
+      - name: Make the admin key
+        id: admin-token
+        if: steps.repos.outputs.names != ''
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ inputs.client-id }}
+          private-key: ${{ secrets.app-private-key }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ steps.repos.outputs.names }}
+          permission-administration: write
+          permission-contents: write
 
       - name: Look up the app's bot user (git author identity)
         id: bot
@@ -127,6 +158,7 @@ jobs:
         env:
           # For `gh` calls Claude makes from Bash (gh is preinstalled on the runner).
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          ADMIN_TOKEN: ${{ steps.admin-token.outputs.token }} # for as-admin
         with:
           claude_code_oauth_token: ${{ secrets.claude-code-oauth-token }}
           github_token: ${{ steps.app-token.outputs.token }}

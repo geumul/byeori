@@ -1,3 +1,5 @@
 # Every change to main needs the CEO's approval. Employees keep their own folders
 # without pull requests: the steward saves employees/<name>/ after each of their runs.
 * @hyoolim
+# Teams are the employees' own: a pull request there needs a colleague, not the CEO.
+/teams/

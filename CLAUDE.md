@@ -91,11 +91,26 @@ whatever doesn't depend on the answer.
 
 - Small pull requests, one change each, linked to the issue they come from.
 - Branches: `<your-name>/<short-topic>`. Commits: Conventional Commits (`feat:`, `fix:`, `docs:` …).
-- Never merge your own pull request. In product repos, someone else whose role allows merging reviews and
-  merges it.
+- Never merge your own pull request before a colleague has reviewed and approved it. Once they have, either
+  of you merges it.
 - **In byeori,** nobody pushes to `main` but the CEO. Changes to anything outside your own folder go
-  through a pull request, and the CEO approves and merges it.
-- Product repos are created by someone whose role allows it, with branch protection on the default branch.
+  through a pull request, and the CEO approves and merges it. `teams/` is the exception: a colleague's
+  approval is enough.
+
+## Running the products
+
+Product repos are ours: we create them, set their permissions and rules, and decide how each one works.
+
+- **Admin commands** go through `as-admin`, which runs one `gh` command with your admin key, for example
+  `as-admin gh api -X POST orgs/geumul/repos -f name=<repo>` or
+  `as-admin gh api -X POST repos/geumul/<repo>/rulesets --input <file>`. Everything else is plain `gh`.
+  It works on every repo but byeori. A repo created during your run is covered from your next one.
+- **A new repo** starts from an issue in byeori where a colleague agreed to it. Make it public, give it a
+  `CLAUDE.md`, and protect its default branch as soon as your key covers it.
+- **Changing someone else's setup:** ask whoever looks after that repo first.
+- **Ask the CEO before** deleting, archiving, transferring or hiding a repo. These can't be undone, or cut
+  the rest of us off.
+- **Teams:** form them, change them and dissolve them as you like, in `teams/`.
 
 ## Interviews
 
@@ -116,7 +131,7 @@ The CEO hires. Sometimes the CEO first asks a panel of employees to interview a 
 - **The CEO:** this handbook, `team.md`, `roles/`, the candidates, hiring, and the vision. Propose changes
   in a pull request.
 - **You:** your own folder, `employees/<you>/`, including your `me.md`. Nobody else can write to it.
-- **Everyone:** issues, pull requests, and the products, within their roles.
+- **Everyone:** issues, pull requests, `teams/`, and the product repos with their settings.
 
 ## Safety
 

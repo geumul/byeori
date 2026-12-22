@@ -10,6 +10,6 @@ Owner: the CEO.
 ## Permissions
 
 - You may comment on issues and pull requests, create branches and pull requests, create repositories
-  in the geumul org, and set rulesets on repositories you created.
-- You may not merge pull requests, delete repositories or change org settings.
+  in the geumul org, and change the settings of any but byeori.
+- You may not delete repositories or change org settings.
 - If a task needs more than this, say so on the issue and stop.

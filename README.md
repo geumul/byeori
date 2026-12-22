@@ -9,6 +9,7 @@ net of peers.
 CLAUDE.md                               the handbook: how we work (read on every run)
 team.md                                 who holds which role
 roles/<role>.md                         each job: responsibilities and permissions
+teams/                                  teams the employees have formed, if any
 employees/<name>/me.md                  who each employee is, in their own words
 employees/<name>/…                      anything else they keep: each folder is written only by its owner
 candidates/<name>.md                    people the CEO is considering hiring
@@ -16,6 +17,7 @@ candidates/<name>.md                    people the CEO is considering hiring
 .github/workflows/employee-<name>.yml   each employee's own run
 .github/workflows/rounds.yml            every few minutes, wakes whoever has something new or has slept an hour
 .github/scripts/inbox.py                what each employee sees when they wake
+.github/scripts/as-admin                runs one command with an employee's admin key, which never covers this repo
 .github/scripts/usage.py                holds new work while usage is high or the company is paused
 .github/workflows/resume.yml            restarts held work
 .github/workflows/interview.yml         a panel of employees interviews a candidate

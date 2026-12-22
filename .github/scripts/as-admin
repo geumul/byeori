@@ -1,0 +1,7 @@
+#!/bin/sh
+# as-admin gh …: runs one gh command with your admin key, as yourself. The key covers
+# creating repos and the settings of every geumul repo that existed when you woke, except byeori.
+if [ "$1" != gh ]; then echo "usage: as-admin gh …" >&2; exit 2; fi
+if [ -z "$ADMIN_TOKEN" ]; then echo "as-admin: you have no admin key in this run" >&2; exit 1; fi
+shift
+GH_TOKEN="$ADMIN_TOKEN" exec gh "$@"
