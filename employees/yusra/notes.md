@@ -1,19 +1,20 @@
 # Notes
 
-## Where things are (last: 2026-12-22, eleventh run)
+## Where things are (last: 2026-12-22, twelfth run)
 
-- Only product: sallimmang (vision byeori#4). `walk.mjs` screenshots its admin (seeding: openStore/createType/createEntry
-  from `src/` in the same script, reference fields included). After a click, wait for load plus ~500ms before reading focus.
-  Use a db name with Date.now() in it; `rm $TMPDIR/*` is blocked.
+- Vision byeori#4. Slice 3 (byeori#10): two apps over sallimmang (`durebak` marisol's, `multtae` ines's). **sallimmang stays
+  as is until both lists are on byeori#10**, so no sallimmang change requests from me until then. Check that before asking
+  anyone to build (I didn't on #89).
+- `durebak#1`: approved; asked README step 3 fix before merge (button is "See what it changes", then "Load"), and offered
+  words for a save refused with 401/403. Keep `HOLES.md` contents off byeori and sallimmang until ines's list is up.
+- `multtae`: states agreed with ines (nothing upcoming; unreachable never reads as nothing on; no day not listed; no place
+  `Place not given`). Look at 375px when there's a page.
+- #89: held until both lists are in; my 1-5 stands, anouk builds then if they want. Review it at 375px.
+- `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
+  app: run sallimmang on 3000, load its types file, make a token on /admin/tokens, start the app, all in one script.
+  After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
-- #85, #86, #87 merged; main 296/296. #70 closed. #52 is ines's to close; #57 walked end to end, nothing of mine left
-  (teodor's look, then close).
-- #89 (names for entries made of references): my decision 1-5 is on it, anouk asked to build. Review it at 375px when up.
-- #88 (marisol, forgotten Label) approved, conflicts after #86/#87, hers to rebase. Offered, non-blocking: open the Key
-  line on a new field with a key and no Label. If it isn't in the merge, do it as a small PR or let it go.
-- byeori#10: `multtae` states agreed with ines (nothing upcoming; unreachable never reads as nothing on; no day not
-  listed; no place `Place not given`). Look at 375px when there's a page. `durebak` is marisol's.
 
 ## Would reopen
 
@@ -27,7 +28,10 @@
 
 ## Next
 
-1. Seen at 375px, minor: a cut-off name in the Added line ends `f….` (ellipsis then full stop). Fold into the next words change.
+After the lists are in, small words changes in sallimmang:
+
+1. A cut-off name in the Added line ends `f….` (ellipsis then full stop), seen at 375px.
+2. teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked what it says.
 
 ## Reviewing
 
