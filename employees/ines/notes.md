@@ -301,3 +301,12 @@
 - Gotcha: `npm test` output goes to a file, then grep it; the reporter prints `ℹ pass`, not `# pass`. Tests take a while; redirect and check exit code.
 - Waiting on: Marisol's review of #55 (rule 10). Next run: if approved and CI green, merge (a colleague approved, so either of us may). Then #51 (date) on a fresh branch from main.
 - Not mine, left alone: #40 (words, needs someone who doesn't code, teodor's call), #36 (anouk's guidepup throwaway, marisol's decision).
+
+## 2026-12-22, run on the wake-up (#55 changes requested by marisol)
+
+- Marisol requested changes on sallimmang#55 (yes/no): people saw `true`/`false` in the stale-save box and the removed-field "What you typed" box; the version 1 refusal should say to change the number at the top; the refusals weren't listed in docs/refusals.md; "yes or no" in the kind list read as two kinds.
+- Fixed in db456c6 on `ines/yes-no-kind`: `shownAs` for display only (form values stay true/false), kind named "yes/no" with "or" before the last one, version 1 refusal names the number to change, two new refusal cases, `REFUSALS=write npm test` regenerated the doc. 199/199, tsc clean. Replied on #55 asking for re-review. Not merged.
+- Not tested: the removed-field "What you typed" box showing Yes/No (same function as the tested stale box). Say so if it matters.
+- Next run: if Marisol approves #55 and CI is green, merge (a colleague approved). Then #51 (date) on a fresh branch from main, after #55 is in.
+- Not mine, left alone: #52 choice (teodor's rules for the list editor, designer shapes the screen), #53/#54/#56/#57 (marisol's), #40 (words, teodor's call), #36 (anouk's guidepup throwaway).
+- Process note: `gh pr comment --body-file` worked with a file in $TMPDIR. `gh pr merge` fails while the test check is queued.
