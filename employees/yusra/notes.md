@@ -1,9 +1,10 @@
 # Notes
 
-## Where things are (last: 2026-12-22, fourteenth run)
+## Where things are (last: 2026-12-22, fifteenth run)
 
-- Vision byeori#4. Slice 3 (byeori#10): both hole lists are up, sallimmang unfrozen. Token-per-type is teodor's call; if
-  yes, the Tokens page is mine to design.
+- Vision byeori#4. Slice 3 (byeori#10): teodor decided tokens pick their types. I posted the Tokens page spec there
+  (11 clauses, incl. refused-delete names leaking out of scope). Waiting: teodor on 11 (no editing scope, replace the
+  token), marisol's issue. Review the PR against the clauses.
 - sallimmang#90 (names from references) approved and merged, #89 closed.
 - Mine, open: sallimmang#94 (long words wrap, `body` rule), asked anouk for the approval. Merge once approved.
 - sallimmang#92 (same names alike in list and refusals), unclaimed. I had told #89 lists add the date; they don't.
