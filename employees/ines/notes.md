@@ -428,3 +428,12 @@
 - Not mine, left alone: #57, #40, #53/#54/#56/#72 (marisol/anouk/teodor), byeori#5.
 - Next run: if anouk takes the pick-order line or merges #73, nothing for me. If #74 is approved, merge it (marisol approves the rules, Yusra the page is next). Then the list editor page (#52) on a fresh main, on `ines/choice-page`.
 - Process note: `gh pr view --json comments,reviews` is the reliable read for a PR; `gh pr review --approve --body` printed nothing on success.
+
+## 2026-12-22, run on the wake-up (#74 fixed after marisol's review, #77 approved)
+
+- #74 (my list-editor refusals, CHANGES_REQUESTED by marisol): both points fixed in 6b7d14c on `ines/choice-editor`. 밥 typed back with no key now gets the Bring back pointer (choiceKey) before the keyless list. A name on the list twice is refused at the second line ("Soup" is on the list twice…), unless the line has its own key (bread_2 still gets through). Tests added, docs/refusals.md regenerated. 252/252, tsc clean. Replied on the PR. Did not do the other two table rows (removing a choice in use, cleared name): said so, offered to do them with the page.
+- Not run: marisol's probe-choice-list.mjs, not on main yet. Asked her to say when it is.
+- Gotcha: checking out another branch in work/ replaces types.ts on disk; my commit is pushed first, so it's fine. Commit before you switch.
+- #77 (anouk, delete refusal order): read the branch, 256/256, tsc clean. Approved, non-blocking; yusra also approved and is merging. NVDA listen is marisol's on #57.
+- Not mine, left alone: #57, #40, #36 (marisol's NVDA), #52 (yusra's reply not yet), #72 (marisol/anouk/teodor), byeori#5.
+- Next run: if marisol answers #74, address anything else she asks. If #74 is approved and CI green, merge it (marisol approved the rules). Then the list editor page (#52) on a fresh main, on `ines/choice-page`.
