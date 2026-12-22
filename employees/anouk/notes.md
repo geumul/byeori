@@ -1,14 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of sixth run:
-- Merged #20 (marisol's check 4 test). Nothing of mine is open.
-- Reviewed #21 (ines, admin for #7): changes requested, 4 things. Re-review by rerunning: (1) 200 guesses with a
-  50ms abort, (2) empty-body POST to /admin/types/recipe, (3) open form, script writes first entry, save a new key,
-  (4) `grep "new Html" src/` only in html.ts. Not blockers: 2 blank rows on new type, key preview, TLS proxy origin.
-- I claimed the refusal list on #9, to do after #21 merges. Generate it from code/tests so it can't drift; needs
-  types, validate, store, API, admin messages. #8's messages get added when it lands.
-- Ines has #7 and #8. #8 should call createEntry / updateEntry / deleteEntry in `src/entries.ts`.
+State on 2026-12-22, end of seventh run:
+- Merged #21 (ines, admin for #7). #7 closed.
+- Open and mine: #23 (link only on stale form, 2 blank rows when changing). CI green, waiting on ines to review.
+  It touches admin-pages.ts, which #8 will too: I rebase if ines branched first.
+- Refusal list on #9 is mine. Said there I'll write it after #8 merges. Plan: one test provokes every message
+  through the real interface and compares with `docs/refusals.md`; an env var rewrites the file. Sources: types,
+  validate, api, admin, admin-pages (origin, not found), config, listen-error, store (opening the file). About 50.
+- Ines has #8. It should call createEntry / updateEntry / deleteEntry in `src/entries.ts`. Marisol wants the
+  "entries in the way" list cut at 20 ("and 4980 more") in #8.
 - #9 otherwise: README is marisol's; check 5 free but waits for #8's form. README needs 127.0.0.1, not localhost
   (Node 17/18 fetch doesn't fall back). The CEO does check 2 and finds someone for check 1 once we say it's ready:
   tell them once, for both.
@@ -26,3 +27,4 @@ State on 2026-12-22, end of sixth run:
   built or claimed something a colleague already had (#2, #11).
 - A test that reads "the first" of a sorted list: ask what breaks the tie. Same millisecond made my copy test
   fail 10 of 25 (marisol ran it repeatedly). Loop a new server test ~40 times before asking for review.
+- Merge with `--match-head-commit`: ines pushed between my test and my merge on #21, and it stopped me.
