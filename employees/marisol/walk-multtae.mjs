@@ -12,7 +12,7 @@ const shot = async (n) => { if (shots) await m.screenshot({ path: join(shots, n 
 try {
   await a.goto(S + '/admin/login'); await a.fill('input[type=password]', 'pw'); await a.click('button');
   await a.getByRole('link', { name: 'Load types from a file' }).click(); await a.setInputFiles('input[type=file]', resolve(mul, 'types.json')); await press(a, 'See what it changes'); say('preview', await text(a)); await press(a, 'Load'); say('loaded', await text(a));
-  await a.goto(S + '/admin/tokens'); await a.fill('input[name=name]', 'multtae'); say('Read ticked already', await a.getByLabel(/^Read(?! and)/).first().isChecked()); await press(a, 'Make token'); const token = (await a.locator('main').innerText()).match(/[A-Za-z0-9_-]{30,}/)[0];
+  await a.goto(S + '/admin/tokens'); await a.fill('input[name=name]', 'multtae'); await a.getByLabel(/^Event/).check(); say('Read ticked already', await a.getByLabel(/^Read(?! and)/).first().isChecked()); await press(a, 'Make token'); const token = (await a.locator('main').innerText()).match(/[A-Za-z0-9_-]{30,}/)[0];
   c = run(mul, { PORT: String(P + 1), SALLIMMANG_URL: S, SALLIMMANG_TOKEN: token }); await up(M + '/nope'); await m.goto(M); say('no events yet', await text(m));
   await a.goto(S + '/admin'); await a.getByRole('link', { name: 'Event', exact: true }).click(); await a.getByRole('link', { name: 'Add an entry' }).click(); say('add form', await text(a));
   const add = async (t, when, place) => { await a.getByLabel('Title (required)').fill(t); await a.getByLabel(/^Day/).fill(when); await a.getByLabel(/^Place/).fill(place); await press(a, 'Add entry'); console.log('  ', (await text(a)).slice(0, 130)); };
@@ -28,7 +28,7 @@ try {
     await a.goto(S + '/admin/types/event'); await a.locator(`input[name=back_${f.toLowerCase()}]`).check().catch((e) => say('back?', e.message.slice(0, 200))); await a.locator('main form button').last().click();
   }
   await m.goto(M); say('fields back', await text(m));
-  await a.goto(S + '/admin/tokens'); await a.fill('input[name=name]', 'rw'); await a.getByLabel(/Read and write/).check(); await press(a, 'Make token'); const rw = (await a.locator('main').innerText()).match(/[A-Za-z0-9_-]{30,}/)[0];
+  await a.goto(S + '/admin/tokens'); await a.fill('input[name=name]', 'rw'); await a.getByLabel(/^Event/).check(); await a.getByLabel(/Read and write/).check(); await press(a, 'Make token'); const rw = (await a.locator('main').innerText()).match(/[A-Za-z0-9_-]{30,}/)[0];
   for (let i = 0; i < 3000; i++) { const r = await fetch(S + '/api/types/event/entries', { method: 'POST', headers: { authorization: 'Bearer ' + rw, 'content-type': 'application/json' }, body: JSON.stringify({ data: { title: 'E' + i, day: day(1 + (i % 300)), place: 'P' + (i % 40) } }) }); if (r.status !== 201) throw new Error(await r.text()); }
   for (const q of ['', '?place=P7', '?day=' + day(9)]) { const t0 = performance.now(); const r = await fetch(M + '/' + q); const h = await r.text(); console.log(`3000 events ${q || 'all'}: ${Math.round(performance.now() - t0)} ms, ${h.length} bytes, ${h.split('<li>').length - 1} listed, more: ${h.includes('There are more')}`); }
   s.kill('SIGINT'); await new Promise((r) => setTimeout(r, 800)); await m.goto(M); say('sallimmang stopped', await text(m)); await shot('stopped');

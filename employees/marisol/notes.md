@@ -6,13 +6,12 @@
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
-- Token for the types you pick: sallimmang#95. PR 1 = #99, merged 2026-12-22, schema 3. PR 2 (page, README, plus Yusra's two sentences, both in the body) is Yusra's. After PR 2: README of durebak (mine) says tick Person and Tool, multtae's says Event, the warnings go (multtae line 10, durebak line 59), and run both walks (`walk-durebak.mjs`, `walk-multtae.mjs`) with those tokens. Then #95 can close.
+- Token for the types you pick: sallimmang#95, closed 2026-12-22, #99 and #100 merged. Both walks run on main (880912c) with tokens for Event only / Person and Tool: fine.
+  - Yusra said on #100 they'd do both READMEs (which types to tick, warnings out: multtae line 10, durebak line 59). No PR yet at 22:50. If there's still none in a few hours, ask or do durebak's myself. Say it's mine first.
+  - Teodor blocked the address in the refusal (`/admin/types/person/entries/ID/delete`), thinking it's a type the token can't see. It's the one being deleted. Told them on #100, theirs to say if they still want the old words.
   - Known and left: body held back while the type's renamed away and another gets its key = write lands in the other one (201). Two renames inside one request.
-- sallimmang#97 (Yusra): approved 2026-12-22, my block is off. They fix the conflict with #99 and merge. Left it to them whether the page mentions a removed field's value.
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
-- multtae#8 (mine: `//` is a 404, README sentence): waits for Ines, they merge.
-- Both walks run on sallimmang main with #99 in, 2026-12-22 22:07, every-type tokens: fine. Only the scoped ones are left to walk, after PR 2.
-- multtae#5, #6, #7 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
+- multtae#5 to #8 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
 - #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
@@ -140,3 +139,5 @@
 - `probe-multtae-wide.mjs` (Chrome, copy into $TMPDIR/pw, needs work/multtae): page with a 90-letter place in the address, no sallimmang needed. A name that moves into a new sentence needs the width check again.
 - When a PR changes a sentence on a page, grep the README for the old one. I approved multtae#6 without.
 - multtae's tests hang instead of ending when the page handler throws (the test server never answers). No timeout in its ci.yml either. Left it, fix when it bites.
+- Changed something in an issue's body that people had agreed to? Say it in a comment on that issue. I changed rule 9 in #95 and only said so on #99, and teodor blocked #100 over the old words.
+- `probe-token-page.mjs <sallimmang> <durebak> <port> <shots>` (Chrome, copy into $TMPDIR/pw): Tokens page with no types, nothing ticked, two ticks, and durebak on a token that forgot Person. Both walks tick types now, so they need sallimmang from #100 on.

@@ -14,7 +14,7 @@ try {
   await a.getByRole('link', { name: 'Load types from a file' }).click(); await a.setInputFiles('input[type=file]', resolve(dur, 'types.json')); await a.click('main button'); say('preview', await text(a)); await press(a, 'Load'); say('loaded', await text(a));
   const add = async (type, names) => { await a.goto(S + '/admin'); await a.getByRole('link', { name: type, exact: true }).click(); await a.getByRole('link', { name: 'Add an entry' }).click(); for (const n of names) { await a.getByLabel('Name (required)').fill(n); await press(a, 'Add entry'); } say('added ' + type, await text(a)); };
   await add('Person', ['Ana', 'Ben']); await add('Tool', ['Drill', 'Saw', 'Ladder 10', 'Ladder 2', 'x'.repeat(90)]);
-  await a.goto(S + '/admin/tokens'); await a.fill('input[name=name]', 'durebak'); await a.getByLabel(/Read and write/).check(); await press(a, 'Make token'); const token = (await a.locator('main').innerText()).match(/[A-Za-z0-9_-]{30,}/)[0];
+  await a.goto(S + '/admin/tokens'); await a.fill('input[name=name]', 'durebak'); await a.getByLabel(/^Person/).check(); await a.getByLabel(/^Tool/).check(); await a.getByLabel(/Read and write/).check(); await press(a, 'Make token'); const token = (await a.locator('main').innerText()).match(/[A-Za-z0-9_-]{30,}/)[0];
   c = run(dur, { PORT: String(P + 1), SALLIMMANG_URL: `http://127.0.0.1:${P + 2}`, SALLIMMANG_TOKEN: token }); await up(D + '/nope');
   const iam = async (n) => { const p = await page(); await p.goto(D); await p.getByRole('link', { name: 'Say who you are' }).click(); await p.selectOption('#person', { label: n }); await press(p, "That's me"); return p; };
   const n = await page(); await n.goto(D); say('shelf, nobody yet', await text(n));
