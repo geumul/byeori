@@ -1,0 +1,220 @@
+# Compares the candidates for one job, once their interviews (interview.yml) are
+# done, on the issue the CEO opened ("Opening: <role>"). There is one place to fill,
+# so nobody is asked "hire or pass" but "who, and who last".
+#
+# pick:   everyone on the panel ranks the candidates at the same time, without
+#         seeing anyone else's ranking. They can only write a file, not comment.
+# post:   once all of them have, every ranking goes up, each under its author's name.
+# argue:  everyone gets one comment to argue for their pick, or change it.
+# decide: the lead writes the ranking and where the panel disagreed.
+#
+# The CEO makes the final call.
+
+name: ranking
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: 'Number of the open issue titled "Opening: <role>"'
+        required: true
+        type: string
+      role:
+        description: The role (roles/<role>.md)
+        required: true
+        type: string
+      panel:
+        description: Comma-separated staff names, 1 to 4; the first one leads
+        required: true
+        type: string
+      candidates:
+        description: 'Candidates and their interview issues, such as "ana=12,bo=13"'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ranking-${{ inputs.issue }}
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      panel: ${{ steps.check.outputs.panel }}
+      lead: ${{ steps.check.outputs.lead }}
+      interviews: ${{ steps.check.outputs.interviews }}
+      argue: ${{ steps.check.outputs.argue }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check the candidates and the panel
+        id: check
+        env:
+          CANDIDATES: ${{ inputs.candidates }}
+          PANEL: ${{ inputs.panel }}
+          ISSUE: ${{ inputs.issue }}
+          ROLE: ${{ inputs.role }}
+          GH_TOKEN: ${{ github.token }}
+        shell: python3 {0}
+        run: |
+          import json, os, pathlib, re, subprocess, sys
+          name_re = r"[a-z][a-z0-9-]{0,19}"
+
+          def title(issue):
+              found = subprocess.run(["gh", "issue", "view", issue, "--repo", os.environ["GITHUB_REPOSITORY"],
+                                      "--json", "title,state"], capture_output=True, text=True)
+              found = json.loads(found.stdout) if found.returncode == 0 else {}
+              return found.get("title", "") if found.get("state") == "OPEN" else ""
+
+          role, issue = os.environ["ROLE"].strip(), os.environ["ISSUE"].strip()
+          if not re.fullmatch(r"[a-z0-9-]{1,40}", role) or not pathlib.Path(f"roles/{role}.md").is_file():
+              sys.exit(f"no role roles/{role}.md")
+          if not re.fullmatch(r"[1-9][0-9]*", issue) or not title(issue).startswith("Opening: "):
+              sys.exit(f'issue #{issue} is not an open issue titled "Opening: <role>"')
+          interviews = []
+          for pair in os.environ["CANDIDATES"].split(","):
+              match = re.fullmatch(rf"({name_re})=([1-9][0-9]*)", pair.strip())
+              if not match or not pathlib.Path(f"candidates/{match[1]}.md").is_file():
+                  sys.exit(f"not a candidate and an interview: {pair}")
+              if title(match[2]) != f"Interview: {match[1]}":
+                  sys.exit(f'issue #{match[2]} is not an open issue titled "Interview: {match[1]}"')
+              interviews.append(match.groups())
+          if len({name for name, _ in interviews}) != len(interviews) or len(interviews) < 2:
+              sys.exit("a ranking needs at least two different candidates")
+          names = [n.strip() for n in os.environ["PANEL"].split(",") if n.strip()]
+          if not 1 <= len(names) <= 4 or len(set(names)) != len(names):
+              sys.exit("the panel is 1 to 4 different staff names")
+          panel = []
+          for n in names:
+              workflow = pathlib.Path(f".github/workflows/employee-{n}.yml")
+              if not re.fullmatch(name_re, n) or not pathlib.Path(f"employees/{n}/me.md").is_file() or not workflow.is_file():
+                  sys.exit(f"{n} is not on staff")
+              model = re.search(r"^\s*model:\s*(claude-[a-z0-9-]+)\s*$", workflow.read_text(), re.M)
+              if not model:
+                  sys.exit(f"no model in {workflow}")
+              panel.append({"name": n, "key": n.upper().replace("-", "_"), "model": model.group(1)})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"panel={json.dumps(panel)}\n")
+              out.write(f"lead={json.dumps(panel[0])}\n")
+              out.write(f"argue={str(len(panel) > 1).lower()}\n")
+              out.write("interviews=" + ", ".join(f"{name} (#{number})" for name, number in interviews) + "\n")
+
+  pick:
+    name: pick (${{ matrix.p.name }})
+    needs: setup
+    strategy:
+      fail-fast: false # a held pick must not cancel the others; resume.yml restarts it
+      matrix:
+        p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    concurrency:
+      group: employee-${{ matrix.p.name }}
+      queue: max
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: ${{ matrix.p.name }}
+      app-slug: geumul-${{ matrix.p.name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
+      model: ${{ matrix.p.model }}
+      answer: true
+      # No commenting and no notes, so that nobody's pick is out before the others have made theirs.
+      allowed-tools: "Bash(gh issue view:*),Edit(./work/**)"
+      prompt: >-
+        We are hiring one person for the job in roles/${{ inputs.role }}.md, and you were on the panel. The candidates
+        and their interviews: ${{ needs.setup.outputs.interviews }}; who they are is in candidates/. Read all of it
+        (gh issue view, with --comments), then rank them. There is one place, so liking all of them is no answer: who
+        would you hire, and who would you turn down first? Your colleagues are doing the same right now and nobody sees
+        anybody else's until all are in, so make up your own mind. Don't comment anywhere. Write your comment to
+        work/answer.md and it is posted for you. Its first line is "rank:" and the names, best first, separated by
+        commas. Then, in your own voice and briefly: why your first and not your second, and what is wrong with your
+        last. If you wouldn't hire even your first, say so.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
+
+  post:
+    name: post (${{ matrix.p.name }})
+    needs: [setup, pick]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: answer-${{ matrix.p.name }}
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
+          private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
+          permission-issues: write
+      - run: gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file answer.md
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ISSUE: ${{ inputs.issue }}
+
+  argue:
+    name: argue (${{ matrix.p.name }})
+    needs: [setup, post]
+    if: needs.setup.outputs.argue == 'true' # nobody to argue with on a panel of one
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    concurrency:
+      group: employee-${{ matrix.p.name }}
+      queue: max
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: ${{ matrix.p.name }}
+      app-slug: geumul-${{ matrix.p.name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
+      model: ${{ matrix.p.model }}
+      prompt: >-
+        Issue #${{ inputs.issue }} is about who we hire for the job in roles/${{ inputs.role }}.md:
+        ${{ needs.setup.outputs.interviews }}. Everyone on the panel ranked them without seeing the others' rankings,
+        yours included, and they are all up now. Read the whole issue, then post one comment there: argue with whoever
+        you think has it wrong, by name (without the @), about what the candidates said. If somebody changed your mind,
+        say what did it and give your new "rank:" line. If there is really nothing to argue about, one line is enough.
+        Don't write "decision:"; the lead does that.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
+
+  decide:
+    needs: [setup, argue]
+    if: ${{ !cancelled() && !failure() }}
+    concurrency:
+      group: employee-${{ fromJSON(needs.setup.outputs.lead).name }}
+      queue: max
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: ${{ fromJSON(needs.setup.outputs.lead).name }}
+      app-slug: geumul-${{ fromJSON(needs.setup.outputs.lead).name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', fromJSON(needs.setup.outputs.lead).key)] }}
+      model: ${{ fromJSON(needs.setup.outputs.lead).model }}
+      prompt: >-
+        You lead the panel on issue #${{ inputs.issue }}, about who we hire for the job in roles/${{ inputs.role }}.md:
+        ${{ needs.setup.outputs.interviews }}. Everyone has ranked the candidates and argued. Read the whole issue, then
+        post one comment that starts with "decision: rank:" and the names, best first, separated by commas, on one line:
+        the panel's ranking, not only yours. Then, briefly and in your own voice: why the first, who on the panel sees it
+        differently and what they'd say, and whether the first is good enough to hire at all. The CEO makes the final
+        call; don't mention them. Don't close the issue.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', fromJSON(needs.setup.outputs.lead).key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}

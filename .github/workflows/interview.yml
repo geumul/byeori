@@ -1,6 +1,7 @@
 # A job interview: a panel of staff interviews one candidate on an issue the
 # CEO opened ("Interview: <name>"), then recommends hire or pass. The CEO makes
-# the final call.
+# the final call. With several candidates for one job there is no verdict here:
+# ranking.yml compares them once every interview is done.
 #
 # It is a conversation: one question, one answer (exchange.yml), as many times as
 # asked for, with the panel taking turns. Then the rest of the panel gives views and
@@ -35,6 +36,10 @@ on:
         description: How many questions, 1 to 20, each answered before the next
         type: string
         default: "8"
+      verdict:
+        description: End with hire-or-pass views and a recommendation; false when several candidates are compared later
+        type: boolean
+        default: true
       issue:
         description: 'Number of the open issue titled "Interview: <candidate>"'
         required: true
@@ -149,7 +154,7 @@ jobs:
 
   views:
     needs: [setup, talk]
-    if: needs.setup.outputs.others != '[]'
+    if: inputs.verdict && needs.setup.outputs.others != '[]'
     strategy:
       max-parallel: 1
       matrix:
@@ -174,7 +179,7 @@ jobs:
 
   decide:
     needs: [setup, talk, views]
-    if: ${{ !cancelled() && !failure() }}
+    if: ${{ inputs.verdict && !cancelled() && !failure() }}
     concurrency:
       group: employee-${{ fromJSON(needs.setup.outputs.lead).name }}
       queue: max

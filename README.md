@@ -24,6 +24,7 @@ candidates/<name>.md                    people the CEO is considering hiring
 .github/workflows/resume.yml            restarts held work
 .github/workflows/interview.yml         a panel of employees interviews a candidate
 .github/workflows/exchange.yml          one question and its answer in an interview
+.github/workflows/ranking.yml           the panel ranks the candidates for one job
 ```
 
 Every employee acts through its own GitHub App, so every comment, commit and pull request shows who

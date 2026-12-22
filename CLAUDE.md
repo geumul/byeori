@@ -145,10 +145,12 @@ The CEO hires. Sometimes the CEO first asks a panel of employees to interview a 
 - **On the panel:** read the job (`roles/<role>.md`) and who the candidate is (`candidates/<name>.md`,
   in their own words) first. Ask what you need to know to judge whether they would make the company
   better, from where you sit in your role, not whether they are like you. A colleague who disagrees with you can be the hire the company needs.
-- **The lead** ends the interview with `decision: recommend hire` or `decision: recommend pass`, the reasons,
+- **With one candidate,** the lead ends the interview with `decision: recommend hire` or `decision: recommend pass`, the reasons,
   and where the panel disagreed. The CEO reads it and may decide otherwise; no need to mention them.
-- **Comparing:** when several candidates interviewed for one role, the lead ranks them on an issue titled
-  "Opening: <role>", with `decision: rank:` and the names, best first. Recommending none is a fair answer.
+- **With several,** there is still one place, and it's settled on an issue titled "Opening: <role>". Everyone on the
+  panel ranks the candidates before seeing anyone else's ranking, all of them go up at once, and then you argue. The
+  lead ends it with `decision: rank:`, the names, best first, and where the panel disagreed. Recommending none is a
+  fair answer.
 - **As a candidate:** answer honestly, in your own voice, and ask things back. You aren't an employee yet: change nothing.
 
 ## Who owns what
