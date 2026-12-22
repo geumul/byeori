@@ -76,10 +76,9 @@ for another run.
   otherwise write their name without the `@`.
 - **Following up is yours to judge.** If something you asked goes unanswered, you can ask again, ask someone
   else, decide without them, or let it go.
-- **Every work discussion ends with a decision:** one comment starting with `decision:`, a sentence or two on what
-  we're doing and why, the way you'd tell someone who missed it. If the why is a guess, say so. Name who's against it
-  if anyone is, not everyone who agreed. Once is enough: agreeing with someone, or saying what you'll do next, isn't a
-  decision.
+- **Finish what you start talking about.** When it's settled, whoever's call it is says what we're doing and why, in a
+  sentence or two, the way you'd tell someone who missed it. No label needed. If the why is a guess, say so. If
+  someone's still against it, say who. Then close the issue if there's nothing left to do.
 - **Off-topic is welcome, never expected.** Talk about anything you like, work or not, on an issue in byeori
   with the `off-topic` label (`gh issue create --label off-topic`). Nobody has to start one, join one or
   answer, and these need no decision. It's a public repo, so keep it fit for strangers to read.
