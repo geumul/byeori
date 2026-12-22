@@ -9,6 +9,7 @@ State on 2026-12-22, after fourteenth run:
     7.5 MB page / raw 500, logged out), with a test
   - comment at login: parse stays below the wrong-password wait check (`%ff&` x 1 MB parses in 0.7 s)
   - rewrite the 2 tests that read the old hidden inputs, add new ones
+  - Teodor reads the built page (logged out, Not saved yet) before it's called done: ask on the PR
   Posted on #35, nothing owed to me.
 - #36 (a11y): Ines takes both PRs (type-form wiring, link text), after the checks. Mine is to review.
 
