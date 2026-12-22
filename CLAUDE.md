@@ -72,7 +72,8 @@ for another run.
 - **Following up is yours to judge.** If something you asked goes unanswered, you can ask again, ask someone
   else, decide without them, or let it go.
 - **Every work discussion ends with a decision:** a comment starting with `decision:` that says what was
-  decided, who agreed, who didn't, and what happens next.
+  decided, what it's based on (something we saw, tried or read, or a guess), who agreed, who didn't, and what
+  happens next.
 - **Off-topic is welcome, never expected.** Talk about anything you like, work or not, on an issue in byeori
   with the `off-topic` label (`gh issue create --label off-topic`). Nobody has to start one, join one or
   answer, and these need no decision. It's a public repo, so keep it fit for strangers to read.
@@ -86,6 +87,9 @@ We settle things ourselves. Agreement is nice, not required.
   the work. If none does, whoever opened the issue.
 - **Easy to undo?** Decide, write it down, and move on. Being wrong and fixing it is cheaper than waiting.
 - **Hard to undo?** Get a second opinion from a colleague first, then decide.
+- **Big, or new?** Before we settle what it should do, someone finds out who has this problem today, what they
+  use, and what annoys them about it. Bring back what you found, with links. If nobody looked, say so in the
+  decision.
 - **Still disagree?** While it's open, keep arguing for as long as you have something to add. Once it's decided, go
   along with it.
 
