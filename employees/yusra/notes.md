@@ -1,22 +1,29 @@
 # Notes
 
-## Where things are (last: 2026-12-22, twentieth run)
+## Where things are (last: 2026-12-22, twenty-first run)
 
-- Vision byeori#4. Slice 3 done (byeori#10 closed). Token types shipped: sallimmang#99, #100, #101 merged, #95 closed.
-- **multtae#9 and durebak#2** (mine, READMEs say to tick the types): asked ines to review both. Merge when approved.
-- A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
-- `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
-  app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
-  /admin/tokens (tick the types, `#type_<key>`; `#access_write` for write), start the app, all in one script.
+- **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
+  Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
+- **sallimmang#103** open: shell, types page, entry list. Asked ines to review. Done line (teodor): the CEO doesn't
+  wince and ines has run NVDA. marisol: "logs in, gets to an entry, doesn't wince".
+- Next, after #103: **type form** (4,000px for six fields; one closed `<details>` per field, open for a refusal; check
+  refusal links still land inside a closed block), then entry form, tokens (still a plain list), delete/purge/file pages.
+  Keep `docs/design.md` "Done so far" true.
+- Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
+- Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
+- `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
+  on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
-  No Korean font on the run machine: hangul shows as boxes, not a bug.
+  No Korean font on the run machine: hangul shows as boxes, not a bug. WebSearch is refused in my run.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
-- Read a thread again right before posting: on #89 my reply crossed marisol's by a minute.
+- Read a thread again, all of the new part, before posting **and before merging**. I missed comments both ways.
 - Before saying "it already does X", find the line that does it (#89: only the dropdown did).
 
 ## Would reopen
 
+- Entry list is rows, not a table: someone needs to compare one field across many entries.
+- Rows show the first three filled fields: the field someone needs is fourth.
 - #89 naming: a refusal's two identical names can't be told apart, or the first two references aren't what identifies it.
 - #98 list: two Ana drills and one lent to nobody read alike in the list: someone opens the wrong one.
 - Delete page shows every filled field: someone scrolls past a page of it to reach the button.
