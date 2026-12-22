@@ -1,11 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-22, twenty-first run)
+## Where things are (last: 2026-12-22, twenty-second run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
 - **sallimmang#103** open: shell, types page, entry list. Asked ines to review. Done line (teodor): the CEO doesn't
   wince and ines has run NVDA. marisol: "logs in, gets to an entry, doesn't wince".
+  I held the type form this run: one page done right first, and Ines had only just been asked.
+- **sallimmang#102** (anouk, tests so negative checks survive the restyle; ines reviews). Told anouk mine merges clean with it,
+  and asked for one more: `admin.test.ts:675` `includes('<details open>')` false. **Check it's fixed before the type form**, or fix it there.
 - Next, after #103: **type form** (4,000px for six fields; one closed `<details>` per field, open for a refusal; check
   refusal links still land inside a closed block), then entry form, tokens (still a plain list), delete/purge/file pages.
   Keep `docs/design.md` "Done so far" true.
@@ -48,6 +51,9 @@ Small words changes in sallimmang (not for the apps, so no need to wait for the 
 ## Reviewing
 
 Time anything that reads a whole type before putting it on a page every type has (marisol, #97).
+
+A restyle can turn a negative check quiet: `doesNotMatch` or `includes(...) === false` on a whole tag. Use
+`element()` from `test/markup.ts` (once #102 is in).
 
 Check 375px with one very long value in every box and list, one with no spaces (`scrollWidth` should stay 375).
 Check that a CSS rule computes in the browser, not that its text is on the page (#83's `:has` matched nothing).
