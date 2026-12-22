@@ -1,0 +1,43 @@
+import { openStore } from './src/store.ts';
+import { createType, changeType, keyFromLabel } from './src/types.ts';
+import { validateEntry } from './src/validate.ts';
+import { rmSync } from 'node:fs';
+const f=process.env.TMPDIR+'/p/t.db'; let n=0;
+const fresh=()=>{rmSync(f+n,{force:true});n++;rmSync(f+n,{force:true});return openStore(f+n)};
+const show=(t:string,r:any)=>console.log('\n# '+t+'\n ',r.ok?'OK '+JSON.stringify(r.type.fields.map((x:any)=>[x.key,x.label,x.kind,x.required,x.hidden])):r.message+' ['+r.entries.length+']');
+const T=(label:string,o:any={})=>({label,kind:'text',required:false,...o});
+const F=(k:string,label:string,o:any={})=>T(label,{from:k,...o});
+for (const l of ['Constructor','Café','x'.repeat(65),'Preparation time in minutes, not counting the time the dough has to rest overnight']) console.log(l.slice(0,30),'->',keyFromLabel(l));
+let s=fresh();
+show('dup label',createType(s,{label:'Recipe',fields:[T('Time'),T('Time')]}));
+show('create',createType(s,{label:'Recipe',fields:[T('Title',{required:true}),T('Time',{kind:'number'}),T('Constructor')]}));
+show('same type again',createType(s,{label:'Recipe',fields:[]}));
+show('kind change + rename before entries',changeType(s,'recipe',{label:'Recipe',fields:[F('title','Title',{required:true}),F('time','Cook time',{key:'cook_time'}),F('constructor','Constructor')]}));
+show('swap keys before entries',changeType(s,'recipe',{label:'Recipe',fields:[F('title','Title',{required:true,key:'cook_time'}),F('cook_time','Cook time',{key:'title'}),F('constructor','Constructor')]}));
+show('reuse abandoned key',changeType(s,'recipe',{label:'Recipe',fields:[F('title','Title',{required:true}),F('cook_time','Cook time'),F('constructor','Constructor'),T('Time')]}));
+const add=(d:any)=>{const t=s.getType('recipe')!;const v=validateEntry(t.fields,d);if(!v.ok)throw Error(JSON.stringify(v));return s.createEntry('recipe',v.data)};
+const e:any=add({title:'Soup'});add({title:'Stew',cook_time:'long'});
+const base=()=>[F('title','Title',{required:true}),F('cook_time','Cook time'),F('constructor','Constructor'),F('time','Time')];
+let b=base();b[1]!.required=true;show('opt->req',changeType(s,'recipe',{label:'Recipe',fields:b}));
+b=base();b[2]!.required=true;show('constructor req',changeType(s,'recipe',{label:'Recipe',fields:b}));
+b=base();b[1]!.kind='number';show('kind',changeType(s,'recipe',{label:'Recipe',fields:b}));
+b=base();b[1]!.kind='number';b.splice(0,1);show('hide required title + kind',changeType(s,'recipe',{label:'Recipe',fields:b}));
+b=base();show('new required w/ relabel',changeType(s,'recipe',{label:'Recipe',fields:[...b,T(' Serves ',{required:true})]}));
+b=base();show('two problems',changeType(s,'recipe',{label:'Recipe',fields:[...b.map(x=>({...x,required:true}))]}));
+b=base().slice(1);show('hide title',changeType(s,'recipe',{label:'Recipe',fields:b}));
+s.createEntry('recipe',{});
+show('back required',changeType(s,'recipe',{label:'Recipe',fields:base()}));
+b=base();b[0]!.required=false;show('back optional',changeType(s,'recipe',{label:'Recipe',fields:b}));
+show('new field with key of hidden, blank key',changeType(s,'recipe',{label:'Recipe',fields:[...b,T('X',{key:''})]}));
+show('unknown type',changeType(s,'nope',{label:'x',fields:[]}));
+show('no fields',createType(s,{label:'Empty',fields:[]}));
+show('rename type w/ entries',changeType(s,'recipe',{key:'dish',label:'Dish',fields:b}));
+show('type rename to blank key',changeType(s,'empty',{key:'',label:'Empty',fields:[]}));
+show('type rename',changeType(s,'empty',{key:'void1',label:'Empty',fields:[T('A')]}));
+s.close?.();
+// big
+s=fresh();createType(s,{label:'Recipe',fields:[T('Title'),T('Body')]});
+s.transaction(()=>{for(let i=0;i<100000;i++)s.createEntry('recipe',{title:'t'+i,body:'x'.repeat(1000)});});
+for(const [n,k] of [['pass',{fields:[F('title','Title',{required:true}),F('body','Body')]}],['fail',{fields:[F('title','Title'),F('body','Body'),T('Z',{required:true})]}]] as any){
+ const m=process.memoryUsage().rss,t=performance.now();const r:any=changeType(s,'recipe',{label:'Recipe',...k});
+ console.log(n,r.ok,Math.round(performance.now()-t)+'ms',Math.round((process.memoryUsage().rss-m)/1e6)+'MB more',r.entries?.length);}
