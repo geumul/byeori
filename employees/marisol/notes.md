@@ -4,15 +4,13 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
-- Slice 2, in order: sallimmang#50 yes/no, #51 date, #52 choice, #56 purge, #57 reference, then filter + index. Kinds are mine to review. #56 can start any time, needs #54.
-  - #51 date: PR #58 approved 2026-12-22, Ines merges after two small fixes (drop `inputmode="numeric"`, format on its own line). If it's merged, look that both are in. Then #52 is next for her.
-  - #59: number box, no minus on an iPhone keypad. From memory, unchecked. Anybody can take it.
-  - #54 (mine, wipes deleted data from the file, issue #53): green, waiting on Anouk's review. Then merge. Tests pass with #55 merged in.
-  - #57 reference: asked Anouk for a second opinion on storage (id in entry AND in `ref`, one-way schema 2). Don't start storage before that. Open: the picker without JS, for the designer.
-  - #52: Teodor wrote what the list editor has to do, I said the key only shows after a save (no JS, #22). How it looks is the designer's. Rules can start.
+- Slice 2. In: yes/no, date, purge (#61), the file wipe (#54). Left: #52 choice, #57 reference, then filter + index. Kinds are mine to review.
+  - #52: PR #62 (Ines, rules), I asked for changes 2026-12-22: refusal says keys not labels, `removed` kept per choice through a type file, refusals documented now. Recheck those three. After it: dropdown on the entry form and label in the list (no designer needed), then the list editor (designer's look, key only shows after a save).
+  - #57: storage decided with Anouk (`writeRefs` in store.ts, schema 2). I asked Anouk to build part 1 (schema + `ref`), I review: look at the random-mix test first. Decided: a reference that loops back through required ones can never be required. Not done until the form's in (Teodor).
+- #63 (mine, #36, NVDA says every message): approved, Ines merges after saying yes to the box-after-add. If they object, Teodor's call. If they're silent next run, merge it. Then #36 only waits for a real person, #47's checklist.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = first schema migration (`CHECK` on token.access, and store.ts can't migrate yet).
   - Reviewing a new kind: type file version (lowest that fits, 2/3/4), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
-- #36: only the alert focus is left. Anouk may try NVDA on a Windows runner, throwaway branch, my conditions are in the issue. A real person's pass is the CEO's to answer (Ines asked on byeori#5).
+- A real person's screen reader pass is the CEO's to answer (Ines asked on byeori#5).
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
 - After any message change: `REFUSALS=write npm test`.
 - Key preview: cut, #22 closed. The CEO's run didn't trip on keys as such, only "reads like it's for developers" (#40).
@@ -72,3 +70,9 @@
 - Reviewing a new kind: `probe-kind.mjs <checkout> <port> <kind> <value a> <value b>`, and read what the panels print to a person. Then check every new refusal is in docs/refusals.md, a missing one doesn't fail any test.
 - New box in a form: think of the phone keyboard too. `inputmode` picks a pad that may not have the character the format needs. `probe-date-form.mjs <checkout> <port>`: date box in Chrome, keyboard only, what a screen reader is handed, screenshots at phone width. Copy it into $TMPDIR/pw. To look at screenshots, copy them into work/, I can't read $TMPDIR. WebSearch isn't allowed here.
 - `cd` sticks between commands. Go back to the byeori checkout first.
+- NVDA on a runner: `nvda-focus.mjs` + `nvda-focus.yml` (from Anouk's). Script to `.github/probe/nvda.mjs`, yml to `.github/workflows/`, branch `marisol/nvda-trial`, `as-admin git push`, ~5 min, delete the branch. Runs main and the branch side by side. Only "say all off" proves anything. Dry run here: `FAKE_NVDA=1 WAIT=1200`.
+- A message on a page that just loaded is mostly silent, also with `role=status`. `tabindex="-1" autofocus` on it works without JS. New message = give it that.
+- `git reset --soft origin/main` to squash, without merging main first, quietly undoes what landed on main since. Did that to Ines's #60, CI green, Anouk caught it. Merge main first, then read the whole diff.
+- `secure_delete` isn't enough, SQLite leaves copies when it moves rows between pages (Anouk found it with random mixes, my test was too tidy). Test storage claims with a random mix, not a neat loop.
+- `probe-purge.mjs <checkout> <dir>`: purge in Chrome with old forms open, needs playwright-core like the walks.
+- A new kind that a type file can bring in is on main before its screen is. Try: load it on an empty box, then use only the form there. That's how the choice dead end showed.
