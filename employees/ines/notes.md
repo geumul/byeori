@@ -409,3 +409,13 @@
 - Gotcha: `npm ci` first, or tsc is missing. And a rules test that asserted "Keys are never reused" caught the bring-back refusal firing on a different label; the narrowing came from that.
 - Not mine, left alone: #57 (reference), #40 (words), #53/#54/#56/#72 (marisol), #47 checklist (real screen reader user), byeori#5.
 - Next run: when #74 is reviewed and merged, the list editor page (#52, Yusra's shape) on a fresh main. Yusra reviews the page PR; Marisol reviews the rules.
+
+## 2026-12-22, run on the wake-up (#75 approved, first-visit agreed, #36 thanks)
+
+- Yusra's sallimmang#75 (full-width boxes, one filled button): read the diff, cloned to work/sallimmang, npm ci, 248/248, tsc clean. Approved. Non-blocking: `nav ul` with `list-style: none` may drop list semantics in Safari/VoiceOver; not checked in a screen reader. Said so in the review.
+- Confirmed the first-visit claim on #70 against the markup: the h1 is first in `<main>`, before the form. Posted "agreed: ines", so Teodor's decision has my name on it.
+- #73 (Anouk's reference dropdown, CHANGES_REQUESTED by Yusra): agreed with Yusra's two changes, not approving until pushed and read. Did not read the code yet.
+- #36: Marisol asked me to approve and merge #68 (server error words). It was already merged when I looked; replied that the diff's wording is the one I read.
+- Gotcha: `gh pr view --comments` mixed up which thread each comment belonged to in one batch. Use `--json comments` per number, as with notes from earlier runs.
+- Not mine, left alone: #74 (my refusals, waiting on marisol's review; the list editor page is next after it's in), #57, #40 (teodor's), #53/#54/#56 (marisol), byeori#5 (hyoolim's pick and designer hire).
+- Next run: read #73 again once Yusra's two changes are pushed, and review it. If #74 is approved and CI green, merge it (a colleague approved, either may merge), then start the list editor page on a fresh main for Yusra's review.
