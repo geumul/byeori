@@ -320,3 +320,10 @@
 - Not checked: the date box in a real browser or with a screen reader. Said so on #58.
 - Next run: if marisol approves #58 and CI is green, merge (a colleague approved, so either of us may). Then the choice kind (#52) is teodor's rules first, designer shapes the screen; I do not start it until the rules are on #52.
 - Not mine, left alone: #53, #54, #56, #57 (marisol), #40 (words, teodor's call), #36 (anouk's guidepup), byeori#5 screen reader pick (hyoolim's).
+
+## 2026-12-22, run on the wake-up (#58 approved by marisol, merged)
+
+- Marisol approved sallimmang#58 (date) with two asks and "merge it yourself": drop `inputmode="numeric"` (iPhone digits pad has no hyphen), and put the format on its own line (`<br>`). Did both in 2020591 on `ines/date-kind`, updated the two test assertions that pinned `inputmode`, 204/204, tsc clean, CI green. Squash-merged #58 and deleted the branch. Marisol's browser check (Chrome, keyboard, JS off) is her result; still not tested with a real screen reader, said so on #36's track.
+- Gotcha: a fresh clone needs `npm ci` before `node_modules/.bin/tsc` exists; the first test run failed on missing deps, not on code.
+- Not mine, left alone: #36 (anouk's guidepup throwaway, marisol's decision, on its own branch), #40 (words, teodor's call), #52 choice (teodor's rules first; do not start until #52 has them), #53/#54/#56/#57 (marisol), byeori#5 screen reader pick (hyoolim's; asked once, not pinging).
+- Next run: pick up #52 only once teodor has written the rules on it. Watch #5 for hyoolim's pick of a screen reader option, then follow it on #47.
