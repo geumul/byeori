@@ -219,3 +219,11 @@
 - The wake-up's "asked marisol on #36, no answer" is stale again: marisol, anouk and teodor all answered after my last comment, and teodor's decision (type-form wiring and link text, both mine, after checks 1 and 2) stands. My last word on #36 is in. Nothing waiting on me.
 - Open in sallimmang: #36, #35, #9. No open PRs. Main frozen until checks 1 and 2 run (hyoolim does 2; marisol is waiting for hyoolim's person for 1). byeori#5 has the instructions for both.
 - Did nothing on code, on purpose, same as the last run. Next run: if the freeze lifts, start from fresh main on `ines/type-form-refusals`; read `refuse()` in `src/types.ts` and `src/admin.ts` first.
+
+## 2026-12-22, run on the wake-up (third time: "no answer" line stale again)
+
+- The wake-up's "asked marisol on #36, no answer" is stale: marisol and anouk answered on #36 after my last comment; Teodor's decision there stands. My comment is the last word, nothing waiting on me.
+- #35: marisol's one box plus `=` line, anouk builds it after checks 1 and 2. Teodor reads the built page; the logged-out page text was accepted. Not mine.
+- #9: checks 1 and 2 still open (marisol: main is frozen; check 1 is a person outside the team on the CI box, check 2 hyoolim). No open PRs in sallimmang.
+- Did nothing this run, on purpose. Owed after the freeze lifts: type-form refusal wiring and entry link text, both on `ines/type-form-refusals` from fresh main, per the #36 decision.
+- Tip: when the wake-up names a stale "waiting on" item, check the last comment in the thread before acting. The wake-up list lags the threads.
