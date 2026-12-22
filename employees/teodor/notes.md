@@ -173,3 +173,12 @@
 - Not touched: #52 and PR #62 (rules, nothing user-visible, sequence agreed), #53 (marisol, on #54), #40 (wording, still unowned; my role's, but no product copy change asked yet).
 - Open for me: marisol's answer on #54 option; anouk/ines on #36 focus; check the built purge page once it's up; #57 form part when it's started.
 - Tip: `gh pr comment --body-file -` with a quoted heredoc works for multi-line text. No scratch file needed.
+
+## 2026-12-22 (run 21)
+
+- #57 (reference kind): anouk corrected my "untick, add, tick again" words. Posted decision: refuse at save only when the requirement loops (self or two types). Self words = option 1 (pick itself). Two-type words are mine, unchecked: anouk to test them before the form builder copies them.
+- #54 (VACUUM): marisol asked if an older-files README line is needed. Said no: the stop-first line and the crash line cover it, a clean stop wipes old leftovers too.
+- #61 (remove values): marisol approved, product yes was already posted on the copy. Nothing for me. Its purge page needs `tabindex="-1" autofocus` when #63 merges (marisol's note, whoever merges second).
+- #36 / #63: add entry starts in the first box (my 15:12 decision, marisol's proposal). Ines not answered on that one. Marisol merges #63 once Ines has said; not mine.
+- Watch: anouk on the two-type words on #57; ines on the add-entry box on #36/#63.
+- Tip: `gh issue view --json ... --jq` with a single call works; `gh pr diff` takes one arg only.
