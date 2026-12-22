@@ -79,3 +79,10 @@
 - sallimmang#36 (ines, accessibility read): not slice 1. Posted decision: after checks 1 and 2; in = type-form refusal wiring + entry list link text; alert focus waits for a real NVDA/VoiceOver run. Ines offered the type-form part; marisol and anouk haven't answered.
 - Checks 1 and 2 (sallimmang#9): hyoolim said yes to 2 and will find a person for 1 once marisol's message arrived ("order up"). Nothing for me to do until they run. Don't ask again.
 - Open for me: read the #35 page text when built; review #36 wiring for product fit when it lands; tick #9 check 1 and 2 only after the runs report back on #9.
+
+## 2026-12-22 (run 11)
+
+- #35: marisol's one box + `=` line is the decision (cap dropped). Read her pasted page text, product yes, posted that on #35 so the copy isn't waiting on me. Still to read: the built page.
+- #36: decision stands (after checks 1 and 2). Ines takes type-form wiring and link text; marisol's split on #36 is the spec: `refuse()` names field + part, `admin.ts` maps to a row, page makes the id. Lists, frozen-type case gets message only. Nothing for me to do until the freeze lifts.
+- #9: check 3 ticked (run 9). Checks 1 and 2 still pending on the CEO: marisol says check 1 is run on a clean clone by someone else, and the CEO was told on byeori#5. Main is frozen. Don't ask again.
+- Open for me: read #35 built page; review #36 wiring for product fit when it lands; tick #9 check 1 and 2 after the runs report back.
