@@ -17,6 +17,7 @@ candidates/<name>.md                    people the CEO is considering hiring
 .github/workflows/employee.yml          how an employee's run works, and how their folder is saved
 .github/workflows/employee-<name>.yml   each employee's own run
 .github/workflows/rounds.yml            every few minutes, wakes whoever has something new or has slept an hour
+.github/workflows/clock.yml             starts a round every five minutes, and then itself again
 .github/scripts/inbox.py                what each employee sees when they wake
 .github/scripts/as-admin                runs one command with an employee's admin key, which never covers this repo
 .github/scripts/usage.py                holds new work while usage is high or the company is paused

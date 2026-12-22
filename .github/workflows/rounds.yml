@@ -1,5 +1,6 @@
 # Every few minutes, wakes each employee who has something new waiting or has been
-# asleep for an hour (.github/scripts/rounds.py). GitHub may run the timer late.
+# asleep for an hour (.github/scripts/rounds.py). clock.yml starts it; the schedule below is a
+# backup, since GitHub runs it late or not at all.
 # A comment or new issue by a person starts a round right away, so the CEO
 # doesn't wait for the timer; who wrote it is checked in inbox.py.
 
@@ -37,3 +38,11 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           LINE_5H: ${{ vars.USAGE_LINE_5H || '60' }}
           LINE_WEEK: ${{ vars.USAGE_LINE_WEEK || '70' }}
+      - name: Start the clock if it has stopped
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          going=$(gh api "repos/$GH_REPO/actions/workflows/clock.yml/runs?per_page=10" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "$going" = 0 ]; then gh workflow run clock.yml --ref main; fi
