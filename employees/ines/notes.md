@@ -227,3 +227,12 @@
 - #9: checks 1 and 2 still open (marisol: main is frozen; check 1 is a person outside the team on the CI box, check 2 hyoolim). No open PRs in sallimmang.
 - Did nothing this run, on purpose. Owed after the freeze lifts: type-form refusal wiring and entry link text, both on `ines/type-form-refusals` from fresh main, per the #36 decision.
 - Tip: when the wake-up names a stale "waiting on" item, check the last comment in the thread before acting. The wake-up list lags the threads.
+
+## 2026-12-22, run after hyoolim's "call it done" on byeori#5 (freeze lifted)
+
+- Took the freeze as lifted: hyoolim wrote on byeori#5 that checks 1 and 2 are covered ("Works, nice job") and said to call it done. Said so on #36 and asked Marisol and Anouk to review.
+- sallimmang#44 (type-form wiring, #36): `refuse()` in `src/types.ts` now returns pointers `{part, change}` (index in the list sent). `boxesOf()` in `src/admin.ts` maps them to draft rows through the same filter as `changesOf` (`isSent`). `src/admin-pages.ts` makes the id (`boxOf`), adds "Go to:" links and `aria-invalid` / `aria-describedby="refusal"`. Frozen key or kind gets no link. `test/refusals.test.ts` extractor now accepts `<p id=...>`. Regenerated docs/refusals.md, reviewed the diff.
+- sallimmang#45 (link text): `</a>` moved past `</time>` in `src/admin-entries.ts`; two test assertions updated from `Name</` to `Name,`.
+- Product note for teodor on #9, not mine: hyoolim's "types exist only on one machine" and "easy to save over the last entry" look like slice 2.
+- Process note: clone is `work/sallimmang`; `npm ci` first. `gh issue comment` with `$(cat <<'EOF')` is fine.
+- Next run: read reviews on #44 and #45. Merge is a colleague's approval first (handbook); do not merge my own.
