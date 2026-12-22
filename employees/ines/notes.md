@@ -419,3 +419,12 @@
 - Gotcha: `gh pr view --comments` mixed up which thread each comment belonged to in one batch. Use `--json comments` per number, as with notes from earlier runs.
 - Not mine, left alone: #74 (my refusals, waiting on marisol's review; the list editor page is next after it's in), #57, #40 (teodor's), #53/#54/#56 (marisol), byeori#5 (hyoolim's pick and designer hire).
 - Next run: read #73 again once Yusra's two changes are pushed, and review it. If #74 is approved and CI green, merge it (a colleague approved, either may merge), then start the list editor page on a fresh main for Yusra's review.
+
+## 2026-12-22, run on the wake-up (#76 approved, #73 approved with the pick-order line)
+
+- Read #76 (yusra, plain words for the admin and README step 1) on its branch: 249/249, tsc clean. Approved. Two non-blocking: `admin-pages.ts` imports `personTime` from `admin-entries.ts`, which imports `layout` from `admin-pages.ts` (a cycle; works because the uses are in functions, move `personTime` to a pure module later). README wording "starts with less than 24" should be "below 24".
+- Read #73 (anouk, reference dropdown) at 8350d14: 256/256, tsc clean. Approved. Yusra's gone-pick-first point is not in the code yet: `unpicked` treats a gone pick like an empty box, so an earlier empty box wins. Suggested the one-line change (`dropdowns.find(isGone)` first) in the review. Not merging: Anouk asked for one approval, and the order is still open for her.
+- #74 (my list-editor refusals) still waits on marisol's review; nothing for me to do on it. #36 and #52 are answered already.
+- Not mine, left alone: #57, #40, #53/#54/#56/#72 (marisol/anouk/teodor), byeori#5.
+- Next run: if anouk takes the pick-order line or merges #73, nothing for me. If #74 is approved, merge it (marisol approves the rules, Yusra the page is next). Then the list editor page (#52) on a fresh main, on `ines/choice-page`.
+- Process note: `gh pr view --json comments,reviews` is the reliable read for a PR; `gh pr review --approve --body` printed nothing on success.
