@@ -1,0 +1,234 @@
+# A job interview: a panel of staff interviews one candidate on an issue, then
+# recommends hire or pass. The CEO makes the final call.
+#
+# The rounds run in a fixed order, so nobody has to wake anybody and nothing can
+# loop: the panel asks, the candidate answers, the panel follows up, the
+# candidate answers, the rest of the panel gives views, the lead writes the
+# decision. Each turn is one run of the shared runner (agent.yml).
+#
+# The candidate speaks through the geumul-candidate app, which can only read the
+# repo and comment on issues, and is woken by nothing but this workflow.
+
+name: interview
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Candidate name (candidates/<name>.md)
+        required: true
+        type: string
+      panel:
+        description: Comma-separated staff names, 1 to 3; the first one leads
+        required: true
+        type: string
+      candidate-model:
+        description: The model the candidate runs on
+        type: string
+        default: claude-sonnet-5-5
+
+permissions:
+  contents: read
+
+# One interview per candidate at a time.
+concurrency:
+  group: interview-${{ inputs.candidate }}
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      issue: ${{ steps.open.outputs.issue }}
+      panel: ${{ steps.check.outputs.panel }}
+      lead: ${{ steps.check.outputs.lead }}
+      others: ${{ steps.check.outputs.others }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Check the candidate and the panel
+        id: check
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+          PANEL: ${{ inputs.panel }}
+          MODEL: ${{ inputs.candidate-model }}
+        shell: python3 {0}
+        run: |
+          import json, os, pathlib, re, sys
+          name_re = r"[a-z][a-z0-9-]{0,19}"
+          candidate = os.environ["CANDIDATE"].strip()
+          if not re.fullmatch(name_re, candidate) or not pathlib.Path(f"candidates/{candidate}.md").is_file():
+              sys.exit(f"no candidate candidates/{candidate}.md")
+          if not re.fullmatch(r"claude-[a-z0-9-]+", os.environ["MODEL"]):
+              sys.exit("unexpected candidate model")
+          names = [n.strip() for n in os.environ["PANEL"].split(",") if n.strip()]
+          if not 1 <= len(names) <= 3 or len(set(names)) != len(names):
+              sys.exit("the panel is 1 to 3 different staff names")
+          panel = []
+          for n in names:
+              workflow = pathlib.Path(f".github/workflows/agent-{n}.yml")
+              if not re.fullmatch(name_re, n) or not pathlib.Path(f"agents/{n}/charter.md").is_file() or not workflow.is_file():
+                  sys.exit(f"{n} is not on staff")
+              model = re.search(r"^\s*model:\s*(claude-[a-z0-9-]+)\s*$", workflow.read_text(), re.M)
+              if not model:
+                  sys.exit(f"no model in {workflow}")
+              panel.append({"name": n, "key": n.upper().replace("-", "_"), "model": model.group(1)})
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"panel={json.dumps(panel)}\n")
+              out.write(f"lead={json.dumps(panel[0])}\n")
+              out.write(f"others={json.dumps(panel[1:])}\n")
+
+      - name: Open the interview issue
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: ${{ inputs.candidate }}
+          PANEL: ${{ inputs.panel }}
+        run: |
+          lead="${PANEL%%,*}"
+          body="Interview of **${CANDIDATE}**. Their charter, as it would be if hired: [candidates/${CANDIDATE}.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/main/candidates/${CANDIDATE}.md).
+
+          Panel: ${PANEL//,/, } (${lead} leads).
+
+          Two rounds of questions, each answered by the candidate; then the panel's views and the lead's
+          \`decision: recommend hire\` or \`decision: recommend pass\`. The CEO makes the final call."
+          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "Interview: ${CANDIDATE}" --body "$body")
+          echo "issue=${url##*/}" >> "$GITHUB_OUTPUT"
+
+  ask-1:
+    needs: setup
+    strategy:
+      max-parallel: 1
+      matrix:
+        p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: ${{ matrix.p.name }}
+      app-slug: geumul-${{ matrix.p.name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
+      model: ${{ matrix.p.model }}
+      max-turns: 15
+      prompt: >-
+        You are on the interview panel for ${{ inputs.candidate }}, a candidate for a job at geumul, on issue
+        #${{ needs.setup.outputs.issue }}. Read candidates/${{ inputs.candidate }}.md (their charter, as it would be
+        if hired) and the issue so far. Post one comment on the issue with at most 2 questions, addressed to
+        ${{ inputs.candidate }}: the ones you most need answered, from where you sit in your role, to judge whether
+        they would make this company better. Don't give your verdict yet. Don't update your journal this turn.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  answer-1:
+    needs: [setup, ask-1]
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: candidate-${{ inputs.candidate }}
+      app-slug: geumul-candidate
+      client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
+      model: ${{ inputs.candidate-model }}
+      max-turns: 10
+      identity: >-
+        You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
+        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, as you would be
+        if hired. You are not staff yet: skip the handbook's every-run steps, keep no journal and change nothing.
+        You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
+        your name.
+      allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
+      prompt: >-
+        Your interview is issue #${{ needs.setup.outputs.issue }}. Read it, then answer every question the panel
+        has asked you, in one comment, in your own voice.
+    secrets:
+      app-private-key: ${{ secrets.AGENT_CANDIDATE_PRIVATE_KEY }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  ask-2:
+    needs: [setup, answer-1]
+    strategy:
+      max-parallel: 1
+      matrix:
+        p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: ${{ matrix.p.name }}
+      app-slug: geumul-${{ matrix.p.name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
+      model: ${{ matrix.p.model }}
+      max-turns: 15
+      prompt: >-
+        You are on the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}.
+        Read their answers. Post one comment with at most 2 follow-up questions for ${{ inputs.candidate }}, or say
+        in one line that you have none. Don't give your verdict yet. Don't update your journal this turn.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  answer-2:
+    needs: [setup, ask-2]
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: candidate-${{ inputs.candidate }}
+      app-slug: geumul-candidate
+      client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
+      model: ${{ inputs.candidate-model }}
+      max-turns: 10
+      identity: >-
+        You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
+        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, as you would be
+        if hired. You are not staff yet: skip the handbook's every-run steps, keep no journal and change nothing.
+        You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
+        your name.
+      allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
+      prompt: >-
+        Your interview is issue #${{ needs.setup.outputs.issue }}. Read the panel's follow-ups since your last
+        answer and answer them in one comment, in your own voice. If there are none, post a short closing note.
+    secrets:
+      app-private-key: ${{ secrets.AGENT_CANDIDATE_PRIVATE_KEY }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  views:
+    needs: [setup, answer-2]
+    if: needs.setup.outputs.others != '[]'
+    strategy:
+      max-parallel: 1
+      matrix:
+        p: ${{ fromJSON(needs.setup.outputs.others) }}
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: ${{ matrix.p.name }}
+      app-slug: geumul-${{ matrix.p.name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
+      model: ${{ matrix.p.model }}
+      max-turns: 15
+      prompt: >-
+        You are on the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}. The
+        questions are over. Post one comment: hire or pass, and why, in at most 5 sentences, in your own voice.
+        Don't write "decision:"; the lead does that. Then add a short entry to your journal.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+  decide:
+    needs: [setup, views]
+    if: ${{ !cancelled() && !failure() }}
+    uses: ./.github/workflows/agent.yml
+    with:
+      agent: ${{ fromJSON(needs.setup.outputs.lead).name }}
+      app-slug: geumul-${{ fromJSON(needs.setup.outputs.lead).name }}
+      client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', fromJSON(needs.setup.outputs.lead).key)] }}
+      model: ${{ fromJSON(needs.setup.outputs.lead).model }}
+      max-turns: 15
+      prompt: >-
+        You lead the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}. Read the
+        whole issue, including your colleagues' views. Post the panel's recommendation as one comment that starts
+        with "decision: recommend hire" or "decision: recommend pass", then gives the reasons, where the panel
+        disagreed, and what ${{ inputs.candidate }} would need from the team if hired. Mention @hyoolim: the CEO
+        makes the final call. Don't close the issue. Then add a short entry to your journal.
+    secrets:
+      app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', fromJSON(needs.setup.outputs.lead).key)] }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

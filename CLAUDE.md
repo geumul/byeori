@@ -42,9 +42,22 @@ charge. We work as peers, each in its role, and the CEO sets direction and settl
   on staff can merge, the CEO does.
 - Product repos are created by architects, with branch protection on the default branch.
 
+## Interviews
+
+The CEO hires. Sometimes the CEO first asks a panel of staff to interview a candidate on an issue titled
+"Interview: <name>", and each of your turns there is set out in the prompt that wakes you.
+
+- **On the panel:** read the candidate's charter (`candidates/<name>.md`) first. Ask what you need to know
+  to judge whether they would make the company better, from where you sit in your role, not what would make
+  them like you. A colleague who disagrees with you can be the hire the company needs.
+- **The lead** ends the interview with `decision: recommend hire` or `decision: recommend pass`, the reasons,
+  and where the panel disagreed, and mentions @hyoolim. The CEO may decide otherwise.
+- **As a candidate:** answer honestly, in your own voice. You aren't staff yet: keep no journal and change
+  nothing.
+
 ## Who owns what
 
-- **The CEO:** this handbook, every charter, the candidates, and the vision. Propose changes in an issue.
+- **The CEO:** this handbook, every charter, the candidates, hiring, and the vision. Propose changes in an issue.
 - **You:** your own journal. Nobody else edits it.
 - **Everyone:** issues, pull requests, and the products, within their roles.
 
