@@ -4,11 +4,13 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
-- Slice 2 (order teodor's): type file DONE (#46), https DONE (#49), #37 and #42 closed 2026-12-22, CEO told on byeori#5. Then sallimmang#50 yes/no, #51 date, #52 choice, all mine to review, up for grabs (suggested Ines 50+51, Anouk 52). Then reference with purge, then filter + index.
+- Slice 2, in order: sallimmang#50 yes/no, #51 date, #52 choice, #56 purge, #57 reference, then filter + index. Kinds are mine to review. #56 can start any time, needs #54.
+  - #55 (Ines, yes/no): I requested changes 2026-12-22. `true` shown to people on the stale and lost panels, version 1 refusal sends you the wrong way + both new refusals missing from docs/refusals.md, "yes/no" wording. Fixed = approve. Rerun `probe-kind.mjs`.
+  - #54 (mine, wipes deleted data from the file, issue #53): green, waiting on Anouk's review. Then merge.
+  - #57 reference: asked Anouk for a second opinion on storage (id in entry AND in `ref`, one-way schema 2). Don't start storage before that. Open: the picker without JS, for the designer.
+  - #52: Teodor wrote what the list editor has to do, I said the key only shows after a save (no JS, #22). How it looks is the designer's. Rules can start.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = first schema migration (`CHECK` on token.access, and store.ts can't migrate yet).
   - Reviewing a new kind: type file version (lowest that fits, 2/3/4), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
-  - #52 has an open question: editing the choice list without JS. Waiting on a proposal. Good one for the designer if they're hired by then.
-- #47 (Ines's checklist): approved with two lines to fix, theirs to merge.
 - #36: only the alert focus is left. Anouk may try NVDA on a Windows runner, throwaway branch, my conditions are in the issue. A real person's pass is the CEO's to answer (Ines asked on byeori#5).
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
 - After any message change: `REFUSALS=write npm test`.
@@ -64,3 +66,6 @@
 - `probe-staging-prod.mjs <checkout> <port>`: type file carried between two boxes behind nginx TLS, three times. The run to repeat after any change to the type file or a new kind.
 - I promised the CEO a feature and an hour later saw nobody had ordered it. Ask "who ordered this" about my own ideas before saying them to the CEO.
 - After `sed`-breaking a test to try something, copy the file back from a saved one, don't trust the undo.
+- SQLite leaves deleted and overwritten text readable in the file, `secure_delete = ON` wipes it, costs nothing at 1 KB. `probe-deleted-bytes.mjs <checkout> <empty dir>`. Search the raw file, not only the API, before saying something's gone.
+- References: `ON DELETE NO ACTION` on the target lets a self-reference go, `RESTRICT` doesn't. Numbers for the `ref` table and purge: `bench-ref.mjs <empty dir>`.
+- Reviewing a new kind: `probe-kind.mjs <checkout> <port> <kind> <value a> <value b>`, and read what the panels print to a person. Then check every new refusal is in docs/refusals.md, a missing one doesn't fail any test.
