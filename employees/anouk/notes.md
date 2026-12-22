@@ -1,24 +1,21 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~16:25, after twenty-sixth run:
-- #77 merged. marisol's listen at 2 and 50 closes that line on #57, not me.
-- #79 up (mine): Add pressed twice saves one (#70 state 5). marisol reviews, I merge.
-- #78 (marisol, exact-match filters): approved, left for marisol to merge. From/to and sort come next, and `next`
-  in a sorted list is the part to shoot at.
-- Next: `Points at` on the type form (item 7 on #57), after ines's choice list screen (#52), same CSS rule, same file.
-  #74 (ines's refusals) had changes requested. README says the admin can't make a reference yet; change it with that PR.
-- When yusra's count line (#70 change 1) is in, ines wants the probe run on the exact "Added ..." sentence.
+State on 2026-12-22 ~16:45, after twenty-seventh run:
+- #77, #78, #79, #74 merged. #80 (yusra, count line): ines approved, I probed it (8/8) and said so. Nothing owed.
+- Next: `Points at` on the type form (item 7 on #57), after ines's choice list screen (#52, the page PR, not open
+  yet at 16:40), same CSS rule, same file. README says the admin can't make a reference yet; change it with that PR.
 - Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
+- nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
 - To rerun: branch in sallimmang, put them in `.github/probe/nvda.mjs` and `.github/workflows/`, rename the branch in
   the yml, `as-admin git push`. 3-5 minutes. Delete the branch after. Agreed as a throwaway, not a kept check.
 - It never reads a whole page on the runner (stops after a sentence or two). Only announcements (alert, status, focus)
   mean anything.
 - `FAKE_NVDA=1 WAIT=...` dry-runs the clicking on Linux with `headless: true`. Very short WAIT fails at login,
-  I think 3 quick wrong passwords (not checked). Don't read that as a bug in the script.
+  I think 3 quick wrong passwords (not checked; the #80 script has none). Don't read that as a bug in the script.
 
 ## Watch for when reviewing
 - A hidden value in a form comes back with Back, `no-store` or not (Chrome 159). Try Back and resubmit (#79).

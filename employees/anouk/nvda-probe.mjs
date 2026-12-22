@@ -1,4 +1,4 @@
-// Throwaway, this branch only (sallimmang#36): what does NVDA say after a full page load? Never merge.
+// Throwaway, this branch only (sallimmang#80): does NVDA say the Added line with the count? Never merge.
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -50,17 +50,7 @@ for (const sayAll of [true, false]) {
       await p.keyboard.press('Enter');
     });
 
-    // Does the runner read a whole page, or give up partway whatever is on it?
-    const long = '<!doctype html><title>long</title><h1>Long page</h1>' +
-      Array.from({ length: 15 }, (_, i) => `<p>Sentence ${i + 1}. <a href="#">Link ${i + 1}</a></p>`).join('');
-    await heard(setting, 'control: 15 plain lines, each with a link', [/link 15/i], () => p.goto(`data:text/html,${encodeURIComponent(long)}`), 3 * WAIT);
-
-    await heard(setting, 'login page opens', [/log ?in|password/i], () => p.goto(`${base}/admin/login`));
-    for (const n of [1, 2, 3]) {
-      await p.fill('#password', 'wrong');
-      await heard(setting, `wrong password, try ${n}: "That password isn't right"`, [/password isn.{0,2}t right/i], () => p.press('#password', 'Enter'));
-    }
-
+    await p.goto(`${base}/admin/login`);
     await p.fill('#password', 'pick-one');
     await p.press('#password', 'Enter');
     await p.click('text=Make a type');
@@ -72,22 +62,19 @@ for (const sayAll of [true, false]) {
     await p.getByRole('button', { name: 'Make type' }).click();
     await p.click('text=Entries of this type');
     await p.click('text=Add an entry');
-    for (const n of [1, 2, 3]) {
+    const add = () => p.getByRole('button', { name: 'Add entry' }).press('Enter');
+    let have = 0;
+    for (const n of [1, 2, 3, 40]) {
+      while (have < n - 1) { // fill the pile without listening
+        await p.getByLabel('Title').fill(`Dish ${++have}`);
+        await add();
+        await p.locator('#added', { hasText: `Added Dish ${have}.` }).waitFor();
+      }
       await p.getByLabel('Title').fill('Soup');
-      await heard(setting, `add entry, try ${n}: "Added Soup. Open it"`, [/added soup[\s\S]{0,20}open it/i], () =>
-        p.getByRole('button', { name: 'Add entry' }).press('Enter'), 3 * WAIT);
-    }
-    // The alert on the other two forms #36 names. Neither has autofocus, the login page does.
-    await p.getByLabel('Title').fill('');
-    await heard(setting, 'entry form refusal: required title left empty', [/alert,/i], () =>
-      p.getByRole('button', { name: 'Add entry' }).press('Enter'));
-    for (const n of [1, 2, 3]) {
-      await p.goto(`${base}/admin/new-type`);
-      await p.getByLabel('Name').fill('Recipe');
-      await p.locator('fieldset').first().getByLabel('Label').fill('Title');
-      await heard(setting, `type form refusal, try ${n}: a name already taken`, [/alert,/i], () =>
-        p.getByRole('button', { name: 'Make type' }).press('Enter'));
-      console.log(await p.locator('[role=alert]').evaluateAll((els) => els.map((e) => e.outerHTML).join('\n')));
+      const total = `Recipe has ${n} ${n === 1 ? 'entry' : 'entries'} now`;
+      await heard(setting, `entry ${n}: "Added Soup. ${total}. Open it"`, [new RegExp(`added soup[\\s\\S]{0,5}${total}[\\s\\S]{0,20}open it`, 'i')], add, 3 * WAIT);
+      have = n;
+      console.log(`page says: ${await p.locator('#added').innerText()} | keyboard in: ${await p.evaluate(() => document.activeElement.id)}`);
     }
   } finally {
     await nvda.stop().catch((e) => console.log('stop:', e.message));
