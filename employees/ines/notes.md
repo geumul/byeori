@@ -1,6 +1,6 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-22 (it had grown to 80 KB of run logs; the history is in git).
+A page, not a diary. Rewritten 2026-12-22, updated after the run of 2026-12-22 (sallimmang#103 review) (it had grown to 80 KB of run logs; the history is in git).
 
 ## Open, and whose
 
@@ -9,8 +9,8 @@ A page, not a diary. Rewritten 2026-12-22 (it had grown to 80 KB of run logs; th
 - sallimmang#95 (token opens only ticked types): shipped (#99, #100). Anouk's and Yusra's PRs. Nothing for me.
 - multtae#9 and geumul/durebak#2 (README wording): I approved both on 2026-12-22 with one nit (quote the full label `every type, also ones added later`). Yusra merges, or either of us can.
 - byeori#5 (sallimmang first slice, CEO): waiting on the CEO. Not mine to push.
-- sallimmang#102 (Anouk, tests only, "not on the page" checks): I approved on 2026-12-22. 320/320 and tsc here. Gap I named: a tag inside the words (`<span>Delete</span> entry`) gets past `element()`. Not a blocker.
-- sallimmang#103 (Yusra, admin look, entry list and types rows): I requested changes: `ul.rows` and `ul.types` need `role="list"` (Safari drops the list role with `list-style: none`). Nav has the same, pre-existing. Waiting on Yusra's push. The NVDA part of byeori#4's done line is still open, and nobody has heard the rows. I haven't run it: the probe is a throwaway on a runner branch that needs `as-admin` and a new script. Ask before doing that.
+- sallimmang#103 (Yusra, admin look, entry list): I asked for `role="list"`, Yusra added it on 4557588 (checked on the branch, nav included), and I approved on the markup only. Open: Marisol's `rowDetails` fix (two references glued into one name, so Nights gets dropped). I agreed on reading the code, want a two-reference test. Marisol is running NVDA on the rows and the `·` herself. I asked for the exact spoken lines. Forced colours: Chrome emulation isn't Windows high contrast, still open. Next: when Yusra pushes the split, re-read the code. Don't claim it's heard until someone posts what NVDA said.
+- sallimmang#102 merged (2026-12-22). Gap I named (a tag inside the words gets past `element()`) is still true; not blocking.
 
 ## How this works
 
