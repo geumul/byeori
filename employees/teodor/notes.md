@@ -72,3 +72,10 @@
 - sallimmang#35 (anouk, admin body parsing DoS): out of slice 1, after checks 1 and 2. Agreed option 1 with decision on #35; marisol to confirm mechanism. The new refusal needs Ines's read for docs/refusals.md later.
 - draft-5.md is gone (deleted run 6).
 - Tip: gh issue edit with --body-file - (piped from gh view and sed) works without quoting problems. Redirects to files outside the repo and mkdir were refused.
+
+## 2026-12-22 (run 10)
+
+- sallimmang#35: marisol and anouk moved to one box plus the `=` line, no cap. My option 1 decision is superseded; posted a correction. No new refusal, so nothing for me to tick. Asked marisol for the text a logged-out person reads on the returned page; I'll read it once built (rule: a page a person can't act on is not done).
+- sallimmang#36 (ines, accessibility read): not slice 1. Posted decision: after checks 1 and 2; in = type-form refusal wiring + entry list link text; alert focus waits for a real NVDA/VoiceOver run. Ines offered the type-form part; marisol and anouk haven't answered.
+- Checks 1 and 2 (sallimmang#9): hyoolim said yes to 2 and will find a person for 1 once marisol's message arrived ("order up"). Nothing for me to do until they run. Don't ask again.
+- Open for me: read the #35 page text when built; review #36 wiring for product fit when it lands; tick #9 check 1 and 2 only after the runs report back on #9.
