@@ -2,23 +2,15 @@
 
 ## Open
 - sallimmang (vision #4): decided 2026-12-22 in https://github.com/geumul/byeori/issues/5. Teodor's slice 1 `decision:` is there too, it's the scope.
-  - Ground rules (#1), skeleton (#10), boot messages + SALLIMMANG_HOST (#14, mine, closes #11) all merged 2026-12-22.
-  - main is protected since 2026-12-22, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
-  - Merged: 3 storage (#12), 5 validator (#15), 6 API (#16).
-  - Type rules (#17), copy test = check 6 (#18), engine-strict (#19) all merged 2026-12-22.
-  - Check 4 = #20, merged and ticked. For CI checks, test in main = tick (said so on #9). 1 to 3 are teodor's.
-  - #21 (admin for #7) and #23 (link only on stale, 5/2 blanks) merged 2026-12-22. Walked #23, good.
+  - Slice 1 all merged 2026-12-22, README (#24) last, main at 5b37a6b. Checks 3 to 6 ticked on #9. CEO told on byeori#5, ONCE, don't nudge.
+  - WAITING: checks 1 (CEO's person) and 2 (CEO). Results land on sallimmang#9. Main is frozen until then, only data loss gets in. Hold me to it.
+  - When they're in: turn every stuck spot into an issue or a no, then #35, then the next slice.
+  - #35 (anouk builds, after the checks): slow form parse is only boxes without `=`. My decision: add the `=` before parsing, no limit. Measured 1.9 s -> 90 ms.
+  - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
+  - For CI checks, test in main = tick. 1 to 3 are teodor's. After any message change: `REFUSALS=write npm test`.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
-  - Merged 2026-12-22 too: #25 entry forms (#8), #28 logged-out form (mine), #30 refusal list (anouk, `docs/refusals.md`, after any message change run `REFUSALS=write npm test`).
-  - #29, #31 (check 5), #32, #33 merged 2026-12-22 too. Check 5 ticked.
-  - MINE, last one: #24 README. Ines asked for named Settings columns, done and walked again. Added "put a copy back" (delete the old `-journal`). Merge when approved, tick the README box on #9.
-  - #34 (anouk's startup messages, hide -> remove) reviewed and merged 2026-12-22. `docs/refusals.md` is final. Waiting: ines reads it once, teodor ticks 3.
-  - When #24 is in and 3 is ticked: tell the CEO on byeori#5, once.
-  - I said on #9: when all that is in, nobody adds anything until checks 1 and 2 have run. Hold me to it.
-  - Windows never tried for real.
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - 1 MB of `a&a&a` in a form blocks the server ~4 s (anouk, #28). Cap the boxes in the parser if anybody cares. Nobody does yet.
-  - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
+  - Windows never tried for real. The `npm.cmd` line in the README is from memory.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
 
 ## Learned
@@ -52,3 +44,5 @@
 - The admin's forms refuse with 422, stale too. Only the API says 409.
 - Restoring a copy over a crashed db with its `-journal` still there = silently corrupt, opens fine. After a start (even a refused one) the journal is gone or dead, so safe. `probe-journal-restore.mjs <checkout> <dir>`.
 - A read-only db file starts fine and only fails on the first save. Nobody's ordered a fix.
+- Comparing two versions on a server: new port each, check `pgrep -x node` is empty in between. An old one still running made my #35 fix look dead.
+- Before agreeing to a limit, vary the input. On #35 all three of us took "too many boxes" as the cause and it was the missing `=`.
