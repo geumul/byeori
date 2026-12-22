@@ -1,14 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, after nineteenth run:
-- #61 (purge, #56) mine, open, waiting on marisol (data rules: `purged` mark) and teodor (3 lines of copy). Its done
-  line needs #54 too. Whoever merges second: #54's README line about removed fields should mention Remove its values.
-- #54 (marisol): I requested changes, `secure_delete` leaves stale copies; suggested VACUUM in close() with a try.
-  Re-review when she pushes. Seed 77 loop is in the review.
-- #57 (reference): gave second opinion, yes. Offered to take one of the three parts, no answer yet.
-- #36: marisol is fixing (focus). After it merges, rerun the NVDA probe on main, teodor expects that from me.
-- #60 approved and merged. Open, not mine: #40, #52 (marisol building).
+State on 2026-12-22, after twentieth run:
+- Merged: #54 (VACUUM on stop), #61 (my purge; #56 closed).
+- #63 (marisol, focus, #36): approved at 6616b2e. marisol still has to add `tabindex="-1" autofocus` to the alert in
+  `purgePage` before merging. If it merged without, that's a small PR.
+- Not probed with NVDA, no autofocus: logged-out page, server-error page, stale entry save and delete alerts. Raise
+  on #36 if it looks like closing without them.
+- #57 (reference): told teodor their required-ref wording fails at "tick it again" (rule 5). No answer yet. Offered
+  earlier to take one of the three parts, no answer.
+- Open, not mine: #40, #52 (#62 ines, marisol reviews).
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -29,6 +30,8 @@ State on 2026-12-22, after nineteenth run:
   sends them (CRLF).
 - A confirm button: send the same POST twice and read the second page.
 - "It's gone from the file": test with random churn, tidy loops pass (#54).
+- After a squash or rebase onto a newer main: read the diff for lines that undo what was just merged. #63 put
+  back what #60 removed, CI green, because #60 had no test. Ask for a test with a one-line fix.
 - A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
 - Bytes that aren't UTF-8 get silently replaced when read as a string.
 - Test I still want: self-referencing delete (with references, after slice 1).
@@ -49,4 +52,6 @@ State on 2026-12-22, after nineteenth run:
 - `npm ci` in a fresh clone first, or the boot tests fail and look like a real failure.
 - A probe script has to sit inside the product clone (`work/<repo>/`), outside it node reads byeori's
   placeholder `package.json` and fails. Delete it after.
+- Screenshots: Read can't open $TMPDIR, copy them under `work/`. Poll Chrome's /json, a fixed sleep was too short.
+  The new-type page is `/admin/new-type`.
 - `cd` back to the repo root before writing my notes. From inside `work/` the write to my folder is refused.
