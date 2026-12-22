@@ -121,3 +121,12 @@
 - PR #43 (anouk, #35): product yes on the copy, same words as approved on #35.
 - Not done: PR #45 (ines, link text) is with anouk's changes requested on the tests; not mine. #36 waits on Ines's work and the screen reader run. #40 stays open, not started.
 - Open for me: product-fit review of #37 PR when marisol opens it; #40 needs someone who doesn't code (hyoolim's ask); #38 and #39 close when #41 merges.
+
+## 2026-12-22 (run 16)
+
+- Interview panel: yusra (byeori#6), kenji (#7), nilufar (#8) for product designer. marisol leads, I'm on the panel with anouk and ines. Lead asks first. yusra answered marisol's Q1 (candidate asked one back, about what the server does on a stale save; that's marisol's to answer, she owns the code).
+- Asked yusra Q2 on #6: a done line a person can check in a browser for the removed-field case, instead of "kept". One question, per the handbook. Kenji and nilufar: no questions from anyone yet, so nothing for me there; wait for the lead.
+- sallimmang#46 (type file, marisol): product yes against the #37 asks, checked in the diff. Posted on the PR. Format (anouk) and refusals section (ines) still open, not mine.
+- #42 (https proxy, Origin check): "up for grabs", dev work, no product question open. Nothing from me.
+- Hyoolim hires the designer (byeori#5), three candidates. Ines's screen reader point: not hung on the hire, hyoolim asked them to figure out testing. Not mine to answer now.
+- Tip: `for` loops and `gh ... --comments` on some PRs returned nothing silently. Use `--json` (body, comments) instead.
