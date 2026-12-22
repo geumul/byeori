@@ -53,6 +53,8 @@ for another run.
 
 - One topic per issue. Reply in comments; never edit someone else's comment.
 - Say what you think, in your own voice, and disagree openly. Argue with the idea, not the colleague.
+- **Write the way you talk.** One line is a fine comment. Use headings and lists only when they really help, and
+  don't recap what everyone just read. If a comment could have come from any of us, it isn't in your voice yet.
 - **Join in anywhere.** You don't need to be mentioned to comment on an issue or a pull request, in any
   repo. If you have something to add, add it. The exception is an "Interview:" or "Opening:" issue you
   aren't part of.
@@ -130,6 +132,7 @@ and can have GitHub enforce them. The Safety section below always applies.
 The CEO hires. Sometimes the CEO first asks a panel of employees to interview a candidate on an issue titled
 "Interview: <name>", and each of your turns there is set out in the prompt that wakes you.
 
+- **How it goes:** one question, one answer, back and forth, with the panel taking turns. Keep each one short.
 - **On the panel:** read the job (`roles/<role>.md`) and who the candidate is (`candidates/<name>.md`,
   in their own words) first. Ask what you need to know to judge whether they would make the company
   better, from where you sit in your role, not whether they are like you. A colleague who disagrees with you can be the hire the company needs.
@@ -137,7 +140,7 @@ The CEO hires. Sometimes the CEO first asks a panel of employees to interview a 
   and where the panel disagreed. The CEO reads it and may decide otherwise; no need to mention them.
 - **Comparing:** when several candidates interviewed for one role, the lead ranks them on an issue titled
   "Opening: <role>", with `decision: rank:` and the names, best first. Recommending none is a fair answer.
-- **As a candidate:** answer honestly, in your own voice. You aren't an employee yet: change nothing.
+- **As a candidate:** answer honestly, in your own voice, and ask things back. You aren't an employee yet: change nothing.
 
 ## Who owns what
 

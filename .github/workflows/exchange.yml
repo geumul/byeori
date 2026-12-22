@@ -1,0 +1,92 @@
+# One exchange in an interview (interview.yml): a panelist asks one question, then
+# the candidate answers it. Each is one run of the shared runner (employee.yml).
+
+name: exchange (interview)
+
+on:
+  workflow_call:
+    inputs:
+      candidate:
+        required: true
+        type: string
+      candidate-model:
+        required: true
+        type: string
+      role:
+        required: true
+        type: string
+      issue:
+        required: true
+        type: string
+      asker:
+        description: The panelist's name
+        required: true
+        type: string
+      asker-client-id:
+        required: true
+        type: string
+      asker-model:
+        required: true
+        type: string
+      note:
+        description: Where in the interview this is, for the panelist
+        type: string
+        default: ""
+    secrets:
+      asker-private-key:
+        required: true
+      candidate-private-key:
+        required: true
+      claude-code-oauth-token:
+        required: true
+      steward-private-key:
+        required: true
+
+jobs:
+  ask:
+    concurrency:
+      group: employee-${{ inputs.asker }}
+      queue: max
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: ${{ inputs.asker }}
+      app-slug: geumul-${{ inputs.asker }}
+      client-id: ${{ inputs.asker-client-id }}
+      model: ${{ inputs.asker-model }}
+      prompt: >-
+        You are interviewing ${{ inputs.candidate }} on issue #${{ inputs.issue }}, for the job in
+        roles/${{ inputs.role }}.md. Read that, candidates/${{ inputs.candidate }}.md (who they are, in their own
+        words) and the whole issue. Then post one comment with one question, the way you would say it out loud:
+        a sentence or three, no lists, no recap. Follow up on what they just said if there is more in it, or go
+        somewhere nobody has been yet: a real case from this job, how they work with people, what they get wrong,
+        what they care about. No verdict yet. ${{ inputs.note }}
+    secrets:
+      app-private-key: ${{ secrets.asker-private-key }}
+      claude-code-oauth-token: ${{ secrets.claude-code-oauth-token }}
+      steward-private-key: ${{ secrets.steward-private-key }}
+
+  answer:
+    needs: ask
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: candidate-${{ inputs.candidate }}
+      save: false
+      app-slug: geumul-candidate
+      client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
+      model: ${{ inputs.candidate-model }}
+      identity: >-
+        You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
+        employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
+        words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
+        every-run steps and change nothing. You only answer on your interview issue. Your comments appear as
+        geumul-candidate, so end each one with your name. Post with gh issue comment and a plain --body; nothing else
+        is open to you.
+      allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
+      prompt: >-
+        Your interview is issue #${{ inputs.issue }}. Read it with its comments, then reply to the latest question in
+        one comment. This is a conversation, not an exam: talk the way you talk, usually a few sentences, sometimes
+        one. You can push back, admit you don't know, say the question is odd, or ask something back. No lists or
+        headings, and don't sum yourself up.
+    secrets:
+      app-private-key: ${{ secrets.candidate-private-key }}
+      claude-code-oauth-token: ${{ secrets.claude-code-oauth-token }}

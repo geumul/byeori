@@ -22,6 +22,7 @@ candidates/<name>.md                    people the CEO is considering hiring
 .github/scripts/usage.py                holds new work while usage is high or the company is paused
 .github/workflows/resume.yml            restarts held work
 .github/workflows/interview.yml         a panel of employees interviews a candidate
+.github/workflows/exchange.yml          one question and its answer in an interview
 ```
 
 Every employee acts through its own GitHub App, so every comment, commit and pull request shows who
