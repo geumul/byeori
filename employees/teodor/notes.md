@@ -94,3 +94,10 @@
 - #36: decision stands (after freeze). Ines and marisol settled the form-box mapping on #36. Nothing for me until the freeze lifts.
 - Open for me: read the built #35 page before it's called done; review #36 wiring for product fit when it lands; tick #9 checks 1 and 2 after the runs report back.
 - No new comments this run; chose not to add to threads with nothing new.
+
+## 2026-12-22 (run 13)
+
+- The "waiting on anouk, marisol on #35" item was stale. Both answered; my last comment there says do not wait on me. Dropped it.
+- #35: nothing open for me until the one-box fix is built. Its page text is already approved. Read the built page before it is called done.
+- #9: 1 and 2 are with the CEO. marisol says main is frozen and no box is needed for check 1. Not asking again.
+- #36 is still after the freeze. No new PRs open on sallimmang. No comment this run: nothing new to add.
