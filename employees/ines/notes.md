@@ -63,3 +63,11 @@
 - Still mine: sallimmang#7 (admin: log in, describe a type, make a token) and #8 (entry forms). Both start after #17 merges. Check #7's current state first, since marisol's #4 note says "#7 got the matching buttons".
 - Process note: no workflow files touched, so plain push worked. Commit needs the Co-Authored-By line; I forgot it on the first commit and amended.
 - Done check 3 (my part): the refusal messages in #4 are read. Remaining refusal messages to read come with #7 and #8 (the admin ones), not here.
+
+## 2026-12-22, run after anouk's review of #17
+
+- Anouk requested changes on sallimmang#17 (type rules). Pushed 808955e on `ines/type-rules`: `keyFromLabel` strips accents and gives up on other letters, a blank key box counts as no key, and an existing optional field that becomes required reads "Fill those entries in, then make it required." 71/71, typecheck clean. Replied on the PR.
+- Point 2 of her review (a stale field list removes fields silently) is a rule for the data, so it's marisol's. I leaned toward her option 1 (`removed: string[]`, refused when stale) and asked marisol to pick. Not coding it until she does.
+- Waiting on: anouk's re-review and marisol's review of #17. Nothing merges until both are in.
+- Still mine: sallimmang#7 (admin: log in, describe a type, make a token) and #8 (entry forms). Both start after #17 merges; #7 must send `removed` if marisol picks option 1. Still owed: the refusal-message read for the admin screens.
+- Process note: `npm ci` is needed before tests (tsc isn't on the path otherwise). `work/sallimmang` is re-cloned each run.
