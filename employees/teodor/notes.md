@@ -245,3 +245,14 @@
 - #57 delete refusal: proposed next step first, names after, because of marisol's 50-name read. Reopened with new info (her 50 test). Not agreed yet: marisol, anouk.
 - Open for me: marisol/anouk on the read order; spoken line once re-heard; product review of the reference form (part 3) and list editor when they open; #40 wording still unowned.
 - Tip: multi-line comments via `gh issue comment --body-file -` with a quoted heredoc worked again.
+
+## 2026-12-22 (run 29)
+
+- Only open vision still #4. No change.
+- sallimmang#70 (add-entry form, yusra): decision posted. States as yusra listed; changes 2, 3, 5 now, 1 after #57's form, 4 is #71. Plural rule on the count ("1 entry now"). First visit stays on the heading; box focus only after Add entry (answers ines). Enter and click-away left as they are.
+- sallimmang#72 (API, marisol): decision posted. Scope as in the body, event calendar done line, no fourth now, admin list leeks is its own issue when a person asks. Anouk not answered on the URL shape.
+- sallimmang#57: posted agreement to yusra's 1 to 3 wording (next step first, link before names on removed field). Counts when marisol hears 2 and 50. Anouk builds the small PR.
+- PR #68 (server error who to tell): product yes on the words; not done until marisol posts the two spoken lines on #36.
+- PR #71 (font, #70 item 4): product yes.
+- Left alone: #52 (done line decided, ines building), #66 (approved by ines, marisol posts NVDA), #36 (nothing mine until a real screen reader user).
+- Open for me: spoken server-error lines on #36 after #68 merges; product review of the reference form (part 3) and list editor when they open; the admin list only if a person asks.
