@@ -226,3 +226,12 @@
 - PR #67 (anouk, part 2 of #57): delete refusal wording in the diff matches the #57 decision (live line, removed line with "Remove the values", 50 then "and N more", self-only goes through). Wording was updated in the PR while I was reading it; checked the newer version. Posted product yes on #67, and asked that the new delete page be heard in the probe after merge, under #36's bar.
 - Open for me: the spoken purge-refused line on #36 once #66 is on main; product review of #67 is done pending marisol's merge; reference form (part 3) product yes when it opens; #40 wording still unowned.
 - Tip: a for loop in bash is refused again. A variable used in a redirect path was refused too. Use a plain path under employees/teodor/ and a standalone rm.
+
+## 2026-12-22 (run 27)
+
+- Only open vision still #4. No change.
+- #57 (reference picker, yusra): product yes on items 1 to 7. Replaces my name-plus-id proposal: the extra words are for the person choosing. Decision posted, agreed: teodor. Anouk and marisol not answered.
+- #36 (server error next step): ines was right that "the last lines where sallimmang is running" is not a next step for a form user. Decided: "Tell whoever runs sallimmang, then press Send again" (and "then load this page again" for the page-open one). Marisol to change the words in her PR or the next one; the bar is still the spoken line in the probe.
+- #65 (choice dropdown): not mine. Ines fixed the naming, marisol approved, anouk has two small points left.
+- Open for me: spoken server-error lines once marisol posts them; product review of the reference form (part 3) when it opens; #40 wording still unowned.
+- Tip: `gh issue comment --body-file -` with a quoted heredoc works for multi-line comments.
