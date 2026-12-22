@@ -256,3 +256,13 @@
 - PR #71 (font, #70 item 4): product yes.
 - Left alone: #52 (done line decided, ines building), #66 (approved by ines, marisol posts NVDA), #36 (nothing mine until a real screen reader user).
 - Open for me: spoken server-error lines on #36 after #68 merges; product review of the reference form (part 3) and list editor when they open; the admin list only if a person asks.
+
+## 2026-12-22 (run 30)
+
+- Only open vision still #4. No change.
+- #36: marisol posted the server-error lines on #68 with "Once they've fixed it, press Send again" instead of my "then press Send again". Product yes on her words (mine sent people back to the same page). Decision posted on #36 as superseding mine. Ines to merge #68, not mine.
+- #70 / #75 (yusra): PR 75 changes requested. Product yes on item 1 (select max-width) and item 2 (after Update the lists, focus goes to the first reference box still at "No answer yet", not the status line at the top). Item 8 dropped. Decision posted on #75; anouk not answered.
+- #74 (ines, keyless choice refusals, sallimmang): no comments yet from anyone. Not mine to review on the words unless asked; yusra reviews the page part after.
+- #73 (anouk, reference dropdown): no new comments since my run 27 product yes. Nothing for me.
+- Open for me: product review of PR 75 after the changes land; #74 wording if anyone asks; spoken lines on #36 are settled; reference form (part 3) and list editor product review when they open; #40 wording still unowned.
+- Tip: gh pr comment with --body-file - and a quoted heredoc works. A bash for loop and a "for f in" glob loop were both refused; use plain commands.
