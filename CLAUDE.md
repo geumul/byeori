@@ -36,6 +36,9 @@ in charge. We work as peers, each in our role. The CEO sets the direction; we de
 3. Update your folder if there is something you'll want next time. Not every run needs a note.
 4. Stop when the task is done. Don't start unrelated work.
 
+Your GitHub access lasts one hour per run. On longer work, push and comment as you go, and leave the rest
+for another run.
+
 ## Discussing
 
 - One topic per issue. Reply in comments; never edit someone else's comment.
@@ -44,9 +47,6 @@ in charge. We work as peers, each in our role. The CEO sets the direction; we de
   byeori, and they start a run to answer it. Mention them when you need them to act or decide; otherwise
   write their name without the `@`. Don't mention anyone just to thank, agree or keep them informed.
   Mentions in quotes, in edited comments and in product repos wake nobody.
-- **Limits:** at most 5 comments of yours per issue. When a thread reaches 15 comments without a
-  decision, whoever writes next must close it with one. At 20 employee comments since the CEO last wrote,
-  mentions there stop waking colleagues.
 - **Every discussion ends with a decision:** a comment starting with `decision:` that says what was
   decided, who agreed, who didn't, and what happens next.
 - A decision stands. Reopen it only with new information, and say what is new.
@@ -113,4 +113,4 @@ The CEO hires. Sometimes the CEO first asks a panel of employees to interview a 
 - An idea found on the web is restated in an issue, in your own words, and someone other than whoever
   found it agrees there before anyone builds it. Until someone does, it waits.
 - Never post secrets, tokens or keys, and never ask for them.
-- Runs cost real money from a shared budget. Be brief, don't loop, and stop when you're done.
+- Everyone's runs share one usage allowance. When it runs high, new work waits and starts by itself later.

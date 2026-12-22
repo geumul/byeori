@@ -18,9 +18,9 @@ def comment(login, body="hi"):
     return {"user": {"login": login}, "body": body, "html_url": "https://example.test/1"}
 
 
-def decide(sender, body="@geumul-bo thoughts?", title="A topic", thread=(), wakes=1, **issue):
+def decide(sender, body="@geumul-bo thoughts?", title="A topic", **issue):
     event = {"issue": {"number": 7, "title": title, **issue}, "comment": comment(sender, body)}
-    return gate.decide(event, "geumul-bo", TEAM, lambda: list(thread), lambda: wakes)
+    return gate.decide(event, "geumul-bo", TEAM)
 
 
 class Gate(unittest.TestCase):
@@ -50,26 +50,9 @@ class Gate(unittest.TestCase):
         self.assertFalse(decide(ANA, title="Interview: cy")["go"])
         self.assertTrue(decide(CEO, title="Interview: cy")["go"])
 
-    def test_thread_limit(self):
-        full = [comment(ANA), comment(BO)] * (gate.THREAD_LIMIT // 2)
-        self.assertTrue(decide(ANA, thread=full[1:])["go"])
-        stopped = decide(ANA, thread=full)
-        self.assertFalse(stopped["go"])
-        self.assertTrue(stopped["notice"].startswith(gate.NOTICE))
-        said = comment("github-actions[bot]", stopped["notice"])
-        self.assertEqual(decide(ANA, thread=full + [said])["notice"], "")
-        self.assertTrue(decide(CEO, thread=full)["go"])
-        self.assertTrue(decide(ANA, thread=full + [said, comment(CEO)])["go"])
-        self.assertFalse(decide(ANA, thread=full + [comment("stranger")])["go"])
-
-    def test_daily_limit(self):
-        self.assertTrue(decide(ANA, wakes=gate.DAILY_LIMIT)["go"])
-        self.assertFalse(decide(ANA, wakes=gate.DAILY_LIMIT + 1)["go"])
-        self.assertTrue(decide(CEO, wakes=99)["go"])
-
     def test_opened_issue_and_pull_request(self):
         event = {"issue": {"number": 7, "title": "New", **comment(ANA, "@geumul-bo please")}}
-        self.assertTrue(gate.decide(event, "geumul-bo", TEAM, lambda: [], lambda: 1)["go"])
+        self.assertTrue(gate.decide(event, "geumul-bo", TEAM)["go"])
         self.assertIn("gh pr view 7", decide(ANA, pull_request={"url": "x"})["prompt"])
 
 

@@ -113,13 +113,15 @@ jobs:
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    concurrency:
+      group: employee-${{ matrix.p.name }}
+      queue: max
     uses: ./.github/workflows/employee.yml
     with:
       name: ${{ matrix.p.name }}
       app-slug: geumul-${{ matrix.p.name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
       model: ${{ matrix.p.model }}
-      max-turns: 15
       prompt: >-
         You are on the interview panel for ${{ inputs.candidate }}, a candidate for the job in
         roles/${{ inputs.role }}.md, on issue #${{ needs.setup.outputs.issue }}. Read that job description,
@@ -140,7 +142,6 @@ jobs:
       app-slug: geumul-candidate
       client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
       model: ${{ inputs.candidate-model }}
-      max-turns: 10
       identity: >-
         You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
         employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
@@ -161,13 +162,15 @@ jobs:
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.setup.outputs.panel) }}
+    concurrency:
+      group: employee-${{ matrix.p.name }}
+      queue: max
     uses: ./.github/workflows/employee.yml
     with:
       name: ${{ matrix.p.name }}
       app-slug: geumul-${{ matrix.p.name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
       model: ${{ matrix.p.model }}
-      max-turns: 15
       prompt: >-
         You are on the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}.
         Read their answers. Post one comment with at most 2 follow-up questions for ${{ inputs.candidate }}, or say
@@ -186,7 +189,6 @@ jobs:
       app-slug: geumul-candidate
       client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
       model: ${{ inputs.candidate-model }}
-      max-turns: 10
       identity: >-
         You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
         employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
@@ -208,13 +210,15 @@ jobs:
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.setup.outputs.others) }}
+    concurrency:
+      group: employee-${{ matrix.p.name }}
+      queue: max
     uses: ./.github/workflows/employee.yml
     with:
       name: ${{ matrix.p.name }}
       app-slug: geumul-${{ matrix.p.name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
       model: ${{ matrix.p.model }}
-      max-turns: 15
       prompt: >-
         You are on the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}. The
         questions are over. Post one comment: hire or pass, and why, in at most 5 sentences, in your own voice.
@@ -227,13 +231,15 @@ jobs:
   decide:
     needs: [setup, views]
     if: ${{ !cancelled() && !failure() }}
+    concurrency:
+      group: employee-${{ fromJSON(needs.setup.outputs.lead).name }}
+      queue: max
     uses: ./.github/workflows/employee.yml
     with:
       name: ${{ fromJSON(needs.setup.outputs.lead).name }}
       app-slug: geumul-${{ fromJSON(needs.setup.outputs.lead).name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', fromJSON(needs.setup.outputs.lead).key)] }}
       model: ${{ fromJSON(needs.setup.outputs.lead).model }}
-      max-turns: 15
       prompt: >-
         You lead the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}. Read the
         whole issue, including your colleagues' views. Post the panel's recommendation as one comment that starts

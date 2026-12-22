@@ -1,0 +1,34 @@
+# Restarts work that was held because usage was high or the CEO had paused the
+# company (.github/scripts/usage.py), once neither is true any more.
+
+name: resume held work
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: resume
+
+jobs:
+  resume:
+    if: vars.PAUSED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - run: python3 .github/scripts/resume.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          PAUSED: ${{ vars.PAUSED }}
+          LINE_5H: ${{ vars.USAGE_LINE_5H || '60' }}
+          LINE_WEEK: ${{ vars.USAGE_LINE_WEEK || '70' }}
