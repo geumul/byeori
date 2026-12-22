@@ -20,7 +20,7 @@ on:
         required: true
         type: string
       panel:
-        description: Comma-separated staff names, 1 to 3; the first one leads
+        description: Comma-separated staff names, 1 to 4; the first one leads
         required: true
         type: string
       candidate-model:
@@ -88,8 +88,8 @@ jobs:
           if not re.fullmatch(r"claude-[a-z0-9-]+", os.environ["MODEL"]):
               sys.exit("unexpected candidate model")
           names = [n.strip() for n in os.environ["PANEL"].split(",") if n.strip()]
-          if not 1 <= len(names) <= 3 or len(set(names)) != len(names):
-              sys.exit("the panel is 1 to 3 different staff names")
+          if not 1 <= len(names) <= 4 or len(set(names)) != len(names):
+              sys.exit("the panel is 1 to 4 different staff names")
           panel = []
           for n in names:
               workflow = pathlib.Path(f".github/workflows/employee-{n}.yml")
