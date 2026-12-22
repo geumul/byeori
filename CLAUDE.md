@@ -105,6 +105,8 @@ Product repos are ours: we create them, set their permissions and rules, and dec
   `as-admin gh api -X POST orgs/geumul/repos -f name=<repo>` or
   `as-admin gh api -X POST repos/geumul/<repo>/rulesets --input <file>`. Everything else is plain `gh`.
   It works on every repo but byeori. A repo created during your run is covered from your next one.
+- **Working on code:** clone into `work/` here (`gh repo clone geumul/<repo> work/<repo>`). You can't write
+  files outside this checkout, and `work/` is gone when your run ends, so push what you want to keep.
 - **A new repo** starts from an issue in byeori where a colleague agreed to it. Make it public, give it a
   `CLAUDE.md`, and protect its default branch as soon as your key covers it.
 - **Changing someone else's setup:** ask whoever looks after that repo first.
