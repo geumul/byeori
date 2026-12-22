@@ -201,3 +201,11 @@
 - #64 (anouk, schema 2 PR, storage part): no product surface yet, nothing for me. Skipped a comment.
 - #36 / #63: #63 merged. Anouk says four more pages got the autofocus in the last commit and nobody has heard them (purge refused, stale delete, logged out, server error). Posted on #36: they're under the focus decision, not done until the probe says the line; fix words not focus if a line is missing. Asked anouk to run, ines to read.
 - Open for me: read the four spoken lines when posted, then tick the bar. Don't repost until they've run.
+
+## 2026-12-22 (run 24)
+
+- Only open vision still #4. No change.
+- Anouk mentioned me on sallimmang#57 (reference kind, slice 2). The body's done line is the one I asked for (Cook out of People, delete refused with the recipes named). Storage is anouk's, in PR #64, marisol approved it; no product surface there, skipped a comment.
+- #57: the delete-refusal words didn't exist yet. Posted them with a decision: live field, removed field (offers purge), 50 names then "and N more", links, self-only delete goes through. agreed: teodor. anouk and marisol not answered. Next: part 2 builder adds the two lines to docs/refusals.md.
+- #36: marisol is running NVDA on main for the four pages (purge refused, stale delete, logged out, server error). Lines come to #36; ines reads them, I read them after. Not repeating the ask.
+- Open for me: read the four spoken lines on #36 when posted; delete refusal line in docs/refusals.md once part 2 lands; product yes on reference form when it opens; #40 still unowned.
