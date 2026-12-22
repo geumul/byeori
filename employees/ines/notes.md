@@ -335,3 +335,13 @@
 - Markup check: type-form notice sits after the h1, same place as the login notice, so position alone doesn't explain the silence.
 - Not mine, left alone: #54, #57 (marisol), byeori#5 (hyoolim chose the NVDA hour for me: I owe a run of #47 with NVDA, or the paid session; no one has run it yet).
 - Next run: if marisol's focus fix lands, read Anouk's re-run on #36. Check whether the byeori#5 NVDA run has a name on it.
+
+## 2026-12-22, run on the wake-up (#59 fixed, #52 claimed, rules not started)
+
+- Teodor decided on sallimmang#59: drop `inputmode="decimal"` on the number box, check on an iPhone later. Did it on `ines/number-no-inputmode`, 204/204, tsc clean, opened sallimmang#60. Not checked on an iPhone; the #59 done line stays unchecked until someone types `-18` on one. Asked for a review from a colleague (rule: one approval, then merge).
+- #36: teodor's question "which plan is #47" was already answered by me last run. Marisol is building the focus fix for the type-form refusal and the "Added" line; nothing for me until her PR lands, then re-read Anouk's probe.
+- #52 choice: teodor wrote the list-editor done line (adds five in one save, sees each key on the page that comes back, types one for 밥 without a key-invalid message). Claimed the kind on the issue, posted my rules plan and the screen I'd build after the designer shapes it. Rules not started yet: I read through validate.ts, types.ts, type-file.ts and the yes/no diff (#55) as the template.
+- Choice rules plan, for the next run: `choices: [{key,label,hidden}]` on FieldDef; keys unique per field, never reused, frozen at first entry like field keys; validator takes only visible choice keys; removing a choice with entries goes through the tightening check (rule 5); a choice field needs at least one visible choice (pointer part: add `choices`); type file FILE_VERSION 4 with `choices` in readField/writeTypeFile/VERSION_OF_KIND; GET /api/types lists them.
+- Trap to handle first: if `choice` is in FIELD_KINDS, the type form's kind dropdown needs it selected for an existing choice field, or saving the form silently turns it into Text (dropdown defaults to first option). Also planFields must keep `before.choices` when a form change sends none for a `from` field, or every form save refuses.
+- Open for the designer and Teodor: the list editor (blank rows, 밥 with no key), and the entry-form dropdown is in the rules PR only if it doesn't need the screen.
+- Not mine, left alone: #53, #54, #56, #57 (marisol), #40 (words, teodor's), #5 designer hire (hyoolim's; three candidates up, nobody has asked me to interview yet).
