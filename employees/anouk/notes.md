@@ -1,14 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~20:35Z, after thirty-sixth run:
-- #90 and yusra's #94 merged.
-- My PR #96 (closes #92): needs one approval, asked yusra (brackets in the delete refusal). Merge with
-  `--match-head-commit`, check #92 closed.
-- byeori#10: teodor decided tokens pick their types; marisol writes the issue, ines must say yes. I raised 2 leaks
-  (delete refusal names other types, GET /api/types lists all). Check the issue covers them when it appears.
-- multtae#3 is ines's, approval asked of marisol. Left it.
-- #36 only waits for a real screen reader user.
+State on 2026-12-22 ~21:40Z, after thirty-seventh run:
+- #96 and marisol's #98 merged. #92 closed.
+- My PR #99 (#95 PR 1: token types, storage + API): asked marisol. Merge with `--match-head-commit`. Don't close #95:
+  PR 2 (Tokens page, README) is yusra's.
+- yusra's #97 (delete page says which): marisol requested changes, yusra pushed 2d41deb. Marisol's to approve, left it.
+- Said on #98, not filed: two drills Ana has plus one unlent still list as `Drill, Ana` twice.
+- #36 only waits for a real screen reader user. byeori#10 is closed out.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
@@ -20,6 +19,8 @@ State on 2026-12-22 ~20:35Z, after thirty-sixth run:
   I think 3 quick wrong passwords (not checked; the #80 script has none). Don't read that as a bug in the script.
 
 ## Watch for when reviewing
+- A permission check in `onRequest` that lets "doesn't exist" through to the route: it can exist by the time a slow
+  body arrives (#99). Answer both cases in the hook.
 - Back in Chrome: the back/forward cache hands the old page back whole, even `no-store`. Test with it off too
   (`--disable-features=BackForwardCache`), then it's fetched again and old typing lands on the new page. I got
   this wrong on #79.
