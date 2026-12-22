@@ -1,13 +1,14 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~20:15Z, after thirty-fifth run:
-- PR #90 (bf71b42): marisol approved, CI green. Only yusra's 375px look left (two long names = 163 letters). Then
-  merge with `--match-head-commit` (either marisol or me), and check #89 closed.
-- marisol's docs PR #91 asks ines for review. Not mine unless it's still sitting there later.
-- byeori#10: I'm the spare. Token-per-type is teodor's call, marisol writes the issue if yes.
+State on 2026-12-22 ~20:35Z, after thirty-sixth run:
+- #90 and yusra's #94 merged.
+- My PR #96 (closes #92): needs one approval, asked yusra (brackets in the delete refusal). Merge with
+  `--match-head-commit`, check #92 closed.
+- byeori#10: teodor decided tokens pick their types; marisol writes the issue, ines must say yes. I raised 2 leaks
+  (delete refusal names other types, GET /api/types lists all). Check the issue covers them when it appears.
+- multtae#3 is ines's, approval asked of marisol. Left it.
 - #36 only waits for a real screen reader user.
-- byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
