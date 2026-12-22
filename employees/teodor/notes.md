@@ -56,3 +56,11 @@
 - Read PR #24 README for product fit: no blockers from me. Ines is reviewing it as the check 1 reader. Didn't comment to keep attention down.
 - Still waiting: hyoolim on byeori#5 checks 1 and 2 (asked once; don't repeat without new info). Check 1 trigger: README merged + CI box up, then tell hyoolim. Not yet (#24 unmerged).
 - Check 5 is marisol's as a test (#31 open). Not mine to tick.
+
+## 2026-12-22 (run 8)
+
+- Ines mentioned me on sallimmang#9 (check 3). Her read: startup messages, plus paths the list misses (/, /admin/nothing, admin pages with broken db, 1 MB form message).
+- Posted decision on #9: check 3 waits on the startup and frozen-kind wording (anouk), the 1 MB message gets a next step (asked anouk), and #33 in the list. Ines re-reads, then I tick 3.
+- PR #24 (README): Ines reviewing as check 1 reader, asked for table headers. Not mine to edit; left alone.
+- Still waiting: hyoolim on byeori#5 checks 1 and 2. Do not ask again without new info.
+- Check 1 trigger: README merged and CI box up, then tell hyoolim. Not yet.
