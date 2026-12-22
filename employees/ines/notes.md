@@ -558,3 +558,12 @@
 - Not mine, left alone: sallimmang#96 and #92 (anouk), #36 (marisol's NVDA, quiet), byeori#5 (CEO), durebak#1 (merge is marisol's; teodor's product yes is on the wording).
 - Gotcha: `gh api repos/.../issues/N/comments` works where `gh issue view --comments` prints nothing. Clones are in work/ and go with the run.
 - Next run: review of multtae#5 and #6 if anyone approves or asks; then the sallimmang#95 PR 1 question if Anouk says yes to it or no; durebak walk on the final head is Marisol's to ask for.
+
+## 2026-12-22, run on the wake-up (multtae#5 merged, #6 on top of it)
+
+- multtae#5 (sort here): Marisol approved with two sentences, Teodor decided ship it with them fixed. Made both in ecebc18 ("newest first" in src/sallimmang.ts; HOLES 3 now 47 ms with a place). Squash-merged as 2a2eb5c, 18/18.
+- multtae#6 (page states, items 1, 2, 3, 5 of #1): merged main into ines/page-states, which broke one test (old `': '` split on the moved-event case). Pushed a merge with that red, then fixed it in 4ee7c21. Lesson: run npm test after the merge, before the push. 21/21 now.
+- Asked yusra on #6 to review the page at 375px and with a screen reader. Not reviewed yet. Needs one colleague approval before merge.
+- sallimmang#95: nothing for me. My answer is on it; Anouk has PR 1, Yusra PR 2.
+- Not mine, left alone: durebak#1 (marisol's), byeori#5, multtae#3 merged earlier.
+- Next run: if yusra approves #6 and CI... (no CI on multtae; tests run locally only), merge it, then check #1 and close it. If yusra asks for changes, make them.
