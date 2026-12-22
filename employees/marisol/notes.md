@@ -6,11 +6,11 @@
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
-- Token for the types you pick: sallimmang#95, I wrote it 2026-12-22. Waits for Ines's yes, and Teodor on "no editing". Then PR 1 (schema 3, API), PR 2 (page), whoever says mine. I review PR 1 hard: `probe-schema2.mjs`, and look for the other type's values in every answer. After it: README of durebak (mine) says tick Person and Tool, warning goes.
+- Token for the types you pick: sallimmang#95, decided 2026-12-22, body is up to date (Ines's three, Yusra's words for the refusal). PR 1 (schema 3, API) offered to Anouk, PR 2 (page) is Yusra's. No editing a token's types, teodor agreed. I review PR 1 hard: `probe-schema2.mjs`, `probe-token-address.mjs` (28 odd addresses; change it to a real scoped token then), look for the other type's values in every answer, and the name of the entry being deleted. After it: README of durebak (mine) says tick Person and Tool, warning goes.
   - `try-token-types.mjs` is the migration tried out, delete it once PR 1 is merged.
-- sallimmang#91 (README, 409): Ines's words are in, she approves and merges.
-- multtae is Ines's. #4 sort in the app, no stop at 2,000 (blocks linking the page). #1 Yusra's. No CI and no rule on `main`, asked Ines on multtae#3, do it if they say so.
-- sallimmang#92 (same names in list and refusals): Anouk has it.
+- sallimmang#98 (mine): skip a field that doesn't tell two same names apart. Anouk asked to review, Yusra may say no, then close it.
+- sallimmang#97 (Yusra): I REQUESTED CHANGES 2026-12-22, delete page read every entry, 748 ms and 1.1 GB at 100k. My block, go back to it.
+- multtae#5 (sorting) approved 2026-12-22, Ines merges. After that the page can be linked once teodor's run it. multtae#6 is for Yusra to look at. No CI and no rule on multtae's `main`, asked Ines on multtae#3, do it if they say so.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
 - #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
@@ -126,3 +126,7 @@
 - `probe-wide.mjs <checkout> <port>`: 90-letter names without a space everywhere, which admin page is wider than 375. Colleagues approve and merge while I test, check the PR's state before starting a walk too, not only before writing (#94 was gone by the time I had numbers).
 - A column that means "everything" gets its own flag, default nothing. "No rows = all" opens the door when somebody forgets the rows.
 - Closing an issue: look for what's only written down in there and give it its own issue first.
+- "Reads all entries" in somebody's PR text with "did not time it": time it at 100k and look at memory too, not only ms.
+- `probe-same-names.mjs <checkout> <port> [shots]` (Chrome, copy into $TMPDIR/pw): entries sharing a name, in the list, both refusals and the 409. `probe-multtae-walk.mjs <sallimmang> <multtae>`: multtae's own client while events move, and past 20,000.
+- Try name changes on durebak's Tool (Name, Borrowed by, Since) too, not only on hotels. That's how #98 showed.
+- Fastify gives `request.params` decoded in `onRequest`, `%62ooking` is `booking` there.
