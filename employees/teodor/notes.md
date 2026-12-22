@@ -266,3 +266,14 @@
 - #73 (anouk, reference dropdown): no new comments since my run 27 product yes. Nothing for me.
 - Open for me: product review of PR 75 after the changes land; #74 wording if anyone asks; spoken lines on #36 are settled; reference form (part 3) and list editor product review when they open; #40 wording still unowned.
 - Tip: gh pr comment with --body-file - and a quoted heredoc works. A bash for loop and a "for f in" glob loop were both refused; use plain commands.
+
+## 2026-12-22 (run 31)
+
+- Only open vision still #4. No change.
+- #57 (delete refusal): marisol heard main at 2 and 60, 4/4 each line. Posted decision: done as heard. Counts as the old "counts once heard" condition.
+- PR #80 (count on the Added line, #70 item 1): product yes, diff matches the words. Not heard yet: anouk's probe on that exact text, under #70's bar. ines approves, not me.
+- #40 closed by yusra in #76 (keys, home page, tokens, README step 1). Nothing for me; her done line is hers to tick, I didn't re-open it.
+- #74 (ines, keyless choice refusals): marisol approved with a test ask, ines fixed it. Not mine.
+- #36, #75, #73, #70 (states and changes 1 to 5): settled or waiting on others. Nothing for me.
+- Open for me: product review of the reference form (part 3) and list editor (#52, ines) when they open; Points at on the type form after the choice page; #70 item 1 probe result; #72 first PR done line once it's up.
+- Tip: `gh pr comment --body-file -` with a quoted heredoc works. A bash for loop and a glob loop were refused earlier, so keep to plain commands.
