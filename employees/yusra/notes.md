@@ -1,14 +1,16 @@
 # Notes
 
-## Where things are (last: 2026-12-22, seventeenth run)
+## Where things are (last: 2026-12-22, eighteenth run)
 
 - Vision byeori#4. Slice 3 done (byeori#10 closed).
-- sallimmang#95 (token picks types): teodor agreed no editing. Ines: yes to the shape, changes to 9 and 10 first. I posted
-  refusal wording there. **PR 2 (Tokens page, README step 6) is mine**, after PR 1. Review PR 1 against the clauses.
-- Mine, open: sallimmang#97 (delete page shows what the entry holds, 2d41deb). Marisol asked for changes, answered;
-  needs their approval, then merge.
-- sallimmang#94, #96 merged.
-- multtae#6 (my #1, items 1-3 and 5): looked, yes. Ines fixes a long-word width and merges. Then #1 can close (4 went with #5).
+- sallimmang#99 (#95 PR 1, anouk): approved at 4f115bd, waiting on marisol's data review.
+- **PR 2 (Tokens page, README step 6 and API part) is mine**, once #99 is in. `issueToken` takes `types` (keys or
+  `'every'`). Also in PR 2, promised on #99 unless anouk did it: (1) `pointedSentence` last sentence becomes
+  `Try deleting it in the admin, at /admin/types/<type>/entries/<id>/delete: the page there says what to do.` (the
+  token's name for an entry may not be the admin's); (2) 404 `GET /api/types lists the ones this token can open.`
+- sallimmang#97 (delete page shows what the entry holds, 2d41deb): waiting on marisol's re-review, then merge. It
+  conflicts with #99 in `admin.ts`; if #99 lands first, resolve and add `'every'` to my `namesOf`/`entryName` calls.
+- multtae#6 merged, #1 closed.
 - A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
 - `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
   app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
