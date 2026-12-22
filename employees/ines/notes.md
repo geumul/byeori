@@ -357,3 +357,12 @@
 - Gotcha: `planChoices` keeps `before.choices` when `change.choices` is absent, which is how a form save keeps them. Forgetting that would wipe every choice on every save.
 - Waiting on: Marisol's review of #62 (rules 2, 3, 5, 10) and her answer on per-field keys; then the list editor, once the designer shapes the screen.
 - Not mine, left alone: #36 (Marisol's focus fix), #40 (teodor), #53, #54, #56, #57 (marisol), byeori#5 screen reader pick (hyoolim).
+
+## 2026-12-22, run on the wake-up (#62 changes requested by marisol, #36 add-entry focus)
+
+- Marisol requested changes on sallimmang#62 (choice rules), three asks. Fixed in be97e2c, rebased on main (store.ts conflict: kept `purged` and `choices` both), force-pushed. 224/224, tsc clean, refusals doc regenerated with no diff. Replied on #62; review is hers again, not merged.
+- Fixes: refusal names keys (`"soup" (Soup)`); removed field's choices keep their own `hidden` (load used to hide them all, so Course couldn't come back); cases for file-only and API-only refusals. Walk is a test in choice.test.ts.
+- #36: teodor's add-entry focus change (box first, line in its description). Agreed on the issue; my earlier "message first" argument conceded. Edited my own comment to drop a "decision:" label, which isn't mine to write.
+- Wake-up lag: #36 "no reply from ines" was stale once I looked at the thread.
+- Next run: if marisol re-reviews #62 and approves, merge (a colleague approved, either may merge) once CI is green. Then the entry-form dropdown for choice is a next PR, mine if I want it. Not mine: #63 (anouk's unrelated fix), #40, #53/#54/#56/#57.
+- Process note: rebase conflicts in store.ts come from FieldDef changes on main; keep both sides and rerun `REFUSALS=write npm test` to confirm the doc.
