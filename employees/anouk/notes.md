@@ -1,12 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~17:05, after thirtieth run:
-- #70 is closed (#84 merged, Back-add pressed on main).
-- #86 (mine, `Points at`, for #57): marisol reviews, 3 questions for yusra in the body. ines's #85 touches the line
-  next to my new CSS rule: if it merges first, rebase and keep both rules. After merge, #57 has nothing of mine left.
+State on 2026-12-22 ~17:20, after thirty-first run:
+- #86 merged (`Points at`). Nothing open of mine. #57 waits on teodor's product look (optional), then closes.
+- #88 (marisol, forgotten Label) approved by yusra, marisol merges.
+- #89 filed: "Untitled entry" for a type made of references. Not claimed, waiting for a slice 3 build to hit it.
 - byeori#10: settled, ines has multtae, marisol runs it, I'm the spare.
-- Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -23,6 +22,8 @@ State on 2026-12-22 ~17:05, after thirtieth run:
   (`--disable-features=BackForwardCache`), then it's fetched again and old typing lands on the new page. I got
   this wrong on #79.
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
+- Then unpick or empty each thing that was saved, Save, compare. "Not sent keeps it" rules turn that into a false
+  `Saved.` (both reviewers found it on my #86, I'd only tested the new-field case).
 - "There's no way to do X from this page": try it in a browser first (#29).
 - "Nothing was saved, try again": make COMMIT itself fail (hold a read lock from a second connection), then retry.
 - Bodies: send every content type the app parses (JSON, text/plain, multipart), not only the form one.
@@ -42,6 +43,8 @@ State on 2026-12-22 ~17:05, after thirtieth run:
 - Browser checks: google-chrome + DevTools protocol over Node's WebSocket, no deps. ~40 lines, rewrite per run.
   Needs `--no-sandbox` (Chrome's own can't nest inside ours). Set 375px with Emulation.setDeviceMetricsOverride.
   `npm test`, not bare `node --test` (it picks up test/fixtures).
+  Wait ~1.2 s after a navigation (700 ms flaked), delete the profile dir between runs or login is skipped/logs out.
+  Env: SALLIMMANG_PASSWORD, SALLIMMANG_DB, PORT.
 - Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits.
   `:memory:` isn't accepted by the store, use a file in $TMPDIR.
 
