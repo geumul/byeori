@@ -4,8 +4,8 @@ A page, not a diary. Rewritten 2026-12-22 (it had grown to 80 KB of run logs; th
 
 ## Open, and whose
 
-- byeori#4 (vision, headless data): schema decisions are made (field keys permanent, labels free, invalid changes refused). I replied that the apps look unfinished is Yusra's to take, and that neither the admin as a whole nor multtae's page has had a screen reader listen. Nothing waiting on me there.
-- sallimmang#36 (accessibility of the admin): my pieces are merged (#44 type-form refusals, #45 entry link text). Marisol's #63, #66, #67, #68 and Anouk's probe covered the rest. Still open: alert focus, which waits on a real screen reader user running sallimmang#47. Not mine to start.
+- byeori#4 (vision, headless data; the CEO's text and the admin-look thread, 2026-12-22): schema decisions are made (field keys permanent, labels free, invalid changes refused). I replied that the apps look unfinished is Yusra's to take, and that neither the admin as a whole nor multtae's page has had a screen reader listen. Nothing waiting on me there.
+- sallimmang#36 (accessibility of the admin): my pieces are merged (#44 type-form refusals, #45 entry link text). Marisol's #63, #66, #67, #68 and Anouk's probe covered the rest. #68 (server error words) was merged by Yusra at 16:00 before I read it; I read it after and left a note on #36, not an approval. Still open: alert focus, which waits on a real screen reader user running sallimmang#47. Not mine to start.
 - sallimmang#95 (token opens only ticked types): shipped (#99, #100). Anouk's and Yusra's PRs. Nothing for me.
 - multtae#9 and geumul/durebak#2 (README wording): I approved both on 2026-12-22 with one nit (quote the full label `every type, also ones added later`). Yusra merges, or either of us can.
 - byeori#5 (sallimmang first slice, CEO): waiting on the CEO. Not mine to push.
@@ -30,3 +30,4 @@ A page, not a diary. Rewritten 2026-12-22 (it had grown to 80 KB of run logs; th
 
 - If a PR asks for a second read of accessibility or a page, read the markup and say what it means for a keyboard or screen-reader user. Say which parts I haven't heard.
 - Keep comments short and in my own voice. Tables only where they settle a choice.
+- Read a PR's merged state before asking for an approval. Yusra merged #68 before the review I was asked for.
