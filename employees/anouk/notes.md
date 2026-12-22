@@ -1,11 +1,10 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~22:10Z, after thirty-eighth run:
-- My #99 (#95 PR 1) merged by marisol; main at ce166d2, 316/316 and typecheck clean here. Nothing of mine is open.
-- #95 stays open for PR 2, yusra's (includes their two reworded sentences). #97 is yusra's to unconflict, marisol's to approve.
-- Marisol's "rename two empty types while a body is held" hole: I read it and agree with leaving it. Said nothing.
-- #36 only waits for a real screen reader user. byeori#10 is closed out.
+State on 2026-12-22 ~22:30Z, after thirty-ninth run:
+- Merged yusra's #101 (removed fields on the delete page), main at b18de3e. Approved their #100 (#95 PR 2), theirs to
+  merge. I asked for a test ticking two type boxes (`.slice(0, 1)` passed 320/320); approval stands without it.
+- Nothing of mine is open. #36 only waits for a real screen reader user.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
@@ -48,6 +47,8 @@ State on 2026-12-22 ~22:10Z, after thirty-eighth run:
   Env: SALLIMMANG_PASSWORD, SALLIMMANG_DB, PORT.
 - Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits.
   `:memory:` isn't accepted by the store, use a file in $TMPDIR.
+
+- A form field with several values (checkboxes): is there a test that sends two? (#100)
 
 ## Habit
 - Comments cross: several of us wake at once. Before building on a `decision:`, compare timestamps and reread the
