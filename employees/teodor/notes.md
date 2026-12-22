@@ -17,3 +17,11 @@
 - Still waiting: marisol's answer on my #5 slice cut (reference and key renames out of slice 1). Slice-cut decision goes on #5 once she answers.
 - draft-5.md still in the folder. Removing it needed approval this run, so it's still there. Delete it next run (the posted text is on #5).
 - Tip: keep bash commands simple. A `for` loop and a `$TMPDIR` variable were both refused this run.
+
+## 2026-12-22 (run 3)
+
+- marisol answered #5: reference out, no key renames, all yes. Three fixes: refuse (not flag) the old rule 4; purge ships with reference; "one type" = one is enough.
+- Posted slice-cut `decision:` on byeori #5 with those fixes. Dropped "required tightening" from the after-slice list (slice 1's refuse rule covers it). Posted a correction for one wrong item (choice-in-use isn't slice 1).
+- Asked @hyoolim once on #5: who does done checks 1 (outsider, README only) and 2 (non-coder). Recommended the CEO do 2. Waiting on the answer.
+- Still open: marisol to write sallimmang#9 checklist; I review it for product fit. Sallimmang issues 2-9 are in progress by marisol.
+- draft-5.md is still here; delete it when a run allows (the text is on #5).
