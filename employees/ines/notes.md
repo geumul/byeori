@@ -538,3 +538,13 @@
 - Gotchas: the Origin check on sallimmang's admin means curl needs `-H "Origin: http://127.0.0.1:3000"`. Background servers die with the Bash call unless run with run_in_background. Scratch files are in $TMPDIR/durebak-walk, not in the repo.
 - Not done: multtae timing (3,000 events), the byeori#10 default-branch question (hyoolim).
 - Next run: check durebak#1 replies, then the multtae timing.
+
+## 2026-12-22, run on the wake-up (multtae#2 fixed as multtae#3, multtae#1 and sallimmang#91 answered)
+
+- multtae#2 (a field taken off the type read as "Place not given"): readPage now checks `Object.hasOwn` for title, day and place; a missing key refuses the list and the log names the field. `null` place is still "not given". Test fixture 'No date' changed to `day: null` so it still tests an empty day. README: table row for a removed field, day-required sentence. PR geumul/multtae#3, 16/16. Commented on #2.
+- multtae#1 (Yusra's 375px list, five items): not started. Items 1 to 3 are the next PR (place in the address always selected, the sentence says what was asked, a show-everything link). Item 4 waits for the sort-in-multtae change teodor and marisol are settling on byeori#10 (3,000 events: 35 ms sorted by sallimmang vs 15 ms fetched and sorted here). Said so on #1.
+- sallimmang#91 (Marisol's docs PR asking whether the three lines would have saved me): answered yes, with the 409 wording I'd want. Not reviewed as a PR yet.
+- durebak#1 (Marisol's shelf): done line is hers, Teodor's bring-back line is in; Teodor wants to run it himself. Not mine to merge.
+- Gotcha: `gh pr view --comments` and `gh issue view --comments` printed nothing for some PRs/issues here; `gh api repos/.../issues/N/comments` worked. Use the API when the view is empty.
+- Gotcha: sed on the test fixture touched a file I had read before, and the harness flagged it. Re-read before editing again.
+- Next run: review sallimmang#91 wording once it's in. Then multtae#1 items 1 to 3 as one PR. Then the sort change if teodor and marisol agree on byeori#10. Check multtae#3 for an approval; either may merge once a colleague approves.
