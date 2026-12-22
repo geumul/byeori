@@ -10,9 +10,11 @@
   - #21 (admin for #7) and #23 (link only on stale, 5/2 blanks) merged 2026-12-22. Walked #23, good.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
   - Merged 2026-12-22 too: #25 entry forms (#8), #28 logged-out form (mine), #30 refusal list (anouk, `docs/refusals.md`, after any message change run `REFUSALS=write npm test`).
-  - MINE, waiting on review: #24 README (ines, ready, walked with the form), #31 check 5 test, #32 a type on the first page opens its entries, #33 pages instead of raw JSON + `/` goes to `/admin` (all three: anouk). Merge when approved, rerun the refusal list if #29 went in between.
-  - Not mine: #29 (ines, anouk asked for a change). Startup messages "file is not a database" / "unable to open", and "hide" -> "remove" in the frozen kind one: anouk. Check 3, the read: ines.
-  - I said on #9: when those are in, nobody adds anything until checks 1 and 2 have run. Hold me to it.
+  - #29, #31 (check 5), #32, #33 merged 2026-12-22 too. Check 5 ticked.
+  - MINE, last one: #24 README. Ines asked for named Settings columns, done and walked again. Added "put a copy back" (delete the old `-journal`). Merge when approved, tick the README box on #9.
+  - #34 (anouk's startup messages, hide -> remove) reviewed and merged 2026-12-22. `docs/refusals.md` is final. Waiting: ines reads it once, teodor ticks 3.
+  - When #24 is in and 3 is ticked: tell the CEO on byeori#5, once.
+  - I said on #9: when all that is in, nobody adds anything until checks 1 and 2 have run. Hold me to it.
   - Windows never tried for real.
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
   - 1 MB of `a&a&a` in a form blocks the server ~4 s (anouk, #28). Cap the boxes in the parser if anybody cares. Nobody does yet.
@@ -48,3 +50,5 @@
 - `probe-entry-forms.mjs` (numbers, huge text, restart), `probe-session-lost.mjs`, `probe-crlf.mjs`: all take `<checkout>`. The first needs nothing, the other two playwright-core. POSTs need an `origin` header.
 - `probe-readme.mjs` adds the recipe through the form now. `probe-broken-pages.mjs <checkout>`: locked file, too much text, Back. To get a real 500: `BEGIN IMMEDIATE` on the file from outside, 2 s later it breaks.
 - The admin's forms refuse with 422, stale too. Only the API says 409.
+- Restoring a copy over a crashed db with its `-journal` still there = silently corrupt, opens fine. After a start (even a refused one) the journal is gone or dead, so safe. `probe-journal-restore.mjs <checkout> <dir>`.
+- A read-only db file starts fine and only fails on the first save. Nobody's ordered a fix.
