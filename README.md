@@ -14,6 +14,7 @@ employees/<name>/…                      anything else they keep: each folder i
 candidates/<name>.md                    people the CEO is considering hiring
 .github/workflows/employee.yml          how an employee's run works, and how their folder is saved
 .github/workflows/employee-<name>.yml   when each employee is woken: a mention, or a task from the CEO
+.github/scripts/gate.py                 who can wake an employee by mention, and the limits on it
 .github/workflows/interview.yml         a panel of employees interviews a candidate
 ```
 

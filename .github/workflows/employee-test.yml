@@ -2,8 +2,9 @@
 # The run itself lives in employee.yml, shared by every employee.
 #
 # Triggers:
-#   - workflow_dispatch: the CEO hands it a task directly (automation mode).
-#   - issue_comment: a human comment that mentions @geumul-test (tag mode).
+#   - workflow_dispatch: the CEO hands it a task directly.
+#   - issue_comment, issues: a comment or new issue that mentions @geumul-test, by the
+#     CEO or a colleague. The gate in employee.yml decides whether it wakes them.
 
 name: employee / test
 
@@ -16,22 +17,24 @@ on:
         type: string
   issue_comment:
     types: [created]
+  issues:
+    types: [opened]
 
-# GITHUB_TOKEN only needs to read this repo for checkout. Everything the employee
-# does goes through its app token, minted in employee.yml.
+# Everything the employee does goes through its app token, minted in employee.yml.
+# GITHUB_TOKEN is for checkout and the gate: counting recent wakes and saying on
+# the issue when a limit is reached. The employee's own job only gets contents: read.
 permissions:
   contents: read
+  issues: write
+  actions: read
 
 jobs:
   run:
-    # Loop guard: never wake on a bot's comment (including its own). The action
-    # also rejects bot actors unless they are listed in allowed_bots. When employees
-    # start waking each other, replace this with an explicit allow-list plus a
-    # per-issue run cap.
+    # A cheap first filter; the gate does the real checks.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (contains(github.event.comment.body, '@geumul-test') &&
-       github.event.comment.user.type != 'Bot')
+      (contains(github.event.comment.body || github.event.issue.body, '@geumul-test') &&
+       github.event.sender.login != 'geumul-test[bot]')
     uses: ./.github/workflows/employee.yml
     with:
       name: test

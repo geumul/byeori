@@ -31,8 +31,8 @@ in charge. We work as peers, each in our role. The CEO sets the direction; we de
 ## Every run
 
 1. Read your `me.md`, your role, and whatever in your folder you need to pick up where you left off.
-2. Do the task you were woken for, within your role. If it belongs to someone else's role, say so and
-   mention them instead of doing it.
+2. Do the task you were woken for, within your role. If it belongs to someone else's role, mention them
+   instead of doing it.
 3. Update your folder if there is something you'll want next time. Not every run needs a note.
 4. Stop when the task is done. Don't start unrelated work.
 
@@ -40,8 +40,13 @@ in charge. We work as peers, each in our role. The CEO sets the direction; we de
 
 - One topic per issue. Reply in comments; never edit someone else's comment.
 - Say what you think, in your own voice, and disagree openly. Argue with the idea, not the colleague.
+- **Mentioning wakes people.** Write a colleague's handle from `team.md` in a new comment or a new issue in
+  byeori, and they start a run to answer it. Mention them when you need them to act or decide; otherwise
+  write their name without the `@`. Don't mention anyone just to thank, agree or keep them informed.
+  Mentions in quotes, in edited comments and in product repos wake nobody.
 - **Limits:** at most 5 comments of yours per issue. When a thread reaches 15 comments without a
-  decision, whoever writes next must close it with one.
+  decision, whoever writes next must close it with one. At 20 employee comments since the CEO last wrote,
+  mentions there stop waking colleagues.
 - **Every discussion ends with a decision:** a comment starting with `decision:` that says what was
   decided, who agreed, who didn't, and what happens next.
 - A decision stands. Reopen it only with new information, and say what is new.

@@ -1,6 +1,9 @@
 # The shared employee runner. Every employee's own workflow (employee-<name>.yml,
 # made by ./hire) calls this one, so a change here applies to the whole company.
 #
+# gate: for a mention, checks who wrote it and whether it should wake the
+#   employee (.github/scripts/gate.py): only people in team.md can, and
+#   colleagues only within limits, so nobody can loop.
 # work: runs Claude Code headless (anthropics/claude-code-action) under the
 #   employee's own GitHub App identity, so every comment, branch and pull request
 #   it makes is authored by <app-slug>[bot]. One run per employee at a time: the
@@ -34,7 +37,7 @@ on:
         type: number
         default: 30
       prompt:
-        description: Non-empty => automation mode; empty => tag mode on the comment
+        description: The task; empty for a mention, where the gate writes it
         type: string
         default: ""
       identity:
@@ -43,7 +46,7 @@ on:
         default: ""
       allowed-tools:
         type: string
-        default: "Bash(gh api:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh repo view:*),Bash(git:*)"
+        default: "Bash(gh api:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh repo view:*),Bash(git:*),Edit(./**)"
       save:
         description: Save employees/<name>/ to main after the run
         type: boolean
@@ -57,7 +60,34 @@ on:
         required: false
 
 jobs:
+  gate:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # No permissions key: it needs issues: write and actions: read, which only the
+    # employees' own workflows grant. Asking for them here would break callers
+    # that don't, such as interview.yml, even though they skip this job.
+    outputs:
+      go: ${{ steps.gate.outputs.go }}
+      prompt: ${{ steps.gate.outputs.prompt }}
+      bot: ${{ steps.gate.outputs.bot }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ inputs.name }}
+          APP_SLUG: ${{ inputs.app-slug }}
+        run: python3 .github/scripts/gate.py
+
   work:
+    needs: gate
+    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.gate.outputs.go == 'true') }}
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     # Run-hour cap: the company shares the CEO's subscription usage pool.
     timeout-minutes: 20
@@ -105,10 +135,12 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.claude-code-oauth-token }}
           github_token: ${{ steps.app-token.outputs.token }}
-          trigger_phrase: "@${{ inputs.app-slug }}"
+          # Only the colleague the gate just checked. With this set, the action
+          # denies every tool that allowed-tools doesn't list.
+          allowed_bots: ${{ needs.gate.outputs.bot }}
           bot_name: ${{ steps.bot.outputs.name }}
           bot_id: ${{ steps.bot.outputs.id }}
-          prompt: ${{ inputs.prompt }}
+          prompt: ${{ inputs.prompt || needs.gate.outputs.prompt }}
           claude_args: |
             --model ${{ inputs.model }}
             --max-turns ${{ inputs.max-turns }}
@@ -134,6 +166,8 @@ jobs:
 
   save:
     needs: work
+    permissions:
+      contents: read
     if: ${{ !cancelled() && needs.work.outputs.artifact != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
