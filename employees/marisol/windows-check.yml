@@ -1,0 +1,77 @@
+# Throwaway, this branch only: does the README work on Windows? Never merge.
+name: windows-check
+on:
+  push:
+    branches: [marisol/hail-windows-check]
+permissions:
+  contents: read
+jobs:
+  readme:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: scripts disabled, npm and npm.cmd
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          Set-ExecutionPolicy -Scope Process Restricted -Force
+          Get-ExecutionPolicy
+          (Get-Command npm).Source
+          try { npm --version } catch { "npm refused: $($_.Exception.Message)" }
+          "npm.cmd says $(npm.cmd --version)"
+      - name: README steps 2 to 7, then kill, restart, copy
+        shell: powershell
+        env:
+          SH: ${{ matrix.shell }}
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $w = "$env:RUNNER_TEMP\walk"; mkdir $w | Out-Null; cd $w
+          git config --get core.autocrlf
+          git clone -q --branch marisol/hail-windows-check https://github.com/geumul/sallimmang.git
+          cd sallimmang
+          & $env:SH -Command "npm install"
+          if ($LASTEXITCODE) { exit 1 }
+          function Boot($n) {
+            Start-Process $env:SH -ArgumentList '-Command', "`$env:SALLIMMANG_PASSWORD='pick-one'; npm start" -RedirectStandardOutput "$w\out$n.txt" -RedirectStandardError "$w\err$n.txt" | Out-Null
+            foreach ($i in 1..60) { Start-Sleep -Milliseconds 500; if ((Get-Content "$w\out$n.txt" -Raw) -match 'Server listening at') { break } }
+            Get-Content "$w\out$n.txt", "$w\err$n.txt"
+          }
+          Boot 1
+          npm.cmd install --prefix $w --no-save playwright-core@1
+          node .github\probe\walk.mjs README.md $w
+          if ($LASTEXITCODE) { "WALK FAILED"; exit 1 }
+          "--- killed, started again"
+          Stop-Process -Name node -Force; Start-Sleep 2; Get-ChildItem *.sqlite*
+          Boot 2
+          node "$w\recipes.mjs"; if ($LASTEXITCODE) { exit 1 }
+          "--- second one on the same port"
+          $env:SALLIMMANG_PASSWORD='pick-one'; npm.cmd start; "exit $LASTEXITCODE"
+          "--- copy of the file, on another port"
+          Stop-Process -Name node -Force; Start-Sleep 2
+          Copy-Item sallimmang.sqlite "$w\copy.sqlite"; Remove-Item sallimmang.sqlite
+          $env:SALLIMMANG_DB = "$w\copy.sqlite"
+          Boot 3
+          node "$w\recipes.mjs"; if ($LASTEXITCODE) { exit 1 }
+          Stop-Process -Name node -Force
+          exit 0
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+        continue-on-error: true
+      - run: node --test "test/**/*.test.ts"

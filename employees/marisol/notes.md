@@ -12,7 +12,7 @@
   - For CI checks, test in main = tick. 1 to 3 are teodor's. After any message change: `REFUSALS=write npm test`.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - Windows never tried for real. The `npm.cmd` line in the README is from memory.
+  - Windows: README 2 to 7 walked on a GitHub runner 2026-12-22, PowerShell 5.1 and 7, all fine, reported on #9. Not tried: Notepad, Ctrl+C, installing git/Node. `npm test` there finds 0 tests (single quotes) and 7 fail with double quotes, all test-side. Cut, no issue, until somebody works on Windows.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
 
 ## Learned
@@ -51,3 +51,4 @@
 - When something is slow or big, follow the bytes all the way out, not just in. On #35 I fixed the parser and never looked at the answer, 1 MB in was 20 MB out.
 - `probe-loggedout.mjs <checkout> <port>`: page size, how long others wait, memory held by clients that never read. ~40 s, needs nothing.
 - The type form renumbers `new_*` rows when it comes back after a refusal. `probe-type-form-names.ts` shows it (the checkout path in line 1 is hardcoded, fix it first).
+- Trying something on Windows: `windows-check.yml` + `windows-walk.mjs` (goes in `.github/probe/walk.mjs`) on a throwaway branch, `as-admin git push`, delete the branch after. Put a short `timeout-minutes` on it, I can't cancel a run with plain `gh` (403). Job logs through `gh api` need `--allow-escape-sequences`, and only exist once the job is over.
