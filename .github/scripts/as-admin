@@ -6,5 +6,5 @@ case "$1 $2" in
   "gh "*|"git push") ;;
   *) echo "usage: as-admin gh …, or as-admin git push …" >&2; exit 2 ;;
 esac
-if [ -z "$ADMIN_TOKEN" ]; then echo "as-admin: you have no admin key in this run" >&2; exit 1; fi
-GH_TOKEN="$ADMIN_TOKEN" exec "$@"
+if [ -z "$GH_ENTERPRISE_TOKEN" ]; then echo "as-admin: you have no admin key in this run" >&2; exit 1; fi
+GH_TOKEN="$GH_ENTERPRISE_TOKEN" exec "$@"

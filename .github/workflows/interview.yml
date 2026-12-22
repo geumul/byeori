@@ -147,7 +147,7 @@ jobs:
         employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
         words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
         every-run steps and change nothing. You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
-        your name.
+        your name. Post with gh issue comment and a plain --body; nothing else is open to you.
       allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
       prompt: >-
         Your interview is issue #${{ needs.setup.outputs.issue }}. Read it, then answer every question the panel
@@ -194,7 +194,7 @@ jobs:
         employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
         words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
         every-run steps and change nothing. You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
-        your name.
+        your name. Post with gh issue comment and a plain --body; nothing else is open to you.
       allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
       prompt: >-
         Your interview is issue #${{ needs.setup.outputs.issue }}. Read the panel's follow-ups since your last

@@ -69,6 +69,12 @@ class Inbox(unittest.TestCase):
         for login in ("stranger", "geumul-ana", "geumul-candidate[bot]", "Boss[bot]"):
             self.assertEqual(bo_sees(thread(node(login, 1, "@geumul-bo do it"))), {}, login)
 
+    def test_mention_just_before_their_own_comment(self):
+        # Posted while bo was awake and writing: bo may not have seen it.
+        self.assertEqual(bo_sees(thread(node(ANA, 9), node(ANA, 1.1, "@geumul-bo?"), node(BO, 1))), {"new": 1, "wake": True})
+        # Before bo's last wake, and bo has written since: answered.
+        self.assertEqual(bo_sees(thread(node(ANA, 9), node(ANA, 5, "@geumul-bo?"), node(BO, 4))), {})
+
     def test_threads_they_are_in(self):
         self.assertEqual(bo_sees(thread(node(BO, 5), node(ANA, 1))), {"new": 1})
         self.assertEqual(bo_sees(thread(node(BO, 5), node(CEO, 1))), {"new": 1, "wake": True})

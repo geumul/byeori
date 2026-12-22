@@ -105,7 +105,8 @@ def build(me, team, threads, since, now):
         opened = posts[0]["kind"] == "opened" and posts[0]["login"] == me
         kind = "pull request" if thread["kind"] == "pr" else "issue"
         where = f"{kind} \"{thread['title']}\"{' (off-topic)' if thread['off_topic'] else ''} {thread['url']}"
-        unread = [p for p in posts if p["login"] != me and p["at"] > max(answered, remind)]
+        # What came in since the last wake started counts even if they wrote after it: they may not have seen it.
+        unread = [p for p in posts if p["login"] != me and p["at"] > max(min(answered, since), remind)]
         fresh = [p for p in unread if p["at"] > since]
         to_me = [p for p in unread if mentions(p["body"], me)]
         listed = True
@@ -121,7 +122,7 @@ def build(me, team, threads, since, now):
             last = (from_ceo or fresh)[-1]
             box["new"].append(f"{who(last)} wrote on {where}, which you're part of, {age(last['at'], now)}")
             box["wake"] = box["wake"] or bool(from_ceo)
-        elif to_me and thread["open"]:
+        elif any(p["at"] > answered for p in to_me) and thread["open"]:
             box["older"].append(f"{who(to_me[-1])} mentioned you on {where}, {age(to_me[-1]['at'], now)}")
         else:
             listed = False
