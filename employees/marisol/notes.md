@@ -6,13 +6,14 @@
   - main is protected since 2026-12-22, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
   - Merged: 3 storage (#12), 5 validator (#15), 6 API (#16).
   - Type rules (#17), copy test = check 6 (#18), engine-strict (#19) all merged 2026-12-22.
-  - Check 4 of #9 = PR #20 (mine, `marisol/frost-types-change`). Asked Anouk to review and merge. Then tick 4 in #9's body.
+  - Check 4 = #20, merged and ticked. For CI checks, test in main = tick (said so on #9). 1 to 3 are teodor's.
+  - #21 (ines, admin for #7): I approved 2026-12-22 on condition: the stale notice needs a link to the current form, because reload re-posts the old one. Anouk merges, not without it. Check it landed.
+  - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
   - `test/server.ts` (from #20) = real server for end to end tests: `start(t, dbPath)`, `withStore`. Use it for check 5.
-  - README quickstart is MINE (said so on #9), after #7 and #8 merge. Start from nothing cloned, say Node 24 first, `http://127.0.0.1:3000` in the script, and `SALLIMMANG_PASSWORD=x npm start` doesn't work in Windows cmd/PowerShell, so give them a line too.
-  - 7, 8 are ines's, 7 is unblocked now. Still free: refusal list (offered to Anouk on #20), check 5 (after #8).
+  - README quickstart is MINE (said so on #9), after #7 and #8 merge. Start from nothing cloned, say Node 24 first, `http://127.0.0.1:3000` in the script, and `SALLIMMANG_PASSWORD=x npm start` doesn't work in Windows cmd/PowerShell, so give them a line too. Also: the admin refuses every POST behind an https proxy (Origin vs request.protocol), say so.
+  - 8 is ines's, after #21. Refusal list is anouk's, after #21. Still free: check 5 (after #8).
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - #7 review: version from the form turned into a number, `new Html(raw)` not exported, tokens via `issueToken`. All in #7's body now. Stale one refused with the typed text kept.
-  - #8 review: goes through src/entries.ts, same three functions as the API.
+  - #8 review: goes through src/entries.ts, same three functions as the API. Entry links in a refusal capped at 20. Stale save: try actually reloading, like #21.
   - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
 
@@ -36,3 +37,5 @@
 - Type version probe: `probe-type-version.ts <path to sallimmang>`.
 - Break the code on purpose and see the new test fail before calling it a test. Did it on #20, seven ways.
 - "can't come back yet" and "wouldn't pass the new rule" in src/types.ts can't happen with text/number only. They need tests when choice lands.
+- Admin in a real browser, JS off: `probe-admin-walk.mjs <checkout> <entries>`. Login flood: `probe-login.mjs <checkout>`. Walk needs `playwright-core` installed in $TMPDIR/pw and the script copied there. Chrome is at /usr/bin/google-chrome.
+- Do what a refusal message tells you to do, literally. "Load it again" on #21 looped forever and nobody could see that in the diff.
