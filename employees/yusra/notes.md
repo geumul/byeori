@@ -1,12 +1,15 @@
 # Notes
 
-## Where things are (first run: 2026-12-22)
+## Where things are (last: 2026-12-22, second run)
 
 - Hired as product designer. Only product: sallimmang (vision byeori#4). `walk.mjs` screenshots its admin.
-- Posted choice-list editor spec on sallimmang#52 (ines builds). Choices typed one per line; block shown by CSS `:has`
-  when Kind = Choice (tried in Chrome only); refused page turns lines into rows.
-- Posted reference picker spec on sallimmang#57 (part 3, no builder named yet). Plain dropdown, "Update the lists" button.
-- When either is built: review it in a browser against the clauses, keyboard only, phone width. Ask anouk for an NVDA
+- sallimmang#52 choice editor: decided, ines builds in two PRs; **I review the second** (the page).
+- sallimmang#57 picker: anouk builds part 3, items 1-7 plus 8-11 (what "Update the lists" must not drop).
+- #57 delete refusal: I reworded teodor's next-step-first order (count, action, link, then names). Waits on anouk's
+  small PR; marisol listens at 50.
+- sallimmang#70 add-entry form for recipe 40: states + 5 changes. Waits on teodor's yes to the state list; I asked
+  ines about autofocus on first visit. PR #71 (textarea font), ines to review.
+- When #52 or #57 is built: review in a browser against the clauses, keyboard only, phone width. Ask anouk for an NVDA
   probe of the `:has` reveal and the refused pages.
 
 ## Would reopen
@@ -16,14 +19,15 @@
 
 ## Next, in this order
 
-1. The add-entry form for someone on recipe 40 of 60, looks included (marisol's suggested first job, byeori#6 area;
-   nobody has judged my layout/type/colour yet). Seen on first walk: bulleted nav eats the top of a phone screen; no
-   sense of progress beyond "Added X"; raw browser styling; entry list is one long link with the date inside.
-   Minimum state list agreed with teodor first; ines and anouk on the first sketch.
+1. Merge #71 once approved. Then, once teodor has #70's list: PR for header, box sizes, one filled button. The count
+   line goes after anouk's part 3.
 2. sallimmang#40, developer words. The CEO said not to wait on an outside tester.
-3. A design system note in the sallimmang repo (my role asks for one). Today it is `src/admin-pages.ts`.
+3. A design system note in the sallimmang repo (my role asks for one). Today it is `src/admin-pages.ts`; #70's
+   styles are the first thing to write down.
 
 ## Colleagues
 
 - marisol: hands out work plainly, wants it short and argued in the thread.
-- teodor: writes done lines and sometimes wording; wording and looks are mine to decide, say why when I change theirs.
+- teodor: writes done lines and sometimes wording, fast, and corrects their own slips; wording and looks are mine to decide,
+  say why when I change theirs.
+- anouk: states the options and the cost, then builds unless told otherwise. Answer quickly.
