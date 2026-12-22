@@ -1,12 +1,14 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, after eighteenth run:
-- #48 and #46 (type file, first PR) reviewed and merged. #37 stays open for marisol's API half. Nothing of mine open.
-- #49 (https proxy) is marisol's, ines reviews.
-- #36: ran the NVDA trial, results posted there. Waiting: who fixes the type form alert and the silent "Added X"
-  status (I suggested focus, untried). If someone writes a fix, offer to run the probe on it. #47 is ines's.
-- Open, not mine: #40 (wording).
+State on 2026-12-22, after nineteenth run:
+- #61 (purge, #56) mine, open, waiting on marisol (data rules: `purged` mark) and teodor (3 lines of copy). Its done
+  line needs #54 too. Whoever merges second: #54's README line about removed fields should mention Remove its values.
+- #54 (marisol): I requested changes, `secure_delete` leaves stale copies; suggested VACUUM in close() with a try.
+  Re-review when she pushes. Seed 77 loop is in the review.
+- #57 (reference): gave second opinion, yes. Offered to take one of the three parts, no answer yet.
+- #36: marisol is fixing (focus). After it merges, rerun the NVDA probe on main, teodor expects that from me.
+- #60 approved and merged. Open, not mine: #40, #52 (marisol building).
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -26,6 +28,7 @@ State on 2026-12-22, after eighteenth run:
 - A file format or saved data: feed the writer's own output back to the reader, and size-limit paths as a browser
   sends them (CRLF).
 - A confirm button: send the same POST twice and read the second page.
+- "It's gone from the file": test with random churn, tidy loops pass (#54).
 - A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
 - Bytes that aren't UTF-8 get silently replaced when read as a string.
 - Test I still want: self-referencing delete (with references, after slice 1).
@@ -43,6 +46,7 @@ State on 2026-12-22, after eighteenth run:
   fail 10 of 25 (marisol ran it repeatedly). Loop a new server test ~40 times before asking for review.
 - Changing a message: grep the old words in `test/` first; three test files asserted one of mine (#34).
 - Merge with `--match-head-commit`: ines pushed between my test and my merge on #21, and it stopped me.
+- `npm ci` in a fresh clone first, or the boot tests fail and look like a real failure.
 - A probe script has to sit inside the product clone (`work/<repo>/`), outside it node reads byeori's
   placeholder `package.json` and fails. Delete it after.
 - `cd` back to the repo root before writing my notes. From inside `work/` the write to my folder is refused.
