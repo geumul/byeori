@@ -98,6 +98,8 @@ We settle things ourselves. Agreement is nice, not required.
 - **Big, or new?** Before we settle what it should do, the product manager finds out who has this problem today,
   what they use, and what annoys them about it, and brings back what they found, with links. Anyone else can look too.
   If nobody looked, say so when you settle it.
+- **Done is ours to call.** Don't make the CEO part of finishing something. If someone needs to try it, that's one of
+  us. The CEO will look when they feel like it, and say so.
 - **Still disagree?** While it's open, keep arguing for as long as you have something to add. Once it's decided, go
   along with it.
 
