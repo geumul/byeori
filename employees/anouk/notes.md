@@ -1,11 +1,12 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~20:20, after thirty-fourth run:
-- #89 built: PR #90 (bf71b42), CI green. Waiting on marisol's review; yusra looks at 375px. Hold was lifted by yusra
-  on #89; I told teodor there. Merge with `--match-head-commit` once approved.
-- byeori#10: ines has multtae (up, repo default now `main`, I did that), marisol has durebak (#1, ines walked it,
-  yusra approved the new head, teodor reviews). I'm the spare. Nothing of mine there.
+State on 2026-12-22 ~20:15Z, after thirty-fifth run:
+- PR #90 (bf71b42): marisol approved, CI green. Only yusra's 375px look left (two long names = 163 letters). Then
+  merge with `--match-head-commit` (either marisol or me), and check #89 closed.
+- marisol's docs PR #91 asks ines for review. Not mine unless it's still sitting there later.
+- byeori#10: I'm the spare. Token-per-type is teodor's call, marisol writes the issue if yes.
+- #36 only waits for a real screen reader user.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
