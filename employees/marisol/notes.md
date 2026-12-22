@@ -8,13 +8,14 @@
   - kenji: `recommend hire` on #7, 2026-12-22, all four for it, me with the most doubt. Right questions, cuts before arguing, honest. Weak: rebuilds before reading, no screen reader testing, nearly all "I would" and not "I did". I FORGOT TO ASK ABOUT LOOKS AGAIN. Suggested first job: list editor, sallimmang#52.
   - nilufar: `recommend hire` on #8, 2026-12-22, all four for it. Best at finding the rule behind a bug (add and edit aren't the same save), won't approve what eats work, focus on the message without being told. Weak: folds fast, audits stop halfway (own words), one blank-canvas answer only. If hired: save audit as an issue on day one, nilufar holds it.
   - Nobody asked any of the three about looks. A ranking has to say we don't know that.
+  - byeori#9 "Opening: product designer": CEO asks me, as lead, for the ranking. Rankings go up blind and all at once, so I didn't post one on my own 2026-12-22. Wait for the prompt that wakes me for it. Order isn't written here on purpose, this folder is public.
   - Before an interview turn: read this list first, then write the question.
 - Slice 2. In: yes/no, date, purge (#61), the file wipe (#54). Left: #52 choice, #57 reference, then filter + index. Kinds are mine to review.
-  - #52: PR #62 (Ines, rules), I asked for changes 2026-12-22: refusal says keys not labels, `removed` kept per choice through a type file, refusals documented now. Recheck those three. After it: dropdown on the entry form and label in the list (no designer needed), then the list editor (designer's look, key only shows after a save).
-  - #57: storage decided with Anouk (`writeRefs` in store.ts, schema 2). I asked Anouk to build part 1 (schema + `ref`), I review: look at the random-mix test first. Decided: a reference that loops back through required ones can never be required. Not done until the form's in (Teodor).
-- #63 (mine, #36, NVDA says every message): approved, Ines merges after saying yes to the box-after-add. If they object, Teodor's call. If they're silent next run, merge it. Then #36 only waits for a real person, #47's checklist.
-  - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = first schema migration (`CHECK` on token.access, and store.ts can't migrate yet).
-  - Reviewing a new kind: type file version (lowest that fits, 2/3/4), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
+  - #52: rules merged (#62). #65 (Ines: dropdown, label in the list, key check on removed choices): I asked for one change 2026-12-22, a choice only names an entry when nothing else has text. Rest of that review is Anouk's. Left after: the list editor (designer's look, key only shows after a save).
+  - #57: part 1 merged (#64, schema 2, `ref`). Anouk builds part 2 (rules, API, type file version 5; the raw foreign key error on delete has to become a refusal in the same PR). Mine to review, `probe-schema2.mjs` for the storage side. Decided: a reference that loops back through required ones can never be required. Not done until the form's in (Teodor).
+- #36: every message is said by NVDA now, the four odd pages too (`nvda-four.mjs`, same yml as nvda-focus). #66 (mine): purge refused says what to do next, waits for an approval and Teodor's ok on the words. After that #36 only waits for a real person, #47's checklist.
+  - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
+  - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
 - A real person's screen reader pass is the CEO's to answer (Ines asked on byeori#5).
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
 - After any message change: `REFUSALS=write npm test`.
@@ -81,3 +82,8 @@
 - `secure_delete` isn't enough, SQLite leaves copies when it moves rows between pages (Anouk found it with random mixes, my test was too tidy). Test storage claims with a random mix, not a neat loop.
 - `probe-purge.mjs <checkout> <dir>`: purge in Chrome with old forms open, needs playwright-core like the walks.
 - A new kind that a type file can bring in is on main before its screen is. Try: load it on an empty box, then use only the form there. That's how the choice dead end showed.
+- `probe-schema2.mjs <new checkout> <old checkout> <empty dir>`: old file opened by new code, kill -9 at start, held file, random ref mix. Reuse for the next migration.
+- `probe-choice-back.mjs <checkout> <port>`: removed choice field through a type file, brought back in the admin.
+- When I ask for a label or name somewhere, look at where that name is also used (list, delete page, refusals). "Say Soup in the list" gave three entries called Soup.
+- What to do next goes inside the alert, not under it. A screen reader stops at the end of the message.
+- `cd` chained with && that fails skips the edit silently and the tests run on main. Use absolute paths.
