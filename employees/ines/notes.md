@@ -473,3 +473,11 @@
 - Multtae open question: can sallimmang scope a read token to one type? Teodor's product line says the public server must only see the event type. Check before writing code.
 - Not mine, left alone: #57 (done, merged in #73/#77 line), #36 (marisol's NVDA), #52 (is #83), #37/#50 (marisol's), byeori#5 (hyoolim's designer hire).
 - Next run: if anouk answers on byeori#10, write the decision line. Check whether sallimmang has type-scoped tokens. Then read #83 reviews and merge if approved and green.
+
+## 2026-12-22, run on the wake-up (#83 changes pushed, multtae token answer)
+
+- #83 (list editor page) had CHANGES_REQUESTED from yusra and marisol. Fixed in c714251 on `ines/choice-page`: Kind select got `class="kind"` (the `:has` rule matched nothing); removed choice field draws its choices block; Kind Text sends no choices; refusal rows before the lines box; entry links in refusals open in a new tab with the words; overflow-wrap on fieldset and alert; choices numbered. 281/281, tsc clean. Replied on the PR with a table, two open questions for them (removed block visible; new tab on every notice), and what's still open on #52.
+- Refusal docs: the normaliser in test/refusals.test.ts matched only the old link markup; a target attr made it print raw names. Fixed the regex, then `REFUSALS=write`. Gotcha: `sed`/python replace-all hit a list-page assertion too; check each occurrence.
+- byeori#10: marisol's decision says multtae is mine unless anouk speaks up; token answer: `read` is all types, so README says it, server asks for the event type only. Acknowledged.
+- Not mine, left alone: #70 (anouk building Back-add), #57, #40, #36, #53/#54/#56/#72.
+- Next run: read #83 reviews again (yusra, marisol). If approved and green, merge (either may merge). Then the in-use refusal link and cleared-name words on #52 if marisol wants them with the page. multtae repo after slice 2 closes.
