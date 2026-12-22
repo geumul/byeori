@@ -26,7 +26,7 @@ const save = async (what, key) => {
 const fresh = async (label) => { await p.goto(base + '/admin/new-type'); await p.fill('#type_label', label); await p.fill('#new_label_0', 'Course'); };
 const step = async (name, f) => { try { await f(); } catch (e) { console.log(`\n${name}\n  PROBE STOPPED: ${e.message.split('\n')[0]}`); } };
 
-await step('A', async () => { await fresh('Aaa'); await p.selectOption('#new_kind_0', 'choice'); console.log('block visible when Choice:', await p.isVisible('#choice-lines-new-0'));
+await step('A', async () => { await fresh('Aaa'); await p.selectOption('#new_kind_0', 'choice'); console.log('blocks visible on a blank form (want 0):', await p.locator('.choices:visible').count() - 1); console.log('block visible when Choice:', await p.isVisible('#choice-lines-new-0'));
   await p.focus('#new_kind_0'); await p.keyboard.press('Tab'); console.log('Tab from Kind lands on:', await p.evaluate(() => document.activeElement.id));
   await p.focus('#choice-lines-new-0'); await p.keyboard.type('Soup\nMain dish\nBread'); await save('A three lines, one save', 'aaa'); });
 await step('B', async () => { await fresh('Bbb'); await p.selectOption('#new_kind_0', 'choice'); await p.fill('#choice-lines-new-0', 'Starter\n밥\nDessert'); await save('B one needs a key', 'bbb');
@@ -49,4 +49,18 @@ await step('F', async () => { await fresh('Fff'); await p.selectOption('#new_kin
   for (const id of ['soup', 'bread', 'old', 'tea', 'cake']) await p.uncheck(`#choice-keep-course-${id}`).catch(() => {}); await save('F everything off', 'fff'); });
 await step('G', async () => { await p.goto(base + '/admin/types/fff'); const q = await p.context().newPage(); await q.goto(base + '/admin/types/fff'); await q.fill('#choice-lines-course', 'Jam'); await Promise.all([q.waitForNavigation(), q.locator('button.main').first().click()]); await q.close();
   await p.fill('#choice-lines-course', 'Fish'); await save('G somebody else added Jam meanwhile', 'fff'); console.log('  Fish still on the page:', (await p.content()).includes('Fish')); });
+await step('H', async () => { await fresh('Hhh'); await p.fill('#new_label_1', 'Title'); await p.selectOption('#new_kind_0', 'choice'); await p.fill('#choice-lines-new-0', 'Soup\nBread'); await save('H made', 'hhh');
+  await p.goto(base + '/admin/types/hhh/entries/new'); await p.selectOption('select[name="f_course"]', 'soup'); await Promise.all([p.waitForNavigation(), p.locator('button.main').first().click()]);
+  await p.goto(base + '/admin/types/hhh'); await p.uncheck('#choice-keep-course-soup'); await p.fill('#choice-lines-course', 'Tea'); await save('H Soup off while an entry has it, Tea typed', 'hhh');
+  const [q] = await Promise.all([p.context().waitForEvent('page'), p.locator('[role=alert] a[target=_blank]').first().click()]); await q.waitForLoadState(); await q.selectOption('select[name="f_course"]', 'bread'); await Promise.all([q.waitForNavigation(), q.locator('button.main').first().click()]); await q.close();
+  await save('H entry fixed in the new tab, Save again, nothing retyped', 'hhh'); });
+await step('I', async () => { await fresh('Iii'); await p.selectOption('#new_kind_0', 'choice'); await p.fill('#choice-lines-new-0', 'Soup\n밥'); await save('I needs a key', 'iii');
+  await p.selectOption('#new_kind_0', 'number'); await save('I Kind to Number on the refused page', 'iii');
+  await p.goto(base + '/admin/types/iii'); await p.selectOption('#kind_course', 'choice'); await p.fill('#choice-lines-course', 'Soup\nBread'); await save('I back to Choice on the saved type', 'iii');
+  await p.goto(base + '/admin/types/iii'); await p.fill('#new_label_0', 'Title'); await save('I a text field too', 'iii');
+  await p.goto(base + '/admin/types/iii'); await p.uncheck('#keep_course'); await save('I Course removed', 'iii');
+  await p.goto(base + '/admin/types/iii'); await p.fill('#choice-lines-course', 'Tea'); await save('I Tea typed under a removed field, Bring back not ticked', 'iii');
+  await p.goto(base + '/admin/types/iii'); await p.check('#back_course'); await p.uncheck('#choice-keep-course-soup'); await p.fill('#choice-lines-course', 'Tea'); await save('I brought back with Tea on and Soup off', 'iii'); });
+await step('J', async () => { await p.setViewportSize({ width: 375, height: 800 }); const wide = () => p.evaluate(() => document.documentElement.scrollWidth); const x = 'x'.repeat(90); await fresh('Jjj'); await p.selectOption('#new_kind_0', 'choice'); await p.fill('#choice-lines-new-0', `${x}\n밥`); await save('J 90 xs', 'jjj'); console.log('  width refused:', await wide());
+  await p.fill('#choice-lines-new-0', ''); await p.fill('#choice-addkey-new-0-0', 'xs'); await p.fill('#choice-addkey-new-0-1', 'rice'); await save('J', 'jjj'); await p.goto(base + '/admin/types/jjj'); console.log('  width saved:', await wide()); await p.uncheck('#choice-keep-course-xs'); await save('J off', 'jjj'); await p.goto(base + '/admin/types/jjj'); console.log('  width with it removed:', await wide()); });
 await b.close(); srv.kill('SIGINT');
