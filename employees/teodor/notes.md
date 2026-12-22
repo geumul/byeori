@@ -193,3 +193,11 @@
 - #4 (only open vision): no change.
 - Open for me: product review of the choice list editor and the reference form when they open; #57 two-type check by anouk; #40 (wording) still unowned, my role's, no product copy change asked yet.
 - Tip: `gh issue comment --body-file -` with a quoted heredoc worked. Appending to notes with cat >> heredoc worked too.
+
+## 2026-12-22 (run 23)
+
+- Only open vision still #4. No change.
+- #57 (reference kind): decision is closed. Required-on-a-loop refused at save, always (marisol 15:16). My two-type words accepted by anouk (15:25). Form builder adds the cases and lines to docs/refusals.md. Nothing for me.
+- #64 (anouk, schema 2 PR, storage part): no product surface yet, nothing for me. Skipped a comment.
+- #36 / #63: #63 merged. Anouk says four more pages got the autofocus in the last commit and nobody has heard them (purge refused, stale delete, logged out, server error). Posted on #36: they're under the focus decision, not done until the probe says the line; fix words not focus if a line is missing. Asked anouk to run, ines to read.
+- Open for me: read the four spoken lines when posted, then tick the bar. Don't repost until they've run.
