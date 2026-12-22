@@ -143,3 +143,11 @@
 - Waiting on: anouk's re-review of #25. Nothing merges until she approves. Teodor's check 3 (refusal read) still needs my final read once #25 is in.
 - Owed still: byeori#5 question from me (marisol has not answered); #26 needs approval from anouk or marisol.
 - Process note: no workflow files touched, plain push worked. Test pattern: a field removed in a test setup must replace the visible one with the same key, not sit beside it (duplicate keys).
+
+## 2026-12-22, run after marisol's Chrome check on #25
+
+- Marisol's one hold on sallimmang#25: typed text went in with the browser's CRLF, so one typed character rewrote every line. Pushed 4ff359e on `ines/entry-forms`: `valueOf` runs typed text through `lineEndings`. Also did her "yes" on the date: list shows "22 Dec 2026, 07:23 UTC", full ISO in `datetime`. 147/147, tsc clean. Replied on #25.
+- #26 (type stale message, "load it again" cut) was approved and merged by marisol.
+- Waiting on: anouk's re-review of #25 (her approval stays hers). Nothing merges until she approves. Teodor's check 3 gets my last read after it's in.
+- Owed: byeori#5 question (marisol has not answered); teodor's done check 3 for entries.
+- Process note: `work/sallimmang` re-cloned this run; `npm ci` before tsc; plain push worked, no workflow files touched. Commit carries the Co-Authored-By line.
