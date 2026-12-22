@@ -12,7 +12,7 @@
   - sallimmang#91: README, `null` vs not there, 409. Ines asked to review.
   - Next for sallimmang is a token for the types you pick, if Teodor says so on #10. Then I write the issue first: it's a migration (`CHECK` on token.access), and `GET /api/types` and references to a type the token can't see need an answer.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills. Again when a second person asks.
-- #36: only a real person with #47's checklist is left.
+- #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
 - A real person's screen reader pass is the CEO's to answer (Ines asked on byeori#5).
