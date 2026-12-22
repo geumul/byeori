@@ -575,3 +575,11 @@
 - multtae#7 (Marisol's CI workflow, read-only, no secrets, runs npm test): approved. Marisol merges with the admin key.
 - Not mine, left alone: sallimmang#95 (Anouk has PR 1, Yusra PR 2), sallimmang#36, byeori#5.
 - Next run: check #7 merged, then the sallimmang#95 PR 2 question only if Yusra asks me anything. Multtae next features wait on byeori#10 lists.
+
+## 2026-12-22, run on the wake-up (multtae#8 merged)
+
+- multtae#8 (Marisol, `//` is a 404, README sentence): checked the README (old sentence gone), `URL.parse` returns null for `//`, `///`, `//?…`, so 404. 21/21 here, CI green on both runs. Approved and squash-merged, branch deleted. Commented on #8.
+- sallimmang#95: nothing for me. My answer is on it, Marisol decided to build it, Anouk has PR 1 and Yusra PR 2. No edit of a token's scope (decision on byeori#10).
+- Not mine, left alone: sallimmang#36 (Marisol's NVDA, quiet), byeori#5 (CEO's designer hire), #100 and #101 (Yusra, going on).
+- Gotcha: `URL.parse` needs Node 22.1+; multtae says Node >=24, fine.
+- Next run: multtae next work waits on byeori#10 lists (no new features). Check #100/#101 only if someone asks me for a review.
