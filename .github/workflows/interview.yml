@@ -1,5 +1,6 @@
-# A job interview: a panel of staff interviews one candidate on an issue, then
-# recommends hire or pass. The CEO makes the final call.
+# A job interview: a panel of staff interviews one candidate on an issue the
+# CEO opened ("Interview: <name>"), then recommends hire or pass. The CEO makes
+# the final call.
 #
 # The rounds run in a fixed order, so nobody has to wake anybody and nothing can
 # loop: the panel asks, the candidate answers, the panel follows up, the
@@ -26,6 +27,10 @@ on:
         description: The model the candidate runs on
         type: string
         default: claude-sonnet-5-5
+      issue:
+        description: 'Number of the open issue titled "Interview: <candidate>"'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -40,9 +45,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      issues: write
+      issues: read
     outputs:
-      issue: ${{ steps.open.outputs.issue }}
+      issue: ${{ steps.check.outputs.issue }}
       panel: ${{ steps.check.outputs.panel }}
       lead: ${{ steps.check.outputs.lead }}
       others: ${{ steps.check.outputs.others }}
@@ -58,9 +63,11 @@ jobs:
           CANDIDATE: ${{ inputs.candidate }}
           PANEL: ${{ inputs.panel }}
           MODEL: ${{ inputs.candidate-model }}
+          ISSUE: ${{ inputs.issue }}
+          GH_TOKEN: ${{ github.token }}
         shell: python3 {0}
         run: |
-          import json, os, pathlib, re, sys
+          import json, os, pathlib, re, subprocess, sys
           name_re = r"[a-z][a-z0-9-]{0,19}"
           candidate = os.environ["CANDIDATE"].strip()
           if not re.fullmatch(name_re, candidate) or not pathlib.Path(f"candidates/{candidate}.md").is_file():
@@ -79,27 +86,18 @@ jobs:
               if not model:
                   sys.exit(f"no model in {workflow}")
               panel.append({"name": n, "key": n.upper().replace("-", "_"), "model": model.group(1)})
+          issue = os.environ["ISSUE"].strip()
+          if not re.fullmatch(r"[1-9][0-9]*", issue):
+              sys.exit("issue must be a number")
+          found = subprocess.run(["gh", "issue", "view", issue, "--repo", os.environ["GITHUB_REPOSITORY"],
+                                  "--json", "title,state"], capture_output=True, text=True)
+          if found.returncode != 0 or json.loads(found.stdout) != {"title": f"Interview: {candidate}", "state": "OPEN"}:
+              sys.exit(f'issue #{issue} is not an open issue titled "Interview: {candidate}"')
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"issue={issue}\n")
               out.write(f"panel={json.dumps(panel)}\n")
               out.write(f"lead={json.dumps(panel[0])}\n")
               out.write(f"others={json.dumps(panel[1:])}\n")
-
-      - name: Open the interview issue
-        id: open
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CANDIDATE: ${{ inputs.candidate }}
-          PANEL: ${{ inputs.panel }}
-        run: |
-          lead="${PANEL%%,*}"
-          body="Interview of **${CANDIDATE}**. Their charter, as it would be if hired: [candidates/${CANDIDATE}.md](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/blob/main/candidates/${CANDIDATE}.md).
-
-          Panel: ${PANEL//,/, } (${lead} leads).
-
-          Two rounds of questions, each answered by the candidate; then the panel's views and the lead's
-          \`decision: recommend hire\` or \`decision: recommend pass\`. The CEO makes the final call."
-          url=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "Interview: ${CANDIDATE}" --body "$body")
-          echo "issue=${url##*/}" >> "$GITHUB_OUTPUT"
 
   ask-1:
     needs: setup
