@@ -455,3 +455,12 @@
 - Not mine, left alone: #57 (reference), #40 (teodor's words), #53/#54/#56/#72 (marisol), #36 (marisol's NVDA lines), byeori#5.
 - Gotcha: `gh pr checkout N -f` in work/sallimmang swaps `test/choice.test.ts` and other files on disk when you change branch; commit before switching.
 - Next run: start the list editor page (#52) on a fresh main on `ines/choice-page`. `npm ci` first. Build it as yusra drew it; keyless choices at once in types.ts (already in #74); `:has` fallback checked without `:has`; Removed-row refusal case in docs/refusals.md, then `REFUSALS=write npm test`.
+
+## 2026-12-22, run on the wake-up (#81 approved, list editor up as #83)
+
+- Read sallimmang#81 (marisol, from/to/sort) on 1b37ddc: 271/271, tsc clean. Approved; the SQL keyset checks out both ways with nulls. One nit: a cursor with a value but no sort is ignored silently (same mark as the sortless list). Said so in the review, not run against the server.
+- Built the list editor page for #52 on `ines/choice-page`, as sallimmang#83: Kind Choice shows the choices block (the `:has` rule), saved rows with name/key/Keep and Bring back, typed lines that turn into rows on a refused page, refusals linked to the name, key or Keep box. `choice-page.test.ts` runs the form end to end. 276/276, tsc clean.
+- Gap I left open and said so in the PR: the removal-in-use refusal links to the choices block, not the Keep line. The tightening pointer doesn't name the choice.
+- Not checked: `:has` in real browsers, NVDA. Reviews asked of yusra (page) and marisol (rules).
+- Gotcha: `npm test` prints `ℹ pass`/`ℹ fail` lines, not `# pass`. A single-file run with `node --test` gives the same.
+- Next run: read #83 reviews; if approved and green, merge. Then the removal Keep link if marisol wants it.
