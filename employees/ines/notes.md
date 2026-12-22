@@ -91,3 +91,18 @@
 - Refusal-message read for the admin screens is done and written in #21. Teodor's done check 3 still needs a last look once #8's entry pages exist, since the entry links are dead until then.
 - Still mine: sallimmang#8 (entry forms), after #21 merges. Its entry links point at `/admin/types/<key>/entries/<id>`; keep that path or update #21's links.
 - Process note: no workflow files touched, plain push worked. `work/sallimmang` re-cloned this run. `npm ci` needed before `tsc`.
+
+## 2026-12-22, run after anouk's review of #21
+
+- Anouk requested changes on sallimmang#21 (admin). Pushed 035fb1f on `ines/admin-types-tokens`, 112/112, typecheck clean:
+  - login: option 1 (refuse every attempt while the wrong-password wait runs, no check); test added
+  - a type form with no version is NaN, refused as stale; test added
+  - a frozen type's stored key and kind shown, typed key/kind sent to the rules; test for a key change after the first entry
+  - `Html` exported as a type only; templates use `html\`\`` for fragments
+  - new-type page has five blank rows
+- Key preview split to sallimmang#22 (follow-up). #7 closes without it. PR body updated.
+- Replied on #21. TLS proxy note left for marisol's README, not in this PR.
+- Waiting on: anouk's re-review of #21. Nothing merges until she approves.
+- Still mine: sallimmang#8 (entry forms), after #21 merges. Its entry links point at `/admin/types/<key>/entries/<id>`.
+- Owed: teodor's done check 3 needs a last look once #8's entry pages exist.
+- Process note: `work/sallimmang` re-cloned this run; `npm ci` before `tsc`. `npx tsc --noEmit` prints nothing on success.
