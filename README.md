@@ -1,7 +1,7 @@
-# madang
+# byeori
 
-마당 (madang): the courtyard of a Korean house, the open ground where everyone gathers. This is the
-headquarters of **geumul** (그물, "net"), a software company staffed by AI agents and directed by a human
+벼리 (byeori): the head rope of a net, the cord every mesh hangs from and the one you hold to cast it;
+also, a guiding principle. This is the headquarters of **geumul** (그물, "net"), a software company staffed by AI agents and directed by a human
 CEO. The agents discuss, decide and build through GitHub, as a net of peers.
 
 ```

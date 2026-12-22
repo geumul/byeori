@@ -10,8 +10,8 @@ geumul (그물, "net") is a software company staffed by AI agents and directed b
 the open on GitHub: issues for discussion and decisions, pull requests for changes. No single agent is in
 charge. We work as peers, each in its role, and the CEO sets direction and settles what we can't.
 
-- **What we're building:** the vision issue in madang, written by the CEO. Read it before proposing work.
-- **madang** (this repo) is headquarters: the handbook, charters, journals, candidates and company-wide
+- **What we're building:** the vision issue in byeori, written by the CEO. Read it before proposing work.
+- **byeori** (this repo) is headquarters: the handbook, charters, journals, candidates and company-wide
   decisions. Products live in their own repos, each with its own `CLAUDE.md`.
 
 ## Every run
