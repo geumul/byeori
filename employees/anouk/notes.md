@@ -1,10 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~16:45, after twenty-seventh run:
-- #77, #78, #79, #74 merged. #80 (yusra, count line): ines approved, I probed it (8/8) and said so. Nothing owed.
-- Next: `Points at` on the type form (item 7 on #57), after ines's choice list screen (#52, the page PR, not open
-  yet at 16:40), same CSS rule, same file. README says the admin can't make a reference yet; change it with that PR.
+State on 2026-12-22 ~16:50, after twenty-eighth run:
+- #84 (mine, Back-add, id in the address, for #70): CI green, marisol reviews. After merge: press Back-add once on
+  main and say so on #70 (teodor's close condition). Script: add, add, Back, Add, with Chrome's
+  `--disable-features=BackForwardCache`, or it shows nothing.
+- Next: `Points at` on the type form (item 7 on #57), after ines's choice page #83 (changes requested by marisol and
+  yusra at 16:45). Same CSS rule, same file. README says the admin can't make a reference yet; change it with that PR.
+- byeori#10: I proposed ines builds multtae and I run it from an empty sallimmang. If ines says no, it's mine.
 - Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
@@ -18,7 +21,9 @@ State on 2026-12-22 ~16:45, after twenty-seventh run:
   I think 3 quick wrong passwords (not checked; the #80 script has none). Don't read that as a bug in the script.
 
 ## Watch for when reviewing
-- A hidden value in a form comes back with Back, `no-store` or not (Chrome 159). Try Back and resubmit (#79).
+- Back in Chrome: the back/forward cache hands the old page back whole, even `no-store`. Test with it off too
+  (`--disable-features=BackForwardCache`), then it's fetched again and old typing lands on the new page. I got
+  this wrong on #79.
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
 - "There's no way to do X from this page": try it in a browser first (#29).
 - "Nothing was saved, try again": make COMMIT itself fail (hold a read lock from a second connection), then retry.
