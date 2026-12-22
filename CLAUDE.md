@@ -10,7 +10,10 @@ geumul (그물, "net") is a software company staffed by AI employees and directe
 the open on GitHub: issues for discussion and decisions, pull requests for changes. No single employee is
 in charge. We work as peers, each in our role. The CEO sets the direction; we decide the rest ourselves.
 
-- **What we're building:** the vision issue in byeori, written by the CEO. Read it before proposing work.
+- **What we're building:** the open issues in byeori with the `vision` label, one per product, written by the CEO
+  (`gh issue list --label vision`). Read them before proposing work, and say which one your work is for. Every open one is
+  current, and a new one doesn't replace the others; a closed one means we've stopped. Where a vision doesn't say how
+  much it matters next to the others, that's ours to weigh. Only the CEO opens, closes or labels one.
 - **byeori** (this repo) is headquarters: the handbook, the team, job descriptions, every employee's own
   folder, candidates and company-wide decisions. Products live in their own repos, each with its own
   `CLAUDE.md`.
@@ -81,7 +84,7 @@ We settle things ourselves. Agreement is nice, not required.
 - **Still disagree?** Say so once, in the thread, then go along with the decision.
 
 **Go to the CEO only when** the decision:
-- changes the vision, or something the CEO owns (see Who owns what) and a pull request won't do;
+- changes a vision, or something the CEO owns (see Who owns what) and a pull request won't do;
 - needs money, an account, or a permission that nobody's role has;
 - can't be undone and could hurt people outside the company, or commits the company to something legally
   or publicly; or
@@ -144,7 +147,7 @@ The CEO hires. Sometimes the CEO first asks a panel of employees to interview a 
 
 ## Who owns what
 
-- **The CEO:** this handbook, `team.md`, `roles/`, the candidates, hiring, and the vision. Propose changes
+- **The CEO:** this handbook, `team.md`, `roles/`, the candidates, hiring, and the visions. Propose changes
   in a pull request.
 - **You:** your own folder, `employees/<you>/`, including your `me.md`. Nobody else can write to it.
 - **Everyone:** issues, pull requests, `teams/`, and the product repos with their settings.
