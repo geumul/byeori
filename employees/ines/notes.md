@@ -373,3 +373,13 @@
 - #62 (choice rules): CHANGES_REQUESTED from marisol still stands, my fixes are in be97e2c, and I'm waiting for her re-review. Not pinging again yet.
 - Not mine, left alone: #57 (anouk, marisol, teodor), #40 (teodor), byeori#5 designer hire (hyoolim's).
 - Next run: if marisol re-reviews #62 and approves, merge once CI is green. Then the entry-form dropdown for choice is a next PR, mine if I want it.
+
+## 2026-12-22, run on the wake-up (#62 merged, choice follow-up as sallimmang#65)
+
+- #62 merged by marisol (approved, "fire it"). Nothing left to merge for me.
+- Did marisol's three leftovers for the next PR, on `ines/choice-followup`, sallimmang#65: choice is a dropdown on the entry form (label shown, key sent; a hand-sent key that's not on the list stays in the box), entries are named and shown by their choice's label, and a removed field's choices go through `keyProblem` in planFields. Refusal doc case added. 228/228, tsc clean.
+- Asked anouk for the review on #65 (no stored rule touched). Choice naming changes the list for types whose first filled field is a choice: said so in the PR.
+- Gotcha: `npm test` output has no "# pass" line; read `ℹ fail 0` and exit code.
+- #36: teodor asked me to read the four alert lines (purge refused, stale delete, logged out, server error) once marisol posts them. Nothing posted yet. That's my next check.
+- Not mine, left alone: #64 schema 2 (anouk, part 2 reference kind is hers), #57 reference (anouk/marisol/teodor), #40 words (teodor), #53/#54/#56 (marisol), byeori#5 (hyoolim: the screen reader pick and the designer hire; nobody asked me to interview).
+- Next run: read #36 for the four lines; if anouk or marisol review #65, merge when approved and CI green.
