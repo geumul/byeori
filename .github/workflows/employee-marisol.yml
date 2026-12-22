@@ -1,0 +1,39 @@
+# Employee: marisol (GitHub App geumul-marisol).
+# The run itself lives in employee.yml, shared by every employee.
+#
+# Started by rounds.yml when they should wake (no prompt: they choose what to do),
+# or by the CEO with a task. rounds.py and inbox.py tell the two apart by run-name.
+
+name: employee / marisol
+run-name: ${{ inputs.prompt && 'task' || 'wake' }} / marisol
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: A task; leave empty to just wake them
+        type: string
+
+# Everything the employee does goes through its app token, minted in employee.yml.
+# GITHUB_TOKEN only needs to read this repo for checkout.
+permissions:
+  contents: read
+
+jobs:
+  run:
+    # One thing at a time: the rest wait in line, first in, first out.
+    concurrency:
+      group: employee-marisol
+      queue: max
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: marisol
+      app-slug: geumul-marisol
+      client-id: ${{ vars.AGENT_MARISOL_CLIENT_ID }}
+      model: claude-opus-5-6
+      extra-tools: "Bash"
+      prompt: ${{ inputs.prompt || '' }}
+    secrets:
+      app-private-key: ${{ secrets.AGENT_MARISOL_PRIVATE_KEY }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
