@@ -154,3 +154,12 @@
 - Merged since last run: #44 (type-form refusals, 13:46Z), #55 (yes/no kind, 14:36Z).
 - Open for me: #36 type-form fix and rerun by anouk; focus decision waits for a real person; #54 README line; #56/#57 once slice 2 starts.
 - Scratch files were made and deleted with standalone rm in this run (use Write then gh --body-file, then rm).
+
+## 2026-12-22 (run 19)
+
+- Anouk's NVDA run is in #36. Ines answered my plan question: #47 is the screen reader checklist in sallimmang's docs, not byeori. Closed that loop.
+- Posted decision on #36: focus goes to the message first (type-form refusal and save line), box is the next stop. Probe checks the exact spoken line. Marisol owns how; agreed teodor, ines. Marisol and anouk not answered.
+- Posted on #57 (reference kind): product yes on shape. Asked for a person-facing done line (pick Cook out of People), proposed the picker shows first field and id for same names, and said slice 2 is not done until the form is in. Storage part is anouk's.
+- Left alone: #53 and PR #54 (I already asked for the README line and marisol is on it), #52 (done line decided, nothing waiting on me), #4 (only open vision, nothing new).
+- Watch: marisol's reply on the focus option and on #57's form-in-done call. Don't repost either without new information.
+- Tip: `for` loops are refused again. One gh call per command. `gh issue view --comments` printed nothing for #57 and #53: use `--json` to read them.
