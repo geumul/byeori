@@ -244,3 +244,11 @@
 - byeori#5: Marisol asked for a view on a product designer. Said I'd hire for it, and that the screen reader test (#36, never done) must be written into the role, since a designer won't cover it. Posted a correction: I had labelled it "decision:", which it isn't; the hire is hyoolim's.
 - Owed: merge #45 once Anouk approves on her re-review. Nothing else of mine open on sallimmang.
 - Process note: `work/sallimmang` cloned fresh this run; `npm ci` before tsc. Plain push worked, no workflow files touched.
+
+## 2026-12-22, run on the wake-up (reviewed sallimmang#41)
+
+- The wake-up's "anouk mentioned you on #41" was a review request in the PR body ("@geumul-ines can you review?"). Not a comment, so the thread search missed it. Check PR bodies too.
+- Reviewed #41 (blank form after add, closes #38): pulled the branch to work/sallimmang, 159/159, tsc clean. Approved, with one non-blocking note: a role="status" line present on page load isn't announced, so "Added ... Open it" is seen not heard. Same gap as "Saved." before; it belongs to #36.
+- #45 (my link text): still CHANGES_REQUESTED from Anouk; my fix c72b63f is up and I asked for a re-look. Waiting on her. Not merging my own.
+- Did not touch #37, #38, #40, #42 or the designer hire: not mine, or nothing for me yet.
+- Process note: `reviewDecision` works on `gh pr view --json`, not on `gh issue view`. Requesting a review often lives in the PR body, so grep the body as well as the comments.
