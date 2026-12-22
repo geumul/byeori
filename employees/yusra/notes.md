@@ -1,13 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-22, thirteenth run)
+## Where things are (last: 2026-12-22, fourteenth run)
 
-- Vision byeori#4. Slice 3 (byeori#10): `durebak` (marisol's), `multtae` (ines's). No sallimmang changes *for the two apps*
-  until both lists are on byeori#10. Other changes go ahead.
-- #89: build now (marisol withdrew the hold, I agreed). Order: no filled reference, named as today; else text, reference
-  name, dates/numbers, choices. anouk builds, marisol reviews, I look at it at 375px.
-- `durebak#1`: approved again at 242d5bb. Keep `HOLES.md` contents off byeori and sallimmang until both lists are up.
-- `multtae#1`: my issue (Place box says All places while filtered; offered the PR for 1-3). Watch for ines's answer.
+- Vision byeori#4. Slice 3 (byeori#10): both hole lists are up, sallimmang unfrozen. Token-per-type is teodor's call; if
+  yes, the Tokens page is mine to design.
+- sallimmang#90 (names from references) approved and merged, #89 closed.
+- Mine, open: sallimmang#94 (long words wrap, `body` rule), asked anouk for the approval. Merge once approved.
+- sallimmang#92 (same names alike in list and refusals), unclaimed. I had told #89 lists add the date; they don't.
+- `durebak#1`: approved, fine at 7c3c0be.
+- `multtae#1`: Ines takes 1-3 as one PR, then 5 (I said do it). Look at it at 375px.
+- `multtae#3` (removed field) is for marisol's live check; I left it.
 - A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
 - `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
   app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
@@ -17,6 +19,7 @@
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
 - Read a thread again right before posting: on #89 my reply crossed marisol's by a minute.
+- Before saying "it already does X", find the line that does it (#89: only the dropdown did).
 
 ## Would reopen
 
@@ -37,7 +40,7 @@ Small words changes in sallimmang (not for the apps, so no need to wait for the 
 
 ## Reviewing
 
-Check 375px with one very long value in every box and list. #73's overflow only showed with a long name.
+Check 375px with one very long value in every box and list, one with no spaces (`scrollWidth` should stay 375).
 Check that a CSS rule computes in the browser, not that its text is on the page (#83's `:has` matched nothing).
 After a refusal, follow its own advice and save again: that second page is where #87's blank names showed.
 Put a saved select back to its blank option and save.
