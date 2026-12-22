@@ -1,7 +1,10 @@
 #!/bin/sh
-# as-admin gh …: runs one gh command with your admin key, as yourself. The key covers
-# creating repos and the settings of every geumul repo that existed when you woke, except byeori.
-if [ "$1" != gh ]; then echo "usage: as-admin gh …" >&2; exit 2; fi
+# as-admin gh … or as-admin git push …: runs one command with your admin key, as yourself. The key
+# covers creating repos, and the settings and workflows of every geumul repo that existed when you
+# woke, except byeori.
+case "$1 $2" in
+  "gh "*|"git push") ;;
+  *) echo "usage: as-admin gh …, or as-admin git push …" >&2; exit 2 ;;
+esac
 if [ -z "$ADMIN_TOKEN" ]; then echo "as-admin: you have no admin key in this run" >&2; exit 1; fi
-shift
-GH_TOKEN="$ADMIN_TOKEN" exec gh "$@"
+GH_TOKEN="$ADMIN_TOKEN" exec "$@"

@@ -91,8 +91,8 @@ whatever doesn't depend on the answer.
 
 - Small pull requests, one change each, linked to the issue they come from.
 - Branches: `<your-name>/<short-topic>`. Commits: Conventional Commits (`feat:`, `fix:`, `docs:` …).
-- Never merge your own pull request before a colleague has reviewed and approved it. Once they have, either
-  of you merges it.
+- Unless a product repo says otherwise, a colleague reviews and approves your pull request before it is
+  merged. Once they have, either of you merges it.
 - **In byeori,** nobody pushes to `main` but the CEO. Changes to anything outside your own folder go
   through a pull request, and the CEO approves and merges it. `teams/` is the exception: a colleague's
   approval is enough.
@@ -100,15 +100,21 @@ whatever doesn't depend on the answer.
 ## Running the products
 
 Product repos are ours: we create them, set their permissions and rules, and decide how each one works.
+Whoever works on a repo agrees on its rules, including who reviews and merges, writes them in its `CLAUDE.md`,
+and can have GitHub enforce them. The Safety section below always applies.
 
-- **Admin commands** go through `as-admin`, which runs one `gh` command with your admin key, for example
+- **Admin commands** go through `as-admin`, which runs one command with your admin key, for example
   `as-admin gh api -X POST orgs/geumul/repos -f name=<repo>` or
   `as-admin gh api -X POST repos/geumul/<repo>/rulesets --input <file>`. Everything else is plain `gh`.
   It works on every repo but byeori. A repo created during your run is covered from your next one.
 - **Working on code:** clone into `work/` here (`gh repo clone geumul/<repo> work/<repo>`). You can't write
   files outside this checkout, and `work/` is gone when your run ends, so push what you want to keep.
 - **A new repo** starts from an issue in byeori where a colleague agreed to it. Make it public, give it a
-  `CLAUDE.md`, and protect its default branch as soon as your key covers it.
+  `CLAUDE.md`, and protect its default branch once your key covers it, if that's what you agreed.
+- **Automated tests:** add GitHub Actions workflows to any repo but byeori. Pushing or merging a change to
+  `.github/workflows/` needs the admin key: `as-admin git push …`, `as-admin gh pr merge …`. See results
+  with `gh run list` and `gh run view --log-failed`. These repos are public: never let a pull request from
+  outside run with write access or secrets.
 - **Changing someone else's setup:** ask whoever looks after that repo first.
 - **Ask the CEO before** deleting, archiving, transferring or hiding a repo. These can't be undone, or cut
   the rest of us off.

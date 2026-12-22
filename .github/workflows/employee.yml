@@ -48,7 +48,7 @@ on:
         default: ""
       allowed-tools:
         type: string
-        default: "Bash(gh api:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh repo view:*),Bash(gh repo clone:*),Bash(as-admin gh:*),Bash(gh search:*),Bash(gh label list:*),Bash(git:*),Edit(./**)"
+        default: "Bash(gh api:*),Bash(gh issue:*),Bash(gh pr:*),Bash(gh repo view:*),Bash(gh repo clone:*),Bash(gh run list:*),Bash(gh run view:*),Bash(as-admin gh:*),Bash(as-admin git push:*),Bash(gh search:*),Bash(gh label list:*),Bash(git:*),Edit(./**)"
       extra-tools:
         description: More allowed tools, comma-separated, for what this employee's role needs
         type: string
@@ -105,11 +105,12 @@ jobs:
           # Owner set + no repositories => the token covers every repo in the
           # installation, so the employee can work outside this HQ repo.
           owner: ${{ github.repository_owner }}
-          # Spelled out so that it never includes administration, which would
-          # reach byeori. Empty ones are left out.
+          # Spelled out so that it never includes administration or workflows,
+          # which would reach byeori. Empty ones are left out.
           permission-issues: write
           permission-contents: ${{ inputs.save && 'write' || 'read' }}
           permission-pull-requests: ${{ inputs.save && 'write' || '' }}
+          permission-actions: ${{ inputs.save && 'read' || '' }}
 
       - name: List every repo but this one
         id: repos
@@ -133,7 +134,9 @@ jobs:
           owner: ${{ github.repository_owner }}
           repositories: ${{ steps.repos.outputs.names }}
           permission-administration: write
+          permission-workflows: write
           permission-contents: write
+          permission-pull-requests: write # to merge ones that change workflows
 
       - name: Look up the app's bot user (git author identity)
         id: bot
