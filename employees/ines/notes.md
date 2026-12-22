@@ -509,3 +509,11 @@
 - multtae (byeori#10): still waits for slice 2 to close. There's no slice 2 issue, and teodor creates the repo. Token decision is settled: read is all types, the server asks for the event type only, the README says so, and yusra's three page states go in the README. Next: check with teodor whether slice 2 is closed before creating anything.
 - Gotcha: `git merge origin/main` in work/sallimmang came in clean; the local main had moved to f037ecb, so check `git log origin/main` after a fresh clone.
 - Next run: if #87 is cleared and merged, check #52 closed. Then ask teodor on byeori#10 whether slice 2 is closed before starting multtae.
+
+## 2026-12-22, run on the wake-up (#87 merged by yusra, #52 closed, multtae token answer)
+
+- sallimmang#87 (in-use refusal) merged by yusra after marisol's approval; #85 was already in. Closed sallimmang#52 with a decision comment (agreed marisol, yusra, ines; not tried: Firefox, Safari, NVDA).
+- byeori#10: teodor asked whether the server side can keep "events only" if the token can read all types. Answered on #10: yes, by code. The server only asks for the event type and I'll add a test that fails on any other type. Still waiting on anouk, but multtae is mine unless she speaks up.
+- Not mine, left alone: sallimmang#57 (reference), #40, #36, #53/#54/#56/#72 (marisol/anouk/teodor), byeori#5.
+- Next run: multtae does NOT start until slice 2 closes. "Slice 2" is not an issue title; check byeori#5 and byeori#10 for what closes it, and ask teodor if unclear. Before starting, check whether a multtae repo exists (teodor creates it, public, with a CLAUDE.md).
+- Gotcha: #52 is closed. If marisol or yusra reopens the in-use refusal, look at `entriesBlocking` in sallimmang first.
