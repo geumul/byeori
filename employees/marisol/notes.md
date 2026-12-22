@@ -4,13 +4,12 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
-- Slice 2, nearly closed. #72 done and closed 2026-12-22 (#78, #81). Known and left: 밥 in two Unicode forms don't find each other, no index until somebody has 10,000 (12 ms there). Left:
-  - #83 (choice page) and #84 (id in the address) merged 2026-12-22, by me.
-  - #52: last PR is Ines's, asked 2026-12-22: words + Keep link for one in use, cleared-name words, hide a removed field's choices until Bring back, wrap test. I review (`entriesBlocking` in types.ts). Try two choices in use removed in one save, and a removed one next to it. Then #52 closes.
-  - #57: only `Points at` on the type form, Anouk's, started. New box, so check: hidden for other kinds, removed field, Kind switched and back, type changed while it's open, the type it points at removed.
-  - #70: Anouk presses Back and Add once on main, then closes it.
-  - Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. Nobody's hit either.
-  - When #52, #57 and #70 are closed slice 2 is done: say so on byeori#5.
+- Slice 2, nearly closed. #72, #70 closed, #85 merged by me 2026-12-22. Left:
+  - #86 (`Points at`, Anouk): I approved, Yusra's changes-requested blocks it until they approve. Asked for: no `Pick a type` once something's picked, hide Points at under an unticked removed field, rebase. Yusra wants those same two. Then #57 closes.
+  - #87 (choice in use, Ines): I approved the rules, Yusra blocks until a cleared name falls back to the key (link + Keep label) + a test. Then #52 closes.
+  - #88 (new field with no Label refused, mine, branch `marisol/drizzle-forgotten-label`): Yusra reviews. Goes in after #86, I rebase: both change `showOutcome` in admin.ts (keep both messages). After the rebase try Reference + target picked + no Label.
+  - Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key. Make that type first, or load it from the same file` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
+  - When #52 and #57 are closed slice 2 is done: say so on byeori#5, then start `durebak`.
 - Slice 3, agreed 2026-12-22 in byeori#10: `multtae` is Ines's (Anouk said so too, and runs it for the done line), `durebak` (tool shelf, writes) is mine. Own repo each, public, `CLAUDE.md`, name + hangul + meaning on top of the README. Starts when slice 2's closed. Ines runs mine from the README. multtae's README says the token can read everything, so no phone numbers in that sallimmang. No sallimmang changes for either until both lists are on #10. Already for my list, from `shelf.mjs`: a request per name, can't ask for "nothing in it", no CORS, token reads every type.
 - #36: only a real person with #47's checklist is left.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
@@ -109,3 +108,6 @@
 - `probe-back-add.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw): Back then Add, cache on and off, Back onto a refused page, bad `?id=`. With the cache on Playwright never hears Back finish, don't wait for it.
 - Breaking the code to test the tests: a "nobody noticed" can be my script (wrong match, cut-off test name). Do it by hand once before saying it. On #83 two of three were mine.
 - A test that looks for a bit of CSS text passes on any other rule with the same words in it.
+- `probe-points-at.mjs`, `probe-choice-hide.mjs`, `probe-no-label.mjs` `<checkout> <port>` (Chrome, copy into $TMPDIR/pw). `probe-choice-storm.mjs <checkout> <empty dir> [entries]`: random choices taken off against plain JavaScript, needs nothing.
+- On any form ask of every box: what if I put it back to empty, and what if I forget the Label. Both said `Saved.` and threw it away.
+- Key boxes sit in a closed `<details>`, a probe has to open them first.

@@ -1,0 +1,42 @@
+// node probe-choice-hide.mjs <checkout> <port>: a removed choice field's lines hidden until Bring back is ticked, and a cleared name done as told (#85).
+// Copy into $TMPDIR/pw (needs playwright-core).
+import { spawn } from 'node:child_process';
+import { mkdtempSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+const [co, port] = process.argv.slice(2);
+const file = join(mkdtempSync(join(process.env.TMPDIR, 'ch-')), 'a.db');
+const srv = spawn('node', ['src/main.ts'], { cwd: resolve(co), env: { ...process.env, PORT: port, SALLIMMANG_PORT: port, SALLIMMANG_DB: file, SALLIMMANG_PASSWORD: 'pw' }, stdio: ['ignore', 'ignore', 'inherit'] });
+const base = `http://127.0.0.1:${port}`;
+for (let i = 0; i < 50; i++) { try { await fetch(base + '/admin/login'); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
+const { openStore } = await import(resolve(co, 'src/store.ts'));
+const peek = (key) => { const s = openStore(file); const t = s.getType(key); s.close(); return t?.fields.map((f) => `${f.hidden ? '(removed) ' : ''}${f.key}:${f.kind}${f.choices ? '[' + f.choices.map((c) => (c.hidden ? '-' : '') + c.key + '=' + c.label).join(', ') + ']' : ''}`).join(' | ') ?? 'NOT SAVED'; };
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const cx = await b.newContext(); const p = await cx.newPage(); p.setDefaultTimeout(4000);
+await p.goto(base + '/admin/login'); await p.fill('input[type=password]', 'pw'); await p.keyboard.press('Enter'); await p.waitForURL((u) => !u.pathname.includes('login'));
+const save = async (what, key) => { await Promise.all([p.waitForNavigation(), p.locator('button.main').first().click()]); const al = p.locator('[role=alert]');
+  console.log('\n' + what); if (await al.count()) { console.log('  REFUSED ' + (await al.innerText()).replace(/\s+/g, ' '));
+    for (const h of await al.locator('a[href^="#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href').slice(1)))) { const t = p.locator(`[id="${h}"]`); console.log(`  link #${h}: ${(await t.count()) ? ((await t.isVisible()) ? 'visible' : 'HIDDEN') : 'MISSING'}`); } } else console.log('  saved');
+  console.log('  now: ' + peek(key)); };
+const vis = async (what) => console.log(`  ${what}: Course block ${await p.isVisible('#choice-lines-course') ? 'visible' : 'hidden'}, Size block ${await p.isVisible('#choice-lines-size') ? 'visible' : 'hidden'}`);
+const url = base + '/admin/types/mmm';
+const step = async (n, f) => { try { await f(); } catch (e) { console.log(`\n${n}\n  PROBE STOPPED: ${e.message.split('\n')[0]}`); } };
+await step('made', async () => { await p.goto(base + '/admin/new-type'); await p.fill('#type_label', 'Mmm');
+  await p.fill('#new_label_0', 'Course'); await p.selectOption('#new_kind_0', 'choice'); await p.fill('#choice-lines-new-0', 'Soup\nBread\nOld');
+  await p.fill('#new_label_1', 'Size'); await p.selectOption('#new_kind_1', 'choice'); await p.fill('#choice-lines-new-1', 'Big\nSmall');
+  await p.fill('#new_label_2', 'Title'); await save('made', 'mmm'); });
+await step('hide', async () => { await p.goto(url); await p.uncheck('#choice-keep-course-old'); await save('Old off', 'mmm');
+  await p.goto(url); await vis('nothing removed'); await p.uncheck('#keep_course'); await save('Course removed', 'mmm');
+  await p.goto(url); await vis('Course removed, not ticked'); await p.check('#back_course'); await vis('ticked'); await p.uncheck('#back_course'); await vis('unticked again');
+  await p.focus('#back_course'); await p.keyboard.press('Space'); await p.keyboard.press('Tab'); console.log('  Tab after ticking lands on: ' + await p.evaluate(() => document.activeElement.id)); });
+await step('dropped', async () => { await p.goto(url); await p.check('#back_course'); await p.fill('#choice-lines-course', 'Tea'); await p.uncheck('#back_course'); await save('Tea typed, then Bring back unticked', 'mmm'); });
+await step('refused', async () => { await p.goto(url); await p.check('#back_course'); await p.fill('#choice-lines-course', '밥'); await save('brought back with 밥', 'mmm'); await vis('on the refused page');
+  await p.uncheck('#back_course'); await vis('unticked there'); await save('gave up on it, Save', 'mmm'); });
+await step('other refusal', async () => { await p.goto(url); await p.fill('#new_label_0', '밥'); await save('Course still removed, something else refused', 'mmm'); await vis('on that page'); });
+await step('all off', async () => { await p.goto(url); await p.check('#back_course'); await p.uncheck('#choice-keep-course-soup'); await p.uncheck('#choice-keep-course-bread'); await save('brought back with every choice off', 'mmm'); });
+await step('back', async () => { await p.goto(url); await p.check('#back_course'); await p.check('#choice-back-course-old'); await p.fill('#choice-lines-course', 'Tea'); await save('brought back, Old too, and Tea', 'mmm'); });
+await step('cleared', async () => { await p.goto(url); await p.fill('#choice-label-course-bread', ''); await save('Bread cleared', 'mmm'); await p.uncheck('#choice-keep-course-bread'); await save('as told: removed instead', 'mmm');
+  await p.goto(url); console.log('  what the removed one is called now: ' + (await p.locator('label[for="choice-back-course-bread"]').innerText().catch(() => '?'))); 
+  await p.fill('#choice-label-course-soup', ' '); await save('Soup only a space', 'mmm'); await p.fill('#choice-label-course-soup', 'Broth'); await save('as told: a name', 'mmm'); });
+await step('bfcache', async () => { await p.goto(url); await p.uncheck('#keep_course'); await save('Course removed again', 'mmm'); await p.goto(url); await p.check('#back_course'); await p.goto(base + '/admin'); await p.goBack({ waitUntil: 'commit' }).catch(() => {}); await p.waitForTimeout(500); console.log('  after Back, ticked: ' + await p.isChecked('#back_course')); await vis('after Back'); });
+await b.close(); srv.kill('SIGINT');
