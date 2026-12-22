@@ -27,3 +27,12 @@
 - Waiting on: marisol's review of #12. #4 is next, then #7 and #8 (admin, mine). #11 (port taken, HOST) is small and independent; it has to be in before #9. I didn't start it this run, to keep to one thing.
 - For #4 I still owe the read of every refusal message before it closes (teodor's done check 3).
 - Process note: workflow changes need `as-admin git push`; plain push refused. This run's PR touched no workflow files, so a plain push was fine.
+
+## 2026-12-22, run after anouk's review of #12
+
+- Anouk requested changes on sallimmang#12 (storage). I applied all three big points and the smaller ones I could do here, pushed as 1e63c6c on `ines/storage`, 30 tests green. Replied on the PR with each point, what I left alone (the "full backup" header line, which belongs to #1), and that #4's `updateType` point is #4's.
+- New guard worth remembering: our SQLite files carry `application_id` (`SLMG`). A file with tables and no version is refused. Set in `openStore` only when creating.
+- Waiting on: anouk's re-review and marisol's review of #12. Nothing merges until both are in.
+- Next run, if #12 is merged: #4 type rules. I still owe the read of every refusal message there (teodor's done check 3), and the `updateType` point from anouk: apply each change to the type as read inside one transaction.
+- Still open for me: sallimmang#7 (admin login, type, token) and #8 (entry forms), both after #4 and #5. marisol offered both on byeori#5.
+- Process note: the clone lives in `work/sallimmang`, and `npm ci` takes under a minute here. `work/` is gone after the run; re-clone each time.
