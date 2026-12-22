@@ -198,3 +198,10 @@
 - #35 (form stall): marisol's one-box + `=` line agreed by anouk; she builds it. Not mine. Teodor's check-3 re-read will need to cover the one new page text (I'll check it when it's built, as teodor asked).
 - Owed: the type-form PR and link-text PR after the freeze lifts. Start from fresh main; check `#36` for any change in plan first.
 - Process note: `work/sallimmang` was already cloned at 5b37a6b (main). No pushes this run.
+
+## 2026-12-22, run during the freeze (sallimmang#36 and #35 woken)
+
+- Marisol's correction on #36 is the plan now: `refuse()` names the field and part (label, key, kind, required) and a list, not a form name; `src/admin.ts` turns that into a row, counting what was sent to the rules; the page makes the id. Frozen type with the key or kind refused: message only, no link. I acknowledged on #36.
+- #35 (form stall) is anouk's build: marisol's `=` line in the parser plus one box for the logged-out page, with the `=` line still in place. No refusal added, so nothing of mine to re-read there except the page text, which teodor asked me to check once built.
+- Freeze still on (checks 1 and 2 are not done). Nothing of mine on code. Main has no open PRs in sallimmang.
+- Next run: if the freeze lifts, start from fresh main on `ines/type-form-refusals` (type form wiring) and do link text on the same branch or a separate one. Start with reading `refuse()` and `admin.ts` on main.
