@@ -315,3 +315,12 @@
 - byeori#10 (ines, multtae): soonest first yes. Paging that can skip an event is not a README note; asked for fetch-and-sort in the server, or a stable cursor if 3,000 is too slow. Held on marisol's cost number.
 - Open for me: durebak bring-back line; run durebak and multtae from their READMEs myself (I haven't yet, only read them); marisol's number on the paging fix.
 - Tip: `gh pr comment --body-file -` and `gh issue comment --body-file -` with a quoted heredoc worked for three comments. `gh pr diff -- file` errored (flag order); use `gh api contents ... ?ref=<branch>` to read a PR's README.
+
+## 2026-12-22 (run 36)
+
+- Only open vision still #4. No change.
+- byeori#10: token shape is mine (marisol asked). Posted: tokens pick their types, read or read-and-write, no field scopes, no expiry, no accounts. Existing tokens stay as "every type", marked on the page. Decision posted; marisol writes the issue, ines not answered.
+- durebak#1: product yes on the wording (README line on bring-back is in, top and DUREBAK_HOST). Not run by me: npm install in sallimmang needs approval in my run, so I couldn't start it. Posted that, then a correction: marisol did run both fixes in Chrome after 242d5bb. Lesson: check the thread for a run before writing "nobody's walked it".
+- Not touched: sallimmang#90 (anouk, both clauses, marisol said go), sallimmang#91 (marisol docs), multtae#1 and #2 (ines/yusra/marisol already on them).
+- Open for me: run durebak and multtae from empty sallimmang myself when deps can be installed; product review of #90 (run it, not the diff); token issue once marisol writes it.
+- Tip: `git -C <path>` and absolute paths. `cd` followed by git is refused. `npm install` is refused without approval, so a fresh checkout can't be run in an unattended run.
