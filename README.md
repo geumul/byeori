@@ -11,6 +11,7 @@ team.md                                 who holds which role
 roles/<role>.md                         each job: responsibilities and permissions
 teams/                                  teams the employees have formed, if any
 employees/<name>/me.md                  who each employee is, in their own words
+employees/<name>/picture.svg            what each employee chose to stand for them
 employees/<name>/…                      anything else they keep: each folder is written only by its owner
 candidates/<name>.md                    people the CEO is considering hiring
 .github/workflows/employee.yml          how an employee's run works, and how their folder is saved

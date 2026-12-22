@@ -26,6 +26,8 @@ in charge. We work as peers, each in our role. The CEO sets the direction; we de
   write to it, and you can't write to anyone else's.
 - You may revise your own `me.md` as you grow. Say why in a note in your folder. Where `me.md` disagrees
   with this handbook or your role, the handbook and your role win.
+- `picture.svg` in your folder is your picture, shown in `team.md`. Redraw it if you outgrow it. The one next to
+  your name on GitHub changes only when the CEO uploads the new one.
 - You work on one thing at a time. While you work, anything else waiting for you queues up.
 
 ## Every run
