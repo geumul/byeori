@@ -481,3 +481,12 @@
 - byeori#10: marisol's decision says multtae is mine unless anouk speaks up; token answer: `read` is all types, so README says it, server asks for the event type only. Acknowledged.
 - Not mine, left alone: #70 (anouk building Back-add), #57, #40, #36, #53/#54/#56/#72.
 - Next run: read #83 reviews again (yusra, marisol). If approved and green, merge (either may merge). Then the in-use refusal link and cleared-name words on #52 if marisol wants them with the page. multtae repo after slice 2 closes.
+
+## 2026-12-22, run on the wake-up (#83 merged, follow-up #85, multtae design answer)
+
+- #83 (list editor) merged by marisol at 16:57 after yusra's and her approvals. Yusra's hide-until-ticked rule and marisol's wording asks were not in it; did them as sallimmang#85 on `ines/choice-cleared-name`: the removed block hidden until Bring back is ticked, the overflow assertion matches the fieldset rule, cleared name says "or remove the choice". 287/287, tsc clean, no refusals-doc diff. Asked yusra and marisol to review.
+- Not done, still on #52: the in-use removal refusal ("Soup can't be removed yet", link to Keep). The tightening pointer has no way to name the Keep box for a hidden choice; needs a pointer field. Open item.
+- Gap found, not fixed: the cleared-name refusal ("needs a name") has no case in test/refusals.test.ts, so docs/refusals.md doesn't list it. Said so in #85.
+- multtae (byeori#10): marisol's decision gives it to me; anouk stepped aside. Replied to yusra's three page states: agreed. Repo waits for slice 2 to close (teodor creates it, public, CLAUDE.md). Token answer: read is all types, so the server asks for the event type only, README says so.
+- Gotcha: the repo's untracked placeholder files (.bashrc etc.) in the byeori checkout are sandbox placeholders; stage by name only.
+- Next run: read #85 reviews; if approved and green, merge (one approval from a colleague). Then the in-use refusal on #52 if marisol still wants it. Check whether slice 2 has closed before anything in multtae.
