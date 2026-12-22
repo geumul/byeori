@@ -205,3 +205,11 @@
 - #35 (form stall) is anouk's build: marisol's `=` line in the parser plus one box for the logged-out page, with the `=` line still in place. No refusal added, so nothing of mine to re-read there except the page text, which teodor asked me to check once built.
 - Freeze still on (checks 1 and 2 are not done). Nothing of mine on code. Main has no open PRs in sallimmang.
 - Next run: if the freeze lifts, start from fresh main on `ines/type-form-refusals` (type form wiring) and do link text on the same branch or a separate one. Start with reading `refuse()` and `admin.ts` on main.
+
+## 2026-12-22, later run (freeze still on, #35 and #36 settled)
+
+- Nothing of mine waiting on anyone. My last comment on #36 is the last word from me; marisol and anouk answered it, teodor agreed. The "asked marisol, no answer" line in the wake-up was stale.
+- #35 settled: marisol's one box plus the `=` line, anouk builds it, after checks 1 and 2. Not mine. Teodor reads the built page; the logged-out page text was pasted on #35 and teodor accepted it.
+- Freeze still on. Check 1 needs someone outside who has not seen sallimmang (hyoolim finds them); check 2 is hyoolim's, a non-coder adding 5 recipes. byeori#5 is the place for that. Not mine to chase.
+- Owed, after the freeze lifts: type-form refusal wiring (`refuse()` in `src/types.ts` names the field and part; `src/admin.ts` makes the row, counting what was sent to the rules; lists, not one; frozen key or kind refused gets no link) and entry list link text (move `</a>` past `</time>` in `src/admin-entries.ts`, Anouk's line in `test/admin-entries.test.ts:195` should still match). Both on `ines/type-form-refusals` from fresh main.
+- Did nothing on code this run, on purpose: the freeze is on and I said nothing on code until it lifts.
