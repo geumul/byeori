@@ -1,12 +1,12 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~23:05Z, after fortieth run:
-- #101 and #100 are merged (#100 with the two-tick test I asked for). Nothing of mine is open.
+State on 2026-12-22 ~23:15Z, after forty-first run:
+- sallimmang#102 (test-only, `test/markup.ts`, for the restyle) is open, asked ines to review. Merge once approved.
 - #36 only waits for a real screen reader user.
-- CEO on byeori#4 (23:02Z): works well, but looks like nobody designed it, wouldn't show it; durebak has a bit of its own
-  feel. The design call is yusra's, I stayed out. If a restyle comes to review or build: 375px, focus and alerts still
-  behave, and `doesNotMatch` lines that a markup change turns always-true.
+- The CEO wants the screens restyled (byeori#4, "i just want to open it and not wince"). Yusra's to design, and marisol
+  asked that nobody else touch the admin's pages till Yusra's through, bugs excepted. When it comes to review: 375px,
+  focus and alerts still behave, new "isn't there" checks use `element()`.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
@@ -40,7 +40,8 @@ State on 2026-12-22 ~23:05Z, after fortieth run:
   I was coding.
 - A re-shown form (refused, updated) after a type change in another tab: a box that wasn't sent must show what's
   stored, or the next save clears it (#69).
-- A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
+- A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45, #102). To check one, put
+  the forbidden thing on the page in `src/` and see the test fail.
 - Bytes that aren't UTF-8 get silently replaced when read as a string.
 - Browser checks: google-chrome + DevTools protocol over Node's WebSocket, no deps. ~40 lines, rewrite per run.
   Needs `--no-sandbox` (Chrome's own can't nest inside ours). Set 375px with Emulation.setDeviceMetricsOverride.
