@@ -1,0 +1,10 @@
+// node probe-tall.mjs <sallimmang checkout> <shots dir>: how tall the type form and the add form are, full-page shots. Absolute paths, copy into $TMPDIR/pw.
+import { chromium } from 'playwright-core';import { spawn } from 'node:child_process';import { mkdtempSync, writeFileSync } from 'node:fs';import { join } from 'node:path';
+const [co,shots]=process.argv.slice(2);const d=mkdtempSync(join(process.env.TMPDIR,'t-'));const F=(key,label,kind,m={})=>({key,label,kind,required:false,...m});
+writeFileSync(join(d,'t.json'),JSON.stringify({sallimmang:5,types:[{key:'recipe',label:'Recipe',fields:[F('title','Title','text'),F('minutes','Minutes','number'),F('day','Day','date'),F('veg','Vegetarian','yes_no'),F('course','Course','choice',{choices:[{key:'soup',label:'Soup'},{key:'bread',label:'Bread'}]}),F('method','Method','long_text')]}]}));
+const c=spawn('node',['src/main.ts'],{cwd:co,env:{...process.env,PORT:'4400',SALLIMMANG_DB:join(d,'a.db'),SALLIMMANG_PASSWORD:'pw'},stdio:'ignore'});const B='http://127.0.0.1:4400';
+for(let i=0;i<50;i++){try{await fetch(B);break}catch{await new Promise(r=>setTimeout(r,100))}}
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:1280,height:800}});p.setDefaultTimeout(8000);
+try{await p.goto(B+'/admin/login');await p.fill('input[type=password]','pw');await p.click('button');await p.goto(B+'/admin/load-types');await p.setInputFiles('input[type=file]',join(d,'t.json'));await p.click('main button');await p.getByRole('button',{name:'Load',exact:true}).click();
+for(const u of ['/admin/types/recipe','/admin/types/recipe/entries/new','/admin/new-type'])for(const w of [1280,375]){await p.setViewportSize({width:w,height:800});const r=await p.goto(B+u);console.log(u,w,r.status(),await p.evaluate(()=>[document.documentElement.scrollHeight,document.querySelectorAll('main input:not([type=hidden]),main select,main textarea').length]));if(w>1000)await p.screenshot({path:join(shots,'full'+u.replaceAll('/','-')+'.png'),fullPage:true})}}catch(e){console.log(e.message)}
+await b.close();c.kill('SIGINT');

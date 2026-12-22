@@ -3,11 +3,14 @@
 ## Open
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
-- Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
+- LOOKS, now the main thing. CEO on byeori#4, 2026-12-22 23:02: works well, but looks undesigned, wouldn't show it to anyone, durebak has a bit of its own feel. I said: full redesign, Yusra's, apps included, three looks not one. Teodor said direction only, not a redesign, and asked the CEO which screens: check what they answered.
+  - Promised Yusra: the CSP line (`src/admin.ts`, `default-src 'none'`) for fonts/images we serve ourselves, when they ask. No CSS framework, works without JS. Nobody else touches the admin's pages till Yusra's through, me included, bugs excepted.
+  - Before: type form with six fields is 4,028px at 1280 (`probe-tall.mjs`), add form 964. Screenshots before/after: `probe-looks.mjs`. It looks for the old blue to count filled buttons, change that with the colours.
+- Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
 - Token for the types you pick: sallimmang#95, closed 2026-12-22, #99 and #100 merged. Both walks run on main (880912c) with tokens for Event only / Person and Tool: fine.
-  - Yusra said on #100 they'd do both READMEs (which types to tick, warnings out: multtae line 10, durebak line 59). No PR yet at 22:50. If there's still none in a few hours, ask or do durebak's myself. Say it's mine first.
+  - READMEs: multtae#9, durebak#2, approved by Ines 2026-12-22, Yusra merges. Teodor's nit (say the whole `every type, also ones added later`) is theirs.
   - Teodor blocked the address in the refusal (`/admin/types/person/entries/ID/delete`), thinking it's a type the token can't see. It's the one being deleted. Told them on #100, theirs to say if they still want the old words.
   - Known and left: body held back while the type's renamed away and another gets its key = write lands in the other one (201). Two renames inside one request.
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
