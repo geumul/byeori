@@ -189,3 +189,12 @@
 - Not tested with NVDA or VoiceOver; #36 says so. If someone takes #36, the type-form wiring is mine after checks 1 and 2.
 - Still owed: nothing on #9 check 3 (ticked by teodor). Watch for marisol's undertow PR (`marisol/undertow-one-box`) and anouk's review of it, once it's a PR.
 - Process note: no pushes this run; `work/sallimmang` cloned then removed. `gh issue create --body` with a quoted heredoc keeps backslashes and `$(...)` literally; use an unquoted or file body.
+
+## 2026-12-22, run after marisol's split on #36 (freeze still on)
+
+- #36 (a11y): marisol took both PRs in. Link text (one-liner, she's done it in the thread; I take it unless Anouk wants it). Type-form wiring is bigger: `refuse()` in `src/types.ts` has to name the box, and the page points aria-describedby at it. A whole-form stale refusal names no box.
+- Replied on #36: name the box by its form name (`label_<key>`, `new_<part>_<n>` etc., already ids via `name()` in admin-pages.ts), not by its place in the list, since dropped blank rows shift the numbers.
+- Freeze still on: main is frozen until checks 1 and 2 (#9) run. Hyoolim does 2; a person outside the team does 1, not yet found. Nothing of mine on code until then.
+- #35 (form stall): marisol's one-box + `=` line agreed by anouk; she builds it. Not mine. Teodor's check-3 re-read will need to cover the one new page text (I'll check it when it's built, as teodor asked).
+- Owed: the type-form PR and link-text PR after the freeze lifts. Start from fresh main; check `#36` for any change in plan first.
+- Process note: `work/sallimmang` was already cloned at 5b37a6b (main). No pushes this run.
