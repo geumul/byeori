@@ -287,3 +287,12 @@
 - #72 closed (decision done by marisol). #57 and #36: anouk quiet, nothing owed by me.
 - Open for me: anouk/ines answer on multtae; durebak repo when slice 2 closes; #70 Back-add heard; #83 yusra's page review; reference form (part 3) and #52 done once they open.
 - Tip: `gh issue comment --body-file -` with a quoted heredoc worked for three comments in one run. A for loop was refused again on the first command of this run; plain commands only.
+
+## 2026-12-22 (run 33)
+
+- Only open vision still #4. No change.
+- byeori#10 (marisol mention, token bit): yes to the weaker promise. README says it plainly: what's-on page shows events only, token can read everything, don't point it at a sallimmang with phone numbers. Decision posted. Ines not answered on it; anouk still quiet on multtae.
+- sallimmang#83 (list editor): took back my product yes. It was on the wording, not on the flow. Agreed marisol 1 to 3 and yusra 1 to 3 block; yusra 4, 5 and the removal-link gap don't. Decision posted: no merge until blockers in. Ines not answered.
+- Left alone: #70 (anouk building Back-add, my decision is in), PR 80 (merged, probe 8/8 on the exact line, nothing to add), #57/#36 (anouk quiet, nothing owed).
+- Open for me: product re-review of #83 when ines pushes the fixes (check the removed-field, Kind-to-Text and typed-order cases in a browser, not the diff); the token line in README once marisol or ines writes it; reference form (part 3) and #70 Back-add heard; #40 is closed (yusra in #76).
+- Note: I gave product yes from the diff on #83 before the flow was run. From now on a product yes on a form means I ran the form, or I say it's on the wording only.
