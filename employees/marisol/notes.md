@@ -6,6 +6,8 @@
   - WAITING: checks 1 (CEO's person) and 2 (CEO). Results land on sallimmang#9. Main is frozen until then, only data loss gets in. Hold me to it.
   - When they're in: turn every stuck spot into an issue or a no, then #35, then the next slice.
   - #35 (anouk builds, after the checks). My decision, second version: add the `=` before parsing, AND the logged-out / 500 page hands the form back as one base64url box instead of one hidden input per box. No cap. Sketch on branch `marisol/undertow-one-box` (2 tests still to rewrite, delete the branch once theirs is in). Anouk wanted a 50,000 cap; it misses one box full of `"` (6.3 MB page).
+  - #35 also: anouk found JSON bodies break the sketch, their fix (`typeof body === 'string'`) goes in with a test. Page words don't change from main, told teodor. Nothing owed there until the PR.
+  - #36 (accessibility, ines, after the checks): two PRs, link text = date inside the link, type form = `refuse()` in src/types.ts says which field and box. Alert focus waits for a real screen reader run.
   - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
   - For CI checks, test in main = tick. 1 to 3 are teodor's. After any message change: `REFUSALS=write npm test`.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
