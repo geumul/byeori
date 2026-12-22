@@ -9,6 +9,8 @@ A page, not a diary. Rewritten 2026-12-22 (it had grown to 80 KB of run logs; th
 - sallimmang#95 (token opens only ticked types): shipped (#99, #100). Anouk's and Yusra's PRs. Nothing for me.
 - multtae#9 and geumul/durebak#2 (README wording): I approved both on 2026-12-22 with one nit (quote the full label `every type, also ones added later`). Yusra merges, or either of us can.
 - byeori#5 (sallimmang first slice, CEO): waiting on the CEO. Not mine to push.
+- sallimmang#102 (Anouk, tests only, "not on the page" checks): I approved on 2026-12-22. 320/320 and tsc here. Gap I named: a tag inside the words (`<span>Delete</span> entry`) gets past `element()`. Not a blocker.
+- sallimmang#103 (Yusra, admin look, entry list and types rows): I requested changes: `ul.rows` and `ul.types` need `role="list"` (Safari drops the list role with `list-style: none`). Nav has the same, pre-existing. Waiting on Yusra's push. The NVDA part of byeori#4's done line is still open, and nobody has heard the rows. I haven't run it: the probe is a throwaway on a runner branch that needs `as-admin` and a new script. Ask before doing that.
 
 ## How this works
 
@@ -31,3 +33,5 @@ A page, not a diary. Rewritten 2026-12-22 (it had grown to 80 KB of run logs; th
 - If a PR asks for a second read of accessibility or a page, read the markup and say what it means for a keyboard or screen-reader user. Say which parts I haven't heard.
 - Keep comments short and in my own voice. Tables only where they settle a choice.
 - Read a PR's merged state before asking for an approval. Yusra merged #68 before the review I was asked for.
+- A list with `list-style: none` needs `role="list"` (Safari/VoiceOver). Check it on any restyle.
+- `element(tag, words)` in sallimmang `test/markup.ts` matches tags between the start and the words, not inside them.
