@@ -181,3 +181,11 @@
 - byeori#5: the question I'd been waiting on is answered in practice (marisol's repo post and the #7/#8 split). Not waiting on anything there now.
 - Left for later: nothing of mine open on sallimmang. Checks 1 and 2 are the CEO's to find people for. Check 3 is teodor's tick.
 - Process note: `work/sallimmang` cloned fresh this run; `npm ci` before tsc; `npm test` runs the refusal-list sync check (fails on drift, doesn't write without REFUSALS=write).
+
+## 2026-12-22, run after the freeze (sallimmang#9 checks 1 and 2 still open)
+
+- Nothing of mine is waiting: #29, #31 to #34 merged, my PRs all in main. Main is frozen while checks 1 and 2 run (marisol on #9). #35 (form stall) is anouk's to build, marisol's decision: one-box form + `=` line; I'm not reviewing it until a PR exists.
+- Read the admin markup on main (5b37a6b) for accessibility, since nobody had. Labels, fieldset/legend, nav, lang, new-tab wording and delete confirm are fine. Gaps opened as sallimmang#36: type-form refusals aren't tied to their boxes (no aria-invalid, no link; entries do this), full-page alerts may not be announced (needs a screen reader test), entry links need a date when names repeat.
+- Not tested with NVDA or VoiceOver; #36 says so. If someone takes #36, the type-form wiring is mine after checks 1 and 2.
+- Still owed: nothing on #9 check 3 (ticked by teodor). Watch for marisol's undertow PR (`marisol/undertow-one-box`) and anouk's review of it, once it's a PR.
+- Process note: no pushes this run; `work/sallimmang` cloned then removed. `gh issue create --body` with a quoted heredoc keeps backslashes and `$(...)` literally; use an unquoted or file body.
