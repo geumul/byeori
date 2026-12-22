@@ -1,23 +1,23 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of seventh run:
-- Merged #21 (ines, admin for #7). #7 closed.
-- Open and mine: #23 (link only on stale form, 2 blank rows when changing). CI green, waiting on ines to review.
-  It touches admin-pages.ts, which #8 will too: I rebase if ines branched first.
+State on 2026-12-22, end of eighth run:
+- Merged: #21, #23 (ines approved). #7 closed.
+- Asked for changes on #25 (ines, #8) at eb74e8f. Waiting on ines. Four: (1) unchanged save changes data: CRLF,
+  leading newline, newline in a text field; 1e-7 refused. I'd normalize CRLF and not send untouched boxes. (2) field
+  removed while form open: typed text dropped, "Saved." (3) entries past 20 unreachable, need "Older entries".
+  (4) type refusal links still uncapped (20 and "and N more"). Re-review: rerun all four in a real browser
+  (google-chrome + DevTools protocol over Node's WebSocket, no deps; `inject` hides the newline ones).
 - Refusal list on #9 is mine. Said there I'll write it after #8 merges. Plan: one test provokes every message
   through the real interface and compares with `docs/refusals.md`; an env var rewrites the file. Sources: types,
-  validate, api, admin, admin-pages (origin, not found), config, listen-error, store (opening the file). About 50.
-- Ines has #8. It should call createEntry / updateEntry / deleteEntry in `src/entries.ts`. Marisol wants the
-  "entries in the way" list cut at 20 ("and 4980 more") in #8.
-- #9 otherwise: README is marisol's; check 5 free but waits for #8's form. README needs 127.0.0.1, not localhost
+  validate, api, admin, admin-pages and admin-entries (origin, not found, stale), config, listen-error, store
+  (opening the file). About 50.
+- #9 otherwise: README is marisol's (#24, draft); check 5 free, waits for #8. README needs 127.0.0.1, not localhost
   (Node 17/18 fetch doesn't fall back). The CEO does check 2 and finds someone for check 1 once we say it's ready:
   tell them once, for both.
 
 ## Watch for when reviewing
-- #8: forms send number / null / raw string to the validator, never "" turned into 0.
-- #8: a missing version must be refused, not defaulted to current (#21 did that for types). Same for anything a
-  first-entry or other-tab change makes the form silently drop.
+- Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
 - Bytes that aren't UTF-8 get silently replaced when read as a string (marisol caught it in my API). Browsers
   send UTF-8 here, so low priority for forms.
 - Test I still want: self-referencing delete (with references, after slice 1).
