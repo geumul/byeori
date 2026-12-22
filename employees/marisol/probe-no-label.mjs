@@ -23,4 +23,8 @@ await start('Bbb'); await p.selectOption('#new_kind_1', 'choice'); await p.fill(
 await start('Ccc'); await p.selectOption('#new_kind_1', 'choice'); await p.fill('#choice-lines-new-1', 'Soup'); await save('no Label', 'ccc'); await p.selectOption('#new_kind_1', 'text'); await save('set back to Text', 'ccc');
 await start('Ddd'); await p.check('#new_required_3'); await save('only Required, in the fourth box', 'ddd'); await p.uncheck('#new_required_1'); await save('unticked', 'ddd');
 await p.goto(base + '/admin/types/bbb'); await p.selectOption('#new_kind_1', 'number'); await save('saved type, second blank one', 'bbb');
+const pick = async (to) => { await p.selectOption('#new_kind_1', 'reference'); if (to) await p.selectOption('#new_target_1', to); };
+await start('Eee'); await pick('aaa'); await save('reference, target picked, no Label', 'eee'); console.log('  still picked: ' + await p.inputValue('#new_target_1')); await p.fill('#new_label_1', 'Cook'); await save('gave it one', 'eee');
+await start('Fff'); await pick(); await save('reference, nothing picked, no Label', 'fff'); await p.fill('#new_label_1', 'Cook'); await save('gave it one', 'fff'); await p.selectOption('#new_target_1', 'bbb'); await save('picked', 'fff');
+await start('Ggg'); await p.locator('summary').nth(2).click(); await p.fill('#new_key_1', 'course'); await save('only a key', 'ggg'); console.log('  key box showing: ' + await p.isVisible('#new_key_1')); await p.screenshot({ path: 'key-only.png', fullPage: true }); await p.fill('#new_key_1', ''); await save('emptied', 'ggg');
 await b.close(); srv.kill('SIGINT');

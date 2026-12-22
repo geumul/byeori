@@ -27,13 +27,15 @@ try {
   await p.click('main button'); say('loaded', await main());
   await go('/admin/types/recipe'); say('type page', await main()); await p.screenshot({ path: resolve(co, '..', 'ref-type.png'), fullPage: true });
   await p.getByRole('button', { name: /^Save/ }).first().click(); say('saved untouched', p.url() + ' ' + (await main()).slice(0, 160));
-  await go('/admin/types/person'); const key = p.locator('input[name=key], input[name=type_key]'); if (await key.count()) { await key.fill('cook'); await p.getByRole('button', { name: /^Save/ }).first().click(); say('person is now cook', p.url() + ' ' + (await main()).slice(0, 200)); }
+  await go('/admin/types/person'); const key = p.locator('input[name=key], input[name=type_key]'); if (await key.count()) { await p.locator('summary').first().click(); await key.fill('cook'); await p.getByRole('button', { name: /^Save/ }).first().click(); say('person is now cook', p.url() + ' ' + (await main()).slice(0, 200)); }
   const t = p.url().includes('/cook') ? 'cook' : 'person';
   await go(`/admin/types/${t}/entries/new`); if ((await p.locator('input[name=f_name]').count()) === 0) await go(`/admin/types/${t}`);
   say('add page', (await main()).slice(0, 300)); await p.fill('input[name=f_name]', 'Ana'); await p.getByRole('button', { name: /^Add|^Save/ }).first().click();
   await go(`/admin/types/${t}/entries`); await p.click('main a:has-text("Ana")'); const ana = p.url(); const id = ana.split('/').at(-1);
-  await go('/admin/types/recipe/entries/new'); await p.locator('[name=f_title]').fill('Soup'); await p.locator('[name=f_cook]').fill('Ana'); await p.getByRole('button', { name: /^Add|^Save/ }).first().click(); say('typed a name', await alert());
-  await p.locator('[name=f_cook]').fill(`  ${id} `); await p.getByRole('button', { name: /^Add|^Save/ }).first().click(); say('pasted the id', (await main()).slice(0, 200));
+  await go('/admin/types/recipe/entries/new'); await p.locator('[name=f_title]').fill('Soup'); await p.locator('[name=f_cook]').selectOption({ label: 'Ana' }); await p.getByRole('button', { name: /^Add|^Save/ }).first().click(); say('picked Ana', (await main()).slice(0, 200));
+  await go('/admin/tokens'); await p.fill('input[name=name]', 'x'); await p.getByRole('button', { name: 'Make token' }).click(); const secret = (await main()).match(/[A-Za-z0-9_-]{30,}/)?.[0];
+  const ask = async (path) => (await fetch(base + '/api/types/' + path, { headers: { authorization: 'Bearer ' + secret } })).json();
+  const [row] = (await ask('recipe/entries')).entries; say('a script reads', row.data.title + ', cook: ' + (await ask(t + '/entries/' + row.data.cook)).data.name);
   const del = async (w) => { await go(new URL(ana).pathname + '/delete'); await p.click('main button'); say(w, p.url().endsWith('/delete') ? await alert() : 'GONE ' + (await main()).slice(0, 120)); };
   await del('delete Ana'); await p.screenshot({ path: resolve(co, '..', 'ref-delete.png'), fullPage: true });
   say('keyboard is on', await p.evaluate(() => document.activeElement.getAttribute('role')).catch((e) => e.message));

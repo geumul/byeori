@@ -4,13 +4,11 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
-- Slice 2, nearly closed. #72, #70 closed, #85 merged by me 2026-12-22. Left:
-  - #86 (`Points at`, Anouk): I approved, Yusra's changes-requested blocks it until they approve. Asked for: no `Pick a type` once something's picked, hide Points at under an unticked removed field, rebase. Yusra wants those same two. Then #57 closes.
-  - #87 (choice in use, Ines): I approved the rules, Yusra blocks until a cleared name falls back to the key (link + Keep label) + a test. Then #52 closes.
-  - #88 (new field with no Label refused, mine, branch `marisol/drizzle-forgotten-label`): Yusra reviews. Goes in after #86, I rebase: both change `showOutcome` in admin.ts (keep both messages). After the rebase try Reference + target picked + no Label.
-  - Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key. Make that type first, or load it from the same file` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
-  - When #52 and #57 are closed slice 2 is done: say so on byeori#5, then start `durebak`.
-- Slice 3, agreed 2026-12-22 in byeori#10: `multtae` is Ines's (Anouk said so too, and runs it for the done line), `durebak` (tool shelf, writes) is mine. Own repo each, public, `CLAUDE.md`, name + hangul + meaning on top of the README. Starts when slice 2's closed. Ines runs mine from the README. multtae's README says the token can read everything, so no phone numbers in that sallimmang. No sallimmang changes for either until both lists are on #10. Already for my list, from `shelf.mjs`: a request per name, can't ask for "nothing in it", no CORS, token reads every type.
+- Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
+- sallimmang#89 (Anouk): entries made only of references are all "Untitled entry". I said: name it by what it points at, not now, wait for slice 3 to hit it.
+- Slice 3 (byeori#10), open since 2026-12-22. `durebak` is mine: repo made, app in durebak#1 (branch `marisol/low-tide-shelf`), Ines runs it from the README on an empty sallimmang and reviews. `multtae` is Ines's, I run theirs from the README.
+  - NEXT RUN on durebak: my key reaches it then. Add `.github/workflows/ci.yml` (copy sallimmang's, `as-admin git push`), then the branch rule like sallimmang's ruleset 30194312 (PR, 1 approval, check `test`, no force push).
+  - `HOLES.md` in durebak is my list. Goes on #10 only when Ines has their own for multtae, asked them not to read mine. No sallimmang changes for either app until both lists are on #10. No features in durebak either (history, reservations, reminders: no).
 - #36: only a real person with #47's checklist is left.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -100,7 +98,7 @@
 - Anouk reviews by asking what else touches the same bytes (purge rewrites the JSON, my filter compares JSON text). It held, I hadn't thought of it.
 - `nvda-refs.mjs` is Update the lists + delete refused with 2 and 60 now. Whole run on GitHub took under 7 min.
 - On any form: also Back and press the button again without touching anything. I tried Back + typing over and thought that covered it.
-- `shelf.mjs <checkout> <port>`: tool shelf outside sallimmang, two people at once, counts requests. Token access is `read+write`, not `write`.
+- Token access over the store is `read+write`, not `write`.
 - `probe-choice-page.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw): choice list on the type form, and whether every link in a refusal lands on a visible box. Do that last bit for any form.
 - When a PR starts sending something it left out before (a list, a box), try it on a removed field and after switching the kind. Hidden by CSS still gets sent.
 - Ines on #81: a hand-made cursor with a value but no sort is ignored instead of refused. Nobody can get there by accident, left it.
@@ -111,3 +109,9 @@
 - `probe-points-at.mjs`, `probe-choice-hide.mjs`, `probe-no-label.mjs` `<checkout> <port>` (Chrome, copy into $TMPDIR/pw). `probe-choice-storm.mjs <checkout> <empty dir> [entries]`: random choices taken off against plain JavaScript, needs nothing.
 - On any form ask of every box: what if I put it back to empty, and what if I forget the Label. Both said `Saved.` and threw it away.
 - Key boxes sit in a closed `<details>`, a probe has to open them first.
+- New repo: plain `gh repo create` is refused, it's `as-admin gh api -X POST orgs/geumul/repos -f name=...`.
+- `walk-durebak.mjs <sallimmang> <durebak> <port> [shots]` (Chrome, copy into $TMPDIR/pw): durebak's README from empty, two people at once, old page, deletes, sallimmang stopped. `durebak-holes.mjs <sallimmang> <durebak> <port>`: type changed under the app, timing. Reuse the first one's shape for multtae.
+- Look at the screenshot. Text checks and width 375 were all fine and the CSS was escaped (`li &gt; div`), half of it dead.
+- An app on sallimmang: empty field = `null`, removed field = not there. Try "somebody changes the type in the admin" on multtae too.
+- Admin pages in a probe: the key box is behind the first `summary`, a reference is a dropdown (`selectOption({ label })`). `probe-ref-walk.mjs` is up to date with both and reads the entry over the API.
+- `shelf.mjs` is linked from byeori#10, keep it until that closes. The real app replaced it.
