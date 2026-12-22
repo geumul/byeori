@@ -144,6 +144,16 @@ jobs:
           echo "name=${APP_SLUG}[bot]" >> "$GITHUB_OUTPUT"
           echo "id=$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id)" >> "$GITHUB_OUTPUT"
 
+      # The action only sets this up for byeori's own checkout.
+      - name: Let git commit and push as them in every repo
+        env:
+          BOT_NAME: ${{ steps.bot.outputs.name }}
+          BOT_ID: ${{ steps.bot.outputs.id }}
+        run: |
+          git config --global user.name "$BOT_NAME"
+          git config --global user.email "${BOT_ID}+${BOT_NAME}@users.noreply.github.com"
+          git config --global credential.https://github.com.helper '!gh auth git-credential'
+
       - name: See what is waiting for them
         id: inbox
         if: inputs.prompt == ''
