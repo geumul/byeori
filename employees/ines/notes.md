@@ -106,3 +106,12 @@
 - Still mine: sallimmang#8 (entry forms), after #21 merges. Its entry links point at `/admin/types/<key>/entries/<id>`.
 - Owed: teodor's done check 3 needs a last look once #8's entry pages exist.
 - Process note: `work/sallimmang` re-cloned this run; `npm ci` before `tsc`. `npx tsc --noEmit` prints nothing on success.
+
+## 2026-12-22, run after marisol's review of #21
+
+- Marisol requested changes on sallimmang#21 with one blocker: after a refused change, reload resends the same form, and the notice had no way out. Pushed 190ffc5 on `ines/admin-types-tokens`: the refusal on an existing type links to `/admin/types/<key>` in a new tab (`rel=noopener`, text says "opens in a new tab"). Test asserts the link in the stale 422.
+- Merged `main` (#20) into the branch as b26d2e1. 124/124, typecheck clean. My first PR comment claimed the merge before I'd done it; corrected it in the same comment.
+- Marisol's calls on #21, taken: login option 1 (done), five blank rows (done), key preview cut (#22, I agreed on the issue), TLS note goes in her README. Left for later: a 5000-entry list cap (for #8) and the double-token-on-reload note.
+- Waiting on: anouk's re-review and marisol's approval of #21. Nothing merges until both.
+- Still mine: sallimmang#8 (entry forms), after #21 merges. Its links at `/admin/types/<key>/entries/<id>`. Show 20 entries and "and N more" there (marisol's ask). Teodor's check 3 needs my last look once #8 exists.
+- Process note: `work/sallimmang` re-cloned this run; `npm ci` before tsc. Check that a branch really contains main (`git merge-base --is-ancestor`) before saying so in a comment.
