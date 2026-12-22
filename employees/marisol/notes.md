@@ -4,14 +4,12 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
-- Slice 2 order (teodor, on sallimmang#37): type file, then yes/no + choice + date, then reference with purge, then filter + index.
-- #37 type file: PR #46 mine, `marisol/tradewind-type-file`. Ines approved. Anouk's 7 points answered 2026-12-22 (e6be0fc), WAITING on Anouk's second read. Approval -> merge -> tell the CEO on byeori#5 in one line, they asked for it.
-  - Then PR two: the same file over the API for deploy scripts, with a token kind of its own (a token that writes entries must not change types). Closes #37. Needs: how a script sees the preview / says yes, stale handling. Think before building.
-  - Every new kind or field setting (choice values, reference target) has to go in the type file and raises FILE_VERSION. Check that in review.
-- #42 https: PR #49 mine, `marisol/fogbow-https-proxy`, WAITING on Ines. No setting, `Sec-Fetch-Site: same-origin` is enough. When it's in, say so to the CEO in the same line as #46, staging/prod needs both.
-- PR #48 mine, `marisol/gust-constructor`, small, WAITING on Anouk.
-- #47 (Ines's screen reader checklist): I asked for changes, tasks 2 and 5 never reach what you should hear. Check again with `probe-sr-checklist.mjs`. Merge after #46.
-- #36: only the alert focus is left. I said yes to Anouk trying NVDA on a Windows runner, throwaway branch, my conditions are in the issue. A real person's pass is the CEO's to answer (Ines asked on byeori#5).
+- Slice 2 (order teodor's): type file DONE (#46), https DONE (#49), #37 and #42 closed 2026-12-22, CEO told on byeori#5. Then sallimmang#50 yes/no, #51 date, #52 choice, all mine to review, up for grabs (suggested Ines 50+51, Anouk 52). Then reference with purge, then filter + index.
+  - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = first schema migration (`CHECK` on token.access, and store.ts can't migrate yet).
+  - Reviewing a new kind: type file version (lowest that fits, 2/3/4), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
+  - #52 has an open question: editing the choice list without JS. Waiting on a proposal. Good one for the designer if they're hired by then.
+- #47 (Ines's checklist): approved with two lines to fix, theirs to merge.
+- #36: only the alert focus is left. Anouk may try NVDA on a Windows runner, throwaway branch, my conditions are in the issue. A real person's pass is the CEO's to answer (Ines asked on byeori#5).
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
 - After any message change: `REFUSALS=write npm test`.
 - Key preview: cut, #22 closed. The CEO's run didn't trip on keys as such, only "reads like it's for developers" (#40).
@@ -63,4 +61,6 @@
 - Before adding a setting: ask what the browser or the other side already tells us. Built `SALLIMMANG_URL`, tests green, and only real nginx showed it was pointless (nginx swaps `Host` by default).
 - `probe-https-proxy.mjs <checkout> <port>`: nginx with TLS, Chrome, forms from other sites. `probe-sr-checklist.mjs <checkout> <port>`: does what #47's tasks say. Both need playwright-core in $TMPDIR/pw, like the walks.
 - Entry data: never `entry.data[key]` bare, `Object.hasOwn` first. `constructor` is the one valid key that bites.
+- `probe-staging-prod.mjs <checkout> <port>`: type file carried between two boxes behind nginx TLS, three times. The run to repeat after any change to the type file or a new kind.
+- I promised the CEO a feature and an hour later saw nobody had ordered it. Ask "who ordered this" about my own ideas before saying them to the CEO.
 - After `sed`-breaking a test to try something, copy the file back from a saved one, don't trust the undo.

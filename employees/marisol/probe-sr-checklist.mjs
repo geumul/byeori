@@ -13,15 +13,21 @@ try {
   const press = async (name) => { await p.click(`button:has-text("${name}")`); await p.waitForTimeout(400); };
   await p.goto('/admin/login'); await p.fill('#password', 'no'); await press('Log in'); await at('1 wrong password');
   await p.waitForTimeout(1500); await p.fill('#password', 'pw'); await press('Log in');
-  const form = async (label1, required = true) => { await p.goto('/admin/new-type'); await p.fill('#type_label', 'Recipe'); await p.fill('#new_label_0', 'Title'); await p.check('#new_required_0');
-    await p.fill('#new_label_1', label1); await p.selectOption('#new_kind_1', 'number'); if (required) await p.check('#new_required_1'); };
-  await form('Title', false); await press('Make type'); await at('2 with the label Title twice');
-  await form(''); await press('Make type'); await at('2 as written, Minutes with no label');
-  if (!(await p.locator('text=Minutes').count())) { await p.fill('#new_label_0', 'Minutes'); await p.selectOption('#new_kind_0', 'number'); await press('Save changes'); }
-  await p.goto('/admin/types/recipe/entries/new'); await press('Add entry'); await at('3 as written, required box empty');
-  await p.fill('#field-0', 'Soup'); await p.fill('#field-1', 'ten'); await press('Add entry'); await at('3 with "ten" in Minutes');
+  await p.goto('/admin/new-type'); await p.fill('#type_label', 'Recipe'); await p.fill('#new_label_0', 'Title'); await p.fill('#new_label_1', 'Title'); await p.selectOption('#new_kind_1', 'number'); await p.check('#new_required_1');
+  await press('Make type'); await at('2 two fields called Title');
+  const go = p.locator('[role=alert] a').first(); if (await go.count()) { console.log('   link:', await go.innerText(), await go.getAttribute('href')); await go.click(); console.log('   that box:', await p.locator(await go.getAttribute('href')).evaluate((e) => `${e.name} value=${e.value} invalid=${e.getAttribute('aria-invalid')}`)); }
+  await p.goto('/admin/types/recipe'); console.log('   is there a type to go on with in 3?', !(await p.innerText('main')).includes('Not found'), '|', (await p.innerText('main')).slice(0, 80));
+  // The checklist doesn't say to fix it, so this does.
+  await p.goto('/admin/new-type'); await p.fill('#type_label', 'Recipe'); await p.fill('#new_label_0', 'Title'); await p.fill('#new_label_1', 'Minutes'); await p.selectOption('#new_kind_1', 'number'); await p.check('#new_required_1'); await press('Make type'); await at('2 fixed');
+  await p.goto('/admin/types/recipe/entries/new'); await p.fill('#field-0', 'Soup'); await press('Add entry'); await at('3 required box empty');
   await p.fill('#field-1', '10'); await press('Add entry'); await at('3 fixed');
-  const [d] = await Promise.all([p.waitForEvent('download'), p.goto('/admin').then(() => p.click('text=Save all types to a file'))]); await d.saveAs(`${dir}.json`);
-  await p.goto('/admin/load-types'); await p.setInputFiles('#file', `${dir}.json`); await press('See what it changes'); await at('5 the same file on the same admin');
-  console.log('   Load buttons:', await p.locator('button:text-is("Load")').count());
+  await p.fill('#field-0', 'Stew'); await p.fill('#field-1', '20'); await press('Add entry'); await at('3 second one');
+  await p.goto('/admin/types/recipe/entries'); await p.click('a:has-text("Stew")'); await p.click('text=Delete'); await p.waitForTimeout(300); await at('4 delete'); console.log('  ', (await p.innerText('main')).replace(/\s+/g, ' ').slice(0, 300));
+  await p.goto('/admin'); const [d] = await Promise.all([p.waitForEvent('download'), p.click('text=Save all types to a file')]); await d.saveAs(`${dir}.json`);
+  await p.goto('/admin/types/recipe'); await p.fill('[name^="new_label_"]', 'Servings'); await press('Save changes'); await at('5 Servings added');
+  await p.goto('/admin/types/recipe/entries'); await p.click('a:has-text("Soup")'); await p.fill('#field-2', '4'); await press('Save'); await at('5 filled in');
+  const load = async () => { await p.goto('/admin/load-types'); await p.setInputFiles('#file', `${dir}.json`); await press('See what it changes'); };
+  await load(); await at('5 preview'); console.log('  ', (await p.innerText('main')).replace(/\s+/g, ' ').slice(0, 500));
+  await p.click('text=Cancel, change nothing'); await at('5 cancelled'); await load(); await p.click('button:text-is("Load")'); await p.waitForTimeout(400); await at('5 loaded');
+  await p.goto('/admin/tokens'); console.log('6', (await p.innerText('main')).replace(/\s+/g, ' ').slice(0, 200));
 } finally { await browser.close(); kid.kill('SIGINT'); }
