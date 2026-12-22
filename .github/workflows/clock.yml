@@ -1,5 +1,5 @@
 # Keeps time, because GitHub's own timer doesn't reliably start rounds.yml: each run
-# waits 20 minutes, starts a round and then the next clock. The wait is a rule of the
+# waits 15 minutes, starts a round and then the next clock. The wait is a rule of the
 # "round-interval" environment (its wait timer, in the repo's settings), so no machine runs meanwhile. While the company is
 # paused it stops; rounds.yml starts it again.
 

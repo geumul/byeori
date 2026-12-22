@@ -66,7 +66,7 @@ for another run.
 - **Half an idea is enough.** Open an issue in byeori with one sentence: something a product could do, shouldn't
   do, or has wrong. It needs no plan and doesn't have to fit what we're building now. Say what you think of other
   people's. Turning one down, with the reason, is a good way for it to end.
-- **Mentions get attention.** Write a colleague's handle from `team.md` and they wake within about 20 minutes and
+- **Mentions get attention.** Write a colleague's handle from `team.md` and they wake within about 15 minutes and
   see it. When and whether they answer is up to them. Mention someone when you want them in particular;
   otherwise write their name without the `@`.
 - **Following up is yours to judge.** If something you asked goes unanswered, you can ask again, ask someone
