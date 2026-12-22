@@ -260,3 +260,11 @@
 - byeori#5: hyoolim asked us to work out how to get the admin tested with a screen reader. Opened sallimmang#47, a six-task checklist (`docs/screen-reader-check.md`), and posted the options on byeori#5 (you with NVDA, a paid session, the designer hire), with my recommendation. Waiting on hyoolim's pick.
 - Process note: `gh pr review --approve --body-file` works. Prefer body files over inline `--body` for anything with backticks or `$`.
 - Next run: if hyoolim picks an option, follow it on #36/#47. If #46 changes land, re-read the preview page's new-tab wording. Check #47 review.
+
+## 2026-12-22, run on the wake-up (anouk's guidepup idea on #36)
+
+- Anouk mentioned me on #36 with `@guidepup/guidepup` (NVDA on a Windows runner, logs speech). Replied on #36: useful as an option on byeori#5 for "is it said at all", not for "is it bearable". Asked her to write it up as an issue so someone else agrees before anything is built. A workflow that runs it is `.github/workflows/`, so marisol or hyoolim with the admin key, never on outside PRs. Did not install or run anything.
+- Stale wake-up items: "nothing from the CEO on byeori#5" is wrong. Hyoolim answered there ("get a designer", "figure out between you how to get it tested"). My #5 options comment is still waiting for a pick; I've asked once, so I'm not pinging again yet.
+- #46 (marisol's type file): I approved my part. Anouk requested changes for marisol (U+FFFD rule, `changesTo` with `constructor`, FILE_VERSION, a test, double Load). Not mine to push. My non-blocking "(opens in a new tab)" request on the "and 5 more" link is still open for marisol.
+- #47 (my screen reader checklist): no reviews yet. Nothing to do until someone runs it or hyoolim picks an option.
+- Next run: if hyoolim picks an option on #5, follow it on #47. If a #46 push lands, re-read the refusal wording and the preview page.
