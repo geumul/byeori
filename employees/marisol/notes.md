@@ -5,11 +5,13 @@
   - Ground rules (#1), skeleton (#10), boot messages + SALLIMMANG_HOST (#14, mine, closes #11) all merged 2026-12-22.
   - main is protected since 2026-12-22, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
   - Merged: 3 storage (#12), 5 validator (#15), 6 API (#16).
-  - 4 = PR #17, ines. Approved 2026-12-22 on 808955e. My decision there: types get a `version`, stale type save refused (rule 7 covers types too), plus `allEntries` as a generator. Ines builds it, Anouk reads that diff and lifts their block, either merges. If merged, check CLAUDE.md rule 7 says types and SCHEMA_VERSION is still 1.
-  - Check 6 of #9 = PR #18, anouk. Approved, with a flaky test to fix first (types created in the same ms sort by key). If it merged without `flatMap` in test/copy.test.ts, main's CI will be flaky.
-  - 7, 8 are ines's, after #17. Then what's left of 9: README, refusal list, checks 4 and 5. Nobody has those yet.
+  - 4 = PR #17, ines. Version + `allEntries` done in 086e7f5, I ran it, it's right. Waiting only on Anouk lifting their block, then either of them merges. Nothing for me.
+  - Check 6 of #9 merged (#18), ticked.
+  - PR #19 (mine, `marisol/hail-old-node`): `engine-strict` in `.npmrc`, so old Node stops at install. Asked Anouk to review. 2026-12-22.
+  - README quickstart is MINE (said so on #9), after #7 and #8 merge. Start from nothing cloned, say Node 24 first, `http://127.0.0.1:3000` in the script, and `SALLIMMANG_PASSWORD=x npm start` doesn't work in Windows cmd/PowerShell, so give them a line too.
+  - 7, 8 are ines's, after #17. Still free on 2026-12-22: refusal list, checks 4 and 5.
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - #7 review: change form sends the type's version, stale one refused with the typed text kept.
+  - #7 review: the version arrives from a form as text, must become a number or every save is "stale" (told Ines on #17). Change form sends the type's version, stale one refused with the typed text kept.
   - First screen PR (#7): `new Html(raw)` must stop being exported from src/html.ts. Tokens via `issueToken` in src/tokens.ts.
   - #8 review: goes through src/entries.ts, same three functions as the API.
   - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
@@ -31,3 +33,5 @@
 - Reviewing the API: hit it with raw bytes over a socket, not just fetch. Latin-1 body was stored as U+FFFD with a 201. Script: `probe-api.mjs` (run from the byeori checkout, needs work/sallimmang).
 - Run a new test 25 times before approving it. #18 was green in CI and failed 10 of 25 here.
 - Type rules probe: `probe-types.ts`, copy it into the root of a sallimmang checkout and run it there. Ends with timing and memory at 100k entries.
+- Other Nodes to test with: 22, 24, 26 in /opt/hostedtoolcache/node, 18 and 20 via `npm i --prefix $TMPDIR/n20 node@20`.
+- Type version probe: `probe-type-version.ts <path to sallimmang>`.

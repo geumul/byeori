@@ -1,0 +1,14 @@
+const S=process.argv[2]+'/src/';
+const {openStore}=await import(S+'store.ts');const {createType,changeType}=await import(S+'types.ts');const {buildApp}=await import(S+'app.ts');const {issueToken}=await import(S+'tokens.ts');
+import {mkdtempSync} from 'node:fs';
+const st=openStore(mkdtempSync(process.env.TMPDIR+'/v-')+'/d.sqlite');
+const f=[{from:'title',label:'Title',kind:'text',required:false}];
+createType(st,{label:'Recipe',fields:[{label:'Title',kind:'text',required:false}]});
+console.log('key-only fix',JSON.stringify(changeType(st,'recipe',{version:1,key:'dish',label:'Recipe',fields:f})),st.getType('dish').version);
+console.log('stale after key fix',JSON.stringify(changeType(st,'dish',{version:1,label:'X',fields:f})));
+console.log('no version',JSON.stringify(changeType(st,'dish',{label:'X',fields:f} as any)));
+console.log('string version',JSON.stringify(changeType(st,'dish',{version:'2',label:'X',fields:f} as any)));
+const e=st.createEntry('dish',{title:''}as any);for(let i=0;i<500;i++)st.createEntry('dish',{});
+const r=changeType(st,'dish',{version:2,label:'Recipe',fields:[{...f[0],required:true}]});console.log('tighten',JSON.stringify(r).slice(0,300));
+st.createEntry('dish',{});console.log('write after early exit ok, version',st.getType('dish').version);
+const {secret}=issueToken(st,{name:'x',access:'read'});const app=buildApp({store:st});console.log((await app.inject({url:'/api/types',headers:{authorization:'Bearer '+secret}})).body);
