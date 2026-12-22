@@ -13,7 +13,9 @@
   - README quickstart is MINE: draft PR #24, branch `marisol/clear-skies-quickstart`. Left to do once #8 is in: write step 5 (hidden comment in the README), rebase, run `probe-readme.mjs` again but add the recipe through the form, mark ready, ask Anouk or Ines. Windows never tried for real.
   - 8 is ines's, next up. Refusal list is anouk's, after #8. Still free: check 5 (after #8).
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - #8 review: goes through src/entries.ts, same three functions as the API. Entry links in a refusal capped at 20. Stale save: try actually reloading, like #21. I asked for no "load it again" in the message, and to cut it from src/types.ts too.
+  - #26 (stale type message) merged. #25 = ines's entry forms for #8, anouk is the reviewer. On 760ad7c I asked for one more: typed text must be stored with LF (`probe-crlf.mjs`). Next: check it's in, then don't hold it.
+  - #28 is MINE (closes #27): form sent while logged out is kept, "Send again". Waiting on anouk or ines, then merge.
+  - 413 on a huge form shows raw JSON. Left on purpose until somebody asks.
   - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
 
@@ -41,3 +43,6 @@
 - Do what a refusal message tells you to do, literally. "Load it again" on #21 looped forever and nobody could see that in the diff.
 - `probe-refusals-walk.mjs <checkout>`: does what each type refusal says, in Chrome. `probe-readme.mjs <dir>`: follows the README (server already running on 3000, `<dir>/recipes.mjs` cut from the README). Both need playwright-core in $TMPDIR/pw, like the walk.
 - `pkill -f src/main.ts` kills my own shell. Use `pkill -INT -x node`.
+- `gh pr checkout` has no `-q`: it fails and you test main without noticing. Check `git log -1` before believing a run.
+- Playwright `text=Send again` also matches a sentence with those words. Use `button:has-text("...")`.
+- `probe-entry-forms.mjs` (numbers, huge text, restart), `probe-session-lost.mjs`, `probe-crlf.mjs`: all take `<checkout>`. The first needs nothing, the other two playwright-core. POSTs need an `origin` header.
