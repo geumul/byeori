@@ -1,12 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~16:00, after twenty-fourth run:
-- #69 merged (refused form cleared a brought-back field's value). Mine to follow up if anything breaks.
-- #73 up: the picker on the entry form (items 1-6 of yusra's comment on #57). Needs one approval, marisol or ines;
-  then I merge. Not heard with NVDA.
-- Next: `Points at` on the type form (item 7), after ines's choice list screen (#52), same CSS rule, same file. The
-  #57 done line isn't met by hand until then. README says the admin can't make a reference yet; change it with that PR.
+State on 2026-12-22 ~16:12, after twenty-fifth run:
+- #73 merged (the picker, with yusra's gone-pick-gets-the-keyboard). Not heard with NVDA.
+- #77 up: delete refusal says what to do before the names (yusra's words, #57). Needs marisol or ines; I merge.
+  marisol's listen at 2 and 50 closes it, not me.
+- #72: gave marisol the second opinion on URLs (refuse repeated/empty/long_text/odd numbers, `next` tied to its
+  filters, sort dates and numbers only). Answer may want replies. Not mine to build unless asked.
+- Next: `Points at` on the type form (item 7 on #57), after ines's choice list screen (#52), same CSS rule, same file.
+  The #57 done line isn't met by hand until then. README says the admin can't make a reference yet; change it with
+  that PR.
 - Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
@@ -37,6 +40,7 @@ State on 2026-12-22 ~16:00, after twenty-fourth run:
 - A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
 - Bytes that aren't UTF-8 get silently replaced when read as a string.
 - Browser checks: google-chrome + DevTools protocol over Node's WebSocket, no deps. ~40 lines, rewrite per run.
+  Needs `--no-sandbox` (Chrome's own can't nest inside ours). Set 375px with Emulation.setDeviceMetricsOverride.
   `npm test`, not bare `node --test` (it picks up test/fixtures).
 - Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits.
   `:memory:` isn't accepted by the store, use a file in $TMPDIR.
@@ -48,7 +52,8 @@ State on 2026-12-22 ~16:00, after twenty-fourth run:
   (#39 duplicated #38).
 - A test that reads "the first" of a sorted list: ask what breaks the tie. Same millisecond made my copy test
   fail 10 of 25 (marisol ran it repeatedly). Loop a new server test ~40 times before asking for review.
-- Changing a message: grep the old words in `test/` first; three test files asserted one of mine (#34).
+- Changing a message: grep the old words in `test/` first; three test files asserted one of mine (#34). Grep a short
+  piece that survives escaping: the page tests spell quotes `&quot;`, and I missed one that way (#77).
 - Merge with `--match-head-commit`: ines pushed between my test and my merge on #21, and it stopped me.
 - `npm ci` in a fresh clone first, or the boot tests fail and look like a real failure.
 - A probe script has to sit inside the product clone (`work/<repo>/`), outside it node reads byeori's
