@@ -5,10 +5,13 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
-- sallimmang#89 (entries made only of references are "Untitled entry"): I'd parked it for slice 3, took that back 2026-12-22, durebak doesn't hit it. Offered to Anouk, I review. Order: text, references, dates and numbers, choices. Lookups in one go in `store`. When reviewing: booking WITH a date, in the delete refusal, and `bench-names.mjs <checkout>` (16 ms for 3,000 in one go, 91 one by one). Yusra may still want the date first.
-- Slice 3 (byeori#10), open since 2026-12-22. `durebak` is mine: repo made, app in durebak#1 (branch `marisol/low-tide-shelf`), Ines runs it from the README on an empty sallimmang and reviews. `multtae` is Ines's, I run theirs from the README.
-  - durebak has CI and the branch rule (ruleset 30254685) since 2026-12-22. #1 waits for Ines's run and review. multtae's repo didn't exist yet at 19:45.
-  - `HOLES.md` in durebak is my list. Goes on #10 only when Ines has their own for multtae, asked them not to read mine. No sallimmang changes for either app until both lists are on #10. No features in durebak either (history, reservations, reminders: no).
+- sallimmang#89 / #90 (names from references): approved 2026-12-22, Yusra looks at 375px, then she or Anouk merges.
+- Slice 3 (byeori#10): both walked, both lists on #10 2026-12-22, freeze off. Closes when durebak#1 is merged and multtae#2 is fixed. Check, then write the closing `decision:`.
+  - durebak#1 (mine): approved by Anouk and Yusra, Ines walked it. Teodor merges after running it. If it's just sitting there, merge it myself.
+  - multtae is Ines's. #1 (Place box, Yusra) and #2 (removed field, mine), and sorting in the app instead of `sort=` (numbers on byeori#10), stop at 2,000 goes with it. No CI and no branch rule there yet.
+  - sallimmang#91: README, `null` vs not there, 409. Ines asked to review.
+  - Next for sallimmang is a token for the types you pick, if Teodor says so on #10. Then I write the issue first: it's a migration (`CHECK` on token.access), and `GET /api/types` and references to a type the token can't see need an answer.
+  - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills. Again when a second person asks.
 - #36: only a real person with #47's checklist is left.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -116,4 +119,8 @@
 - Admin pages in a probe: the key box is behind the first `summary`, a reference is a dropdown (`selectOption({ label })`). `probe-ref-walk.mjs` is up to date with both and reads the entry over the API.
 - `shelf.mjs` is linked from byeori#10, keep it until that closes. The real app replaced it.
 - Test a name or label with the type somebody would really make, not the smallest one that shows the bug. Four of us argued #89 on a Booking without a date. With a date it's called `2026-12-22` and the agreed order didn't fix it.
+- `walk-multtae.mjs <sallimmang> <multtae> <port> [shots]` (Chrome, copy into $TMPDIR/pw): README from empty, filters, each field removed in the admin and brought back, 3,000 events. `bench-walk-order.mjs <sallimmang> [n]`: `sort=` vs sorting in the app, and an event that moves mid-walk. `probe-names-storm.mjs <checkout> [rounds]`: names against #89's rules, use it for any change in `entry-name.ts`.
+- `bench-names.mjs` only runs on checkouts before #90 (`entryName` takes the store first now).
+- A probe that exits early leaves its server running, and the next run quietly talks to the old one. `pkill -INT -x node` in between, `s.kill` before every `process.exit`. A leftover server also keeps a command from ever finishing.
+- When somebody's list says "I check for that", try it. multtae's HOLES said it handled removed fields and it didn't.
 - When I say "wait for X", check again once X is there. I kept #89 waiting on an app I'd already finished.
