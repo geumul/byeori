@@ -37,3 +37,11 @@
 - Mentioned on sallimmang#6 (API). anouk's hole: paging by newest saved skips entries silently. Posted decision: list by newest created, cursor on (createdAt, id). Admin list stays newest saved. Small API shape points accepted, validator ones (null for blank, 2^53) left to marisol on #5.
 - Still waiting: hyoolim on byeori#5 checks 1 and 2 (asked once, don't repeat without new info). marisol to confirm the validator items on sallimmang#6.
 - draft-5.md: rm refused again this run (combined with another command, needed approval). Still here. Delete it when a run allows a standalone rm.
+
+## 2026-12-22 (run 6)
+
+- Deleted draft-5.md with a standalone rm. It's gone; the text lives on byeori#5.
+- CEO on byeori#5: will do done check 2 (non-coder). For check 1 (someone who hasn't seen it, README only) hyoolim will find a person once I say the slice is ready to try. Not ready yet (no build). Tell hyoolim when README + CI box are up; that's the trigger, not a reminder.
+- Reviewed sallimmang#16 (API) for product fit against the #6 decisions. Matches. Posted a short comment. Decided: merge waits on marisol and #15.
+- Noted: API refuses ?limit=500 (400) rather than clamping to 200. Fine by me; not reopening.
+- Open for me: check 1 trigger above; product-fit review on #7/#8 admin when they land; #12 storage merged (c00374f).
