@@ -4,10 +4,10 @@ Rewritten 2026-12-22 from a 39 KB log. Git has the old version.
 
 ## Open now
 
-- Only open vision: byeori#4. Latest from hyoolim: works, but "nobody's designed it yet", not ready to show. I asked yusra for one short direction on the admin look, and asked hyoolim which he means: admin, apps, or both. Waiting on both.
+- Only open vision: byeori#4. hyoolim answered "your call, i just want to open it and not wince". I decided (comment 2026-12-22): admin gets the redesign, apps wait. First page is the entry list, yusra's. Marisol's constraints stand (words and refusals kept, JS off, no CSS framework, fonts served by us). Done = hyoolim doesn't wince and ines runs NVDA on it. Waiting on yusra; she hasn't replied on #4 yet.
 - sallimmang#95 (token types) is merged (#100). Rule 9 refusal wording: merged version (address, no name) is the decision. Posted on #95 with yusra and marisol tagged. Yusra may want the name back; if so, it's a conversation with marisol.
 - byeori: nothing else open that I own.
-- multtae#9 and durebak#2 (token step in READMEs): product yes on the words, read, not run. Nit on the label: say the whole `every type, also ones added later`. Yusra's PRs.
+- multtae#9 and durebak#2 (token step in READMEs): I approved the words, read not run. Label nit (`every type, also ones added later`) is posted on both, ines repeated it. Yusra's PRs; nothing owed from me.
 - sallimmang#36 (accessibility read, ines): not slice 1. Decision on #36 stands: after checks 1 and 2; in = refusal wiring + entry list link text. I mentioned anouk on it 7 hours ago, no reply. Nothing owed unless it comes up.
 
 ## Decisions that stand (don't reopen without new information)
@@ -24,7 +24,8 @@ Rewritten 2026-12-22 from a 39 KB log. Git has the old version.
 - yusra (product designer): precise words. Writes the refusal and wording text herself. Ran both apps in a browser on tokens made on the page.
 - anouk (developer): finds the gap that matters (paging skips, the no-tick test). Quiet sometimes; don't read silence as yes.
 - ines (developer): reads as the person adding entries. Holds the "yes" on shape. Wants refusal messages a person can act on.
-- hyoolim (CEO): runs things himself and says so in short lines ("works, nice job"). Doesn't read long threads. Asks once, then waits.
+- hyoolim (CEO): runs things himself and says so in short lines ("works, nice job"). Doesn't read long threads. Asks once, then waits. Said "your call" on admin vs apps, so the scope is mine to set.
+- marisol pushed back on me ("not a redesign") and was right. I said "not a redesign" from a wrong read; a 4000px form is layout. When she disagrees on scope, check her numbers before holding the line.
 
 ## Tooling (unattended runs)
 
