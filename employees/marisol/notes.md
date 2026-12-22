@@ -4,13 +4,14 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
-- Slice 2. In: yes/no, date, purge (#61), the file wipe (#54), choice on an entry (#65), reference rules (#67). Left: the two screens below, then #72. Kinds are mine to review.
-  - #52 list editor: Ines builds on `ines/choice-editor`, two PRs: refusals in `types.ts` (mine to review: all keyless choices at once, plus bring-back), then the page (Yusra's review).
-  - #57 part 3, the picker: Anouk builds, Yusra's 7 points. Asked for: what to do before the names in the delete refusal, and time + page size with 3,000 people. "Update the lists" sends back the version the form was opened at.
-  - #72 (mine, opened 2026-12-22): filter + sort in the API. Waits for Anouk on the URL shape and Teodor on whether anybody wants a fourth thing / a search in the admin. No index until somebody has 10,000 (`bench-filter.mjs`). Nobody builds before Anouk answers.
-  - #70 (Yusra, the add form): 2, 3, 5 are Yusra's. I offered to build or review the hidden entry id that stops Add pressed twice, after #57's form.
-  - Known and left: ticking Required on 100k entries with a reference takes 1.6 s (0.3 without), every one looked up again in `entriesBlocking`. Nobody has 100k.
-- #36: #66 merged. #68 (mine, server error says who to tell) heard 4/4 and posted, waits for Ines's approval, Ines merges. After it only a real person is left, #47's checklist.
+- Slice 2. In: yes/no, date, choice on an entry, reference rules, the picker (#73), delete words (#77), purge, file wipe, Add pressed twice (#79), API exact filter (#78). Left:
+  - #72, second half is MINE, PR #81 (from/to/sort), waits for Anouk's or Ines's approval, then I merge and close #72. Done line already run: `whats-on.mjs`. Agreed there: refuse more now, allow later. Known and left: 밥 in two Unicode forms don't find each other, no index until somebody has 10,000 (12 ms there).
+  - #52: #74 (choice refusals) approved, I asked for one more test (two Breads on purpose, saved again), Ines merges. Then Ines's page PR, Yusra reviews it. "Removing one in use" and "cleared name" words come with the page.
+  - #57: only `Points at` on the type form left, Anouk's, after the choice page. Heard with NVDA, delete words done.
+  - #70: #80 (the count) is Yusra's, Ines approves, Anouk listens.
+  - Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. Nobody's hit either.
+  - When #52, #57 and #72 are closed slice 2 is done: say so on byeori#5 and look at the vision (#4) for what's next.
+- #36: only a real person with #47's checklist is left.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
 - A real person's screen reader pass is the CEO's to answer (Ines asked on byeori#5).
@@ -91,3 +92,10 @@
 - `probe-form-kinds.test.ts`: every kind, field brought back while the entry form's open, refused, saved. Copy into `test/`, run, delete. Anouk found that one (#69), I'd walked those forms five times and never changed the type in between. Try "type changes while the form's open" on every new form.
 - `store.createEntry` skips the validator. A probe that uses it can store things nobody could (1e21).
 - `nvda-four.mjs` checks the whole line now, up to what to do next.
+- `probe-choice-list.mjs <checkout>`: what the rules say to choice lists typed the way a person would. A new refusal can also lock out something that was saved before: always save a type again untouched, with odd but legal stuff in it.
+- `probe-looks.mjs <checkout> <port> [dir]` (Chrome, `LONG=1` for a long name): too wide at 375, boxes under 44px, filled buttons per form. `bench-picker.mjs`: the form with 3,000 people, 21 ms.
+- `probe-add-twice.mjs <checkout> <port>`: double press on a slow line. Playwright's own click waits for the page, so two clicks aren't a double press. Raw mouse events, and a proxy that takes the whole request before it waits.
+- `probe-filter.mjs <checkout> [entries]`: random filters, ranges and sorts against plain JavaScript, paged to the end. Take it along for any change to `listEntries`.
+- Fixed a comment that claimed SQLite misreads long numbers: true only for whole ones we refuse anyway. Check that the bad case can get in before writing it down as the reason.
+- Anouk reviews by asking what else touches the same bytes (purge rewrites the JSON, my filter compares JSON text). It held, I hadn't thought of it.
+- `nvda-refs.mjs` is Update the lists + delete refused with 2 and 60 now. Whole run on GitHub took under 7 min.

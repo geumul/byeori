@@ -1,4 +1,5 @@
-// nvda-four.mjs, but for delete refused because something points at it (#67) and purge refused with its next step (#66).
+// nvda-four.mjs, but for references: Update the lists and a pick that's gone (#73), delete refused with 2 and with 60 in the
+// way, live and removed field (#77).
 // From anouk's nvda-probe.mjs (sallimmang#36). What NVDA says after each full page load, and where the keyboard is.
 // env: REPO, SCRATCH, SAYALL=on|off, FAKE_NVDA=1 WAIT=500 for a dry run on Linux.
 import { spawn } from 'node:child_process';
@@ -64,29 +65,49 @@ try {
     await button('Add entry');
     await p.waitForSelector('text=Added');
   };
-  await add('person', { name: 'Ana' });
-  await p.goto(`${base}/admin/types/person/entries`);
-  await p.locator('ol a').first().click();
-  const ana = p.url();
-  await add('recipe', { title: 'Soup', cook: ana.split('/').at(-1) });
-  await add('recipe', { title: 'Bread', cook: ana.split('/').at(-1) });
+  for (const name of ['Ana', 'Ben', 'Cal']) await add('person', { name });
+  const idOf = async (name) => {
+    await p.goto(`${base}/admin/types/person/entries`);
+    return (await p.locator('ol a', { hasText: name }).first().getAttribute('href')).split('/').at(-1);
+  };
+  const post = async (path, form) => {
+    const res = await p.request.post(`${base}/admin/types/${path}`, { form, headers: { origin: base }, maxRedirects: 0 });
+    if (res.status() !== 303) throw new Error(`${path}: ${res.status()}`);
+  };
+  for (const n of [1, 2]) {
+    await p.goto(`${base}/admin/types/recipe/entries/new`);
+    await p.fill('[name=f_title]', 'Dal');
+    await heard(`lists updated, ${n}`, /lists updated[\s\S]*nothing is saved yet/i, () => button('Update the lists'));
+  }
+  for (const name of ['Ben', 'Cal']) {
+    const id = await idOf(name);
+    await p.goto(`${base}/admin/types/recipe/entries/new`);
+    await p.selectOption('[name=f_cook]', { label: name });
+    await post(`person/entries/${id}/delete`, { version: '1' });
+    await heard(`pick is gone, ${name}`, /the one you picked for[\s\S]*Cook[\s\S]*isn.{0,2}t in[\s\S]*Person[\s\S]*any more[\s\S]*pick another/i, () => button('Update the lists'));
+  }
+  const ana = await idOf('Ana');
   const tryDelete = async (what, wanted) => {
     for (const n of [1, 2]) {
-      await p.goto(`${ana}/delete`);
+      await p.goto(`${base}/admin/types/person/entries/${ana}/delete`);
       await heard(`${what}, ${n}`, wanted, () => button('Delete entry'));
     }
   };
-  // Every piece up to the last word, so a line that stops halfway is a NO.
-  await tryDelete('delete refused', /not deleted[\s\S]*2 entries point at[\s\S]*Ana[\s\S]*through[\s\S]*Cook[\s\S]*Soup[\s\S]*Bread[\s\S]*change those first, then delete/i);
-  await p.goto(`${base}/admin/types/recipe`);
-  await p.uncheck('#keep_cook');
-  await button('Save changes');
-  await p.waitForSelector('text=Saved.');
-  await tryDelete('delete refused, removed field', /not deleted[\s\S]*a removed field[\s\S]*Soup[\s\S]*Bread[\s\S]*remove the values of[\s\S]*then delete[\s\S]*can.{0,2}t be undone[\s\S]*remove its values/i);
-  for (const n of [1, 2]) {
-    await p.goto(`${base}/admin/types/recipe/fields/cook/purge`);
-    await p.locator('main input[name=version]').evaluateAll((all) => all.forEach((e) => { e.value = '1'; }));
-    await heard(`purge refused, ${n}`, /no values were removed[\s\S]*open the type as it is now[\s\S]*then decide again there/i, () => button('Remove its values'));
+  // Up to the first name. What to do has to come before "They are", or it's a NO.
+  const live = (n) => new RegExp(`not deleted[\\s\\S]*${n} entries point at[\\s\\S]*Ana[\\s\\S]*through[\\s\\S]*Cook[\\s\\S]*change them first, then delete[\\s\\S]*they are[\\s\\S]*Dish 1`, 'i');
+  const gone = (n) => new RegExp(`not deleted[\\s\\S]*${n} entries point at[\\s\\S]*a removed field[\\s\\S]*remove the values of[\\s\\S]*then delete[\\s\\S]*can.{0,2}t be undone[\\s\\S]*remove its values[\\s\\S]*they are[\\s\\S]*Dish 1`, 'i');
+  const keepCook = async (on) => {
+    await p.goto(`${base}/admin/types/recipe`);
+    await p.locator(on ? 'input[name=back_cook]' : '#keep_cook').setChecked(on);
+    await button('Save changes');
+    await p.waitForSelector('text=Saved.');
+  };
+  for (const count of [2, 60]) {
+    for (let i = count === 2 ? 1 : 3; i <= count; i++) await post('recipe/entries', { f_title: `Dish ${i}`, f_cook: ana });
+    await tryDelete(`delete refused, ${count}`, live(count));
+    await keepCook(false);
+    await tryDelete(`delete refused, removed field, ${count}`, gone(count));
+    await keepCook(true);
   }
 } finally {
   console.log(`\nREPO ${process.env.REPO} say all ${sayAll ? 'on' : 'off'}\nwhat | heard | keyboard\n${results.join('\n')}`);
