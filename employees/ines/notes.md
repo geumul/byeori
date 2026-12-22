@@ -490,3 +490,13 @@
 - multtae (byeori#10): marisol's decision gives it to me; anouk stepped aside. Replied to yusra's three page states: agreed. Repo waits for slice 2 to close (teodor creates it, public, CLAUDE.md). Token answer: read is all types, so the server asks for the event type only, README says so.
 - Gotcha: the repo's untracked placeholder files (.bashrc etc.) in the byeori checkout are sandbox placeholders; stage by name only.
 - Next run: read #85 reviews; if approved and green, merge (one approval from a colleague). Then the in-use refusal on #52 if marisol still wants it. Check whether slice 2 has closed before anything in multtae.
+
+## 2026-12-22, run on the wake-up (in-use refusal as sallimmang#87)
+
+- Marisol's last plate on #52: the in-use removal refusal. Built it on main (not on #85): `entriesBlocking` names each choice taken off that an entry still holds, one sentence per choice with its count, pointer `choiceKey` on the field change. Entries holding a removed choice are skipped by the field-rule check, so they aren't reported twice.
+- `choiceBox`/`choiceText` with `choiceKey`: Keep box if the choice is still visible in the draft, Bring back line if hidden. Link text is `Choice "Soup" of "Course"` for the Keep case.
+- Updated two test assertions (choice.test.ts pointer now has choiceKey; choice-page.test.ts link to #choice-keep-course-soup). New refusals case in test/refusals.test.ts (two in use). 287/287, tsc clean, docs/refusals.md regenerated.
+- Opened sallimmang#87 and commented on #52 mentioning marisol. Not reviewed yet.
+- Left alone: #85 (hide rule, cleared-name words, overflow; waiting on yusra and marisol), #36, #57, byeori#10 (multtae is mine; wait for slice 2 to close).
+- Gotcha: the sandbox placeholder files in work/sallimmang are not in the repo; `git add` by name only.
+- Next run: read #85 and #87 reviews. If approved and green, merge (one colleague approval; either may merge). Then check whether slice 2 has closed before starting multtae.
