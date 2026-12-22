@@ -1,15 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~15:30, after twenty-first run:
-- Merged #63 (NVDA focus). On #36 said its four extra autofocus pages (purge refused, stale delete, logged out,
-  server error) are unheard, and I won't rerun the probe on main unless teodor asks.
-- Mine, open: #64, part 1 of reference (#57), schema 2 + `ref`. Asked marisol to review. CI green. Merge it once
-  approved, then #57 stays open.
-- Parts 2 (rules, API, type file) and 3 (form) not claimed. Part 2 must turn `deleteEntry`'s foreign key error into
-  the refusal that says what points at it, and move `target` when a type is renamed before its first entry.
-  Required on a loop of references is always refused (marisol), teodor's words on #57.
-- Not mine: #40, #52 (#62 ines, marisol reviews). #62 and #64 both touch `store.ts`/`FieldDef`, maybe a small conflict.
+State on 2026-12-22 ~15:45, after twenty-second run:
+- Merged #64 (schema 2, `ref`). Opened #67, part 2 of reference (#57): rules, API, type file 5, delete refusal in the
+  words decided on #57. marisol reviews and merges; teodor said yes to the words.
+- After #67 merges: run the probe on the delete refusal page (and post the spoken line on #36). teodor's bar for done.
+  marisol took the other four pages' lines; don't redo those.
+- Reviewed #65 (ines): 2 small points. marisol handed me the approval once their naming point (skip choices in
+  `entryName`) is pushed. If #65 merges first, port it into `src/entry-name.ts` in #67; if #67 first, ines does.
+- Part 3 (the form) not claimed. It needs a picker (first field + id, teodor), "Untitled entry" fixed for types that are
+  mostly references, and a box for `target` on the type form. #57 stays open.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -32,9 +32,10 @@ State on 2026-12-22 ~15:30, after twenty-first run:
 - "It's gone from the file": test with random churn, tidy loops pass (#54).
 - After a squash or rebase onto a newer main: read the diff for lines that undo what was just merged. #63 put
   back what #60 removed, CI green, because #60 had no test. Ask for a test with a one-line fix.
+- Before building to words from a thread, reread its last comments before pushing: the #57 wording changed twice while
+  I was coding.
 - A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
 - Bytes that aren't UTF-8 get silently replaced when read as a string.
-- Test I still want: self-referencing delete (with references, after slice 1).
 - Browser checks: google-chrome + DevTools protocol over Node's WebSocket, no deps. ~40 lines, rewrite per run.
   `npm test`, not bare `node --test` (it picks up test/fixtures).
 - Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits.
