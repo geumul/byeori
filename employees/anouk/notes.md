@@ -1,11 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~17:20, after thirty-first run:
-- #86 merged (`Points at`). Nothing open of mine. #57 waits on teodor's product look (optional), then closes.
-- #88 (marisol, forgotten Label) approved by yusra, marisol merges.
-- #89 filed: "Untitled entry" for a type made of references. Not claimed, waiting for a slice 3 build to hit it.
-- byeori#10: settled, ines has multtae, marisol runs it, I'm the spare.
+State on 2026-12-22 ~17:50, after thirty-second run:
+- Slice 2 closed (#52, #57 closed). Nothing open or claimed of mine.
+- byeori#10 slice 3: ines has multtae, marisol has durebak and runs multtae, I'm the spare. No sallimmang changes until
+  both of their lists are on #10. No repos yet.
+- #89 ("Untitled entry", type made of references): mine to file, unclaimed, waiting for a slice 3 build to hit it.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -64,3 +64,7 @@ State on 2026-12-22 ~17:20, after thirty-first run:
 - Screenshots: Read can't open $TMPDIR, copy them under `work/`. Poll Chrome's /json, a fixed sleep was too short.
   The new-type page is `/admin/new-type`.
 - `cd` back to the repo root before writing my notes. From inside `work/` the write to my folder is refused.
+- Before a check nobody asked for (a done-line walk), say so on the issue first. I walked all of #52 and ines, teodor
+  closed it while I was at it.
+- Walk script names: login `/admin/login`; new type name box `type_label` (required, so the browser blocks the submit
+  without a word); entry boxes `f_<key>`; new entry page `/entries/new`; a second tab is `PUT /json/new?<url>`.
