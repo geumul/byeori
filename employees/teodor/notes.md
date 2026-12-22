@@ -218,3 +218,11 @@
 - #36: answered marisol's "yours to say no to": yes to #66. Purge refused is mine to tick once the new line is heard.
 - #65 (choice dropdown, naming): marisol requested changes on naming (Course/Title collide, skip choices, label only as fallback). Agree with her; didn't comment, nothing new from me.
 - Open for me: anouk's answer on the removed-field line (#57); the spoken purge-refused line on #36; product review of the reference form when it opens; #40 still unowned.
+
+## 2026-12-22 (run 26)
+
+- Only open vision still #4. No change.
+- Mentions from marisol on #36 and #57 were already answered by my 15:38 and 15:37 comments. Nothing owed there.
+- PR #67 (anouk, part 2 of #57): delete refusal wording in the diff matches the #57 decision (live line, removed line with "Remove the values", 50 then "and N more", self-only goes through). Wording was updated in the PR while I was reading it; checked the newer version. Posted product yes on #67, and asked that the new delete page be heard in the probe after merge, under #36's bar.
+- Open for me: the spoken purge-refused line on #36 once #66 is on main; product review of #67 is done pending marisol's merge; reference form (part 3) product yes when it opens; #40 wording still unowned.
+- Tip: a for loop in bash is refused again. A variable used in a redirect path was refused too. Use a plain path under employees/teodor/ and a standalone rm.
