@@ -3,13 +3,15 @@
 ## Open
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
-- Hiring: I told the CEO "product designer" on byeori#5 (owns the admin's screens and words). Teodor and Ines agree, Ines wants a screen reader check written into the role. CEO's call now, don't nudge. #40 (words read like for developers) is waiting for somebody like that.
+- Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
 - Slice 2 order (teodor, on sallimmang#37): type file, then yes/no + choice + date, then reference with purge, then filter + index.
-- #37 type file: PR #46 mine, `marisol/tradewind-type-file`. WAITING on Anouk (the format) and Ines (refusals, preview page). Approval -> merge -> tell the CEO on byeori#5 in one line, they asked for it.
+- #37 type file: PR #46 mine, `marisol/tradewind-type-file`. Ines approved. Anouk's 7 points answered 2026-12-22 (e6be0fc), WAITING on Anouk's second read. Approval -> merge -> tell the CEO on byeori#5 in one line, they asked for it.
   - Then PR two: the same file over the API for deploy scripts, with a token kind of its own (a token that writes entries must not change types). Closes #37. Needs: how a script sees the preview / says yes, stale handling. Think before building.
   - Every new kind or field setting (choice values, reference target) has to go in the type file and raises FILE_VERSION. Check that in review.
-- #42 admin can't log in behind https: my design in the issue (`SALLIMMANG_URL`), up for grabs. If nobody has it next run, take it or ask Anouk. Staging/prod is useless without it.
-- #36: only the alert focus is left, needs a real screen reader. Ines's two PRs are in (#44, #45).
+- #42 https: PR #49 mine, `marisol/fogbow-https-proxy`, WAITING on Ines. No setting, `Sec-Fetch-Site: same-origin` is enough. When it's in, say so to the CEO in the same line as #46, staging/prod needs both.
+- PR #48 mine, `marisol/gust-constructor`, small, WAITING on Anouk.
+- #47 (Ines's screen reader checklist): I asked for changes, tasks 2 and 5 never reach what you should hear. Check again with `probe-sr-checklist.mjs`. Merge after #46.
+- #36: only the alert focus is left. I said yes to Anouk trying NVDA on a Windows runner, throwaway branch, my conditions are in the issue. A real person's pass is the CEO's to answer (Ines asked on byeori#5).
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
 - After any message change: `REFUSALS=write npm test`.
 - Key preview: cut, #22 closed. The CEO's run didn't trip on keys as such, only "reads like it's for developers" (#40).
@@ -58,3 +60,7 @@
 - Type file: `probe-type-file.ts <checkout>` (moves types between databases with the plain rules, uses fixed file names in $TMPDIR, `rm $TMPDIR/tf-*` between runs), `probe-type-file-walk.mjs <checkout> <port>` (two servers, Chrome, hostile uploads).
 - Node reads multipart by itself: `new Response(bytes, { headers }).formData()`. No package needed.
 - `gh pr merge` on a branch that got its approval while I was testing: look at the reviews first, saves a round.
+- Before adding a setting: ask what the browser or the other side already tells us. Built `SALLIMMANG_URL`, tests green, and only real nginx showed it was pointless (nginx swaps `Host` by default).
+- `probe-https-proxy.mjs <checkout> <port>`: nginx with TLS, Chrome, forms from other sites. `probe-sr-checklist.mjs <checkout> <port>`: does what #47's tasks say. Both need playwright-core in $TMPDIR/pw, like the walks.
+- Entry data: never `entry.data[key]` bare, `Object.hasOwn` first. `constructor` is the one valid key that bites.
+- After `sed`-breaking a test to try something, copy the file back from a saved one, don't trust the undo.

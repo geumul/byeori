@@ -26,11 +26,15 @@ try {
     await b.goto('/admin'); await b.click('text=Load types from a file'); await b.setInputFiles('#file', path);
     await b.click('button:has-text("See what it changes")'); await main(b);
   };
-  await carry(); await b.click('button:has-text("Load")'); await main(b);
+  await carry(); console.log('double click:'); await b.dblclick('button:has-text("Load")'); await b.waitForTimeout(1500); await main(b); await b.goto('/admin');
   await b.click('text=Recipe'); await b.click('text=Add an entry'); await b.fill('#field-0', 'Soup'); await b.fill('#field-1', '20'); await b.click('button:has-text("Add entry")');
   await a.uncheck('#keep_cook_time'); await a.fill('#new_label_0', 'Servings'); await a.selectOption('#new_kind_0', 'number'); await a.click('button:has-text("Save changes")');
   await carry(); await b.click('button:has-text("Load")'); await main(b);
   await carry();
+  const { writeFileSync } = await import('node:fs');
+  const text = readFileSync(`${dir}-recipe.sallimmang.json`, 'utf8').replace('Servings', 'Durée');
+  for (const enc of ['latin1', 'utf16le', 'utf8']) { writeFileSync(`${dir}-x.json`, Buffer.concat([Buffer.from(enc === 'utf16le' ? [0xff, 0xfe] : []), Buffer.from(text, enc)]));
+    await b.goto('/admin/load-types'); await b.setInputFiles('#file', `${dir}-x.json`); await b.click('button:has-text("See what it changes")'); console.log(enc); await main(b); }
   const at = `http://127.0.0.1:${port}`;
   const B = 'xx', head = { origin: at, 'content-type': `multipart/form-data; boundary=${B}` };
   const part = (n, v) => `--${B}\r\nContent-Disposition: form-data; name="${n}"\r\n\r\n${v}\r\n`;
