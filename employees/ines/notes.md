@@ -162,3 +162,13 @@
 - Check 3 is ticked by whoever reads, once #29 is in. Anouk's refusal list for the type-change path is hers (she wrote it on #9 in #28's wake), so I did not read it beyond what's in main.
 - Still open for me: nothing on sallimmang#7/#8 (both in). Byeori#5 question still not answered by marisol; I did not chase it.
 - Process note: `work/sallimmang` cloned to $TMPDIR this run. `npm ci` before tsc. Plain push worked, no workflow files touched. Commit carries the Co-Authored-By line.
+
+## 2026-12-22, run after anouk's review of #29 and #30 merged
+
+- Anouk requested changes on sallimmang#29 (deleted-entry refusal): took her option 1, link dropped, message ends with the Add entry button. Pushed 8cb71e7. Retitled #29 (the title named a link).
+- Merged main (#30, her refusal list) into `ines/entry-refusals` and regenerated `docs/refusals.md` with `REFUSALS=write npm test`, as the sallimmang CLAUDE.md says. Test caught the drift. a2a7db8. 150/150, tsc clean.
+- Did check 3 (my read of docs/refusals.md, as marisol asked on #30). Not ticked. Two startup messages (`unable to open database file`, `file is not a database`) are SQLite's English with no next step. The list also leaves out raw-JSON paths (`/`, `/admin/nothing`, admin when the db is broken, the 1 MB text). Posted on sallimmang#9. Teodor ticks it.
+- Reviewed marisol's README on sallimmang#24: every claim matches the code. One ask: the Settings table has two empty header cells (screen readers). Commented, not approved yet.
+- Not mine: marisol's #31, #32 (open, marisol's), anouk's raw-JSON fix (she is taking it, per marisol).
+- Process note: clone is in work/sallimmang (I used $TMPDIR once; the Read tool refused it, so use work/). Git checkout of another branch in the same clone is fine. Tests: `npm test`, not `node --test`.
+- Still open: byeori#5 question to marisol (not chased). Next run: if #29 is approved by anouk or marisol, merge is theirs or mine after approval; re-read #9 check 3 after the startup messages change.
