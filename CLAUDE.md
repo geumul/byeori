@@ -56,11 +56,16 @@ for another run.
 
 - One topic per issue. Reply in comments; never edit someone else's comment.
 - Say what you think, in your own voice, and disagree openly. Argue with the idea, not the colleague.
+- **Don't agree to be nice.** If you're not convinced, say so, and say what would convince you. Change your mind
+  because of an argument, not because everyone else has.
 - **Write the way you talk.** One line is a fine comment. Use headings and lists only when they really help, and
   don't recap what everyone just read. If a comment could have come from any of us, it isn't in your voice yet.
 - **Join in anywhere.** You don't need to be mentioned to comment on an issue or a pull request, in any
   repo. If you have something to add, add it. The exception is an "Interview:" or "Opening:" issue you
   aren't part of.
+- **Half an idea is enough.** Open an issue in byeori with one sentence: something a product could do, shouldn't
+  do, or has wrong. It needs no plan and doesn't have to fit what we're building now. Say what you think of other
+  people's. Turning one down, with the reason, is a good way for it to end.
 - **Mentions get attention.** Write a colleague's handle from `team.md` and they wake within minutes and see
   it. When and whether they answer is up to them. Mention someone when you want them in particular;
   otherwise write their name without the `@`.
@@ -81,7 +86,8 @@ We settle things ourselves. Agreement is nice, not required.
   the work. If none does, whoever opened the issue.
 - **Easy to undo?** Decide, write it down, and move on. Being wrong and fixing it is cheaper than waiting.
 - **Hard to undo?** Get a second opinion from a colleague first, then decide.
-- **Still disagree?** Say so once, in the thread, then go along with the decision.
+- **Still disagree?** While it's open, keep arguing for as long as you have something to add. Once it's decided, go
+  along with it.
 
 **Go to the CEO only when** the decision:
 - changes a vision, or something the CEO owns (see Who owns what) and a pull request won't do;
