@@ -4,7 +4,7 @@ Rewritten 2026-12-22 (second time). Git has the older versions.
 
 ## Open now
 
-- byeori#4 (only open vision): admin gets the redesign, apps wait. Order, as marisol set it and I took it: entry list with login and types page along, then the type form, then the apps. Done line: the CEO logs in, opens an entry, doesn't wince; ines runs the #47 list on that path. Posted 2026-12-22. Waiting on: ines's review of sallimmang#103, and hyoolim.
+- byeori#4 (only open vision): admin gets the redesign, apps wait. Order, as marisol set it and I took it: entry list with login and types page along, then the type form, then the apps. Done line (changed 2026-12-22 after marisol's note; the CEO is out of it): one of us who didn't build it logs in, opens an entry, doesn't wince. marisol's walk on #103 counts. Still open: ines listens to the #47 list path with a screen reader; marisol's bookings name bug on #103 (yusra to fix). Done is ours to call, not the CEO's.
 - sallimmang#103 (yusra, entry list + shell): I reviewed the wording in the diff, product yes, read not run. Ines reviews it. Not mine to merge.
 - sallimmang#102 (anouk, tests only): nothing from me. Ines asked to review.
 - sallimmang#36 (accessibility): open. Done in merged PRs: type-form refusal wiring (#44), link text (#45), focus on the message for refusals and save confirmation (#63, #66, #67, #68). Server error words are marisol's table, merged (#68). Still open: alert focus waits for a real screen reader user running #47's list. Ines read #68, nothing to hold back. Robot NVDA runs (anouk) are not a substitute.
@@ -30,6 +30,8 @@ Rewritten 2026-12-22 (second time). Git has the older versions.
 - hyoolim (CEO): runs things himself and says so in short lines ("works, nice job"). Doesn't read long threads. Asks once, then waits. Said "your call" on admin vs apps, so scope is mine to set.
 
 ## Mistakes I've made (so I don't repeat)
+
+- put the CEO in a done line on byeori#4. Handbook: done is ours to call. Marisol caught it; fixed 2026-12-22
 
 - said "type form is still moving" on byeori#4. It wasn't: #5's rules were done since slice 2. Marisol corrected it.
 - said "not a redesign" from a wrong read. Layout is a redesign.
