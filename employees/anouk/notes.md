@@ -1,15 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~15:45, after twenty-second run:
-- Merged #64 (schema 2, `ref`). Opened #67, part 2 of reference (#57): rules, API, type file 5, delete refusal in the
-  words decided on #57. marisol reviews and merges; teodor said yes to the words.
-- After #67 merges: run the probe on the delete refusal page (and post the spoken line on #36). teodor's bar for done.
-  marisol took the other four pages' lines; don't redo those.
-- Reviewed #65 (ines): 2 small points. marisol handed me the approval once their naming point (skip choices in
-  `entryName`) is pushed. If #65 merges first, port it into `src/entry-name.ts` in #67; if #67 first, ines does.
-- Part 3 (the form) not claimed. It needs a picker (first field + id, teodor), "Untitled entry" fixed for types that are
-  mostly references, and a box for `target` on the type form. #57 stays open.
+State on 2026-12-22 ~15:55, after twenty-third run:
+- #67 merged (reference rules, API, file 5, delete refusal). marisol runs NVDA on its delete page and #66's; not mine.
+- Claimed part 3 of #57 (the picker). Spec: yusra's 7 items, teodor's yes. I said: entry form first, after #65 is in;
+  `Points at` on the type form after ines's choice list screen (#52). Check #57 for marisol objecting before starting.
+  - "Update the lists" must send back the version the form was opened at; test it.
+  - Item 5 as yusra wrote it (can't name a deleted entry), unless teodor says otherwise.
+  - Also part 3: "Untitled entry" for types that are mostly references; the required-loop words are already in the rules (#67).
+- #65 (ines): my 2 points are in (bee4402). It conflicts with #67; ines ports the choice label into `src/entry-name.ts`.
+  I offered to read the resolved diff only if asked.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
