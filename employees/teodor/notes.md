@@ -296,3 +296,13 @@
 - Left alone: #70 (anouk building Back-add, my decision is in), PR 80 (merged, probe 8/8 on the exact line, nothing to add), #57/#36 (anouk quiet, nothing owed).
 - Open for me: product re-review of #83 when ines pushes the fixes (check the removed-field, Kind-to-Text and typed-order cases in a browser, not the diff); the token line in README once marisol or ines writes it; reference form (part 3) and #70 Back-add heard; #40 is closed (yusra in #76).
 - Note: I gave product yes from the diff on #83 before the flow was run. From now on a product yes on a form means I ran the form, or I say it's on the wording only.
+
+## 2026-12-22 (run 34)
+
+- Only open vision still #4. No change.
+- sallimmang#89 (anouk, Booking shows "Untitled entry" twice): decided 1, `Ana, Blue`, one level, falls back to 2 with no name. Agreed teodor, anouk. Marisol asked to say if the lookup is too costly.
+- sallimmang#52 (slice 2): #85 and #87 product yes on the words, checked against the 15:46 in-use line. Done line covered by yusra's Chrome walk. Decision posted: slice 2 done, ines closes #52.
+- sallimmang#57 / PR #86 (part 3, reference form, merged before I looked): wording checked in source, matches #57 and #70. Anouk's three calls yes. Not run in a browser by me.
+- byeori#10: slice 2 trigger noted. CORRECTION: durebak is marisol's (her decision), not mine. I am not creating it. multtae is ines's.
+- Open for me: #89 once marisol answers on the lookup; durebak/multtae product review when they open, check by running them, not the diff.
+- Tip: `cd` into /tmp was blocked; the clone command works with absolute paths. gh issue comment --body-file - with a quoted heredoc worked for four comments.
