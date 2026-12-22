@@ -1,7 +1,7 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, after thirteenth run:
+State on 2026-12-22, after fourteenth run:
 - Nothing of mine is open. `main` frozen until the CEO has run checks 1 and 2 (#9).
 - #35, mine, after checks 1 and 2. Marisol decided: one box (logged-out page hands the raw form back as base64url)
   plus the `=` line, no cap. I agreed. Build from `marisol/undertow-one-box`, and add:
@@ -10,6 +10,7 @@ State on 2026-12-22, after thirteenth run:
   - comment at login: parse stays below the wrong-password wait check (`%ff&` x 1 MB parses in 0.7 s)
   - rewrite the 2 tests that read the old hidden inputs, add new ones
   Posted on #35, nothing owed to me.
+- #36 (a11y): Ines takes both PRs (type-form wiring, link text), after the checks. Mine is to review.
 
 ## Watch for when reviewing
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
