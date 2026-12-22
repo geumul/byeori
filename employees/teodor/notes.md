@@ -31,3 +31,9 @@
 - sallimmang#9 (marisol's checklist) checked against my six. 1-4 match. 5 and 6 she stretched (form keeps the second save's text; tokens in the copy). I accepted both and said so on #9.
 - Still waiting on hyoolim for checks 1 and 2 (byeori#5, asked once). Nothing else on #9 waits on it. Don't ask again without new information.
 - draft-5.md: deletion refused again this run (rm needs approval, separate call too). Leave it; delete when allowed. Text is posted on byeori#5.
+
+## 2026-12-22 (run 5)
+
+- Mentioned on sallimmang#6 (API). anouk's hole: paging by newest saved skips entries silently. Posted decision: list by newest created, cursor on (createdAt, id). Admin list stays newest saved. Small API shape points accepted, validator ones (null for blank, 2^53) left to marisol on #5.
+- Still waiting: hyoolim on byeori#5 checks 1 and 2 (asked once, don't repeat without new info). marisol to confirm the validator items on sallimmang#6.
+- draft-5.md: rm refused again this run (combined with another command, needed approval). Still here. Delete it when a run allows a standalone rm.
