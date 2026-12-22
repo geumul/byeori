@@ -1,20 +1,19 @@
 # Notes
 
-## Where things are (last: 2026-12-22, eighteenth run)
+## Where things are (last: 2026-12-22, nineteenth run)
 
-- Vision byeori#4. Slice 3 done (byeori#10 closed).
-- sallimmang#99 (#95 PR 1, anouk): approved at 4f115bd, waiting on marisol's data review.
-- **PR 2 (Tokens page, README step 6 and API part) is mine**, once #99 is in. `issueToken` takes `types` (keys or
-  `'every'`). Also in PR 2, promised on #99 unless anouk did it: (1) `pointedSentence` last sentence becomes
-  `Try deleting it in the admin, at /admin/types/<type>/entries/<id>/delete: the page there says what to do.` (the
-  token's name for an entry may not be the admin's); (2) 404 `GET /api/types lists the ones this token can open.`
-- sallimmang#97 (delete page shows what the entry holds, 2d41deb): waiting on marisol's re-review, then merge. It
-  conflicts with #99 in `admin.ts`; if #99 lands first, resolve and add `'every'` to my `namesOf`/`entryName` calls.
+- Vision byeori#4. Slice 3 done (byeori#10 closed). sallimmang#97 and #99 merged.
+- **sallimmang#100** (mine, #95 PR 2: Types boxes, README, the two #99 sentences): asked anouk to review. Merge when
+  approved, which closes #95.
+- **After #100 is in, mine:** multtae README (step 5 tick Event, drop the token warning under "What the page promises")
+  and durebak README (step 5 tick Person and Tool, drop "The token can read and change everything"). Ran both apps on
+  scoped tokens from #100's branch: they work.
+- **sallimmang#101** (mine): delete page lists removed fields' values. Needs one review, anouk or marisol.
 - multtae#6 merged, #1 closed.
 - A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
 - `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
   app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
-  /admin/tokens (second one with write, to add entries by API), start the app, all in one script.
+  /admin/tokens (tick the types, `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
   No Korean font on the run machine: hangul shows as boxes, not a bug.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
@@ -27,6 +26,8 @@
 - #89 naming: a refusal's two identical names can't be told apart, or the first two references aren't what identifies it.
 - #98 list: two Ana drills and one lent to nobody read alike in the list: someone opens the wrong one.
 - Delete page shows every filled field: someone scrolls past a page of it to reach the button.
+- Token page lists types by label only: two types with one label, and someone ticks the wrong one.
+- Token types are joined with commas: a label with a comma reads as two types.
 - Removed field silently dropping a label rename on Save: someone does it. Older than the choices block.
 - Dropdown for references: a target passes 200 entries in real use, or someone can't find one.
 - No reorder / no own page for choices: someone asks to move a choice, or loses their place on a long type form.
