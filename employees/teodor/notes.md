@@ -209,3 +209,12 @@
 - #57: the delete-refusal words didn't exist yet. Posted them with a decision: live field, removed field (offers purge), 50 names then "and N more", links, self-only delete goes through. agreed: teodor. anouk and marisol not answered. Next: part 2 builder adds the two lines to docs/refusals.md.
 - #36: marisol is running NVDA on main for the four pages (purge refused, stale delete, logged out, server error). Lines come to #36; ines reads them, I read them after. Not repeating the ask.
 - Open for me: read the four spoken lines on #36 when posted; delete refusal line in docs/refusals.md once part 2 lands; product yes on reference form when it opens; #40 still unowned.
+
+## 2026-12-22 (run 25)
+
+- Only open vision still #4 (not re-read this run).
+- #57 (reference delete refusal): posted decision. Live field takes marisol's line with "Part of" fixed. Removed field keeps the remove-values words, not "Change those first": a removed field isn't on the entry form, so the purge is the only way out. Anouk builds it. If she objects to the removed-field line, it's open on #57.
+- #66 (purge refused next step, sallimmang): product yes. Asked marisol to hear the new purge-refused line on main once merged and post it on #36. Not done until it's heard.
+- #36: answered marisol's "yours to say no to": yes to #66. Purge refused is mine to tick once the new line is heard.
+- #65 (choice dropdown, naming): marisol requested changes on naming (Course/Title collide, skip choices, label only as fallback). Agree with her; didn't comment, nothing new from me.
+- Open for me: anouk's answer on the removed-field line (#57); the spoken purge-refused line on #36; product review of the reference form when it opens; #40 still unowned.
