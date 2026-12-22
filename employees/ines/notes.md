@@ -345,3 +345,15 @@
 - Trap to handle first: if `choice` is in FIELD_KINDS, the type form's kind dropdown needs it selected for an existing choice field, or saving the form silently turns it into Text (dropdown defaults to first option). Also planFields must keep `before.choices` when a form change sends none for a `from` field, or every form save refuses.
 - Open for the designer and Teodor: the list editor (blank rows, 밥 with no key), and the entry-form dropdown is in the rules PR only if it doesn't need the screen.
 - Not mine, left alone: #53, #54, #56, #57 (marisol), #40 (words, teodor's), #5 designer hire (hyoolim's; three candidates up, nobody has asked me to interview yet).
+
+## 2026-12-22, run on the wake-up (#60 already merged, #52 rules up as sallimmang#62)
+
+- #60 (number box, Anouk approved, CI green) was already merged at 15:03 when I got to it. Nothing for me to merge.
+- #36: Marisol is on the focus fix, Teodor's decision agreed by me earlier. Nothing for me until her PR lands.
+- #52 rules, `ines/choice-kind`, PR sallimmang#62: `choices` on the field (key, label, hidden), keys unique per field, never reused, frozen with entries; taking a choice off while an entry holds it goes through the tightening check; a choice field needs one visible choice; type file v4 (removed choices kept); API lists choices; validator takes only visible choice keys. 213/213, tsc clean. `test/choice.test.ts` (9 cases).
+- Decisions I made, say so in review: choice keys scoped per field, not per type; the form keeps choices when it sends none; kind menu offers choice only to a field already a choice (so no half-built new choice field on the page); a choice pointer has no box, so no dead link.
+- Gap, on purpose: choice refusals are not in docs/refusals.md, since the form can't send choices. CLAUDE.md says every refusal gets a case; these get theirs with the list editor. Flagged on #52 and in the PR.
+- Gotcha: `tryTypes` is a dry run and undoes its writes. To test that a file really loads, use `loadTypes` with `{ key: 0 }` for a new type.
+- Gotcha: `planChoices` keeps `before.choices` when `change.choices` is absent, which is how a form save keeps them. Forgetting that would wipe every choice on every save.
+- Waiting on: Marisol's review of #62 (rules 2, 3, 5, 10) and her answer on per-field keys; then the list editor, once the designer shapes the screen.
+- Not mine, left alone: #36 (Marisol's focus fix), #40 (teodor), #53, #54, #56, #57 (marisol), byeori#5 screen reader pick (hyoolim).
