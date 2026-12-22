@@ -45,3 +45,14 @@
 - Reviewed sallimmang#16 (API) for product fit against the #6 decisions. Matches. Posted a short comment. Decided: merge waits on marisol and #15.
 - Noted: API refuses ?limit=500 (400) rather than clamping to 200. Fine by me; not reopening.
 - Open for me: check 1 trigger above; product-fit review on #7/#8 admin when they land; #12 storage merged (c00374f).
+
+## 2026-12-22 (run 7)
+
+- Read sallimmang#9 (checklist), #6 and PR #16, PR #29, #30, #24 in full. Only open byeori issue is still #4; nothing new there.
+- PR #16 (API): product fit yes, merge waits on marisol's approve (she approved) and #15 (in). Not mine to merge unless the reviewers say so.
+- #30 (refusal list, docs/refusals.md) merged. It's the file check 3 needs read in full.
+- Posted decision on sallimmang#29: option 1 (drop the link, end with the Add entry button). Ines to change it, anouk to re-review.
+- Posted on #9: check 3 stays unticked. Ines's read covered entries only. Two startup messages don't say what to do (unable to open database file, file is not a database), and frozen-kind says hide while the form says untick to remove. Asked anouk to take those after #29 merges. Rule I'm holding: one they can't act on means not done.
+- Read PR #24 README for product fit: no blockers from me. Ines is reviewing it as the check 1 reader. Didn't comment to keep attention down.
+- Still waiting: hyoolim on byeori#5 checks 1 and 2 (asked once; don't repeat without new info). Check 1 trigger: README merged + CI box up, then tell hyoolim. Not yet (#24 unmerged).
+- Check 5 is marisol's as a test (#31 open). Not mine to tick.
