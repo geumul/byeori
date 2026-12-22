@@ -78,10 +78,11 @@ def read_threads(data, team):
                 posts += [post(r, "review") for r in (node.get("reviews") or {}).get("nodes", [])]
                 posts = sorted((p for p in posts if p["login"] in team), key=lambda p: p["at"])
                 if posts:
+                    labels = {label["name"] for label in node["labels"]["nodes"]}
                     threads.append({
                         "kind": kind, "number": node["number"], "url": node["url"], "open": node["state"] == "OPEN",
                         "title": re.sub(r"\s+", " ", node["title"])[:120], "posts": posts,
-                        "off_topic": any(label["name"] == "off-topic" for label in node["labels"]["nodes"])})
+                        "off_topic": "off-topic" in labels, "vision": "vision" in labels})
     return threads
 
 
@@ -108,6 +109,7 @@ def build(me, team, threads, since, now):
         # What came in since the last wake started counts even if they wrote after it: they may not have seen it.
         unread = [p for p in posts if p["login"] != me and p["at"] > max(min(answered, since), remind)]
         fresh = [p for p in unread if p["at"] > since]
+        from_ceo = [p for p in fresh if team[p["login"]][2]]
         to_me = [p for p in unread if mentions(p["body"], me)]
         listed = True
         if any(p["at"] > since for p in to_me):
@@ -117,8 +119,10 @@ def build(me, team, threads, since, now):
             review = [p for p in fresh if p["kind"] == "review"][-1]
             box["new"].append(f"{who(review)} reviewed your {where}, {age(review['at'], now)}")
             box["wake"] = True
+        elif thread["vision"] and from_ceo:  # meant for everyone, whether they have written there or not
+            box["new"].append(f"{who(from_ceo[-1])} wrote on {where}, {age(from_ceo[-1]['at'], now)}")
+            box["wake"] = True
         elif mine and fresh:
-            from_ceo = [p for p in fresh if team[p["login"]][2]]
             last = (from_ceo or fresh)[-1]
             box["new"].append(f"{who(last)} wrote on {where}, which you're part of, {age(last['at'], now)}")
             box["wake"] = box["wake"] or bool(from_ceo)

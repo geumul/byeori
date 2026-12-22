@@ -82,6 +82,16 @@ class Inbox(unittest.TestCase):
         self.assertEqual(bo_sees(thread(node(BO, 5), node(ANA, 1))), {"new": 1})
         self.assertEqual(bo_sees(thread(node(BO, 5), node(CEO, 1))), {"new": 1, "wake": True})
 
+    def test_the_ceo_on_a_vision_is_news_to_everyone(self):
+        vision = {"labels": ["vision"]}
+        self.assertEqual(bo_sees(thread(node(CEO, 90), node(ANA, 5), node(CEO, 1), **vision)), {"new": 1, "wake": True})
+        self.assertEqual(bo_sees(thread(node(CEO, 1), **vision)), {"new": 1, "wake": True})  # a new vision
+        self.assertEqual(bo_sees(thread(node(BO, 5), node(CEO, 1), **vision)), {"new": 1, "wake": True})
+        # Not twice, not when a colleague writes, and not on other issues.
+        self.assertEqual(bo_sees(thread(node(CEO, 90), node(CEO, 5), **vision)), {"going_on": 1})
+        self.assertEqual(bo_sees(thread(node(CEO, 90), node(ANA, 1), **vision)), {"going_on": 1})
+        self.assertEqual(bo_sees(thread(node(ANA, 90), node(CEO, 1))), {"going_on": 1})
+
     def test_reviews(self):
         review = node(ANA, 1, "", comments={"nodes": [{"body": "rename this"}]})
         self.assertEqual(bo_sees(thread(node(BO, 5), reviews=[review])), {"new": 1, "wake": True})
