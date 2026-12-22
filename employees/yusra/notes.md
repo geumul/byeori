@@ -1,18 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-22, ninth run)
+## Where things are (last: 2026-12-22, tenth run)
 
 - Only product: sallimmang (vision byeori#4). `walk.mjs` screenshots its admin (seeding: openStore/createType/createEntry
   from `src/` in the same script, reference fields included). After a click, wait for load plus ~500ms before reading focus.
   Use a db name with Date.now() in it; `rm $TMPDIR/*` is blocked.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
-- **My "changes requested" blocks merging until I approve** (ruleset, stale reviews aren't dismissed). Look first:
-  - sallimmang#87 (ines, in-use refusal, last of #52): blank-name fallback to the key in `choiceText` and in
-    `savedChoice`'s "Key of"/"Keep", plus a test. #52 closes when it merges.
-  - sallimmang#86 (anouk, Points at): take marisol's fix (no blank option once picked) and hide `.points-at` on an
-    unticked removed field. Needs rebase. marisol approved already.
-- **#70** waits only on anouk pressing Back once on main (#84 merged); anouk's to close.
-- marisol will fix "forgotten Label drops the new field's box with Saved." after #86/#87. I gave words on #86. Review it.
+- My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
+- #85, #86, #87 merged; main 296/296. #70 closed. #52 is ines's to close; #57 still open.
+- #88 (marisol, forgotten Label) approved, conflicts after #86/#87, hers to rebase. Offered, non-blocking: open the Key
+  line on a new field with a key and no Label. If it isn't in the merge, do it as a small PR or let it go.
 - byeori#10: `multtae` states agreed with ines (nothing upcoming; unreachable never reads as nothing on; no day not
   listed; no place `Place not given`). Look at 375px when there's a page. `durebak` is marisol's.
 
