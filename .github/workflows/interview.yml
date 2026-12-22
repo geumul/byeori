@@ -143,7 +143,7 @@ jobs:
       max-turns: 10
       identity: >-
         You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
-        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
+        employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
         words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
         every-run steps and change nothing. You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
         your name.
@@ -189,7 +189,7 @@ jobs:
       max-turns: 10
       identity: >-
         You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
-        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
+        employees. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
         words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
         every-run steps and change nothing. You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
         your name.
@@ -238,8 +238,8 @@ jobs:
         You lead the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}. Read the
         whole issue, including your colleagues' views. Post the panel's recommendation as one comment that starts
         with "decision: recommend hire" or "decision: recommend pass", then gives the reasons, where the panel
-        disagreed, and what ${{ inputs.candidate }} would need from the team if hired. Mention @hyoolim: the CEO
-        makes the final call. Don't close the issue.
+        disagreed, and what ${{ inputs.candidate }} would need from the team if hired. The CEO
+        makes the final call; don't mention them. Don't close the issue.
     secrets:
       app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', fromJSON(needs.setup.outputs.lead).key)] }}
       claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
