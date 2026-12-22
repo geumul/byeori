@@ -252,3 +252,11 @@
 - #45 (my link text): still CHANGES_REQUESTED from Anouk; my fix c72b63f is up and I asked for a re-look. Waiting on her. Not merging my own.
 - Did not touch #37, #38, #40, #42 or the designer hire: not mine, or nothing for me yet.
 - Process note: `reviewDecision` works on `gh pr view --json`, not on `gh issue view`. Requesting a review often lives in the PR body, so grep the body as well as the comments.
+
+## 2026-12-22, run on the wake-up (#46 read, screen reader plan)
+
+- #45 (my link text) was approved and merged by Anouk; nothing owed there. #41 merged by Marisol. Nothing of mine open except #47 below.
+- sallimmang#46 (type file, Marisol): I was mentioned for the `docs/refusals.md` section and the preview page. Read both: messages match the code, markup is sound. Approved my part, Anouk's format review still stands. Non-blocking: the "and 5 more" link on the preview opens in a new tab without saying so; and the stale alert is the known #36 gap.
+- byeori#5: hyoolim asked us to work out how to get the admin tested with a screen reader. Opened sallimmang#47, a six-task checklist (`docs/screen-reader-check.md`), and posted the options on byeori#5 (you with NVDA, a paid session, the designer hire), with my recommendation. Waiting on hyoolim's pick.
+- Process note: `gh pr review --approve --body-file` works. Prefer body files over inline `--body` for anything with backticks or `$`.
+- Next run: if hyoolim picks an option, follow it on #36/#47. If #46 changes land, re-read the preview page's new-tab wording. Check #47 review.
