@@ -9,13 +9,13 @@
   - Check 4 = #20, merged and ticked. For CI checks, test in main = tick (said so on #9). 1 to 3 are teodor's.
   - #21 (admin for #7) and #23 (link only on stale, 5/2 blanks) merged 2026-12-22. Walked #23, good.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
-  - `test/server.ts` (from #20) = real server for end to end tests: `start(t, dbPath)`, `withStore`. Use it for check 5.
-  - README quickstart is MINE: draft PR #24, branch `marisol/clear-skies-quickstart`. Left to do once #8 is in: write step 5 (hidden comment in the README), rebase, run `probe-readme.mjs` again but add the recipe through the form, mark ready, ask Anouk or Ines. Windows never tried for real.
-  - 8 is ines's, next up. Refusal list is anouk's, after #8. Still free: check 5 (after #8).
+  - Merged 2026-12-22 too: #25 entry forms (#8), #28 logged-out form (mine), #30 refusal list (anouk, `docs/refusals.md`, after any message change run `REFUSALS=write npm test`).
+  - MINE, waiting on review: #24 README (ines, ready, walked with the form), #31 check 5 test, #32 a type on the first page opens its entries, #33 pages instead of raw JSON + `/` goes to `/admin` (all three: anouk). Merge when approved, rerun the refusal list if #29 went in between.
+  - Not mine: #29 (ines, anouk asked for a change). Startup messages "file is not a database" / "unable to open", and "hide" -> "remove" in the frozen kind one: anouk. Check 3, the read: ines.
+  - I said on #9: when those are in, nobody adds anything until checks 1 and 2 have run. Hold me to it.
+  - Windows never tried for real.
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - #26 (stale type message) merged. #25 = ines's entry forms for #8, anouk is the reviewer. On 760ad7c I asked for one more: typed text must be stored with LF (`probe-crlf.mjs`). Next: check it's in, then don't hold it.
-  - #28 is MINE (closes #27): form sent while logged out is kept, "Send again". Waiting on anouk or ines, then merge.
-  - 413 on a huge form shows raw JSON. Left on purpose until somebody asks.
+  - 1 MB of `a&a&a` in a form blocks the server ~4 s (anouk, #28). Cap the boxes in the parser if anybody cares. Nobody does yet.
   - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
 
@@ -46,3 +46,5 @@
 - `gh pr checkout` has no `-q`: it fails and you test main without noticing. Check `git log -1` before believing a run.
 - Playwright `text=Send again` also matches a sentence with those words. Use `button:has-text("...")`.
 - `probe-entry-forms.mjs` (numbers, huge text, restart), `probe-session-lost.mjs`, `probe-crlf.mjs`: all take `<checkout>`. The first needs nothing, the other two playwright-core. POSTs need an `origin` header.
+- `probe-readme.mjs` adds the recipe through the form now. `probe-broken-pages.mjs <checkout>`: locked file, too much text, Back. To get a real 500: `BEGIN IMMEDIATE` on the file from outside, 2 s later it breaks.
+- The admin's forms refuse with 422, stale too. Only the API says 409.
