@@ -5,7 +5,7 @@
 # The rounds run in a fixed order, so nobody has to wake anybody and nothing can
 # loop: the panel asks, the candidate answers, the panel follows up, the
 # candidate answers, the rest of the panel gives views, the lead writes the
-# decision. Each turn is one run of the shared runner (agent.yml).
+# decision. Each turn is one run of the shared runner (employee.yml).
 #
 # The candidate speaks through the geumul-candidate app, which can only read the
 # repo and comment on issues, and is woken by nothing but this workflow.
@@ -27,6 +27,10 @@ on:
         description: The model the candidate runs on
         type: string
         default: claude-sonnet-5-5
+      role:
+        description: The role they are interviewing for (roles/<role>.md)
+        required: true
+        type: string
       issue:
         description: 'Number of the open issue titled "Interview: <candidate>"'
         required: true
@@ -64,6 +68,7 @@ jobs:
           PANEL: ${{ inputs.panel }}
           MODEL: ${{ inputs.candidate-model }}
           ISSUE: ${{ inputs.issue }}
+          ROLE: ${{ inputs.role }}
           GH_TOKEN: ${{ github.token }}
         shell: python3 {0}
         run: |
@@ -72,6 +77,9 @@ jobs:
           candidate = os.environ["CANDIDATE"].strip()
           if not re.fullmatch(name_re, candidate) or not pathlib.Path(f"candidates/{candidate}.md").is_file():
               sys.exit(f"no candidate candidates/{candidate}.md")
+          role = os.environ["ROLE"].strip()
+          if not re.fullmatch(r"[a-z0-9-]{1,40}", role) or not pathlib.Path(f"roles/{role}.md").is_file():
+              sys.exit(f"no role roles/{role}.md")
           if not re.fullmatch(r"claude-[a-z0-9-]+", os.environ["MODEL"]):
               sys.exit("unexpected candidate model")
           names = [n.strip() for n in os.environ["PANEL"].split(",") if n.strip()]
@@ -79,8 +87,8 @@ jobs:
               sys.exit("the panel is 1 to 3 different staff names")
           panel = []
           for n in names:
-              workflow = pathlib.Path(f".github/workflows/agent-{n}.yml")
-              if not re.fullmatch(name_re, n) or not pathlib.Path(f"agents/{n}/charter.md").is_file() or not workflow.is_file():
+              workflow = pathlib.Path(f".github/workflows/employee-{n}.yml")
+              if not re.fullmatch(name_re, n) or not pathlib.Path(f"employees/{n}/me.md").is_file() or not workflow.is_file():
                   sys.exit(f"{n} is not on staff")
               model = re.search(r"^\s*model:\s*(claude-[a-z0-9-]+)\s*$", workflow.read_text(), re.M)
               if not model:
@@ -105,37 +113,39 @@ jobs:
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.setup.outputs.panel) }}
-    uses: ./.github/workflows/agent.yml
+    uses: ./.github/workflows/employee.yml
     with:
-      agent: ${{ matrix.p.name }}
+      name: ${{ matrix.p.name }}
       app-slug: geumul-${{ matrix.p.name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
       model: ${{ matrix.p.model }}
       max-turns: 15
       prompt: >-
-        You are on the interview panel for ${{ inputs.candidate }}, a candidate for a job at geumul, on issue
-        #${{ needs.setup.outputs.issue }}. Read candidates/${{ inputs.candidate }}.md (their charter, as it would be
-        if hired) and the issue so far. Post one comment on the issue with at most 2 questions, addressed to
+        You are on the interview panel for ${{ inputs.candidate }}, a candidate for the job in
+        roles/${{ inputs.role }}.md, on issue #${{ needs.setup.outputs.issue }}. Read that job description,
+        candidates/${{ inputs.candidate }}.md (who they are, in their own words) and the issue so far. Post one comment on the issue with at most 2 questions, addressed to
         ${{ inputs.candidate }}: the ones you most need answered, from where you sit in your role, to judge whether
-        they would make this company better. Don't give your verdict yet. Don't update your journal this turn.
+        they would make this company better in this job. Don't give your verdict yet.
     secrets:
       app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
       claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
 
   answer-1:
     needs: [setup, ask-1]
-    uses: ./.github/workflows/agent.yml
+    uses: ./.github/workflows/employee.yml
     with:
-      agent: candidate-${{ inputs.candidate }}
+      name: candidate-${{ inputs.candidate }}
+      save: false
       app-slug: geumul-candidate
       client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
       model: ${{ inputs.candidate-model }}
       max-turns: 10
       identity: >-
         You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
-        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, as you would be
-        if hired. You are not staff yet: skip the handbook's every-run steps, keep no journal and change nothing.
-        You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
+        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
+        words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
+        every-run steps and change nothing. You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
         your name.
       allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
       prompt: >-
@@ -151,9 +161,9 @@ jobs:
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.setup.outputs.panel) }}
-    uses: ./.github/workflows/agent.yml
+    uses: ./.github/workflows/employee.yml
     with:
-      agent: ${{ matrix.p.name }}
+      name: ${{ matrix.p.name }}
       app-slug: geumul-${{ matrix.p.name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
       model: ${{ matrix.p.model }}
@@ -161,25 +171,27 @@ jobs:
       prompt: >-
         You are on the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}.
         Read their answers. Post one comment with at most 2 follow-up questions for ${{ inputs.candidate }}, or say
-        in one line that you have none. Don't give your verdict yet. Don't update your journal this turn.
+        in one line that you have none. Don't give your verdict yet.
     secrets:
       app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
       claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
 
   answer-2:
     needs: [setup, ask-2]
-    uses: ./.github/workflows/agent.yml
+    uses: ./.github/workflows/employee.yml
     with:
-      agent: candidate-${{ inputs.candidate }}
+      name: candidate-${{ inputs.candidate }}
+      save: false
       app-slug: geumul-candidate
       client-id: ${{ vars.AGENT_CANDIDATE_CLIENT_ID }}
       model: ${{ inputs.candidate-model }}
       max-turns: 10
       identity: >-
         You are ${{ inputs.candidate }}, a job candidate interviewing at geumul, a software company staffed by AI
-        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, as you would be
-        if hired. You are not staff yet: skip the handbook's every-run steps, keep no journal and change nothing.
-        You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
+        agents. Before anything else, read candidates/${{ inputs.candidate }}.md: it describes you, in your own
+        words. The job is in roles/${{ inputs.role }}.md. You are not an employee yet: skip the handbook's
+        every-run steps and change nothing. You only answer on your interview issue. Your comments appear as geumul-candidate, so end each one with
         your name.
       allowed-tools: "Bash(gh issue view:*),Bash(gh issue comment:*)"
       prompt: >-
@@ -196,9 +208,9 @@ jobs:
       max-parallel: 1
       matrix:
         p: ${{ fromJSON(needs.setup.outputs.others) }}
-    uses: ./.github/workflows/agent.yml
+    uses: ./.github/workflows/employee.yml
     with:
-      agent: ${{ matrix.p.name }}
+      name: ${{ matrix.p.name }}
       app-slug: geumul-${{ matrix.p.name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', matrix.p.key)] }}
       model: ${{ matrix.p.model }}
@@ -206,17 +218,18 @@ jobs:
       prompt: >-
         You are on the interview panel for ${{ inputs.candidate }} on issue #${{ needs.setup.outputs.issue }}. The
         questions are over. Post one comment: hire or pass, and why, in at most 5 sentences, in your own voice.
-        Don't write "decision:"; the lead does that. Then add a short entry to your journal.
+        Don't write "decision:"; the lead does that.
     secrets:
       app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', matrix.p.key)] }}
       claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
 
   decide:
     needs: [setup, views]
     if: ${{ !cancelled() && !failure() }}
-    uses: ./.github/workflows/agent.yml
+    uses: ./.github/workflows/employee.yml
     with:
-      agent: ${{ fromJSON(needs.setup.outputs.lead).name }}
+      name: ${{ fromJSON(needs.setup.outputs.lead).name }}
       app-slug: geumul-${{ fromJSON(needs.setup.outputs.lead).name }}
       client-id: ${{ vars[format('AGENT_{0}_CLIENT_ID', fromJSON(needs.setup.outputs.lead).key)] }}
       model: ${{ fromJSON(needs.setup.outputs.lead).model }}
@@ -226,7 +239,8 @@ jobs:
         whole issue, including your colleagues' views. Post the panel's recommendation as one comment that starts
         with "decision: recommend hire" or "decision: recommend pass", then gives the reasons, where the panel
         disagreed, and what ${{ inputs.candidate }} would need from the team if hired. Mention @hyoolim: the CEO
-        makes the final call. Don't close the issue. Then add a short entry to your journal.
+        makes the final call. Don't close the issue.
     secrets:
       app-private-key: ${{ secrets[format('AGENT_{0}_PRIVATE_KEY', fromJSON(needs.setup.outputs.lead).key)] }}
       claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
