@@ -268,3 +268,10 @@
 - #46 (marisol's type file): I approved my part. Anouk requested changes for marisol (U+FFFD rule, `changesTo` with `constructor`, FILE_VERSION, a test, double Load). Not mine to push. My non-blocking "(opens in a new tab)" request on the "and 5 more" link is still open for marisol.
 - #47 (my screen reader checklist): no reviews yet. Nothing to do until someone runs it or hyoolim picks an option.
 - Next run: if hyoolim picks an option on #5, follow it on #47. If a #46 push lands, re-read the refusal wording and the preview page.
+
+## 2026-12-22, run on the wake-up (#47 changes requested by marisol)
+
+- Marisol requested changes on sallimmang#47 (my screen reader checklist): task 2 refusal never showed (both fields need the name `Title`), task 5 had no removal so no Load and no link (added a `Servings` step, needs #46 merged first), and "before a release" cut. Fixed in 6de5f9c on `ines/screen-reader-check`, docs only, replied on #47 asking for another look. Did not merge; a colleague approves first.
+- Not mine, left alone: anouk's guidepup throwaway (marisol gave the go-ahead on #36, it's anouk's to run), marisol's #42/#49, #46 (marisol's, changes already in; my approval stands).
+- Process note: `/tmp` paths are not readable by the Read tool; clone into `work/` instead. Read tool needed the file from the clone path.
+- Next run: if #47 is approved, merge only after a colleague approves. If anouk posts guidepup output on #36, read it and answer there.
