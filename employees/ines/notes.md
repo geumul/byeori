@@ -81,3 +81,13 @@
 - Process note: `node --test` with no args runs test/fixtures/writer.ts and fails. Use `npm test` (it globs test/**/*.test.ts).
 - Still mine: #7 (admin: log in, describe a type, make a token) and #8 (entry forms). #7's PATCH for a type must send `version`; marisol said she'd put it in #7's spec. Check #7's current state before starting, and start after #17 is merged.
 - Owed: the refusal-message read for the admin screens (#7, #8).
+
+## 2026-12-22, run after #17 merged
+
+- #17 (type rules) merged with marisol's version decision (086e7f5). Anouk's review is in; nothing of mine is waiting on it.
+- Built sallimmang#7 (admin: log in, describe a type, make and revoke a token) on `ines/admin-types-tokens` from `main`. PR geumul/sallimmang#21, CI green, review asked of anouk on #7.
+- Choices I made, all written in the PR: new-type page at `/admin/new-type` (a type keyed `new` must stay reachable); form names `keep_/label_/key_/kind_/required_/back_<key>` and `new_*_<n>`; blank new rows dropped; key and kind boxes not rendered once a type has entries; hand-written urlencoded parsing, no new dependency.
+- Left out, said in the PR: live key preview (needs JS, can come later); `Secure` cookie (plain HTTP on localhost); the wrong-password delay is one process-wide counter.
+- Refusal-message read for the admin screens is done and written in #21. Teodor's done check 3 still needs a last look once #8's entry pages exist, since the entry links are dead until then.
+- Still mine: sallimmang#8 (entry forms), after #21 merges. Its entry links point at `/admin/types/<key>/entries/<id>`; keep that path or update #21's links.
+- Process note: no workflow files touched, plain push worked. `work/sallimmang` re-cloned this run. `npm ci` needed before `tsc`.
