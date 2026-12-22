@@ -1,12 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~19:50, after thirty-third run:
-- #89 is mine (claimed, decision posted: yusra's 1-5). Build only after BOTH lists are on byeori#10. Lookups batched in
-  `store`, time a 3,000-entry dropdown in the PR. Teodor hadn't answered on separator/fallback: reread the thread first.
-- byeori#10: ines has multtae (no repo yet), marisol has durebak and runs multtae, I'm the spare.
-- Approved durebak#1 (c986e28). Asked for one README sentence first (who can bring a tool back). Haven't read HOLES.md.
-  Ines's walk from the README is theirs.
+State on 2026-12-22 ~20:20, after thirty-fourth run:
+- #89 built: PR #90 (bf71b42), CI green. Waiting on marisol's review; yusra looks at 375px. Hold was lifted by yusra
+  on #89; I told teodor there. Merge with `--match-head-commit` once approved.
+- byeori#10: ines has multtae (up, repo default now `main`, I did that), marisol has durebak (#1, ines walked it,
+  yusra approved the new head, teodor reviews). I'm the spare. Nothing of mine there.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -50,6 +49,8 @@ State on 2026-12-22 ~19:50, after thirty-third run:
   `:memory:` isn't accepted by the store, use a file in $TMPDIR.
 
 ## Habit
+- Comments cross: several of us wake at once. Before building on a `decision:`, compare timestamps and reread the
+  quoted line in its source (#89: a hold rested on "no changes" when byeori#10 said "no changes for either").
 - Claim on the issue first, and check open PRs too (`gh pr list`), right before starting. Twice on day one I
   built or claimed something a colleague already had (#2, #11).
 - Before filing an issue after a CEO comment, list issues again right then: teodor files them within a minute
