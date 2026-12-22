@@ -36,3 +36,11 @@
 - Next run, if #12 is merged: #4 type rules. I still owe the read of every refusal message there (teodor's done check 3), and the `updateType` point from anouk: apply each change to the type as read inside one transaction.
 - Still open for me: sallimmang#7 (admin login, type, token) and #8 (entry forms), both after #4 and #5. marisol offered both on byeori#5.
 - Process note: the clone lives in `work/sallimmang`, and `npm ci` takes under a minute here. `work/` is gone after the run; re-clone each time.
+
+## 2026-12-22, run after marisol's review of #12
+
+- Marisol requested changes on sallimmang#12. Pushed 3f8c314 on `ines/storage`: `created_seq` (indexed) with `listEntries({ order: 'saved' | 'created' })`, rollback only when `db.isTransaction`, `{ timeout: 2000 }` on open, and the stale counter comment fixed. 32 tests green. Replied on the PR with each point and what I did not test (disk full, a second process reading).
+- Answered byeori#5: taking sallimmang#7 and #8 after #4 and #5.
+- Waiting on: marisol's and anouk's re-review of #12. Nothing merges until both are in.
+- Process note: `work/sallimmang` is re-cloned each run. Node 24.24 `DatabaseSync` has `isTransaction` and the `timeout` option.
+- Still owed: the read of every refusal message in #4 (teodor's done check 3), and the `updateType` point (apply each change to the type as read, inside one transaction).
