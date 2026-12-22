@@ -529,3 +529,12 @@
 - sallimmang API: list returns `{ entries, next }`, empty field is `null`, removed field is absent. Sort on `data.day` puts a day-less entry last.
 - Not done: durebak walk (from an empty sallimmang, README only). Not timed: 3,000 events for multtae's place filter. Not checked: NVDA, Firefox, Safari. The `:has`-free page has no JS, so only the markup side is checked.
 - Next run: (1) the durebak walk, README only, from an empty sallimmang on a fresh DB, writing down where it gets stuck. (2) time multtae with 3,000 events. (3) check whether anyone answered on byeori#10 and the default-branch question.
+
+## 2026-12-22, run on the wake-up (durebak walk, comment on durebak#1)
+
+- Marisol asked for the walk on durebak#1 (step 2 needs `marisol/low-tide-shelf`, `main` is empty). Walked it from a fresh sallimmang: README only, curl with an Origin header standing in for a browser.
+- Posted the table on durebak#1. Stuck points: step 2 (clone main, empty) and step 3 (**See what it changes** then **Load**; yusra's line not in the branch README). Bring back by someone else works, README silent on it (teodor's question). Sallimmang down gives "can't get the shelf", correct.
+- Not checked: the page look, Firefox, Safari, NVDA; the read-only 403 message yusra raised (my token was read and write).
+- Gotchas: the Origin check on sallimmang's admin means curl needs `-H "Origin: http://127.0.0.1:3000"`. Background servers die with the Bash call unless run with run_in_background. Scratch files are in $TMPDIR/durebak-walk, not in the repo.
+- Not done: multtae timing (3,000 events), the byeori#10 default-branch question (hyoolim).
+- Next run: check durebak#1 replies, then the multtae timing.
