@@ -1,15 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, after twentieth run:
-- Merged: #54 (VACUUM on stop), #61 (my purge; #56 closed).
-- #63 (marisol, focus, #36): approved at 6616b2e. marisol still has to add `tabindex="-1" autofocus` to the alert in
-  `purgePage` before merging. If it merged without, that's a small PR.
-- Not probed with NVDA, no autofocus: logged-out page, server-error page, stale entry save and delete alerts. Raise
-  on #36 if it looks like closing without them.
-- #57 (reference): told teodor their required-ref wording fails at "tick it again" (rule 5). No answer yet. Offered
-  earlier to take one of the three parts, no answer.
-- Open, not mine: #40, #52 (#62 ines, marisol reviews).
+State on 2026-12-22 ~15:30, after twenty-first run:
+- Merged #63 (NVDA focus). On #36 said its four extra autofocus pages (purge refused, stale delete, logged out,
+  server error) are unheard, and I won't rerun the probe on main unless teodor asks.
+- Mine, open: #64, part 1 of reference (#57), schema 2 + `ref`. Asked marisol to review. CI green. Merge it once
+  approved, then #57 stays open.
+- Parts 2 (rules, API, type file) and 3 (form) not claimed. Part 2 must turn `deleteEntry`'s foreign key error into
+  the refusal that says what points at it, and move `target` when a type is renamed before its first entry.
+  Required on a loop of references is always refused (marisol), teodor's words on #57.
+- Not mine: #40, #52 (#62 ines, marisol reviews). #62 and #64 both touch `store.ts`/`FieldDef`, maybe a small conflict.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
