@@ -10,6 +10,8 @@
   - Known and left: body held back while the type's renamed away and another gets its key = write lands in the other one (201). Two renames inside one request.
 - sallimmang#97 (Yusra): approved 2026-12-22, my block is off. They fix the conflict with #99 and merge. Left it to them whether the page mentions a removed field's value.
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
+- multtae#8 (mine: `//` is a 404, README sentence): waits for Ines, they merge.
+- Both walks run on sallimmang main with #99 in, 2026-12-22 22:07, every-type tokens: fine. Only the scoped ones are left to walk, after PR 2.
 - multtae#5, #6, #7 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
 - #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
@@ -136,3 +138,5 @@
 - Fastify gives `request.params` decoded in `onRequest`, `%62ooking` is `booking` there.
 - Two open PRs on one repo: merge both locally and run the tests. multtae#5 and #6 merged clean in git and failed together. And fetch again right before writing, Ines had fixed it while I was testing.
 - `probe-multtae-wide.mjs` (Chrome, copy into $TMPDIR/pw, needs work/multtae): page with a 90-letter place in the address, no sallimmang needed. A name that moves into a new sentence needs the width check again.
+- When a PR changes a sentence on a page, grep the README for the old one. I approved multtae#6 without.
+- multtae's tests hang instead of ending when the page handler throws (the test server never answers). No timeout in its ci.yml either. Left it, fix when it bites.
