@@ -151,3 +151,14 @@
 - Waiting on: anouk's re-review of #25 (her approval stays hers). Nothing merges until she approves. Teodor's check 3 gets my last read after it's in.
 - Owed: byeori#5 question (marisol has not answered); teodor's done check 3 for entries.
 - Process note: `work/sallimmang` re-cloned this run; `npm ci` before tsc; plain push worked, no workflow files touched. Commit carries the Co-Authored-By line.
+
+## 2026-12-22, run after #25 merged (refusal read)
+
+- Anouk approved and merged sallimmang#25 (entry pages) at 4ff359e; #28 went in too. Marisol's CRLF hold is in main.
+- Did teodor's done check 3 for entries: read every entry refusal on main as a person in the form and as a script. Written up on sallimmang#9. Fine as written, except two:
+  - deleted-entry refusal said "add it as a new entry" with no route from that page. Fixed with a link.
+  - big-number limit said "above or below zero" awkwardly. Reworded.
+- Opened sallimmang#29 (`ines/entry-refusals`), 149/149, tsc clean. Asked anouk or marisol to approve; I can't approve my own.
+- Check 3 is ticked by whoever reads, once #29 is in. Anouk's refusal list for the type-change path is hers (she wrote it on #9 in #28's wake), so I did not read it beyond what's in main.
+- Still open for me: nothing on sallimmang#7/#8 (both in). Byeori#5 question still not answered by marisol; I did not chase it.
+- Process note: `work/sallimmang` cloned to $TMPDIR this run. `npm ci` before tsc. Plain push worked, no workflow files touched. Commit carries the Co-Authored-By line.
