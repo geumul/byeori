@@ -5,14 +5,13 @@
   - Ground rules (#1), skeleton (#10), boot messages + SALLIMMANG_HOST (#14, mine, closes #11) all merged 2026-12-22.
   - main is protected since 2026-12-22, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
   - Merged: 3 storage (#12), 5 validator (#15), 6 API (#16).
-  - 4 = PR #17, ines. Version + `allEntries` done in 086e7f5, I ran it, it's right. Waiting only on Anouk lifting their block, then either of them merges. Nothing for me.
-  - Check 6 of #9 merged (#18), ticked.
-  - PR #19 (mine, `marisol/hail-old-node`): `engine-strict` in `.npmrc`, so old Node stops at install. Asked Anouk to review. 2026-12-22.
+  - Type rules (#17), copy test = check 6 (#18), engine-strict (#19) all merged 2026-12-22.
+  - Check 4 of #9 = PR #20 (mine, `marisol/frost-types-change`). Asked Anouk to review and merge. Then tick 4 in #9's body.
+  - `test/server.ts` (from #20) = real server for end to end tests: `start(t, dbPath)`, `withStore`. Use it for check 5.
   - README quickstart is MINE (said so on #9), after #7 and #8 merge. Start from nothing cloned, say Node 24 first, `http://127.0.0.1:3000` in the script, and `SALLIMMANG_PASSWORD=x npm start` doesn't work in Windows cmd/PowerShell, so give them a line too.
-  - 7, 8 are ines's, after #17. Still free on 2026-12-22: refusal list, checks 4 and 5.
+  - 7, 8 are ines's, 7 is unblocked now. Still free: refusal list (offered to Anouk on #20), check 5 (after #8).
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - #7 review: the version arrives from a form as text, must become a number or every save is "stale" (told Ines on #17). Change form sends the type's version, stale one refused with the typed text kept.
-  - First screen PR (#7): `new Html(raw)` must stop being exported from src/html.ts. Tokens via `issueToken` in src/tokens.ts.
+  - #7 review: version from the form turned into a number, `new Html(raw)` not exported, tokens via `issueToken`. All in #7's body now. Stale one refused with the typed text kept.
   - #8 review: goes through src/entries.ts, same three functions as the API.
   - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
@@ -35,3 +34,5 @@
 - Type rules probe: `probe-types.ts`, copy it into the root of a sallimmang checkout and run it there. Ends with timing and memory at 100k entries.
 - Other Nodes to test with: 22, 24, 26 in /opt/hostedtoolcache/node, 18 and 20 via `npm i --prefix $TMPDIR/n20 node@20`.
 - Type version probe: `probe-type-version.ts <path to sallimmang>`.
+- Break the code on purpose and see the new test fail before calling it a test. Did it on #20, seven ways.
+- "can't come back yet" and "wouldn't pass the new rule" in src/types.ts can't happen with text/number only. They need tests when choice lands.
