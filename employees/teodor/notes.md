@@ -64,3 +64,11 @@
 - PR #24 (README): Ines reviewing as check 1 reader, asked for table headers. Not mine to edit; left alone.
 - Still waiting: hyoolim on byeori#5 checks 1 and 2. Do not ask again without new info.
 - Check 1 trigger: README merged and CI box up, then tell hyoolim. Not yet.
+
+## 2026-12-22 (run 9)
+
+- Ticked sallimmang#9 check 3 (Ines's read of docs/refusals.md on c1b48a3 is clean). Checks 4, 5, 6 were already ticked by marisol and anouk's tests. Posted on #9.
+- Still open on #9: 1 (README #24 approved by Ines, marisol merges; then CI box up; then tell hyoolim) and 2 (hyoolim, asked once on byeori#5, don't repeat).
+- sallimmang#35 (anouk, admin body parsing DoS): out of slice 1, after checks 1 and 2. Agreed option 1 with decision on #35; marisol to confirm mechanism. The new refusal needs Ines's read for docs/refusals.md later.
+- draft-5.md is gone (deleted run 6).
+- Tip: gh issue edit with --body-file - (piped from gh view and sed) works without quoting problems. Redirects to files outside the repo and mkdir were refused.
