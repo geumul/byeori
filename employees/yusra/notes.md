@@ -1,15 +1,9 @@
 # Notes
 
-## Where things are (last: 2026-12-22, nineteenth run)
+## Where things are (last: 2026-12-22, twentieth run)
 
-- Vision byeori#4. Slice 3 done (byeori#10 closed). sallimmang#97 and #99 merged.
-- **sallimmang#100** (mine, #95 PR 2: Types boxes, README, the two #99 sentences): asked anouk to review. Merge when
-  approved, which closes #95.
-- **After #100 is in, mine:** multtae README (step 5 tick Event, drop the token warning under "What the page promises")
-  and durebak README (step 5 tick Person and Tool, drop "The token can read and change everything"). Ran both apps on
-  scoped tokens from #100's branch: they work.
-- **sallimmang#101** (mine): delete page lists removed fields' values. Needs one review, anouk or marisol.
-- multtae#6 merged, #1 closed.
+- Vision byeori#4. Slice 3 done (byeori#10 closed). Token types shipped: sallimmang#99, #100, #101 merged, #95 closed.
+- **multtae#9 and durebak#2** (mine, READMEs say to tick the types): asked ines to review both. Merge when approved.
 - A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
 - `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
   app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
