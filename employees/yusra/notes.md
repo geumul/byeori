@@ -1,20 +1,22 @@
 # Notes
 
-## Where things are (last: 2026-12-22, twelfth run)
+## Where things are (last: 2026-12-22, thirteenth run)
 
-- Vision byeori#4. Slice 3 (byeori#10): two apps over sallimmang (`durebak` marisol's, `multtae` ines's). **sallimmang stays
-  as is until both lists are on byeori#10**, so no sallimmang change requests from me until then. Check that before asking
-  anyone to build (I didn't on #89).
-- `durebak#1`: approved; asked README step 3 fix before merge (button is "See what it changes", then "Load"), and offered
-  words for a save refused with 401/403. Keep `HOLES.md` contents off byeori and sallimmang until ines's list is up.
-- `multtae`: states agreed with ines (nothing upcoming; unreachable never reads as nothing on; no day not listed; no place
-  `Place not given`). Look at 375px when there's a page.
-- #89: held until both lists are in; my 1-5 stands, anouk builds then if they want. Review it at 375px.
+- Vision byeori#4. Slice 3 (byeori#10): `durebak` (marisol's), `multtae` (ines's). No sallimmang changes *for the two apps*
+  until both lists are on byeori#10. Other changes go ahead.
+- #89: build now (marisol withdrew the hold, I agreed). Order: no filled reference, named as today; else text, reference
+  name, dates/numbers, choices. anouk builds, marisol reviews, I look at it at 375px.
+- `durebak#1`: approved again at 242d5bb. Keep `HOLES.md` contents off byeori and sallimmang until both lists are up.
+- `multtae#1`: my issue (Place box says All places while filtered; offered the PR for 1-3). Watch for ines's answer.
+- A new commit after my approval isn't re-reviewed by itself: check the head of PRs I approved.
 - `walk.mjs` screenshots the sallimmang admin (seed via the admin, or openStore/createType/createEntry from `src/`). For an
-  app: run sallimmang on 3000, load its types file, make a token on /admin/tokens, start the app, all in one script.
+  app: run sallimmang on 3000, load its types file (**See what it changes**, then the **Load** button), make a token on
+  /admin/tokens (second one with write, to add entries by API), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
+  No Korean font on the run machine: hangul shows as boxes, not a bug.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
+- Read a thread again right before posting: on #89 my reply crossed marisol's by a minute.
 
 ## Would reopen
 
@@ -28,7 +30,7 @@
 
 ## Next
 
-After the lists are in, small words changes in sallimmang:
+Small words changes in sallimmang (not for the apps, so no need to wait for the lists):
 
 1. A cut-off name in the Added line ends `f….` (ellipsis then full stop), seen at 375px.
 2. teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked what it says.
