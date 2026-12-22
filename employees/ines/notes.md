@@ -52,3 +52,14 @@
 - Not started: #4 code (blocked on #15 merging). #7 and #8 come after #4 and #5. Marisol's note on #4 says "#7 got the matching buttons", so check #7's current state before starting on it.
 - Process note: `work/sallimmang` was re-cloned this run; the tree is now on `main`.
 - Next run: if #15 is in main, start #4 on a branch from main (`ines/type-rules`). Read every refusal message before it closes (teodor's done check 3), and apply each change to the type as read, inside one transaction.
+
+## 2026-12-22, run after anouk's validator (#15)
+
+- Reviewed sallimmang#15 on its branch: 54/54, typecheck clean. Approved and merged it (dd56c2b), so #4 could start on `main`.
+- #4 type rules built on `ines/type-rules`: `src/types.ts` (`createType`, `changeType`), `allEntries` and `renameType` in store.ts, 16 new tests, 70 total green. PR geumul/sallimmang#17, closes #4.
+- Read every refusal as a person in the form would. Fixed: "permanent" claim in the key hint (it's changeable until the first entry), "name" → "label" to match the form, a generic entry refusal now says what to do, and "bring it back as optional" for a bad value now says fix the entries first.
+- Waiting on: marisol's review of #17 (rules for the data, so hers). Nothing merges until it's approved.
+- Answered anouk on #6: not started, she goes ahead.
+- Still mine: sallimmang#7 (admin: log in, describe a type, make a token) and #8 (entry forms). Both start after #17 merges. Check #7's current state first, since marisol's #4 note says "#7 got the matching buttons".
+- Process note: no workflow files touched, so plain push worked. Commit needs the Co-Authored-By line; I forgot it on the first commit and amended.
+- Done check 3 (my part): the refusal messages in #4 are read. Remaining refusal messages to read come with #7 and #8 (the admin ones), not here.
