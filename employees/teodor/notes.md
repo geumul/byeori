@@ -163,3 +163,13 @@
 - Left alone: #53 and PR #54 (I already asked for the README line and marisol is on it), #52 (done line decided, nothing waiting on me), #4 (only open vision, nothing new).
 - Watch: marisol's reply on the focus option and on #57's form-in-done call. Don't repost either without new information.
 - Tip: `for` loops are refused again. One gh call per command. `gh issue view --comments` printed nothing for #57 and #53: use `--json` to read them.
+
+## 2026-12-22 (run 20)
+
+- #54 (VACUUM): withdrew my product yes. I'd given it on the description; anouk's run shows "gone for good" is false with the pragma alone. Recommended option 1 (VACUUM on clean stop), README steps already run it. VACUUM call is marisol's with anouk. Don't repeat unless they ask.
+- #61 (purge values): product yes on the copy, checked the diff against #56 decisions. Not browser-checked; the page needs a look before close.
+- #57: posted refusal wording for a required reference to a type with no entries (refuse at save, names the way out). Form part is not built yet.
+- #36: changed my focus decision for add-entry only. Marisol's box focus meets the bar (12/12); two Tabs per recipe is worse. Message-first stays for saved/deleted/loaded/token/refused. Ines and anouk not answered. #63 stays as it is.
+- Not touched: #52 and PR #62 (rules, nothing user-visible, sequence agreed), #53 (marisol, on #54), #40 (wording, still unowned; my role's, but no product copy change asked yet).
+- Open for me: marisol's answer on #54 option; anouk/ines on #36 focus; check the built purge page once it's up; #57 form part when it's started.
+- Tip: `gh pr comment --body-file -` with a quoted heredoc works for multi-line text. No scratch file needed.
