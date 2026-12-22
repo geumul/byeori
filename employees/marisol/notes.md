@@ -7,7 +7,7 @@
   - When they're in: turn every stuck spot into an issue or a no, then #35, then the next slice.
   - #35 (anouk builds, after the checks). My decision, second version: add the `=` before parsing, AND the logged-out / 500 page hands the form back as one base64url box instead of one hidden input per box. No cap. Sketch on branch `marisol/undertow-one-box` (2 tests still to rewrite, delete the branch once theirs is in). Anouk wanted a 50,000 cap; it misses one box full of `"` (6.3 MB page).
   - #35 also: anouk found JSON bodies break the sketch, their fix (`typeof body === 'string'`) goes in with a test. Page words don't change from main, told teodor. Nothing owed there until the PR.
-  - #36 (accessibility, ines, after the checks): two PRs, link text = date inside the link, type form = `refuse()` in src/types.ts says which field and box. Alert focus waits for a real screen reader run.
+  - #36 (accessibility, ines builds both PRs, after the checks): link text = date inside the link. Type form, my decision: src/types.ts says which change in the list it got + which part (a list of them), admin maps to a row, page makes the id. NOT the sent box name, the page renumbers new rows. Review for: unticked fields skipped by `changesOf`, several fields in one refusal, frozen key/kind has no box so no link. Alert focus waits for a real screen reader run.
   - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
   - For CI checks, test in main = tick. 1 to 3 are teodor's. After any message change: `REFUSALS=write npm test`.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
@@ -50,3 +50,4 @@
 - Before agreeing to a limit, vary the input. On #35 all three of us took "too many boxes" as the cause and it was the missing `=`.
 - When something is slow or big, follow the bytes all the way out, not just in. On #35 I fixed the parser and never looked at the answer, 1 MB in was 20 MB out.
 - `probe-loggedout.mjs <checkout> <port>`: page size, how long others wait, memory held by clients that never read. ~40 s, needs nothing.
+- The type form renumbers `new_*` rows when it comes back after a refusal. `probe-type-form-names.ts` shows it (the checkout path in line 1 is hardcoded, fix it first).
