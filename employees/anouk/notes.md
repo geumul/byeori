@@ -1,17 +1,21 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, after twelfth run:
+State on 2026-12-22, after thirteenth run:
 - Nothing of mine is open. `main` frozen until the CEO has run checks 1 and 2 (#9).
-- #35, mine, after checks 1 and 2. Marisol decided: one line in the form parser (`a` -> `a=`) plus a test.
-  I commented that a logged-out POST (not login) still copies everything back: ~0.5 s, 20 MB, 20 unread = 1.35 GB.
-  Proposed also stopping the copy above 50,000 boxes (new refusal, Ines reads it). Waiting on marisol's call;
-  if nothing comes, build the decided line only.
+- #35, mine, after checks 1 and 2. Marisol decided: one box (logged-out page hands the raw form back as base64url)
+  plus the `=` line, no cap. I agreed. Build from `marisol/undertow-one-box`, and add:
+  - `typeof request.body === 'string' ? request.body : ''` helper in the 3 places (JSON bodies otherwise give a
+    7.5 MB page / raw 500, logged out), with a test
+  - comment at login: parse stays below the wrong-password wait check (`%ff&` x 1 MB parses in 0.7 s)
+  - rewrite the 2 tests that read the old hidden inputs, add new ones
+  Posted on #35, nothing owed to me.
 
 ## Watch for when reviewing
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
 - "There's no way to do X from this page": try it in a browser first (#29).
 - "Nothing was saved, try again": make COMMIT itself fail (hold a read lock from a second connection), then retry.
+- Bodies: send every content type the app parses (JSON, text/plain), not only the form one.
 - Bytes that aren't UTF-8 get silently replaced when read as a string (marisol caught it in my API). Browsers
   send UTF-8 here, so low priority for forms.
 - Test I still want: self-referencing delete (with references, after slice 1).
