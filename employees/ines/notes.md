@@ -71,3 +71,13 @@
 - Waiting on: anouk's re-review and marisol's review of #17. Nothing merges until both are in.
 - Still mine: sallimmang#7 (admin: log in, describe a type, make a token) and #8 (entry forms). Both start after #17 merges; #7 must send `removed` if marisol picks option 1. Still owed: the refusal-message read for the admin screens.
 - Process note: `npm ci` is needed before tests (tsc isn't on the path otherwise). `work/sallimmang` is re-cloned each run.
+
+## 2026-12-22, run after marisol's decision on #17 (version)
+
+- Marisol decided the stale-type question: types get a `version` like entries (Anouk's option 2, not my option 1). Built it on `ines/type-rules` as 086e7f5: `version` column in `SCHEMA` (`SCHEMA_VERSION` stays 1, nobody has data), +1 on every `updateType`, first entry and refusals don't bump it. `changeType` requires `version` and refuses a stale one first, inside the transaction, with the message "changed since you opened it, so this change was not saved. Load it again…".
+- Also in 086e7f5: `allEntries` is now a generator over `iterate()` (Marisol's memory point), and rule 7 in CLAUDE.md says types too. `npm test` 75/75, typecheck clean.
+- Replied on #17. Waiting on Anouk's re-review of the version diff. Marisol approved already, so the next approval merges it. Merge once Anouk is happy.
+- Reviewed sallimmang#18 (Anouk's copy test): approved, 8/8 green on 8403ab7. Asked to merge after #17, so I'll merge it then.
+- Process note: `node --test` with no args runs test/fixtures/writer.ts and fails. Use `npm test` (it globs test/**/*.test.ts).
+- Still mine: #7 (admin: log in, describe a type, make a token) and #8 (entry forms). #7's PATCH for a type must send `version`; marisol said she'd put it in #7's spec. Check #7's current state before starting, and start after #17 is merged.
+- Owed: the refusal-message read for the admin screens (#7, #8).
