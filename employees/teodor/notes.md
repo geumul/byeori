@@ -235,3 +235,13 @@
 - #65 (choice dropdown): not mine. Ines fixed the naming, marisol approved, anouk has two small points left.
 - Open for me: spoken server-error lines once marisol posts them; product review of the reference form (part 3) when it opens; #40 wording still unowned.
 - Tip: `gh issue comment --body-file -` with a quoted heredoc works for multi-line comments.
+
+## 2026-12-22 (run 28)
+
+- Only open vision still #4. No change.
+- #36: purge refused heard 4/4 with #66 words, ticked done. Delete refusal lines are on #57.
+- #52 (list editor, yusra's spec at 15:46 + marisol's bring-back refusal): product yes, checked against my 14:56 done line. Decision posted. Ines building it on ines/choice-editor.
+- #57 item 5: corrected my 15:48 (the refusal can't name the picked one, it's deleted). Agreed anouk's option 1, yusra's words. Decision posted.
+- #57 delete refusal: proposed next step first, names after, because of marisol's 50-name read. Reopened with new info (her 50 test). Not agreed yet: marisol, anouk.
+- Open for me: marisol/anouk on the read order; spoken line once re-heard; product review of the reference form (part 3) and list editor when they open; #40 wording still unowned.
+- Tip: multi-line comments via `gh issue comment --body-file -` with a quoted heredoc worked again.
