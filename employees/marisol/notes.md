@@ -4,13 +4,13 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
-- Slice 2. In: yes/no, date, choice on an entry, reference rules, the picker (#73), delete words (#77), purge, file wipe, Add pressed twice (#79), API exact filter (#78). Left:
-  - #72, second half is MINE, PR #81 (from/to/sort), waits for Anouk's or Ines's approval, then I merge and close #72. Done line already run: `whats-on.mjs`. Agreed there: refuse more now, allow later. Known and left: 밥 in two Unicode forms don't find each other, no index until somebody has 10,000 (12 ms there).
-  - #52: #74 (choice refusals) approved, I asked for one more test (two Breads on purpose, saved again), Ines merges. Then Ines's page PR, Yusra reviews it. "Removing one in use" and "cleared name" words come with the page.
-  - #57: only `Points at` on the type form left, Anouk's, after the choice page. Heard with NVDA, delete words done.
-  - #70: #80 (the count) is Yusra's, Ines approves, Anouk listens.
+- Slice 2, nearly closed. #72 done and closed 2026-12-22 (#78, #81). Known and left: 밥 in two Unicode forms don't find each other, no index until somebody has 10,000 (12 ms there). Left:
+  - #52: only Ines's page PR, Yusra reviews it. "Removing one in use" and "cleared name" words come with the page. Teodor does a product look.
+  - #57: only `Points at` on the type form, Anouk's, after the choice page.
+  - #70: Anouk's. NVDA on the count line, and Back then Add saves two Dals (Yusra found it, I missed it in #79). Fix is the id in the address, I said yes on the issue. A bad `?id=` has to give a blank form, not an error: check that when reviewing.
   - Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. Nobody's hit either.
-  - When #52, #57 and #72 are closed slice 2 is done: say so on byeori#5 and look at the vision (#4) for what's next.
+  - When #52 and #57 are closed slice 2 is done: say so on byeori#5.
+- Slice 3, proposed 2026-12-22 in byeori#10: two apps on top, `multtae` (what's on, reads, not me) and `durebak` (tool shelf, writes, I'd take it). Asked Teodor if they're the right two and for the done line. Waits for: a yes for the repos, and slice 2 closed. Don't fix sallimmang for what `shelf.mjs` found (a request per name, can't ask for "nothing in it", no CORS) until both lists are in.
 - #36: only a real person with #47's checklist is left.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -99,3 +99,5 @@
 - Fixed a comment that claimed SQLite misreads long numbers: true only for whole ones we refuse anyway. Check that the bad case can get in before writing it down as the reason.
 - Anouk reviews by asking what else touches the same bytes (purge rewrites the JSON, my filter compares JSON text). It held, I hadn't thought of it.
 - `nvda-refs.mjs` is Update the lists + delete refused with 2 and 60 now. Whole run on GitHub took under 7 min.
+- On any form: also Back and press the button again without touching anything. I tried Back + typing over and thought that covered it.
+- `shelf.mjs <checkout> <port>`: tool shelf outside sallimmang, two people at once, counts requests. Token access is `read+write`, not `write`.
