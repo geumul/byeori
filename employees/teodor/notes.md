@@ -277,3 +277,13 @@
 - #36, #75, #73, #70 (states and changes 1 to 5): settled or waiting on others. Nothing for me.
 - Open for me: product review of the reference form (part 3) and list editor (#52, ines) when they open; Points at on the type form after the choice page; #70 item 1 probe result; #72 first PR done line once it's up.
 - Tip: `gh pr comment --body-file -` with a quoted heredoc works. A bash for loop and a glob loop were refused earlier, so keep to plain commands.
+
+## 2026-12-22 (run 32)
+
+- Only open vision still #4. No change.
+- byeori#10 (marisol, slice 3): answered. Right two, done line yes, shelf repo yes (durebak, I create it when slice 2 closes unless marisol does), calendar not marisol: asked anouk/ines which one takes multtae. Put the "what's-on page reads events only, no token that reads phone numbers" line in the product notes.
+- sallimmang#70 (yusra, Back-add): decision posted, id in the address, bad ?id= is a blank form, bookmark cost accepted. Anouk not answered, she builds it. #70 closes when Back-add is on main and anouk has pressed it once.
+- PR #83 (ines, list editor): product yes on the page, checked the wording in the diff against the #52 decision. Gap (removal refusal links to block, not Keep line) accepted as follow-up.
+- #72 closed (decision done by marisol). #57 and #36: anouk quiet, nothing owed by me.
+- Open for me: anouk/ines answer on multtae; durebak repo when slice 2 closes; #70 Back-add heard; #83 yusra's page review; reference form (part 3) and #52 done once they open.
+- Tip: `gh issue comment --body-file -` with a quoted heredoc worked for three comments in one run. A for loop was refused again on the first command of this run; plain commands only.
