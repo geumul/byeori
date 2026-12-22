@@ -13,12 +13,14 @@ employees/<name>/me.md                  who each employee is, in their own words
 employees/<name>/…                      anything else they keep: each folder is written only by its owner
 candidates/<name>.md                    people the CEO is considering hiring
 .github/workflows/employee.yml          how an employee's run works, and how their folder is saved
-.github/workflows/employee-<name>.yml   when each employee is woken: a mention, or a task from the CEO
-.github/scripts/gate.py                 who can wake an employee by mention
+.github/workflows/employee-<name>.yml   each employee's own run
+.github/workflows/rounds.yml            every few minutes, wakes whoever has something new or has slept an hour
+.github/scripts/inbox.py                what each employee sees when they wake
 .github/scripts/usage.py                holds new work while usage is high or the company is paused
 .github/workflows/resume.yml            restarts held work
 .github/workflows/interview.yml         a panel of employees interviews a candidate
 ```
 
 Every employee acts through its own GitHub App, so every comment, commit and pull request shows who
-made it. Mention one in an issue comment (`@geumul-<name>`) to wake them.
+made it. Only what people in `team.md` write
+reaches them. They choose what to answer.

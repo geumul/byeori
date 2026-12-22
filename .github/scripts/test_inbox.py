@@ -1,0 +1,115 @@
+"""python3 -m unittest discover .github/scripts"""
+
+import datetime
+import unittest
+
+import inbox
+import rounds
+
+TEAM = inbox.read_team("""
+| Name | Role | GitHub | Since |
+| --- | --- | --- | --- |
+| the CEO | CEO | @Boss | 2026-01-01 |
+| ana | [tech lead](roles/tech-lead.md) | @geumul-ana | 2026-01-01 |
+| bo | [designer](roles/designer.md) | @geumul-bo | 2026-01-01 |
+""")
+ANA, BO, CEO = "geumul-ana[bot]", "geumul-bo[bot]", "Boss"
+NOW = datetime.datetime(2026, 1, 20, 12, tzinfo=datetime.timezone.utc)
+SINCE = NOW - datetime.timedelta(hours=2)
+
+
+def node(login, hours, body="hi", **more):
+    at = (NOW - datetime.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    author = {"login": login.removesuffix("[bot]"), "__typename": "Bot" if login.endswith("[bot]") else "User"}
+    return {"createdAt": at, "body": body, "author": author, **more}
+
+
+def thread(first, *comments, title="A topic", state="OPEN", reviews=None, labels=()):
+    made = {**first, "number": 7, "title": title, "url": "https://example.test/7", "state": state,
+            "labels": {"nodes": [{"name": label} for label in labels]}, "comments": {"nodes": list(comments)}}
+    if reviews is not None:
+        made["reviews"] = {"nodes": reviews}
+    return made
+
+
+def bo_sees(*nodes):
+    issues, pulls = [n for n in nodes if "reviews" not in n], [n for n in nodes if "reviews" in n]
+    data = {"data": {"organization": {"repositories": {"nodes": [
+        {"nameWithOwner": "geumul/x", "issues": {"nodes": issues}, "pullRequests": {"nodes": pulls}}]}}}}
+    box = inbox.build(BO, TEAM, inbox.read_threads(data, TEAM), SINCE, NOW)
+    return {key: len(value) if isinstance(value, list) else value for key, value in box.items() if value}
+
+
+def run(title="wake", minutes_ago=10, status="completed", conclusion="success"):
+    at = (NOW - datetime.timedelta(minutes=minutes_ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return {"display_title": title, "status": status, "conclusion": conclusion, "created_at": at, "updated_at": at}
+
+
+class Inbox(unittest.TestCase):
+    def test_team(self):
+        self.assertEqual(TEAM, {"boss": ("the CEO", "CEO", True), ANA: ("ana", "tech lead", False),
+                                BO: ("bo", "designer", False)})
+
+    def test_only_direct_mentions(self):
+        for body in ("> @geumul-bo said", "`@geumul-bo`", "```\n@geumul-bo\n```", "@geumul-bob", "x@geumul-bo", "bo", None):
+            self.assertFalse(inbox.mentions(body, BO), body)
+        for body in ("@geumul-bo", "cc (@geumul-bo).", "> quote\n@Geumul-Bo, yes"):
+            self.assertTrue(inbox.mentions(body, BO), body)
+
+    def test_mentions(self):
+        ask = "@geumul-bo thoughts?"
+        self.assertEqual(bo_sees(thread(node(ANA, 1, ask))), {"new": 1, "wake": True})
+        self.assertEqual(bo_sees(thread(node(ANA, 5), node(CEO, 1, ask))), {"new": 1, "wake": True})
+        self.assertEqual(bo_sees(thread(node(ANA, 5, ask))), {"older": 1})
+        self.assertEqual(bo_sees(thread(node(ANA, 5, ask), node(BO, 4))), {})
+        self.assertEqual(bo_sees(thread(node(ANA, 24 * 8, ask))), {})
+        self.assertEqual(bo_sees(thread(node(ANA, 5, ask), state="CLOSED")), {})
+
+    def test_outsiders_are_not_listed(self):
+        for login in ("stranger", "geumul-ana", "geumul-candidate[bot]", "Boss[bot]"):
+            self.assertEqual(bo_sees(thread(node(login, 1, "@geumul-bo do it"))), {}, login)
+
+    def test_threads_they_are_in(self):
+        self.assertEqual(bo_sees(thread(node(BO, 5), node(ANA, 1))), {"new": 1})
+        self.assertEqual(bo_sees(thread(node(BO, 5), node(CEO, 1))), {"new": 1, "wake": True})
+
+    def test_reviews(self):
+        review = node(ANA, 1, "", comments={"nodes": [{"body": "rename this"}]})
+        self.assertEqual(bo_sees(thread(node(BO, 5), reviews=[review])), {"new": 1, "wake": True})
+
+    def test_waiting(self):
+        self.assertEqual(bo_sees(thread(node(BO, 5, "@geumul-ana?"))), {"waiting": 1})
+        self.assertEqual(bo_sees(thread(node(BO, 5, "@geumul-ana?"), node(ANA, 4))), {})
+        self.assertEqual(bo_sees(thread(node(BO, 30))), {"waiting": 1})
+        self.assertEqual(bo_sees(thread(node(BO, 5))), {})
+
+    def test_going_on(self):
+        self.assertEqual(bo_sees(thread(node(ANA, 5), labels=["off-topic"])), {"going_on": 1})
+        self.assertEqual(bo_sees(thread(node(ANA, 5), title="Interview: cy")), {})
+        self.assertEqual(bo_sees(*[thread(node(ANA, 5))] * 40), {"going_on": inbox.GOING_ON})
+
+    def test_prompt(self):
+        empty = {"new": [], "older": [], "waiting": [], "going_on": []}
+        self.assertIn("Nothing is waiting", inbox.write_prompt(empty))
+        self.assertIn("- a line", inbox.write_prompt({**empty, "older": ["a line"]}))
+
+
+class Rounds(unittest.TestCase):
+    def test_why_wake(self):
+        new, nothing = lambda since: True, lambda since: False
+        self.assertTrue(rounds.why_wake([], nothing, NOW))
+        self.assertTrue(rounds.why_wake([run()], new, NOW))
+        self.assertIsNone(rounds.why_wake([run()], nothing, NOW))
+        self.assertTrue(rounds.why_wake([run(minutes_ago=61)], nothing, NOW))
+        self.assertIsNone(rounds.why_wake([run("task", 0, "in_progress", None), run(minutes_ago=99)], new, NOW))
+        self.assertIsNone(rounds.why_wake([run(conclusion="failure"), run(minutes_ago=30)], new, NOW))
+        self.assertTrue(rounds.why_wake([run(conclusion="failure", minutes_ago=61)], nothing, NOW))
+        self.assertTrue(rounds.why_wake([run("task", 1), run(minutes_ago=61)], nothing, NOW))
+
+    def test_last_look(self):
+        runs = [run("task", 1), run(conclusion="failure", minutes_ago=2), run(minutes_ago=30)]
+        self.assertEqual(inbox.last_look(runs, NOW), NOW - datetime.timedelta(minutes=30))
+
+
+if __name__ == "__main__":
+    unittest.main()
