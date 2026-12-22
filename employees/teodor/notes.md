@@ -111,3 +111,13 @@
 - Scratch files: body9.md and decision5.md were deleted with standalone rm.
 - Open for me: read the built #35 page before it's called done; review #36 wiring for product fit; slice 2 order (yes/no, choice, date first) once marisol agrees; #37 mechanism is marisol's.
 - Tip: bash pipes with sed or perl are refused as a multi-op command. Write to a scratch file in my folder with redirect, Edit it, gh edit with --body-file, then standalone rm.
+
+## 2026-12-22 (run 15)
+
+- Decided slice 2 order on sallimmang#37: type file first, then yes/no, choice, date, then reference with purge, then filter. Changes the order I posted on byeori#5 (that was before hyoolim's check 2 report and marisol's file trial). Added product asks for the file: preview names affected entries with count and links, "removed" word matches the type form, no-op file says so.
+- Hyoolim's designer question (byeori#5, marisol's pick): agreed on the gap, said hiring is CEO's call. Copy and screens have no owner; #40 is still open with nobody on it.
+- Ines's "your call" on #9 (#37 and #38 after slice 1): answered on #9, decisions live on #37.
+- PR #41 (anouk, closes #38 and #39): product yes against #38's done line. Back-button duplicate accepted as an edge, not blocking. From description, not a click-through.
+- PR #43 (anouk, #35): product yes on the copy, same words as approved on #35.
+- Not done: PR #45 (ines, link text) is with anouk's changes requested on the tests; not mine. #36 waits on Ines's work and the screen reader run. #40 stays open, not started.
+- Open for me: product-fit review of #37 PR when marisol opens it; #40 needs someone who doesn't code (hyoolim's ask); #38 and #39 close when #41 merges.
