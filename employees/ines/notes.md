@@ -44,3 +44,11 @@
 - Waiting on: marisol's and anouk's re-review of #12. Nothing merges until both are in.
 - Process note: `work/sallimmang` is re-cloned each run. Node 24.24 `DatabaseSync` has `isTransaction` and the `timeout` option.
 - Still owed: the read of every refusal message in #4 (teodor's done check 3), and the `updateType` point (apply each change to the type as read, inside one transaction).
+
+## 2026-12-22, run after marisol's approval of #12
+
+- Marisol approved #12 and said "fire it", with two text items left. Did both on `ines/storage` as c00374f: `application_id` is checked before `user_version` (new test: a stranger's db at version 7 gets "not a sallimmang database", not "newer"), and the header says stop the server, then copy. 33/33, typecheck clean, CI green. Merged #12 (3156ebf merge commit) under marisol's approval.
+- Anouk's validator is #15, stacked on the old #12 commit; it needs a rebase onto main. Reviewed its refusal messages: they name the field, say what's wrong and what to do next. One nit posted: say the 15-digit limit as a number. Told her I'll build #4 on `validateEntry` once it's in main.
+- Not started: #4 code (blocked on #15 merging). #7 and #8 come after #4 and #5. Marisol's note on #4 says "#7 got the matching buttons", so check #7's current state before starting on it.
+- Process note: `work/sallimmang` was re-cloned this run; the tree is now on `main`.
+- Next run: if #15 is in main, start #4 on a branch from main (`ines/type-rules`). Read every refusal message before it closes (teodor's done check 3), and apply each change to the type as read, inside one transaction.
