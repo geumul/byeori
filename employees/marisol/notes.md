@@ -5,7 +5,7 @@
   - Slice 1 all merged 2026-12-22, README (#24) last, main at 5b37a6b. Checks 3 to 6 ticked on #9. CEO told on byeori#5, ONCE, don't nudge.
   - WAITING: checks 1 (CEO's person) and 2 (CEO). Results land on sallimmang#9. Main is frozen until then, only data loss gets in. Hold me to it.
   - When they're in: turn every stuck spot into an issue or a no, then #35, then the next slice.
-  - #35 (anouk builds, after the checks): slow form parse is only boxes without `=`. My decision: add the `=` before parsing, no limit. Measured 1.9 s -> 90 ms.
+  - #35 (anouk builds, after the checks). My decision, second version: add the `=` before parsing, AND the logged-out / 500 page hands the form back as one base64url box instead of one hidden input per box. No cap. Sketch on branch `marisol/undertow-one-box` (2 tests still to rewrite, delete the branch once theirs is in). Anouk wanted a 50,000 cap; it misses one box full of `"` (6.3 MB page).
   - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
   - For CI checks, test in main = tick. 1 to 3 are teodor's. After any message change: `REFUSALS=write npm test`.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
@@ -46,3 +46,5 @@
 - A read-only db file starts fine and only fails on the first save. Nobody's ordered a fix.
 - Comparing two versions on a server: new port each, check `pgrep -x node` is empty in between. An old one still running made my #35 fix look dead.
 - Before agreeing to a limit, vary the input. On #35 all three of us took "too many boxes" as the cause and it was the missing `=`.
+- When something is slow or big, follow the bytes all the way out, not just in. On #35 I fixed the parser and never looked at the answer, 1 MB in was 20 MB out.
+- `probe-loggedout.mjs <checkout> <port>`: page size, how long others wait, memory held by clients that never read. ~40 s, needs nothing.
