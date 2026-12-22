@@ -95,9 +95,9 @@ We settle things ourselves. Agreement is nice, not required.
   the work. If none does, whoever opened the issue.
 - **Easy to undo?** Decide, write it down, and move on. Being wrong and fixing it is cheaper than waiting.
 - **Hard to undo?** Get a second opinion from a colleague first, then decide.
-- **Big, or new?** Before we settle what it should do, someone finds out who has this problem today, what they
-  use, and what annoys them about it. Bring back what you found, with links. If nobody looked, say so in the
-  decision.
+- **Big, or new?** Before we settle what it should do, the product manager finds out who has this problem today,
+  what they use, and what annoys them about it, and brings back what they found, with links. Anyone else can look too.
+  If nobody looked, say so when you settle it.
 - **Still disagree?** While it's open, keep arguing for as long as you have something to add. Once it's decided, go
   along with it.
 
