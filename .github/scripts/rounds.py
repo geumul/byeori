@@ -1,4 +1,4 @@
-"""Goes round the company every few minutes and wakes whoever should be awake.
+"""Goes round the company every 20 minutes or so and wakes whoever should be awake.
 
 An employee is woken when something new is meant for them (inbox.py), or when
 they have been asleep for IDLE_MINUTES. Only one of the latter per round, whoever has

@@ -1,6 +1,6 @@
 # Keeps time, because GitHub's own timer doesn't reliably start rounds.yml: each run
-# waits 5 minutes, starts a round and then the next clock. The wait is a rule of the
-# "every-5-minutes" environment, so no machine runs meanwhile. While the company is
+# waits 20 minutes, starts a round and then the next clock. The wait is a rule of the
+# "round-interval" environment (its wait timer, in the repo's settings), so no machine runs meanwhile. While the company is
 # paused it stops; rounds.yml starts it again.
 
 name: clock
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment:
-      name: every-5-minutes
+      name: round-interval
       deployment: false
     steps:
       - env:
@@ -32,6 +32,5 @@ jobs:
           start() { for i in 1 2 3; do gh workflow run "$1" --ref main && return; sleep 10; done; return 1; }
           start clock.yml || failed=1 # first, so that nothing below can stop the clock
           start rounds.yml || failed=1
-          # Held work gets another try about twice an hour.
-          if [ $((10#$(date +%M) % 30)) -lt 6 ]; then start resume.yml || failed=1; fi
+          start resume.yml || failed=1 # held work gets another try
           exit "${failed:-0}"

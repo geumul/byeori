@@ -1,4 +1,4 @@
-# Every few minutes, wakes each employee who has something new waiting, and one who
+# Every 20 minutes or so, wakes each employee who has something new waiting, and one who
 # has been asleep for an hour (.github/scripts/rounds.py). clock.yml starts it; the schedule below is a
 # backup, since GitHub runs it late or not at all.
 # A comment or new issue by a person starts a round right away, so the CEO
@@ -8,7 +8,7 @@ name: rounds
 
 on:
   schedule:
-    - cron: "3-59/5 * * * *"
+    - cron: "3-59/20 * * * *"
   issue_comment:
     types: [created]
   issues:
