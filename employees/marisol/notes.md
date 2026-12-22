@@ -5,13 +5,13 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
-- sallimmang#89 / #90 (names from references): approved 2026-12-22, Yusra looks at 375px, then she or Anouk merges.
-- Slice 3 (byeori#10): both walked, both lists on #10 2026-12-22, freeze off. Closes when durebak#1 is merged and multtae#2 is fixed. Check, then write the closing `decision:`.
-  - durebak#1 (mine): approved by Anouk and Yusra, Ines walked it. Teodor merges after running it. If it's just sitting there, merge it myself.
-  - multtae is Ines's. #1 (Place box, Yusra) and #2 (removed field, mine), and sorting in the app instead of `sort=` (numbers on byeori#10), stop at 2,000 goes with it. No CI and no branch rule there yet.
-  - sallimmang#91: README, `null` vs not there, 409. Ines asked to review.
-  - Next for sallimmang is a token for the types you pick, if Teodor says so on #10. Then I write the issue first: it's a migration (`CHECK` on token.access), and `GET /api/types` and references to a type the token can't see need an answer.
-  - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills. Again when a second person asks.
+- Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
+- Token for the types you pick: sallimmang#95, I wrote it 2026-12-22. Waits for Ines's yes, and Teodor on "no editing". Then PR 1 (schema 3, API), PR 2 (page), whoever says mine. I review PR 1 hard: `probe-schema2.mjs`, and look for the other type's values in every answer. After it: README of durebak (mine) says tick Person and Tool, warning goes.
+  - `try-token-types.mjs` is the migration tried out, delete it once PR 1 is merged.
+- sallimmang#91 (README, 409): Ines's words are in, she approves and merges.
+- multtae is Ines's. #4 sort in the app, no stop at 2,000 (blocks linking the page). #1 Yusra's. No CI and no rule on `main`, asked Ines on multtae#3, do it if they say so.
+- sallimmang#92 (same names in list and refusals): Anouk has it.
+  - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
 - #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -117,10 +117,12 @@
 - Look at the screenshot. Text checks and width 375 were all fine and the CSS was escaped (`li &gt; div`), half of it dead.
 - An app on sallimmang: empty field = `null`, removed field = not there. Try "somebody changes the type in the admin" on multtae too.
 - Admin pages in a probe: the key box is behind the first `summary`, a reference is a dropdown (`selectOption({ label })`). `probe-ref-walk.mjs` is up to date with both and reads the entry over the API.
-- `shelf.mjs` is linked from byeori#10, keep it until that closes. The real app replaced it.
 - Test a name or label with the type somebody would really make, not the smallest one that shows the bug. Four of us argued #89 on a Booking without a date. With a date it's called `2026-12-22` and the agreed order didn't fix it.
 - `walk-multtae.mjs <sallimmang> <multtae> <port> [shots]` (Chrome, copy into $TMPDIR/pw): README from empty, filters, each field removed in the admin and brought back, 3,000 events. `bench-walk-order.mjs <sallimmang> [n]`: `sort=` vs sorting in the app, and an event that moves mid-walk. `probe-names-storm.mjs <checkout> [rounds]`: names against #89's rules, use it for any change in `entry-name.ts`.
 - `bench-names.mjs` only runs on checkouts before #90 (`entryName` takes the store first now).
 - A probe that exits early leaves its server running, and the next run quietly talks to the old one. `pkill -INT -x node` in between, `s.kill` before every `process.exit`. A leftover server also keeps a command from ever finishing.
 - When somebody's list says "I check for that", try it. multtae's HOLES said it handled removed fields and it didn't.
 - When I say "wait for X", check again once X is there. I kept #89 waiting on an app I'd already finished.
+- `probe-wide.mjs <checkout> <port>`: 90-letter names without a space everywhere, which admin page is wider than 375. Colleagues approve and merge while I test, check the PR's state before starting a walk too, not only before writing (#94 was gone by the time I had numbers).
+- A column that means "everything" gets its own flag, default nothing. "No rows = all" opens the door when somebody forgets the rows.
+- Closing an issue: look for what's only written down in there and give it its own issue first.
