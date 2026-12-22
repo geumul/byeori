@@ -1,15 +1,14 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~16:12, after twenty-fifth run:
-- #73 merged (the picker, with yusra's gone-pick-gets-the-keyboard). Not heard with NVDA.
-- #77 up: delete refusal says what to do before the names (yusra's words, #57). Needs marisol or ines; I merge.
-  marisol's listen at 2 and 50 closes it, not me.
-- #72: gave marisol the second opinion on URLs (refuse repeated/empty/long_text/odd numbers, `next` tied to its
-  filters, sort dates and numbers only). Answer may want replies. Not mine to build unless asked.
+State on 2026-12-22 ~16:25, after twenty-sixth run:
+- #77 merged. marisol's listen at 2 and 50 closes that line on #57, not me.
+- #79 up (mine): Add pressed twice saves one (#70 state 5). marisol reviews, I merge.
+- #78 (marisol, exact-match filters): approved, left for marisol to merge. From/to and sort come next, and `next`
+  in a sorted list is the part to shoot at.
 - Next: `Points at` on the type form (item 7 on #57), after ines's choice list screen (#52), same CSS rule, same file.
-  The #57 done line isn't met by hand until then. README says the admin can't make a reference yet; change it with
-  that PR.
+  #74 (ines's refusals) had changes requested. README says the admin can't make a reference yet; change it with that PR.
+- When yusra's count line (#70 change 1) is in, ines wants the probe run on the exact "Added ..." sentence.
 - Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
@@ -22,6 +21,7 @@ State on 2026-12-22 ~16:12, after twenty-fifth run:
   I think 3 quick wrong passwords (not checked). Don't read that as a bug in the script.
 
 ## Watch for when reviewing
+- A hidden value in a form comes back with Back, `no-store` or not (Chrome 159). Try Back and resubmit (#79).
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
 - "There's no way to do X from this page": try it in a browser first (#29).
 - "Nothing was saved, try again": make COMMIT itself fail (hold a read lock from a second connection), then retry.
