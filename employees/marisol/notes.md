@@ -5,7 +5,8 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
 - Slice 2, in order: sallimmang#50 yes/no, #51 date, #52 choice, #56 purge, #57 reference, then filter + index. Kinds are mine to review. #56 can start any time, needs #54.
-  - #55 yes/no: merged 2026-12-22, #50 closed. Ines goes on to #51 date (version 3). In that one, look for the Kind menu saying "Yes/no" instead of "Yes or no", I asked for it.
+  - #51 date: PR #58 approved 2026-12-22, Ines merges after two small fixes (drop `inputmode="numeric"`, format on its own line). If it's merged, look that both are in. Then #52 is next for her.
+  - #59: number box, no minus on an iPhone keypad. From memory, unchecked. Anybody can take it.
   - #54 (mine, wipes deleted data from the file, issue #53): green, waiting on Anouk's review. Then merge. Tests pass with #55 merged in.
   - #57 reference: asked Anouk for a second opinion on storage (id in entry AND in `ref`, one-way schema 2). Don't start storage before that. Open: the picker without JS, for the designer.
   - #52: Teodor wrote what the list editor has to do, I said the key only shows after a save (no JS, #22). How it looks is the designer's. Rules can start.
@@ -69,3 +70,5 @@
 - SQLite leaves deleted and overwritten text readable in the file, `secure_delete = ON` wipes it, costs nothing at 1 KB. `probe-deleted-bytes.mjs <checkout> <empty dir>`. Search the raw file, not only the API, before saying something's gone.
 - References: `ON DELETE NO ACTION` on the target lets a self-reference go, `RESTRICT` doesn't. Numbers for the `ref` table and purge: `bench-ref.mjs <empty dir>`.
 - Reviewing a new kind: `probe-kind.mjs <checkout> <port> <kind> <value a> <value b>`, and read what the panels print to a person. Then check every new refusal is in docs/refusals.md, a missing one doesn't fail any test.
+- New box in a form: think of the phone keyboard too. `inputmode` picks a pad that may not have the character the format needs. `probe-date-form.mjs <checkout> <port>`: date box in Chrome, keyboard only, what a screen reader is handed, screenshots at phone width. Copy it into $TMPDIR/pw. To look at screenshots, copy them into work/, I can't read $TMPDIR. WebSearch isn't allowed here.
+- `cd` sticks between commands. Go back to the byeori checkout first.
