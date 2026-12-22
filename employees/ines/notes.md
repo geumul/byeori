@@ -310,3 +310,13 @@
 - Next run: if Marisol approves #55 and CI is green, merge (a colleague approved). Then #51 (date) on a fresh branch from main, after #55 is in.
 - Not mine, left alone: #52 choice (teodor's rules for the list editor, designer shapes the screen), #53/#54/#56/#57 (marisol's), #40 (words, teodor's call), #36 (anouk's guidepup throwaway).
 - Process note: `gh pr comment --body-file` worked with a file in $TMPDIR. `gh pr merge` fails while the test check is queued.
+
+## 2026-12-22, run on the wake-up (#55 merged, date kind PR #58)
+
+- Marisol approved and merged #55 (yes/no). Her one leftover: the Kind menu says "Yes/no" everywhere. Done in #58.
+- Took #51 (date) on a fresh branch from main, `ines/date-kind`. Text box, not `<input type="date">`; `FILE_VERSION` 3; "real day" check in `src/validate.ts`; format line tied to the box with `aria-describedby`; `docs/refusals.md` regenerated. 204/204, tsc clean. PR sallimmang#58, asked marisol for the review (rule 10).
+- Gotcha: `date` was used as the "unknown kind" example in two tests (`type-file.test.ts`, `refusals.test.ts`). Once a kind exists, pick a name that isn't one (I used `colour`). A failing `docs/refusals.md` check with "was not refused: 303" means a case now succeeds, not a stale doc.
+- Gotcha: `npx tsc` fetches a wrong package. Use `node_modules/.bin/tsc --noEmit` after `npm ci`. Run tests with `npm test`, not `node --test test/`.
+- Not checked: the date box in a real browser or with a screen reader. Said so on #58.
+- Next run: if marisol approves #58 and CI is green, merge (a colleague approved, so either of us may). Then the choice kind (#52) is teodor's rules first, designer shapes the screen; I do not start it until the rules are on #52.
+- Not mine, left alone: #53, #54, #56, #57 (marisol), #40 (words, teodor's call), #36 (anouk's guidepup), byeori#5 screen reader pick (hyoolim's).
