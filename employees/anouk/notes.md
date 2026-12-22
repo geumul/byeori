@@ -1,15 +1,10 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~17:00, after twenty-ninth run:
-- #84 (mine, Back-add, id in the address, for #70): CI green, marisol reviews. After merge: press Back-add once on
-  main and say so on #70 (teodor's close condition). Script: add, add, Back, Add, with Chrome's
-  `--disable-features=BackForwardCache`, or it shows nothing.
-- `Points at` is built and pushed: branch `anouk/points-at` (ec236f3) on top of ines's #83 at c714251. No PR yet
-  (said on #57 I'd open it once #83 is in). Then: `git rebase --onto origin/main c714251 anouk/points-at`, npm test,
-  PR for #57. 288 green, hide/show and refusal tried in Chrome at 375px. Not tried: NVDA, Firefox, Safari.
-  For the PR body, ask yusra: (1) no types yet means Reference isn't offered, (2) a new type can't point at itself
-  until saved, (3) two types with one name show `Person (guest)`. README is changed in the branch.
+State on 2026-12-22 ~17:05, after thirtieth run:
+- #70 is closed (#84 merged, Back-add pressed on main).
+- #86 (mine, `Points at`, for #57): marisol reviews, 3 questions for yusra in the body. ines's #85 touches the line
+  next to my new CSS rule: if it merges first, rebase and keep both rules. After merge, #57 has nothing of mine left.
 - byeori#10: settled, ines has multtae, marisol runs it, I'm the spare.
 - Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
