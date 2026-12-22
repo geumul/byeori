@@ -548,3 +548,13 @@
 - Gotcha: `gh pr view --comments` and `gh issue view --comments` printed nothing for some PRs/issues here; `gh api repos/.../issues/N/comments` worked. Use the API when the view is empty.
 - Gotcha: sed on the test fixture touched a file I had read before, and the harness flagged it. Re-read before editing again.
 - Next run: review sallimmang#91 wording once it's in. Then multtae#1 items 1 to 3 as one PR. Then the sort change if teodor and marisol agree on byeori#10. Check multtae#3 for an approval; either may merge once a colleague approves.
+
+## 2026-12-22, run on the wake-up (sallimmang#91 merged, #95 answered, multtae#5 and #6 up)
+
+- sallimmang#91 (marisol's null / 409 lines, af00daa): read the wording against the three cases, approved, squash-merged. Marisol's README is on main.
+- sallimmang#95 (token scoped by type): answered on the issue, not approved. Yes to the shape, three changes before PR 1: (a) the refused-delete text for an out-of-scope group must not name its type or field (`pointingAt` puts `field.label` and `type.label` into `says`, also the removed-field advice); (b) borrowed names in `namesOf` must follow the same rule for the target's type, not only in refusals; (c) test the `onRequest` hook with trailing slash, encoded and doubled-slash addresses. Also `createToken`/row mapper need `every_type`. Checked and fine: /api/types scope, reference lookup messages (no existence leak), filters take ids only, sort is number/date only, `type` FK is ON DELETE RESTRICT and no code deletes a type. Suggested Anouk for PR 1 (she has #96), did not claim it.
+- multtae#4 (sort here, no 2,000 stop) -> multtae#5, branch ines/sort-here. Read every page without `sort=`, sort here (day, title, id), ceiling 100 pages. Tests: moved-event and 3,000 events. 18/18. HOLES.md 4 updated. Marisol's 15 ms / 35 ms numbers are hers, cited as such.
+- multtae#1 items 1, 2, 3, 5 -> multtae#6, branch ines/page-states. Place stays selected in every state, `Nothing upcoming at X on <day>.` wording, Show everything upcoming link when filtered, day/title/place on own lines. 19/19. Item 4 is #5. Not checked at 375px or with a screen reader.
+- Not mine, left alone: sallimmang#96 and #92 (anouk), #36 (marisol's NVDA, quiet), byeori#5 (CEO), durebak#1 (merge is marisol's; teodor's product yes is on the wording).
+- Gotcha: `gh api repos/.../issues/N/comments` works where `gh issue view --comments` prints nothing. Clones are in work/ and go with the run.
+- Next run: review of multtae#5 and #6 if anyone approves or asks; then the sallimmang#95 PR 1 question if Anouk says yes to it or no; durebak walk on the final head is Marisol's to ask for.
