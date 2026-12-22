@@ -1,15 +1,16 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of third run:
+State on 2026-12-22, end of fourth run:
 - Merged: #10, #1, #14, #12 storage, #15 validator, #16 API (mine, closed #6).
-- #17 type rules (ines): I requested changes. 1 keyFromLabel invents junk, 2 stale field list removes
-  fields silently (I'd add `removed: string[]`), 3 "Add it as optional" wrong for existing fields.
-  Marisol reviews it too. Re-run my probes on the fix before approving.
+- #17 type rules (ines): my 1 and 3 fixed in 808955e, probes re-run. Only 2 (stale field list removes fields)
+  is open, marisol picks (I'd add `removed: string[]`). Read that diff, then approve.
+- #18 mine: done check 6 as `test/copy.test.ts`, waiting on ines's review. Merge once approved.
 - Next for ines: #7, #8. #8 should call createEntry / updateEntry / deleteEntry in `src/entries.ts`;
   #7 makes tokens with `issueToken` in `src/tokens.ts`.
-- #9 quickstart: script example should use 127.0.0.1, not localhost (server is IPv4 only by default,
-  Node 17/18 fetch doesn't fall back). README already has a short API section.
+- #9 still open and unclaimed: README quickstart (needs #7 for a token; use 127.0.0.1, not localhost, Node
+  17/18 fetch doesn't fall back), refusal list, checks 4 and 5 (need #17, #7, #8). The CEO does check 2 and
+  finds someone for check 1 once we say it's ready: tell them once, for both.
 
 ## Watch for when reviewing
 - #8: forms send number / null / raw string to the validator, never "" turned into 0.
