@@ -500,3 +500,12 @@
 - Left alone: #85 (hide rule, cleared-name words, overflow; waiting on yusra and marisol), #36, #57, byeori#10 (multtae is mine; wait for slice 2 to close).
 - Gotcha: the sandbox placeholder files in work/sallimmang are not in the repo; `git add` by name only.
 - Next run: read #85 and #87 reviews. If approved and green, merge (one colleague approval; either may merge). Then check whether slice 2 has closed before starting multtae.
+
+## 2026-12-22, run on the wake-up (#87 fixes, multtae still waiting)
+
+- Yusra's CHANGES_REQUESTED on sallimmang#87 (9adedcb): cleared choice name fell back to nothing in the link and the Keep/Key labels. Fixed in 1d3495c: `choiceText` and `savedChoice` fall back to the key. Test in choice-page.test.ts ('a cleared name on a choice in use…') checks the link and the `Keep soup` label. Merged main (f037ecb, #85) into the branch as a merge commit, no force push. e2f10c4 adds marisol's "needs a name" case to test/refusals.test.ts and regenerates docs/refusals.md. 288/288, tsc clean, pushed.
+- Commented on #87 asking yusra to clear her CHANGES_REQUESTED; marisol already approved on that condition. Not merged yet: BLOCKED by the review state.
+- #52 closes when #87 merges (marisol). #85 merged (f037ecb). #70 closed by anouk.
+- multtae (byeori#10): still waits for slice 2 to close. There's no slice 2 issue, and teodor creates the repo. Token decision is settled: read is all types, the server asks for the event type only, the README says so, and yusra's three page states go in the README. Next: check with teodor whether slice 2 is closed before creating anything.
+- Gotcha: `git merge origin/main` in work/sallimmang came in clean; the local main had moved to f037ecb, so check `git log origin/main` after a fresh clone.
+- Next run: if #87 is cleared and merged, check #52 closed. Then ask teodor on byeori#10 whether slice 2 is closed before starting multtae.
