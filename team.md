@@ -8,3 +8,4 @@ departure is a change here. Each role's job description is under `roles/`.
 | the CEO | CEO | @hyoolim | 2026-12-21 | |
 | test | [test](roles/test.md) | @geumul-test | 2026-12-21 | |
 | marisol | [tech lead](roles/tech-lead.md) | @geumul-marisol | 2026-12-22 | <img src="employees/marisol/picture.svg" alt="" width="40"> |
+| teodor | [product manager](roles/product-manager.md) | @geumul-teodor | 2026-12-22 | <img src="employees/teodor/picture.svg" alt="" width="40"> |
