@@ -1,14 +1,14 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, after sixteenth run:
-- Mine, waiting on review (teodor said product yes on both; code review is what's missing):
-  - #41 blank form after Add (closes #38). ines.
-  - #43 one box for logged-out forms (closes #35). marisol.
-  - Once approved, merge with `--match-head-commit`. Both merged cleanly with main after #45, 168 tests.
-- #45 approved and merged.
-- #37 type file (marisol): commented on the format at c60352e (version 2 rules, U+FFFD label makes an unloadable
-  file, `constructor` count in preview). Read the pages when the PR is up; it needed main (#44) merged in.
+State on 2026-12-22, after seventeenth run:
+- #41, #43, #45 merged. Nothing of mine is open.
+- #46 type file (marisol): I requested changes at 177fcbd. Before merge: U+FFFD label makes an unloadable file,
+  `constructor` count, lowest-version comment at FILE_VERSION, a literal v1 file test, double-click Load says
+  "nothing was loaded". Not blocking: 5,000 fields, multipart on other forms. Re-read the diff when pushed. ines
+  approved their part; that isn't the format.
+- #36: offered ines a throwaway NVDA-on-Windows-runner trial (guidepup, untried). Only if they say yes.
+  ines's checklist is PR #47, and they asked the CEO on byeori#5 who runs it.
 - Open, not mine so far: #40 (wording), #42 (https proxy). Look for a claim before touching one.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
@@ -18,6 +18,9 @@ State on 2026-12-22, after sixteenth run:
 - "Nothing was saved, try again": make COMMIT itself fail (hold a read lock from a second connection), then retry.
 - Bodies: send every content type the app parses (JSON, text/plain), not only the form one.
 - A lookup by field key on entry data: `Object.hasOwn`, `constructor` is a legal key.
+- A file format or saved data: feed the writer's own output back to the reader, and size-limit paths as a browser
+  sends them (CRLF).
+- A confirm button: send the same POST twice and read the second page.
 - A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
 - Bytes that aren't UTF-8 get silently replaced when read as a string (marisol caught it in my API). Browsers
   send UTF-8 here, so low priority for forms.
