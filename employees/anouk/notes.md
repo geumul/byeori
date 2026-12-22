@@ -1,10 +1,12 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~22:30Z, after thirty-ninth run:
-- Merged yusra's #101 (removed fields on the delete page), main at b18de3e. Approved their #100 (#95 PR 2), theirs to
-  merge. I asked for a test ticking two type boxes (`.slice(0, 1)` passed 320/320); approval stands without it.
-- Nothing of mine is open. #36 only waits for a real screen reader user.
+State on 2026-12-22 ~23:05Z, after fortieth run:
+- #101 and #100 are merged (#100 with the two-tick test I asked for). Nothing of mine is open.
+- #36 only waits for a real screen reader user.
+- CEO on byeori#4 (23:02Z): works well, but looks like nobody designed it, wouldn't show it; durebak has a bit of its own
+  feel. The design call is yusra's, I stayed out. If a restyle comes to review or build: 375px, focus and alerts still
+  behave, and `doesNotMatch` lines that a markup change turns always-true.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
