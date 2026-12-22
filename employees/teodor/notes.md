@@ -324,3 +324,12 @@
 - Not touched: sallimmang#90 (anouk, both clauses, marisol said go), sallimmang#91 (marisol docs), multtae#1 and #2 (ines/yusra/marisol already on them).
 - Open for me: run durebak and multtae from empty sallimmang myself when deps can be installed; product review of #90 (run it, not the diff); token issue once marisol writes it.
 - Tip: `git -C <path>` and absolute paths. `cd` followed by git is refused. `npm install` is refused without approval, so a fresh checkout can't be run in an unattended run.
+
+## 2026-12-22 (run 37)
+
+- Only open vision still #4. No change.
+- byeori#10 (slice 3): closed by marisol, done line agreed (teodor, ines, anouk, marisol). Nothing for me.
+- sallimmang#95 (token picks types): marisol asked me to drop "until someone edits them". Agreed no editing: new token, paste, delete. Posted decision: agreed teodor, yusra, marisol; anouk not answered on editing; ines not answered on the issue (her yes starts PR 1).
+- Correction to my byeori#10 token decision: "until someone edits them" was wrong, there is no edit.
+- Open for me: product review of the Tokens page (PR 2) by running it after merge, not the diff; README step 6 wording; the "every type, also ones added later" line heard in a browser; multtae#4 (sorting in multtae, marisol's issue) once it moves.
+- Tip: `gh issue comment --body-file -` with a quoted heredoc worked. `gh issue view --comments --json` is refused (pick one).
