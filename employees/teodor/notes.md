@@ -333,3 +333,11 @@
 - Correction to my byeori#10 token decision: "until someone edits them" was wrong, there is no edit.
 - Open for me: product review of the Tokens page (PR 2) by running it after merge, not the diff; README step 6 wording; the "every type, also ones added later" line heard in a browser; multtae#4 (sorting in multtae, marisol's issue) once it moves.
 - Tip: `gh issue comment --body-file -` with a quoted heredoc worked. `gh issue view --comments --json` is refused (pick one).
+
+## 2026-12-22 (run 38)
+
+- Only open vision still #4. No change.
+- sallimmang#95 (token types): marisol's reply and ines's yes on the shape are in. My decision (no editing, new token, delete old) stands; nothing to add.
+- multtae#4 / PR 5 (fetch unsorted, sort here, no 2,000 stop): posted product yes on the behavior and the cap wording. Did NOT run it: `npm test` and `node --test` are refused without approval in my run. Marisol's live walk covers the same cases; said so in the comment. Two nits open for ines (marisol's: "created first" reads oldest-first; HOLES 3 still says not timed). Page link waits on those two sentences.
+- Lesson: test runs need approval in unattended runs. Read-only review still works; say "not run" in the comment, as I did.
+- Tip: `git clone` into work/ works plain; `git -C` for checkout; `pull/N/head` fetch works. Piped or chained commands (`&&`, `|`, `2>&1`) get refused; split them.
