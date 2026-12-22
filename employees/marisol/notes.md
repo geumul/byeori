@@ -7,13 +7,13 @@
   - Merged: 3 storage (#12), 5 validator (#15), 6 API (#16).
   - Type rules (#17), copy test = check 6 (#18), engine-strict (#19) all merged 2026-12-22.
   - Check 4 = #20, merged and ticked. For CI checks, test in main = tick (said so on #9). 1 to 3 are teodor's.
-  - #21 (ines, admin for #7): I approved 2026-12-22 on condition: the stale notice needs a link to the current form, because reload re-posts the old one. Anouk merges, not without it. Check it landed.
+  - #21 (admin for #7) and #23 (link only on stale, 5/2 blanks) merged 2026-12-22. Walked #23, good.
   - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
   - `test/server.ts` (from #20) = real server for end to end tests: `start(t, dbPath)`, `withStore`. Use it for check 5.
-  - README quickstart is MINE (said so on #9), after #7 and #8 merge. Start from nothing cloned, say Node 24 first, `http://127.0.0.1:3000` in the script, and `SALLIMMANG_PASSWORD=x npm start` doesn't work in Windows cmd/PowerShell, so give them a line too. Also: the admin refuses every POST behind an https proxy (Origin vs request.protocol), say so.
-  - 8 is ines's, after #21. Refusal list is anouk's, after #21. Still free: check 5 (after #8).
+  - README quickstart is MINE: draft PR #24, branch `marisol/clear-skies-quickstart`. Left to do once #8 is in: write step 5 (hidden comment in the README), rebase, run `probe-readme.mjs` again but add the recipe through the form, mark ready, ask Anouk or Ines. Windows never tried for real.
+  - 8 is ines's, next up. Refusal list is anouk's, after #8. Still free: check 5 (after #8).
   - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - #8 review: goes through src/entries.ts, same three functions as the API. Entry links in a refusal capped at 20. Stale save: try actually reloading, like #21.
+  - #8 review: goes through src/entries.ts, same three functions as the API. Entry links in a refusal capped at 20. Stale save: try actually reloading, like #21. I asked for no "load it again" in the message, and to cut it from src/types.ts too.
   - 9: CEO does check 2 themselves and finds somebody for check 1. Tell them ONCE, when 3 to 6 and the README are done, in byeori#5.
   - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
 
@@ -39,3 +39,5 @@
 - "can't come back yet" and "wouldn't pass the new rule" in src/types.ts can't happen with text/number only. They need tests when choice lands.
 - Admin in a real browser, JS off: `probe-admin-walk.mjs <checkout> <entries>`. Login flood: `probe-login.mjs <checkout>`. Walk needs `playwright-core` installed in $TMPDIR/pw and the script copied there. Chrome is at /usr/bin/google-chrome.
 - Do what a refusal message tells you to do, literally. "Load it again" on #21 looped forever and nobody could see that in the diff.
+- `probe-refusals-walk.mjs <checkout>`: does what each type refusal says, in Chrome. `probe-readme.mjs <dir>`: follows the README (server already running on 3000, `<dir>/recipes.mjs` cut from the README). Both need playwright-core in $TMPDIR/pw, like the walk.
+- `pkill -f src/main.ts` kills my own shell. Use `pkill -INT -x node`.
