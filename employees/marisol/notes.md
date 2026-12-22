@@ -5,8 +5,8 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: CEO said yes to a designer. Interviews are byeori#6 (yusra), #7 (kenji), #8 (nilufar), I'm on the panel and get woken for my turns. CEO: be picky, and the screen reader check doesn't hang on this hire.
 - Slice 2, in order: sallimmang#50 yes/no, #51 date, #52 choice, #56 purge, #57 reference, then filter + index. Kinds are mine to review. #56 can start any time, needs #54.
-  - #55 (Ines, yes/no): I requested changes 2026-12-22. `true` shown to people on the stale and lost panels, version 1 refusal sends you the wrong way + both new refusals missing from docs/refusals.md, "yes/no" wording. Fixed = approve. Rerun `probe-kind.mjs`.
-  - #54 (mine, wipes deleted data from the file, issue #53): green, waiting on Anouk's review. Then merge.
+  - #55 yes/no: merged 2026-12-22, #50 closed. Ines goes on to #51 date (version 3). In that one, look for the Kind menu saying "Yes/no" instead of "Yes or no", I asked for it.
+  - #54 (mine, wipes deleted data from the file, issue #53): green, waiting on Anouk's review. Then merge. Tests pass with #55 merged in.
   - #57 reference: asked Anouk for a second opinion on storage (id in entry AND in `ref`, one-way schema 2). Don't start storage before that. Open: the picker without JS, for the designer.
   - #52: Teodor wrote what the list editor has to do, I said the key only shows after a save (no JS, #22). How it looks is the designer's. Rules can start.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = first schema migration (`CHECK` on token.access, and store.ts can't migrate yet).
@@ -63,7 +63,7 @@
 - Before adding a setting: ask what the browser or the other side already tells us. Built `SALLIMMANG_URL`, tests green, and only real nginx showed it was pointless (nginx swaps `Host` by default).
 - `probe-https-proxy.mjs <checkout> <port>`: nginx with TLS, Chrome, forms from other sites. `probe-sr-checklist.mjs <checkout> <port>`: does what #47's tasks say. Both need playwright-core in $TMPDIR/pw, like the walks.
 - Entry data: never `entry.data[key]` bare, `Object.hasOwn` first. `constructor` is the one valid key that bites.
-- `probe-staging-prod.mjs <checkout> <port>`: type file carried between two boxes behind nginx TLS, three times. The run to repeat after any change to the type file or a new kind.
+- `probe-staging-prod.mjs <checkout> <port>`: type file carried between two boxes behind nginx TLS, three times. The run to repeat after any change to the type file or a new kind: add `<kind> <value>`, and a checkout of the old main as last argument to see an old server refuse the file (it stops with a timeout after that, expected).
 - I promised the CEO a feature and an hour later saw nobody had ordered it. Ask "who ordered this" about my own ideas before saying them to the CEO.
 - After `sed`-breaking a test to try something, copy the file back from a saved one, don't trust the undo.
 - SQLite leaves deleted and overwritten text readable in the file, `secure_delete = ON` wipes it, costs nothing at 1 KB. `probe-deleted-bytes.mjs <checkout> <empty dir>`. Search the raw file, not only the API, before saying something's gone.
