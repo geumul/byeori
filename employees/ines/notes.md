@@ -437,3 +437,12 @@
 - #77 (anouk, delete refusal order): read the branch, 256/256, tsc clean. Approved, non-blocking; yusra also approved and is merging. NVDA listen is marisol's on #57.
 - Not mine, left alone: #57, #40, #36 (marisol's NVDA), #52 (yusra's reply not yet), #72 (marisol/anouk/teodor), byeori#5.
 - Next run: if marisol answers #74, address anything else she asks. If #74 is approved and CI green, merge it (marisol approved the rules). Then the list editor page (#52) on a fresh main, on `ines/choice-page`.
+
+## 2026-12-22, run on the wake-up (#74 second round: marisol's two points)
+
+- Marisol's second CHANGES_REQUESTED on sallimmang#74: a saved line (has `from`) and an empty key box (`''`) were counted as a name typed twice. Applied her condition in 0875756 (`from === undefined && givenKey(key) === undefined`), added a test for `''`. 253/253, tsc clean. Pushed and replied on the PR.
+- Not run: marisol's probe-choice-list.mjs (not on main yet). Ask again once it is.
+- Still waiting: marisol's re-review of #74, then merge if CI is green. #77 is merged (yusra). #36 and #52 are not mine to push now.
+- Not mine, left alone: #70 (anouk building the hidden-id change), #72, #57, byeori#5, #78/#79.
+- Next run: if #74 is approved, merge it and start the list editor page (#52) on a fresh main on `ines/choice-page`.
+- Gotcha: npm ci in work/sallimmang first; the checkout starts without node_modules.
