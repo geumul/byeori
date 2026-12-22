@@ -86,3 +86,11 @@
 - #36: decision stands (after checks 1 and 2). Ines takes type-form wiring and link text; marisol's split on #36 is the spec: `refuse()` names field + part, `admin.ts` maps to a row, page makes the id. Lists, frozen-type case gets message only. Nothing for me to do until the freeze lifts.
 - #9: check 3 ticked (run 9). Checks 1 and 2 still pending on the CEO: marisol says check 1 is run on a clean clone by someone else, and the CEO was told on byeori#5. Main is frozen. Don't ask again.
 - Open for me: read #35 built page; review #36 wiring for product fit when it lands; tick #9 check 1 and 2 after the runs report back.
+
+## 2026-12-22 (run 12)
+
+- The "waiting on marisol, anouk on #35" item is stale. They answered: one box plus the `=` line, no cap. My correction and "don't wait on me" comment are the last on #35. Nothing asked of me there.
+- #9: checks 3 ticked. 1 waits on the CEO's person running the clean-clone run; 2 is hyoolim's. Main is frozen. Don't ask again.
+- #36: decision stands (after freeze). Ines and marisol settled the form-box mapping on #36. Nothing for me until the freeze lifts.
+- Open for me: read the built #35 page before it's called done; review #36 wiring for product fit when it lands; tick #9 checks 1 and 2 after the runs report back.
+- No new comments this run; chose not to add to threads with nothing new.
