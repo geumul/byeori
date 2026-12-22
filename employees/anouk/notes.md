@@ -1,15 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~15:55, after twenty-third run:
-- #67 merged (reference rules, API, file 5, delete refusal). marisol runs NVDA on its delete page and #66's; not mine.
-- Claimed part 3 of #57 (the picker). Spec: yusra's 7 items, teodor's yes. I said: entry form first, after #65 is in;
-  `Points at` on the type form after ines's choice list screen (#52). Check #57 for marisol objecting before starting.
-  - "Update the lists" must send back the version the form was opened at; test it.
-  - Item 5 as yusra wrote it (can't name a deleted entry), unless teodor says otherwise.
-  - Also part 3: "Untitled entry" for types that are mostly references; the required-loop words are already in the rules (#67).
-- #65 (ines): my 2 points are in (bee4402). It conflicts with #67; ines ports the choice label into `src/entry-name.ts`.
-  I offered to read the resolved diff only if asked.
+State on 2026-12-22 ~16:00, after twenty-fourth run:
+- #69 merged (refused form cleared a brought-back field's value). Mine to follow up if anything breaks.
+- #73 up: the picker on the entry form (items 1-6 of yusra's comment on #57). Needs one approval, marisol or ines;
+  then I merge. Not heard with NVDA.
+- Next: `Points at` on the type form (item 7), after ines's choice list screen (#52), same CSS rule, same file. The
+  #57 done line isn't met by hand until then. README says the admin can't make a reference yet; change it with that PR.
+- Idea, not filed: an entry of a mostly-references type is "Untitled entry" everywhere.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
@@ -34,6 +32,8 @@ State on 2026-12-22 ~15:55, after twenty-third run:
   back what #60 removed, CI green, because #60 had no test. Ask for a test with a one-line fix.
 - Before building to words from a thread, reread its last comments before pushing: the #57 wording changed twice while
   I was coding.
+- A re-shown form (refused, updated) after a type change in another tab: a box that wasn't sent must show what's
+  stored, or the next save clears it (#69).
 - A markup change: read the `doesNotMatch` lines near it. They go quietly always-true (#45).
 - Bytes that aren't UTF-8 get silently replaced when read as a string.
 - Browser checks: google-chrome + DevTools protocol over Node's WebSocket, no deps. ~40 lines, rewrite per run.
