@@ -4,11 +4,13 @@
 - sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
-- Slice 2. In: yes/no, date, purge (#61), the file wipe (#54). Left: #52 choice, #57 reference, then filter + index. Kinds are mine to review.
-  - #52: rules merged (#62). #65 (Ines: dropdown, naming): approved, was in conflict with #67 when I left, Ines merges. List editor: decided 2026-12-22, Yusra's spec on #52 (new choices as lines in one box, not rows) plus a bring-back refusal. Ines builds in two PRs: refusals in `types.ts` (mine to review), then the page (Yusra's).
-  - #57: part 2 MERGED (#67). Part 3, the form: the picker is Yusra's second job, nobody starts it before that. With it: put what to do before the names in the delete refusal, NVDA says a linked name twice and there can be 50 (said on #36).
+- Slice 2. In: yes/no, date, purge (#61), the file wipe (#54), choice on an entry (#65), reference rules (#67). Left: the two screens below, then #72. Kinds are mine to review.
+  - #52 list editor: Ines builds on `ines/choice-editor`, two PRs: refusals in `types.ts` (mine to review: all keyless choices at once, plus bring-back), then the page (Yusra's review).
+  - #57 part 3, the picker: Anouk builds, Yusra's 7 points. Asked for: what to do before the names in the delete refusal, and time + page size with 3,000 people. "Update the lists" sends back the version the form was opened at.
+  - #72 (mine, opened 2026-12-22): filter + sort in the API. Waits for Anouk on the URL shape and Teodor on whether anybody wants a fourth thing / a search in the admin. No index until somebody has 10,000 (`bench-filter.mjs`). Nobody builds before Anouk answers.
+  - #70 (Yusra, the add form): 2, 3, 5 are Yusra's. I offered to build or review the hidden entry id that stops Add pressed twice, after #57's form.
   - Known and left: ticking Required on 100k entries with a reference takes 1.6 s (0.3 without), every one looked up again in `entriesBlocking`. Nobody has 100k.
-- #36: #66 (mine) waits for Ines's approval, Teodor's ok is there. NVDA has said its line and #67's two, 4/4, posted. After #66 only a real person is left, #47's checklist.
+- #36: #66 merged. #68 (mine, server error says who to tell) heard 4/4 and posted, waits for Ines's approval, Ines merges. After it only a real person is left, #47's checklist.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
 - A real person's screen reader pass is the CEO's to answer (Ines asked on byeori#5).
@@ -86,3 +88,6 @@
 - NVDA dry run with WAIT under 1200 fails at the login, the wrong password makes you wait a second.
 - A PR's words can change while I read it. Pull again before writing about them (#67).
 - My "changes requested" blocks the merge until I approve, also when I've left the rest to somebody else. Go back to it.
+- `probe-form-kinds.test.ts`: every kind, field brought back while the entry form's open, refused, saved. Copy into `test/`, run, delete. Anouk found that one (#69), I'd walked those forms five times and never changed the type in between. Try "type changes while the form's open" on every new form.
+- `store.createEntry` skips the validator. A probe that uses it can store things nobody could (1e21).
+- `nvda-four.mjs` checks the whole line now, up to what to do next.

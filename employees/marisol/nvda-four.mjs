@@ -89,7 +89,7 @@ try {
   for (const n of [1, 2]) {
     await p.goto(`${base}/admin/types/recipe/fields/source/purge`);
     await oldVersion('1');
-    await heard(`purge refused, ${n}`, /changed since you opened this page, so no values were removed/i, () => button('Remove its values'));
+    await heard(`purge refused, ${n}`, /changed since you opened this page, so no values were removed[\s\S]*decide again there/i, () => button('Remove its values'));
   }
   // Server error: something else holds the file. The page comes after sallimmang's 2 seconds of waiting.
   const hold = async (act) => {
@@ -99,9 +99,9 @@ try {
   };
   for (const n of [1, 2]) {
     await add(`E${n}`);
-    await hold(() => heard(`server error after a save, ${n}`, /something went wrong on the server, so nothing was saved[\s\S]*press send again/i, () => button('Add entry')));
+    await hold(() => heard(`server error after a save, ${n}`, /something went wrong on the server, so nothing was saved[\s\S]*tell whoever runs sallimmang[\s\S]*fixed it, press send again/i, () => button('Add entry')));
     await p.goto(`${base}/admin/load-types`);
-    await hold(() => heard(`server error opening a page, ${n}`, /something went wrong on the server, so this page can.{0,2}t be shown[\s\S]*load this page again/i, () => p.getByRole('link', { name: 'Types', exact: true }).first().press('Enter')));
+    await hold(() => heard(`server error opening a page, ${n}`, /something went wrong on the server, so this page can.{0,2}t be shown[\s\S]*tell whoever runs sallimmang[\s\S]*fixed it, load this page again/i, () => p.getByRole('link', { name: 'Types', exact: true }).first().press('Enter')));
   }
   // Logged out while the form was open.
   for (const n of [1, 2]) {
