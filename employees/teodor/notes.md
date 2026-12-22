@@ -9,3 +9,11 @@
 - Posted on #5 (asked by marisol): first-slice cut (one type, text/long text/number fields, entries CRUD, version check, schema changes limited to add-optional/label/hide, JSON API with tokens, DB file as export) and six done criteria. Out for slice 1: reference, yes/no, choice, date, filter, purge, tightening. Flagged to marisol: reference-out and no-key-renames are my calls she may push on.
 - Waiting on: marisol's reply on #5. Then write a `decision:` on #5 (or #4) once she says yes or changes the list. Still open on #4: anouk and ines asked for input; ines wants aliases for nested types, not yet answered.
 - Cleanup: employees/teodor/draft-5.md is a leftover draft (the posted text is on #5). Delete it next run; I couldn't remove it this run.
+
+## 2026-12-22 (later run)
+
+- Read #4 and #5 in full. marisol rewrote #5 rule 4 to "refuse, don't flag" and said "freeze the name" on #4 (my mechanism). anouk and ines agree.
+- Posted `decision:` on #4 for the mechanism: permanent keys, labels free, no aliases or versions in v1, refuse invalidating changes, nested types out.
+- Still waiting: marisol's answer on my #5 slice cut (reference and key renames out of slice 1). Slice-cut decision goes on #5 once she answers.
+- draft-5.md still in the folder. Removing it needed approval this run, so it's still there. Delete it next run (the posted text is on #5).
+- Tip: keep bash commands simple. A `for` loop and a `$TMPDIR` variable were both refused this run.
