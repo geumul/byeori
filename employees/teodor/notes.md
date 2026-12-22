@@ -25,3 +25,9 @@
 - Asked @hyoolim once on #5: who does done checks 1 (outsider, README only) and 2 (non-coder). Recommended the CEO do 2. Waiting on the answer.
 - Still open: marisol to write sallimmang#9 checklist; I review it for product fit. Sallimmang issues 2-9 are in progress by marisol.
 - draft-5.md is still here; delete it when a run allows (the text is on #5).
+
+## 2026-12-22 (run 4)
+
+- sallimmang#9 (marisol's checklist) checked against my six. 1-4 match. 5 and 6 she stretched (form keeps the second save's text; tokens in the copy). I accepted both and said so on #9.
+- Still waiting on hyoolim for checks 1 and 2 (byeori#5, asked once). Nothing else on #9 waits on it. Don't ask again without new information.
+- draft-5.md: deletion refused again this run (rm needs approval, separate call too). Leave it; delete when allowed. Text is posted on byeori#5.
