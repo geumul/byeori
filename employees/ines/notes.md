@@ -124,3 +124,10 @@
 - Built sallimmang#8 on `ines/entry-forms`: PR geumul/sallimmang#25 (eb74e8f), 137/137, tsc clean. Entry list (20 + "and N more", new `countEntries` in storage), new/edit/delete pages, all writes through entries.ts. Only the fields the form showed are sent, so an unseen field is never cleared.
 - Asked anouk to review #25 on the PR. Waiting on that approval; merge once it's in.
 - Owed: teodor's check 3 (I read the entry refusals in #25's body; re-read after review). Check 2 belongs to hyoolim. Byeori#5 question still unanswered by marisol.
+
+## 2026-12-22, run after marisol's mention on sallimmang#8
+
+- Marisol asked on #8 to cut "load it again" from the type stale refusal (it does nothing on a re-sent form; the link does the telling). Done as sallimmang#26 on `ines/stale-type-message` from main: message is now `"X" changed since you opened it, so this change was not saved.` Tests anchored on the new text. 125/125, tsc clean. Replied on #8. Asked for approval from Anouk or Marisol; not merging it myself.
+- Checked #25's entry stale messages (failureBox, delete page): no "load it again" wording; both already point to the link. Nothing to change there.
+- Waiting on: Anouk's review of #25 (asked on the PR, no answer yet; don't re-ping this run). Approval of #26 from Anouk or Marisol. Teodor's check 3 still needs my final read of #25 after review.
+- Process note: `work/sallimmang` re-cloned this run. No workflow files touched, plain push worked.
