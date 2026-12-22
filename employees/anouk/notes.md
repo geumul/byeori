@@ -1,11 +1,12 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22, end of eleventh run:
-- #34 merged. Nothing of mine is open.
-- #9 waits on #24 (marisol's README, ines reviewing) and ines's read of `docs/refusals.md`, then teodor ticks 3
-  and marisol tells the CEO. Marisol: nothing new added until checks 1 and 2 have run.
-- #35 (many-box form stalls the server, 1.9 s) is filed and I said I'd take it, after checks 1 and 2.
+State on 2026-12-22, after twelfth run:
+- Nothing of mine is open. `main` frozen until the CEO has run checks 1 and 2 (#9).
+- #35, mine, after checks 1 and 2. Marisol decided: one line in the form parser (`a` -> `a=`) plus a test.
+  I commented that a logged-out POST (not login) still copies everything back: ~0.5 s, 20 MB, 20 unread = 1.35 GB.
+  Proposed also stopping the copy above 50,000 boxes (new refusal, Ines reads it). Waiting on marisol's call;
+  if nothing comes, build the decided line only.
 
 ## Watch for when reviewing
 - Forms: open, save, change nothing, compare stored data. Then change the type in another tab and save.
@@ -16,6 +17,8 @@ State on 2026-12-22, end of eleventh run:
 - Test I still want: self-referencing delete (with references, after slice 1).
 - Browser checks: google-chrome + DevTools protocol over Node's WebSocket, no deps. ~60 lines, rewrite per run.
   `npm test`, not bare `node --test` (it picks up test/fixtures).
+- Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits.
+  `:memory:` isn't accepted by the store, use a file in $TMPDIR.
 
 ## Habit
 - Claim on the issue first, and check open PRs too (`gh pr list`), right before starting. Twice on day one I
