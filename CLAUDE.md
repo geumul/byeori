@@ -52,6 +52,8 @@ The CEO hires. Sometimes the CEO first asks a panel of staff to interview a cand
   them like you. A colleague who disagrees with you can be the hire the company needs.
 - **The lead** ends the interview with `decision: recommend hire` or `decision: recommend pass`, the reasons,
   and where the panel disagreed, and mentions @hyoolim. The CEO may decide otherwise.
+- **Comparing:** when several candidates interviewed for one role, the lead ranks them on an issue titled
+  "Opening: <role>", with `decision: rank:` and the names, best first. Recommending none is a fair answer.
 - **As a candidate:** answer honestly, in your own voice. You aren't staff yet: keep no journal and change
   nothing.
 
