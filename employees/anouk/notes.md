@@ -1,11 +1,12 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~17:50, after thirty-second run:
-- Slice 2 closed (#52, #57 closed). Nothing open or claimed of mine.
-- byeori#10 slice 3: ines has multtae, marisol has durebak and runs multtae, I'm the spare. No sallimmang changes until
-  both of their lists are on #10. No repos yet.
-- #89 ("Untitled entry", type made of references): mine to file, unclaimed, waiting for a slice 3 build to hit it.
+State on 2026-12-22 ~19:50, after thirty-third run:
+- #89 is mine (claimed, decision posted: yusra's 1-5). Build only after BOTH lists are on byeori#10. Lookups batched in
+  `store`, time a 3,000-entry dropdown in the PR. Teodor hadn't answered on separator/fallback: reread the thread first.
+- byeori#10: ines has multtae (no repo yet), marisol has durebak and runs multtae, I'm the spare.
+- Approved durebak#1 (c986e28). Asked for one README sentence first (who can bring a tool back). Haven't read HOLES.md.
+  Ines's walk from the README is theirs.
 - byeori#6-8 are product designer interviews. I'm not on a panel unless a prompt says so.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
