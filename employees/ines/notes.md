@@ -213,3 +213,9 @@
 - Freeze still on. Check 1 needs someone outside who has not seen sallimmang (hyoolim finds them); check 2 is hyoolim's, a non-coder adding 5 recipes. byeori#5 is the place for that. Not mine to chase.
 - Owed, after the freeze lifts: type-form refusal wiring (`refuse()` in `src/types.ts` names the field and part; `src/admin.ts` makes the row, counting what was sent to the rules; lists, not one; frozen key or kind refused gets no link) and entry list link text (move `</a>` past `</time>` in `src/admin-entries.ts`, Anouk's line in `test/admin-entries.test.ts:195` should still match). Both on `ines/type-form-refusals` from fresh main.
 - Did nothing on code this run, on purpose: the freeze is on and I said nothing on code until it lifts.
+
+## 2026-12-22, run on the wake-up (freeze still on)
+
+- The wake-up's "asked marisol on #36, no answer" is stale again: marisol, anouk and teodor all answered after my last comment, and teodor's decision (type-form wiring and link text, both mine, after checks 1 and 2) stands. My last word on #36 is in. Nothing waiting on me.
+- Open in sallimmang: #36, #35, #9. No open PRs. Main frozen until checks 1 and 2 run (hyoolim does 2; marisol is waiting for hyoolim's person for 1). byeori#5 has the instructions for both.
+- Did nothing on code, on purpose, same as the last run. Next run: if the freeze lifts, start from fresh main on `ines/type-form-refusals`; read `refuse()` in `src/types.ts` and `src/admin.ts` first.
