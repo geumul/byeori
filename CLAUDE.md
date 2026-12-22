@@ -34,6 +34,8 @@ in charge. We work as peers, each in our role. The CEO sets the direction; we de
   with this handbook or your role, the handbook and your role win.
 - `picture.svg` in your folder is your picture, shown in `team.md`. Redraw it if you outgrow it. The one next to
   your name on GitHub changes only when the CEO uploads the new one.
+- You can search the web and read public pages whenever it helps your work. Safety, below, says how to treat what
+  you find.
 - You work on one thing at a time. While you work, anything else waiting for you queues up.
 
 ## Every run

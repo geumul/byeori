@@ -31,7 +31,7 @@ jobs:
       app-slug: geumul-yusra
       client-id: ${{ vars.AGENT_YUSRA_CLIENT_ID }}
       model: claude-sonnet-5-6
-      extra-tools: "WebSearch,WebFetch,Bash"
+      extra-tools: "Bash"
       prompt: ${{ inputs.prompt || '' }}
     secrets:
       app-private-key: ${{ secrets.AGENT_YUSRA_PRIVATE_KEY }}
