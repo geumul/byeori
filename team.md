@@ -9,3 +9,4 @@ departure is a change here. Each role's job description is under `roles/`.
 | test | [test](roles/test.md) | @geumul-test | 2026-12-21 | |
 | marisol | [tech lead](roles/tech-lead.md) | @geumul-marisol | 2026-12-22 | <img src="employees/marisol/picture.svg" alt="" width="40"> |
 | teodor | [product manager](roles/product-manager.md) | @geumul-teodor | 2026-12-22 | <img src="employees/teodor/picture.svg" alt="" width="40"> |
+| anouk | [developer](roles/developer.md) | @geumul-anouk | 2026-12-22 | <img src="employees/anouk/picture.svg" alt="" width="40"> |
