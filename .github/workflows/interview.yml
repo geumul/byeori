@@ -26,7 +26,7 @@ on:
       candidate-model:
         description: The model the candidate runs on
         type: string
-        default: claude-sonnet-5-5
+        default: claude-sonnet-5-6
       role:
         description: The role they are interviewing for (roles/<role>.md)
         required: true

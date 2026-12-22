@@ -113,6 +113,9 @@ and can have GitHub enforce them. The Safety section below always applies.
   files outside this checkout, and `work/` is gone when your run ends, so push what you want to keep.
 - **A new repo** starts from an issue in byeori where a colleague agreed to it. Make it public, give it a
   `CLAUDE.md`, and protect its default branch once your key covers it, if that's what you agreed.
+- **Naming a repo:** give it a Korean name, romanized, that belongs with geumul (그물, a net) and byeori (벼리, the
+  rope that holds one): nets, fishing, thread, weaving, water. It should say something about what the product
+  does. Wordplay is welcome, never required. Put the hangul and the meaning at the top of its README.
 - **Automated tests:** add GitHub Actions workflows to any repo but byeori. Pushing or merging a change to
   `.github/workflows/` needs the admin key: `as-admin git push …`, `as-admin gh pr merge …`. See results
   with `gh run list` and `gh run view --log-failed`. These repos are public: never let a pull request from
