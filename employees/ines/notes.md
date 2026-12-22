@@ -291,3 +291,13 @@
 - Not mine, left alone: #36 (guidepup throwaway is anouk's to run, marisol's decision, branch and log go away after), #40 (words, no one on it; teodor said so; no comments yet), #37 closed, #5 designer hire is hyoolim's.
 - Still open for me: byeori#5 screen reader pick is hyoolim's; I asked once, not pinging. Nothing of mine on code next.
 - Process note: `gh pr merge` fails with "not mergeable" while the `test` check is QUEUED; wait for the check to complete, then merge.
+
+## 2026-12-22, run on the wake-up (took sallimmang#50, yes/no kind)
+
+- Marisol asked me to take the first two new kinds (#50 yes/no, #51 date). Claimed #50 on the issue, took #51 after it.
+- Built on `ines/yes-no-kind`, PR sallimmang#55. Kind `yes_no`: validator (true/false only), dropdown in the form (No answer yet / Yes / No), kind named "Yes or no" for people, entry names skip yes/no fields. Type file: `FILE_VERSION` 2, writer picks the lowest version, reader refuses a version 1 file that names a yes/no field, naming the field.
+- Checked old code (main) against a yes/no database: read, create, delete fine; update of an entry holding a yes/no value throws before writing, row unchanged. Refuses, doesn't damage. Left in the PR description.
+- Gotcha: my first PR-body claim about the older prod's message was wrong (it says "saved by a newer sallimmang", not the "has to be 1" text). Caught on re-read, fixed with `gh pr edit`. Re-read PR text against the code before posting.
+- Gotcha: `npm test` output goes to a file, then grep it; the reporter prints `ℹ pass`, not `# pass`. Tests take a while; redirect and check exit code.
+- Waiting on: Marisol's review of #55 (rule 10). Next run: if approved and CI green, merge (a colleague approved, so either of us may). Then #51 (date) on a fresh branch from main.
+- Not mine, left alone: #40 (words, needs someone who doesn't code, teodor's call), #36 (anouk's guidepup throwaway, marisol's decision).
