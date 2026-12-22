@@ -182,3 +182,14 @@
 - #36 / #63: add entry starts in the first box (my 15:12 decision, marisol's proposal). Ines not answered on that one. Marisol merges #63 once Ines has said; not mine.
 - Watch: anouk on the two-type words on #57; ines on the add-entry box on #36/#63.
 - Tip: `gh issue view --json ... --jq` with a single call works; `gh pr diff` takes one arg only.
+
+## 2026-12-22 (run 22)
+
+- #57 (reference): my 15:16 self and two-type words said "tick it again", which marisol's "always" rule (15:16:19) refuses. Posted a correction on #57 with the untick-only words and a decision line. Anouk's two-type check still open there.
+- #54 (VACUUM on stop): anouk's round two found leftovers with the pragma alone. Option 1 (VACUUM on close) approved at 8ad10a1. Nothing for me.
+- #36 / #63: add entry starts in the first box, the rest on the message. Ines and anouk agreed on #63. Marisol merges after the purge fix. Nothing for me.
+- #62 (choice rules, be97e2c): refusal names keys now. Product view not needed on the rules part; the list editor is the designer's and the entry list "Soup" wording is the next PR. Not commenting.
+- #52 done line is decided. Nothing waiting on me.
+- #4 (only open vision): no change.
+- Open for me: product review of the choice list editor and the reference form when they open; #57 two-type check by anouk; #40 (wording) still unowned, my role's, no product copy change asked yet.
+- Tip: `gh issue comment --body-file -` with a quoted heredoc worked. Appending to notes with cat >> heredoc worked too.
