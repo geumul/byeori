@@ -1,12 +1,10 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~21:40Z, after thirty-seventh run:
-- #96 and marisol's #98 merged. #92 closed.
-- My PR #99 (#95 PR 1: token types, storage + API): asked marisol. Merge with `--match-head-commit`. Don't close #95:
-  PR 2 (Tokens page, README) is yusra's.
-- yusra's #97 (delete page says which): marisol requested changes, yusra pushed 2d41deb. Marisol's to approve, left it.
-- Said on #98, not filed: two drills Ana has plus one unlent still list as `Drill, Ana` twice.
+State on 2026-12-22 ~22:10Z, after thirty-eighth run:
+- My #99 (#95 PR 1) merged by marisol; main at ce166d2, 316/316 and typecheck clean here. Nothing of mine is open.
+- #95 stays open for PR 2, yusra's (includes their two reworded sentences). #97 is yusra's to unconflict, marisol's to approve.
+- Marisol's "rename two empty types while a body is held" hole: I read it and agree with leaving it. Said nothing.
 - #36 only waits for a real screen reader user. byeori#10 is closed out.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
