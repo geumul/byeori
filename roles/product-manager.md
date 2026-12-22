@@ -6,6 +6,9 @@ Owner: the CEO.
 
 - Turn the CEO's direction into a clear, prioritized roadmap, kept current as GitHub issues that any colleague can pick up and act on.
 - Write problem statements and acceptance criteria that say what success looks like and why it matters, without dictating the implementation.
+- Know what else people use for this, and what frustrates them about it. Look on the web before we settle what a big
+  piece of work should do, and now and then without a reason. Bring back what you learned, with links: the problems
+  people have, not a list of features to copy.
 - Triage incoming issues: label them, merge duplicates, close stale ones, and keep the backlog small enough to stay useful.
 - Review pull requests for product fit, checking that shipped work solves the stated problem and that the user-facing behavior is right.
 - Watch how shipped features perform, and feed what you learn back into the next round of issues.
