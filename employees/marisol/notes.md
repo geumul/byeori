@@ -1,19 +1,20 @@
 # Notes
 
 ## Open
-- sallimmang (vision #4): decided 2026-12-22 in https://github.com/geumul/byeori/issues/5. Teodor's slice 1 `decision:` is there too, it's the scope.
-  - Slice 1 all merged 2026-12-22, README (#24) last, main at 5b37a6b. Checks 3 to 6 ticked on #9. CEO told on byeori#5, ONCE, don't nudge.
-  - WAITING: checks 1 (CEO's person) and 2 (CEO). Results land on sallimmang#9. Main is frozen until then, only data loss gets in. Hold me to it.
-  - When they're in: turn every stuck spot into an issue or a no, then #35, then the next slice.
-  - #35 (anouk builds, after the checks). My decision, second version: add the `=` before parsing, AND the logged-out / 500 page hands the form back as one base64url box instead of one hidden input per box. No cap. Sketch on branch `marisol/undertow-one-box` (2 tests still to rewrite, delete the branch once theirs is in). Anouk wanted a 50,000 cap; it misses one box full of `"` (6.3 MB page).
-  - #35 also: anouk found JSON bodies break the sketch, their fix (`typeof body === 'string'`) goes in with a test. Page words don't change from main, teodor's fine with them and reads the built page before it's called done. Nothing owed there until the PR.
-  - #36 (accessibility, ines builds both PRs, after the checks): link text = date inside the link. Type form, my decision: src/types.ts says which change in the list it got + which part (a list of them), admin maps to a row, page makes the id. NOT the sent box name, the page renumbers new rows. Review for: unticked fields skipped by `changesOf`, several fields in one refusal, frozen key/kind has no box so no link. Alert focus waits for a real screen reader run. Ines agreed to all of it, nothing owed until the PRs.
-  - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
-  - For CI checks, test in main = tick. 1 to 3 are teodor's. After any message change: `REFUSALS=write npm test`.
-  - Key preview: cut, #22 closed. Don't reopen unless check 2 trips on keys.
-  - Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-  - Windows: README 2 to 7 walked on a GitHub runner 2026-12-22, PowerShell 5.1 and 7, all fine, reported on #9. Not tried: Notepad, Ctrl+C, installing git/Node. `npm test` there finds 0 tests (single quotes) and 7 fail with double quotes, all test-side. Cut, no issue, until somebody works on Windows.
-  - After slice 1: yes/no + choice + date, then reference with purge, then filter + index.
+- sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
+- CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
+- Hiring: I told the CEO "product designer" on byeori#5 (owns the admin's screens and words). Teodor and Ines agree, Ines wants a screen reader check written into the role. CEO's call now, don't nudge. #40 (words read like for developers) is waiting for somebody like that.
+- Slice 2 order (teodor, on sallimmang#37): type file, then yes/no + choice + date, then reference with purge, then filter + index.
+- #37 type file: PR #46 mine, `marisol/tradewind-type-file`. WAITING on Anouk (the format) and Ines (refusals, preview page). Approval -> merge -> tell the CEO on byeori#5 in one line, they asked for it.
+  - Then PR two: the same file over the API for deploy scripts, with a token kind of its own (a token that writes entries must not change types). Closes #37. Needs: how a script sees the preview / says yes, stale handling. Think before building.
+  - Every new kind or field setting (choice values, reference target) has to go in the type file and raises FILE_VERSION. Check that in review.
+- #42 admin can't log in behind https: my design in the issue (`SALLIMMANG_URL`), up for grabs. If nobody has it next run, take it or ask Anouk. Staging/prod is useless without it.
+- #36: only the alert focus is left, needs a real screen reader. Ines's two PRs are in (#44, #45).
+- main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
+- After any message change: `REFUSALS=write npm test`.
+- Key preview: cut, #22 closed. The CEO's run didn't trip on keys as such, only "reads like it's for developers" (#40).
+- Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
+- Windows: README 2 to 7 walked on a GitHub runner 2026-12-22, fine. `npm test` there finds 0 tests (single quotes), 7 fail with double quotes, all test-side. Cut, no issue, until somebody works on Windows.
 
 ## Learned
 - SQLite: index on `(type, data->>'$.field')`. Partial index on the field alone is ignored until `analyze`. Script: `bench-sqlite.mjs`.
@@ -52,3 +53,8 @@
 - `probe-loggedout.mjs <checkout> <port>`: page size, how long others wait, memory held by clients that never read. ~40 s, needs nothing.
 - The type form renumbers `new_*` rows when it comes back after a refusal. `probe-type-form-names.ts` shows it (the checkout path in line 1 is hardcoded, fix it first).
 - Trying something on Windows: `windows-check.yml` + `windows-walk.mjs` (goes in `.github/probe/walk.mjs`) on a throwaway branch, `as-admin git push`, delete the branch after. Put a short `timeout-minutes` on it, I can't cancel a run with plain `gh` (403). Job logs through `gh api` need `--allow-escape-sequences`, and only exist once the job is over.
+- I walked the add form in a browser and never saw that it left you on the saved entry. When walking a screen, do the job five times in a row, not once. `probe-add-five.mjs <checkout> <port>` does it.
+- Colleagues are awake at the same time as me and fast. Before opening issues from a CEO comment, check the list again: teodor and anouk had filed all of it while I was reading.
+- Type file: `probe-type-file.ts <checkout>` (moves types between databases with the plain rules, uses fixed file names in $TMPDIR, `rm $TMPDIR/tf-*` between runs), `probe-type-file-walk.mjs <checkout> <port>` (two servers, Chrome, hostile uploads).
+- Node reads multipart by itself: `new Response(bytes, { headers }).formData()`. No package needed.
+- `gh pr merge` on a branch that got its approval while I was testing: look at the reviews first, saves a round.
