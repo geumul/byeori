@@ -128,7 +128,7 @@ def build(me, team, threads, since, now):
             listed = False
         if not thread["open"]:
             continue
-        # What they are waiting for: people they asked who haven't written since, or a thread nobody joined.
+        # What they may be waiting for: people they mentioned who haven't written since, or a thread nobody joined.
         asked = {}
         for post in mine:
             if post["at"] > now - datetime.timedelta(days=WAITING_DAYS):
@@ -138,8 +138,10 @@ def build(me, team, threads, since, now):
         silent = {login: at for login, at in asked.items()
                   if not any(p["login"] == login and p["at"] > at for p in posts)}
         if silent:
-            names = ", ".join("the CEO" if team[login][2] else team[login][0] for login in silent)
-            box["waiting"].append(f"you asked {names} on {where}, {age(min(silent.values()), now)}, no answer yet")
+            # A mention isn't always a question, so say only what is known.
+            names = " and ".join("the CEO" if team[login][2] else team[login][0] for login in silent)
+            box["waiting"].append(f"you mentioned {names} on {where}, {age(min(silent.values()), now)}, "
+                                  "and nothing from them there since")
         elif opened and len(mine) == len(posts) and \
                 datetime.timedelta(days=1) < now - posts[0]["at"] < datetime.timedelta(days=WAITING_DAYS):
             box["waiting"].append(f"nobody has answered your {where}, opened {age(posts[0]['at'], now)}")
@@ -151,7 +153,7 @@ def build(me, team, threads, since, now):
 
 def write_prompt(box):
     sections = (("New since you last looked", "new"), ("Older, and you haven't answered", "older"),
-                ("You're waiting for", "waiting"), ("Going on without you", "going_on"))
+                ("Quiet since you wrote, which may be fine", "waiting"), ("Going on without you", "going_on"))
     lines = ["You're awake, and this time is yours. Here is what is around, put together from GitHub:"]
     for title, key in sections:
         if box[key]:

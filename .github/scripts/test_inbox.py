@@ -32,12 +32,15 @@ def thread(first, *comments, title="A topic", state="OPEN", reviews=None, labels
     return made
 
 
-def bo_sees(*nodes):
+def bo_box(*nodes):
     issues, pulls = [n for n in nodes if "reviews" not in n], [n for n in nodes if "reviews" in n]
     data = {"data": {"organization": {"repositories": {"nodes": [
         {"nameWithOwner": "geumul/x", "issues": {"nodes": issues}, "pullRequests": {"nodes": pulls}}]}}}}
-    box = inbox.build(BO, TEAM, inbox.read_threads(data, TEAM), SINCE, NOW)
-    return {key: len(value) if isinstance(value, list) else value for key, value in box.items() if value}
+    return inbox.build(BO, TEAM, inbox.read_threads(data, TEAM), SINCE, NOW)
+
+
+def bo_sees(*nodes):
+    return {key: len(value) if isinstance(value, list) else value for key, value in bo_box(*nodes).items() if value}
 
 
 def run(title="wake", minutes_ago=10, status="completed", conclusion="success"):
@@ -85,6 +88,8 @@ class Inbox(unittest.TestCase):
 
     def test_waiting(self):
         self.assertEqual(bo_sees(thread(node(BO, 5, "@geumul-ana?"))), {"waiting": 1})
+        # A mention may not be a question, so it doesn't say one is open.
+        self.assertIn("you mentioned ana on", bo_box(thread(node(BO, 5, "@geumul-ana agreed.")))["waiting"][0])
         self.assertEqual(bo_sees(thread(node(BO, 5, "@geumul-ana?"), node(ANA, 4))), {})
         self.assertEqual(bo_sees(thread(node(BO, 30))), {"waiting": 1})
         self.assertEqual(bo_sees(thread(node(BO, 5))), {})
