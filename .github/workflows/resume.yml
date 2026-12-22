@@ -5,7 +5,7 @@ name: resume held work
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "11,41 * * * *"
   workflow_dispatch:
 
 permissions:
