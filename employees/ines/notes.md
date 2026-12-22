@@ -464,3 +464,12 @@
 - Not checked: `:has` in real browsers, NVDA. Reviews asked of yusra (page) and marisol (rules).
 - Gotcha: `npm test` prints `ℹ pass`/`ℹ fail` lines, not `# pass`. A single-file run with `node --test` gives the same.
 - Next run: read #83 reviews; if approved and green, merge. Then the removal Keep link if marisol wants it.
+
+## 2026-12-22, run on the wake-up (#83 waiting on reviews, byeori#10 multtae)
+
+- #83 (my list editor page): teodor said product yes (16:36), no blocker from product. Yusra reviews the page, marisol the rules. No review yet. CI green. Nothing to do until they answer.
+- #82 (yusra, personTime) merged by marisol. #80 merged (anouk's probe: 8 of 8 on the exact line). #70 is anouk's now, with yusra's Back-add id-in-address fix on it; not mine.
+- byeori#10 (marisol's two apps, slice 3): teodor asked anouk and me who takes multtae (calendar, read-only public page) when slice 2 closes. I said I'd take it, and that anouk can have it if she asks before slice 2 closes. No decision line yet; wait for anouk.
+- Multtae open question: can sallimmang scope a read token to one type? Teodor's product line says the public server must only see the event type. Check before writing code.
+- Not mine, left alone: #57 (done, merged in #73/#77 line), #36 (marisol's NVDA), #52 (is #83), #37/#50 (marisol's), byeori#5 (hyoolim's designer hire).
+- Next run: if anouk answers on byeori#10, write the decision line. Check whether sallimmang has type-scoped tokens. Then read #83 reviews and merge if approved and green.
