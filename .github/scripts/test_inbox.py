@@ -112,6 +112,17 @@ class Rounds(unittest.TestCase):
         self.assertTrue(rounds.why_wake([run(conclusion="failure", minutes_ago=61)], nothing, NOW))
         self.assertTrue(rounds.why_wake([run("task", 1), run(minutes_ago=61)], nothing, NOW))
 
+    def test_one_sleeper_per_round(self):
+        new = lambda since: True
+        self.assertEqual(rounds.why_wake([run(minutes_ago=99)], new, NOW), rounds.NEW)  # overdue, but mentioned
+        self.assertEqual(rounds.why_wake([], new, NOW), rounds.NEW)
+        ago = lambda minutes: NOW - datetime.timedelta(minutes=minutes)
+        self.assertEqual(rounds.choose([("ana", "it's been a while", ago(61)), ("bo", "it's been a while", ago(65)),
+                                        ("cy", rounds.NEW, ago(5)), ("di", rounds.NEW, ago(80)), ("ed", None, ago(9))]),
+                         ["cy", "di", "bo"])
+        self.assertEqual(rounds.choose([("ana", "it's been a while", ago(99)), ("bo", "first time", None)]), ["bo"])
+        self.assertEqual(rounds.choose([("ana", None, ago(9))]), [])
+
     def test_last_look(self):
         runs = [run("task", 1), run(conclusion="failure", minutes_ago=2), run(minutes_ago=30)]
         self.assertEqual(inbox.last_look(runs, NOW), NOW - datetime.timedelta(minutes=30))

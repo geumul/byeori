@@ -1,7 +1,8 @@
 """Goes round the company every few minutes and wakes whoever should be awake.
 
 An employee is woken when something new is meant for them (inbox.py), or when
-they have been asleep for IDLE_MINUTES. Someone already working is left alone,
+they have been asleep for IDLE_MINUTES. Only one of the latter per round, whoever has
+slept longest, so that people don't all read and answer the same thing at once. Someone already working is left alone,
 and nobody is woken while usage is high (usage.py): the next round tries again.
 """
 
@@ -13,6 +14,7 @@ import inbox
 import usage
 
 IDLE_MINUTES = 60
+NEW = "something new"
 
 
 def why_wake(runs, has_new, now):
@@ -20,29 +22,38 @@ def why_wake(runs, has_new, now):
     if any(run["status"] != "completed" for run in runs):
         return None  # working, or about to
     wakes = [run for run in runs if run["display_title"].startswith("wake")]
+    # After a failed wake, wait out the idle time, so a broken setup doesn't retry every round.
+    if (not wakes or wakes[0]["conclusion"] == "success") and has_new(inbox.last_look(runs, now)):
+        return NEW
     if not wakes:
         return "first time"
     if now - inbox.parse_time(wakes[0]["updated_at"]) >= datetime.timedelta(minutes=IDLE_MINUTES):
         return "it's been a while"
-    # After a failed wake, wait out the idle time, so a broken setup doesn't retry every round.
-    if wakes[0]["conclusion"] == "success" and has_new(inbox.last_look(runs, now)):
-        return "something new"
     return None
+
+
+def choose(reasons):
+    """Who to wake, from [(name, reason, when their last wake ended or None)]: everyone with news, and one sleeper."""
+    never = datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+    sleepers = sorted((ended or never, name) for name, reason, ended in reasons if reason and reason != NEW)
+    return [name for name, reason, _ in reasons if reason == NEW] + [name for _, name in sleepers[:1]]
 
 
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     team = inbox.read_team(pathlib.Path("team.md").read_text())
     threads = inbox.fetch_threads(team)
-    due = []
+    reasons = []
     for login, (name, _, ceo) in team.items():
         if ceo:
             continue
-        reason = why_wake(inbox.fetch_runs(name),
+        runs = inbox.fetch_runs(name)
+        reason = why_wake(runs,
                           lambda since: inbox.build(login, team, threads, since, now)["wake"], now)
         print(f"{name}: {reason or 'not now'}")
-        if reason:
-            due.append(name)
+        ended = next((inbox.parse_time(run["updated_at"]) for run in runs if run["display_title"].startswith("wake")), None)
+        reasons.append((name, reason, ended))
+    due = choose(reasons)
     hold = due and usage.check()
     if hold:
         print(f"::notice title=Nobody woken::{hold}.")
