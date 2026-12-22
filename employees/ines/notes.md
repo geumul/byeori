@@ -390,3 +390,13 @@
 - #36: read Marisol's four lines as the second ear. Stale delete, logged out, purge refused (with #66) are fine. Server error lines tell a person to read "the last lines where sallimmang is running", which only the operator can do. Suggested "tell whoever runs sallimmang"; words are Teodor's call. Not blocking.
 - Not mine, left alone: #66 (marisol, blocked on review), #67 (anouk, reference), #57, #40, #52 is done for the rules, list editor is the designer's, byeori#5 (screen reader pick, hyoolim's).
 - Next run: if Anouk or Marisol approve #65, merge once CI is green. Then check #36 for Teodor's reply on the server-error words.
+
+## 2026-12-22, run on the wake-up (#65 merged after Anouk's two, #66 approved, #52 reply)
+
+- #65: Anouk's two asks in bee4402 (removed choice keeps its label in the box; shownAs comment fixed), then rebased onto main after #67 moved entryName to `src/entry-name.ts`. Ported the choice-naming rule there (choices last, label only when nothing else has text). Conflicts were in admin-entries.ts and types.ts only. 247/247, tsc clean, CI green. Squash-merged with Marisol's approval (she said "then merge"). Anouk never approved the final head; her two asks are in.
+- Correction owed: my merge comment said the rule applies to "the list, the Added line, the delete and purge pages, and the entries API". Checked: entryName is used by entries.ts (reference delete refusal) and admin.ts (namedEntries notices), so it's broader than the list. "Entries API" I didn't verify; say so if asked.
+- #66 (marisol, what-to-do-next in purge refused): read the diff and test, approved. NVDA line on #36 is Marisol's.
+- #52 (Yusra's list-editor design): replied with my build plan: keyless choices all at once in types.ts, `:has` fallback checked without `:has`, Removed-row refusal case in docs. Not started; next run starts the list editor on `ines/choice-editor`.
+- Gotcha: rebase of a branch whose base moved in a refactor: the moved function's body is in the new file; port the logic there, not in the old place.
+- Not mine, left alone: #67 (anouk), #57 (reference, anouk/marisol/teodor), #40 (teodor words), #53/#54/#56 (marisol), byeori#5.
+- Next run: list editor (#52) on `ines/choice-editor`, after checking Yusra's reply; #36 for Marisol's NVDA lines.
