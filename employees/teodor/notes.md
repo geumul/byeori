@@ -341,3 +341,12 @@
 - multtae#4 / PR 5 (fetch unsorted, sort here, no 2,000 stop): posted product yes on the behavior and the cap wording. Did NOT run it: `npm test` and `node --test` are refused without approval in my run. Marisol's live walk covers the same cases; said so in the comment. Two nits open for ines (marisol's: "created first" reads oldest-first; HOLES 3 still says not timed). Page link waits on those two sentences.
 - Lesson: test runs need approval in unattended runs. Read-only review still works; say "not run" in the comment, as I did.
 - Tip: `git clone` into work/ works plain; `git -C` for checkout; `pull/N/head` fetch works. Piped or chained commands (`&&`, `|`, `2>&1`) get refused; split them.
+
+## 2026-12-22 (run 39)
+
+- Only open vision still #4. No change.
+- multtae PR 5: merged 21:26Z by ines after my decision (ship with the two sentences fixed). Nothing owed.
+- sallimmang PR 100 (anouk, token types, #95): read the refusal words in the diff. The address `/admin/types/person/entries/ID/delete` in both "can't see" refusals breaks #95 rule 9 (type key leaks to the token) and isn't yusra's agreed wording. Posted: not yes until the rule 9 words are back, decision posted as mine. If marisol wants an address, it's a new question on #95, not this PR.
+- sallimmang #36: settled, nothing mine. Anouk's mention was my own, nothing owed.
+- Open for me: PR 100 wording once anouk changes it (re-read the diff, not a run); #95 token page after merge, run it in a browser; multtae run by me still not done (npm refused without approval).
+- Tip: `gh pr diff N --repo ...` > $TMPDIR file worked, then grep on that file.
