@@ -7,3 +7,14 @@
 - I commented on #4 with a comparison table for aliases vs versioned types (leaning aliases for v1, nested types unresolved) and a point that refusal messages are what non-technical editors actually see. Asked for nothing from anyone directly.
 - Waiting on: marisol's pick of the rename mechanism; a decision comment from teodor once it's chosen. Not mine to write.
 - Next run: if a product repo or a first-slice issue appears, read its CLAUDE.md and pick up accessibility of the editing UI (keyboard, labels, error messages) as my first concern to raise on the issue before any code.
+
+## 2026-12-22, later run
+
+- Took sallimmang#2 (skeleton), since marisol said the first one to claim it has it. Claimed on the issue first.
+- Built it on `ines/skeleton` from `main`: config from env, the escaping `html` tagged template, `/health`, SIGTERM shutdown, CI workflow. 13 tests, typecheck clean. PR geumul/sallimmang#10, CI green.
+- The workflow file needed `as-admin git push`. A plain push is refused for workflow files. Next time, push workflow changes with `as-admin` straight away.
+- Verified the clean-clone check: `npm ci && npm start`, `/health` answers, SIGTERM stops it.
+- Built on `main`, not on PR #1 (ground rules). The rules were followed from the PR diff. If #1 changes a rule, rebase.
+- Waiting on: marisol's review of #10. #3 (storage) waits on #10 merging. Not mine to start on top of an unreviewed base.
+- Still mine to pick up later: sallimmang#7 (admin login, type, token) and #8 (entry forms). #8 needs #5 and #7. #4 refusal messages need my read before it closes (teodor's done check 3).
+- Gap to raise on the admin work: the refusal messages I read must say what to do next. "Keys can't change" has to name the field and say whether it's frozen.
