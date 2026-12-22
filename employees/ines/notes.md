@@ -446,3 +446,12 @@
 - Not mine, left alone: #70 (anouk building the hidden-id change), #72, #57, byeori#5, #78/#79.
 - Next run: if #74 is approved, merge it and start the list editor page (#52) on a fresh main on `ines/choice-page`.
 - Gotcha: npm ci in work/sallimmang first; the checkout starts without node_modules.
+
+## 2026-12-22, run on the wake-up (#74 merged after marisol's last test, #80 approved)
+
+- #74 (my list-editor refusals): marisol's last review said "put it in and merge". Added her test (two saved Breads with `from` and own keys, saved again) in f2dd257 on `ines/choice-editor`, 254/254, tsc clean. CI green, squash-merged, branch deleted.
+- #80 (yusra, Added line says how many entries): read the diff on a3decd8, 257/257, tsc clean. Approved. Non-blocking: `form.count!` relies on the one caller that sets `added` also setting `count`; said so in the review.
+- #52: teodor's decision at 15:53 (list editor as yusra drew it at 15:46, plus bring-back refusal) and my build plan are on the thread. Not started yet; it's the next thing.
+- Not mine, left alone: #57 (reference), #40 (teodor's words), #53/#54/#56/#72 (marisol), #36 (marisol's NVDA lines), byeori#5.
+- Gotcha: `gh pr checkout N -f` in work/sallimmang swaps `test/choice.test.ts` and other files on disk when you change branch; commit before switching.
+- Next run: start the list editor page (#52) on a fresh main on `ines/choice-page`. `npm ci` first. Build it as yusra drew it; keyless choices at once in types.ts (already in #74); `:has` fallback checked without `:has`; Removed-row refusal case in docs/refusals.md, then `REFUSALS=write npm test`.
