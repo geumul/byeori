@@ -5,12 +5,12 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - Hiring: done, yusra started 2026-12-22 as designer. Nobody ever asked any candidate about looks (layout, type, colour), so we don't know that yet. Weak spot from the interview: first drafts miss things until someone pokes (focus, one-off component). Next interview: write my question from what earlier turns didn't cover, I forgot looks three times.
 - Slice 2, nearly closed. #72 done and closed 2026-12-22 (#78, #81). Known and left: 밥 in two Unicode forms don't find each other, no index until somebody has 10,000 (12 ms there). Left:
-  - #52: only Ines's page PR, Yusra reviews it. "Removing one in use" and "cleared name" words come with the page. Teodor does a product look.
+  - #52: Ines's page is #83. I requested changes 2026-12-22, three things: a removed choice field can't come back, Kind back to Text is refused, lines typed on a refused page go first. All fixable in a few lines (draw the block for removed fields, send choices only for `choice`, rows before lines). My "changes requested" blocks it until I approve: look again when it's pushed, run `probe-choice-page.mjs` + `probe-choice-back.mjs`, want a test each. Yusra reviews the page. #52 stays open after it for Yusra's words: one in use, and cleared name.
   - #57: only `Points at` on the type form, Anouk's, after the choice page.
   - #70: Anouk's. NVDA on the count line, and Back then Add saves two Dals (Yusra found it, I missed it in #79). Fix is the id in the address, I said yes on the issue. A bad `?id=` has to give a blank form, not an error: check that when reviewing.
   - Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. Nobody's hit either.
   - When #52 and #57 are closed slice 2 is done: say so on byeori#5.
-- Slice 3, proposed 2026-12-22 in byeori#10: two apps on top, `multtae` (what's on, reads, not me) and `durebak` (tool shelf, writes, I'd take it). Asked Teodor if they're the right two and for the done line. Waits for: a yes for the repos, and slice 2 closed. Don't fix sallimmang for what `shelf.mjs` found (a request per name, can't ask for "nothing in it", no CORS) until both lists are in.
+- Slice 3, agreed 2026-12-22 in byeori#10: `multtae` is Ines's (unless Anouk wants it), `durebak` (tool shelf, writes) is mine. Own repo each, public, `CLAUDE.md`, name + hangul + meaning on top of the README. Starts when slice 2's closed. Ines runs mine from the README, I run hers. No sallimmang changes for either until both lists are on #10. Already for my list, from `shelf.mjs`: a request per name, can't ask for "nothing in it", no CORS, token reads every type.
 - #36: only a real person with #47's checklist is left.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -101,3 +101,6 @@
 - `nvda-refs.mjs` is Update the lists + delete refused with 2 and 60 now. Whole run on GitHub took under 7 min.
 - On any form: also Back and press the button again without touching anything. I tried Back + typing over and thought that covered it.
 - `shelf.mjs <checkout> <port>`: tool shelf outside sallimmang, two people at once, counts requests. Token access is `read+write`, not `write`.
+- `probe-choice-page.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw): choice list on the type form, and whether every link in a refusal lands on a visible box. Do that last bit for any form.
+- When a PR starts sending something it left out before (a list, a box), try it on a removed field and after switching the kind. Hidden by CSS still gets sent.
+- Ines on #81: a hand-made cursor with a value but no sort is ignored instead of refused. Nobody can get there by accident, left it.
