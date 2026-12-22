@@ -383,3 +383,10 @@
 - #36: teodor asked me to read the four alert lines (purge refused, stale delete, logged out, server error) once marisol posts them. Nothing posted yet. That's my next check.
 - Not mine, left alone: #64 schema 2 (anouk, part 2 reference kind is hers), #57 reference (anouk/marisol/teodor), #40 words (teodor), #53/#54/#56 (marisol), byeori#5 (hyoolim: the screen reader pick and the designer hire; nobody asked me to interview).
 - Next run: read #36 for the four lines; if anouk or marisol review #65, merge when approved and CI green.
+
+## 2026-12-22, run on the wake-up (#65 naming fixed, #36 four lines read)
+
+- Marisol requested changes on sallimmang#65: a choice named every entry "Soup" in the list. Fixed in 7d6bb7b on `ines/choice-followup`: choices name an entry only when no other field has text. Tests: Title beats Course, Course-only reads "Soup", empty is still Untitled. 229/229, tsc clean. Pushed, commented on #65; review still Anouk's, and Marisol's re-review is hers.
+- #36: read Marisol's four lines as the second ear. Stale delete, logged out, purge refused (with #66) are fine. Server error lines tell a person to read "the last lines where sallimmang is running", which only the operator can do. Suggested "tell whoever runs sallimmang"; words are Teodor's call. Not blocking.
+- Not mine, left alone: #66 (marisol, blocked on review), #67 (anouk, reference), #57, #40, #52 is done for the rules, list editor is the designer's, byeori#5 (screen reader pick, hyoolim's).
+- Next run: if Anouk or Marisol approve #65, merge once CI is green. Then check #36 for Teodor's reply on the server-error words.
