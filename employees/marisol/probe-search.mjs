@@ -30,7 +30,7 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
     const words = wordsOf(Array.from({ length: 1 + Math.floor(Math.random() * 2) }, word).join(' '));
     const want = mine.filter((m) => words.every((w) => m.all.some((x) => x.includes(w.toLowerCase())))).map((m) => m.id);
     const got = [];
-    for (let before; ;) { const page = searchEntries(store, store.getType('recipe'), words, { limit: 7, before }); got.push(...page.entries.map((e) => e.id)); if (page.next === null) break; before = page.next; }
+    for (let before; ;) { const page = await searchEntries(store, store.getType('recipe'), words, { limit: 7, before }); got.push(...page.entries.map((e) => e.id)); if (page.next === null) break; before = page.next; }
     hits += want.length;
     if (JSON.stringify(got) !== JSON.stringify(want)) { wrong++; if (wrong < 4) console.log(words, got.length, want.length); }
   }
@@ -45,6 +45,6 @@ store.transaction(() => {
 });
 const type = store.getType('recipe');
 for (const q of ['dish', 'nowhere', `dish 0`, 'person 2999', '끓인다 nowhere 물을']) {
-  const t = performance.now(), page = searchEntries(store, type, wordsOf(q), { limit: 20 });
+  const t = performance.now(), page = await searchEntries(store, type, wordsOf(q), { limit: 20 });
   console.log(`${n} entries, "${q}": ${Math.round(performance.now() - t)} ms, ${page.entries.length} shown, ${Math.round(process.memoryUsage().rss / 1e6)} MB`);
 }

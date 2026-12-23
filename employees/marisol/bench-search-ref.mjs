@@ -11,6 +11,6 @@ store.transaction(() => {
   for (let i = 0; i < n; i++) store.createEntry('booking', { guest: p[(i * 7919) % n], nights: i % 9 });
 });
 for (const q of ['person', 'person 77', 'nowhere', `${n - 1}`]) for (const again of [1, 2]) {
-  const t = performance.now(), page = searchEntries(store, store.getType('booking'), wordsOf(q), { limit: 20 });
+  const t = performance.now(), page = await searchEntries(store, store.getType('booking'), wordsOf(q), { limit: 20 });
   console.log(`"${q}": ${Math.round(performance.now() - t)} ms, ${page.entries.length} shown, ${Math.round(process.memoryUsage().rss / 1e6)} MB`);
 }

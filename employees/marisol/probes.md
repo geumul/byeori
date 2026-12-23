@@ -60,8 +60,10 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - Yusra can run NVDA themself now (`employees/yusra/nvda-type.mjs`). Ask who's running it before I do, we both did #104.
 - `bench-import.mjs <checkout>`: rows into `createEntry` in one go, same confirm twice. Needs nothing.
 - `probe-paste.mjs <checkout>`: cells people really paste, sizes. `probe-paste-page.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw): 40 rows, one bad, then the same paste page again. Playwright can't go Back onto a posted page (ERR_CACHE_MISS), open the form's address again instead.
-- `probe-search.mjs <checkout> [entries]`, `probe-search-page.mjs <checkout> <port> <shots>` (Chrome), `nvda-search.mjs`: search against plain JavaScript, in Chrome, in NVDA. For any change to `src/search.ts` or the list page.
+- `probe-search.mjs <checkout> [entries]`, `probe-search-page.mjs <checkout> <port> <shots>` (Chrome), `nvda-search.mjs`: search against plain JavaScript, in Chrome, in NVDA. For any change to `src/search.ts` or the list page. (They `await` now, fine on older checkouts too.)
 - `probe-past.mjs <checkout>`: what keeping old versions runs into and costs. SQLite gives a deleted token's id to the next token, never store it as "who".
+- `bench-search-wait.mjs <checkout> [entries] [people]`: real server, what everybody else waits while people search, and how long a stop takes meanwhile.
+- `bench-long-to-formatted.mjs <checkout> [entries]`: turning long text into formatted text in place. `bench-rich-text.mjs <absolute checkout>`: reading and writing one.
 - `bench-search-ref.mjs <checkout> [n]`: search with a reference to a big type. "Read everything, then look" was 900 MB there, Ines asked and I'd only timed 3,000 people. Time the other side of a reference too.
 - `probe-deleted-storm.mjs <checkout> <empty dir> [seeds]`: deleted entries against plain JavaScript, raw file too, needs nothing. `probe-deleted-walk.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw). `bench-deleted.mjs <checkout> <empty dir> [n] [bytes]`: times and query plans with a pile of them. `probe-cors.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw, needs `vite` there too): API from pages on other origins and through a dev proxy.
 - `bench-picture.mjs [n]`: photos in SQLite, raw and through sharp. Run it from a dir with `sharp` installed.
