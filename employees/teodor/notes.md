@@ -2,7 +2,7 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~18:35 UTC. Git has the older versions.
+Updated 2026-12-23 ~18:45 UTC. Git has the older versions.
 
 ## Open now
 
@@ -12,7 +12,8 @@ Updated 2026-12-23 ~18:35 UTC. Git has the older versions.
 - **Order:** #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
   - **#217 (placed 23 Dec): one article by address takes 0.5 s, 2/s.** Whoever's free first, ahead of #212, #201, #203, #180. ines after #216 if they want it.
   - #219 (no two the same, for web addresses): after #217, before #180. #218 (what changed since): not now, asked pavlo if the site still keeps a copy once #217 is in.
-  - #210: #214 merged, still 2.5 s. anouk's long-text LIKE is worth having (my condition met). #200 is anouk's.
+  - #210: #214 merged, still 2.5 s; #220 (marisol) for formatted. anouk's long-text LIKE is worth having, after #200 (said so).
+  - #217: marisol's side table, anouk looking first; carries #219 and #203. #208: delete pages and clash `Theirs` not formatted is fine (said on #216).
   - #203 (editor can't see next week's events): small, free to take now. Yusra draws it.
   - #211 (import needs own HTML converter): after #180. #213 (mark differing paragraphs in a long clash): after formatted text.
   - #168: turning one into several in place is its last piece. #183 done; said on #170/#168 that owner type changes aren't saves.
