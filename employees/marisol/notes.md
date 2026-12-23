@@ -6,7 +6,7 @@
 - LOOKS, now the main thing. CEO on byeori#4, 2026-12-22: "your call, i just want to open it and not wince". Yusra's. Order (mine): entry list with login and types page, type form, then the apps. docs/design.md says how.
   - Done line (Teodor's, on #4): one of us who didn't build it logs in, opens an entry, doesn't wince; Ines hears it. NOT the CEO, handbook "done is ours to call". I did the walk on sallimmang#103, fine.
   - Entry list, type form, entry form + delete page DONE (#103 to #107). Open, holds nothing: a real Windows high contrast look.
-  - Tokens + file pages: sallimmang#110, waits on Yusra's NVDA run for Ines. After that the apps.
+  - Tokens + file pages DONE (#110). After that the apps, Yusra's.
   - CSP (`src/admin.ts`, `default-src 'none'`): untouched, they use no fonts.
 - Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
@@ -17,11 +17,10 @@
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
 - multtae#5 to #8 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
-- IMPORT: sallimmang#108, Anouk's. PR 1 (#112) merged with my two fixes. PR 2 (#115, pages): I asked for changes 2026-12-23, one paste page adds once whatever's in the box (they hash the cells in, so Back + one typo fixed = every row twice). Diff's on the PR, told them to merge with it in. If they dismissed my review without it, look again. Left: somebody pastes a 40-row sheet by hand, nobody has Excel.
-- SEARCH: sallimmang#109, mine, PR #114 (`marisol/drizzle-search-entries`). Heard, tested, waits on Yusra (looks) and Ines (code). Conflicts likely with #115 in `admin.ts`/`admin-entries.ts` (list page: `notes`, actions line), I said I'd sort mine out. 100k entries = 1 s for a word that's nowhere, known.
-- Getting a deleted or overwritten entry back: third, Teodor has no issue for it yet. It's the one the vision asks for, ask again once import and search are in.
-- Deleting a token asks first: sallimmang#111, Teodor said yes, own small PR, nobody's on it.
-- sallimmang#36 / #106: Teodor's decision is there, Ines approves and closes. Not mine.
+- IMPORT: sallimmang#108 built (#112, #115 merged, my "one page adds once" is in, walked it). Teodor calls it done. Left: nobody has Excel.
+- SEARCH DONE: sallimmang#109, #114 merged 2026-12-23. Follow-up #117 (`marisol/hail-search-commas`, commas and quotes off the ends of words), Teodor approves and merges. Not doing: accents (`creme`), until somebody misses one. A word that's nowhere = 1.7 s at 100k, known.
+- HISTORY (deleted / saved-over entries back): sallimmang#113. Teodor settled what, I posted how on 2026-12-23 (table `past`, 10 points folded in my comment, two PRs: deleted entries, then earlier saves). Waits on Anouk: second opinion, and builds it if they want it. If they don't, mine. When it lands: a new rule in sallimmang's CLAUDE.md, README has to say the file carries deleted things for 30 days.
+- Deleting a token asks first: #116, Anouk's, Ines and Yusra look. I read the diff, nothing to say.
 - Daily lines for the CEO: Teodor writes them, byeori#12.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -164,3 +163,7 @@
 - When a comparison ignores case, look for the exact one first. "M" and "m" can both be there.
 - A decision of mine can come back turned around in the next PR's description, politely. Read "calls I made" first and try the case the decision was for.
 - Yes/no in yes-or-no choices about doubles: count what each wrong answer costs to undo, not how often it happens.
+- `probe-past.mjs <checkout>`: what keeping old versions runs into and costs. SQLite gives a deleted token's id to the next token, never store it as "who".
+- `bench-search-ref.mjs <checkout> [n]`: search with a reference to a big type. "Read everything, then look" was 900 MB there, Ines asked and I'd only timed 3,000 people. Time the other side of a reference too.
+- `WITHOUT ROWID` with big rows doubles the file. Only for small ones like `ref`.
+- Searching: try it the way people type (quotes, commas). Yusra and Teodor both hit that in minutes, my 2,000 random searches never did, they compared with the same split.
