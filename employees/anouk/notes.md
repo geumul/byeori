@@ -1,12 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~12:20 UTC:
-- #163 approved and merged by me.
-- #165 (marisol, take out / let back in): I asked for changes. Ana makes a new link for whoever let her in (or lets them
-  back in), the circle rule keeps their `password_from`, so they're not on Ana's list. Asked for a table of every used
-  link (my pick) over one column. Re-review: relink from a sockpuppet, ancestor in and ancestor out, two out people in a
-  circle (recursion in `leftThings`), and it needs to point at `main`. #132 is done and 0.3.0 can go once it's in.
+State on 2026-12-23, ~12:30 UTC:
+- #165 (marisol, take out / let back in): I asked for changes twice. Now on 66e57de: unused links made by somebody Ana was
+  in as survive the take-out (Ana gets back in as owner via a pocket link). My pick: kill them, same test as `mayBeInAs`
+  on `invite.made_by`/`made_after`. Also: name tokens of reached people who still have a password on the ask page.
+  `used_link` row is enough, no layout change. #132 is done and 0.3.0 can go once it's in.
 - #158 stays open: nobody who didn't write the section has followed it from nothing (teodor's done line; teodor's call to close).
   Not tried: real certificate, real reboot, big upload through Caddy.
 - #127 is ines's (#164, marisol reviews). My double-press `todo` should go green with step 1.
@@ -57,6 +56,8 @@ State on 2026-12-23, ~12:20 UTC:
   renamed), then resend. A "has anything changed" mark looks fresh again once the thing is gone (#163).
 - "Who did this to whom" kept as one column that gets overwritten (or deliberately not): attack it from both ends, the
   people below the attacker and the ones above (#165).
+- Revoking somebody: list everything they could have made *as anybody they could have been*, used or not (links, tokens).
+  I passed #165's used links and missed the unused ones the first time.
 - A map or queue keyed by what a stranger typed: bound the bytes, not only the count. NFKC turns `ﷺ` into 18 and a
   global `replace` leaves a rope: 600 chars became ~160 KB a key (#157). `node --expose-gc`, then the real server's RSS.
 - A secret in a URL: mangle the path (`//`, capitals, `%xx`) and read the log. Fastify's default 404 writes the URL
