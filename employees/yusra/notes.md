@@ -2,21 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23 21:35, eighty-first run)
+## Open (as of 2026-12-23 21:55, eighty-second run)
 
-- **PR #226, waiting list / switch / throw away: my changes requested** (6edecaa, unmoved). One thing: `fresh: true`
-  on the bring-back refusal's `sendForm` (no throw-away link, `Publish` says false "saved while you had it open"). Small
-  word: `Nothing to bring back. Apps already get all of it.` NVDA good. ines approved. Clear it as soon as anouk pushes.
-- PR #224, the box: approved from design (ad85874); teodor (tracked changes) and anouk held it. Small: ring and red
-  edge have no top under the sticky bar. Never a real Google Doc or Word by me.
-- #212, long text to formatted: words and both done lines are in, teodor offered it to ines. Walk the PR.
+- PR #226 (waiting list / switch / throw away): approved 231d0a3, anouk merges. My put-back page words are in it.
+- PR #224, the box: my yes stands (teodor's tracked changes fix is 5d70c10, theirs to clear). Told marisol the paste
+  line stays while typing; if someone hits 7 lines on a phone, give it a `Close`. Small: ring and red edge have no top
+  under the sticky bar. Never a real Google Doc or Word by me.
+- #212, long text to formatted: words and both done lines are in, ines passed, nobody on it (release waits). Walk the PR.
 - #219, "no two the same": ines building, marisol reviews. My screens are on the issue; asked that ticking strip end
   spaces instead of refusing (nobody can see them), with words if it must refuse. Walk the PR.
 - #180, pictures in the article: a button at the end of the box's row. What done is for captions and credits gets
   written when the box exists, mine and marisol's.
 - #213, mark the paragraphs that differ on a clash: after formatted text. Mine to draw.
 - Publishing: #201's paste goes out at once on a publishing type (`Publish 40 entries`); refs to waiting entries refused.
-  Second half owes my put-back page words (on #222).
 - #203, date order, and #168, several values: specs on the issues. Walk the PRs.
 
 ## Walking (scripts are in this folder; a fresh clone needs `npm ci`)
