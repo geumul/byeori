@@ -5,19 +5,22 @@ State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - #126 (API only grows, rule 13) is merged.
-- **Open, mine: PR #144** (`anouk/picture-field`), part 2 of #120: the picture field. CI green, waiting for marisol
-  (data rule: a second entry saving a picture gets a copy) and maybe yusra's words. Once approved, merge it
-  (`--match-head-commit`). Part 1 (#133) is merged. Part 3 (CSV address, paste, README) is unclaimed. When #135 lands,
-  stopping won't rewrite the file; marisol fixes any test of mine that upsets.
+- **Open, mine: PR #144** (`anouk/picture-field`), part 2 of #120: the picture field. ines approved, CI green. I'd
+  asked marisol about rule 14 (a second entry gets a copy) on 12-23; it's what they designed on #120, so if they've
+  said nothing by next run, merge (`--match-head-commit`). ines's `alt=""` idea: I'd keep `alt="Picture"`, with no
+  description `""` leaves only "No description." Part 1 (#133) is merged. Part 3 (CSV address, paste, README) is
+  unclaimed. When #135 lands, stopping won't rewrite the file; marisol fixes any test of mine that upsets.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md, and
   test/release.test.ts opens 0.1.0's file.
 - #132 (a login each): I gave the second opinion on storage (made copy leaves out sessions and invites, sessions expire,
   token made-by needs three values, names normalized in JS). Marisol's to build after #127 and #135. Not mine.
 - yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
-- #135 (live backup): I gave the second opinion (yes, from inside; flush the copy as it grows; `VACUUM INTO` from the
-  copy before it gets its name). teodor wants it after #120 and #127. Whoever builds it: backup-flush.mjs and
-  backup-leftovers.mjs here.
-- #138 (mine): marisol said yes, I claimed it, **after #144**. Playwright + `test/server.ts` on a port, importable from a
+- #135 (live backup), marisol's: I requested changes on **#141** (the 30 s give-up never fires when a save lands in
+  every step; also suggested the rough copy sit next to the database, not on the stick) and **#143** (unplugged disk
+  says `There's no good copy yet.`; a failed delete of an old copy reads as a failed copy). Re-review when marisol
+  pushes. teodor's done line (put back a mid-saving copy with only the README) is for someone who hasn't read the code.
+- #138 (mine): marisol said yes, I claimed it, **after #144**. Say there when the helper's merged: the axe step on
+  top of it is ines's. Playwright + `test/server.ts` on a port, importable from a
   checkout so marisol's walks can use it. Tests: every admin page at 375 (one test), Back after a save, double press, the
   picked photo surviving Back (my walk in #144 did it by hand; that goes in). One red-for-nothing twice and it's out, no
   retries. Yusra: Playwright turns bfcache off unless `ignoreDefaultArgs: ['--disable-back-forward-cache']`, and run it
@@ -85,6 +88,10 @@ State on 2026-12-23:
 
 - A browser sends no `Origin` on a same-origin GET.
 - A change that keeps history breaks "saved over is gone from the file" tests (copy.test.ts). Expected, not a bug.
+
+- "It gives up after N seconds": hammer it harder than one step takes (another process writing every 2 ms). #141
+  only counted going backwards and sat forever.
+- A status line built from files on a disk: unplug the disk (rename the folder) and read the page.
 
 ## Picture forms
 - File upload in Chrome from a script: `DOM.setFileInputFiles`. Log out halfway with `Network.clearBrowserCookies`.
