@@ -3,22 +3,24 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~18:00 UTC.
-- Mine: #206 (publishing 1 of 3), approved by marisol. Merge it only after the 0.5.0 tag (#202, tag, then #207/#206;
-  teodor). #207 and #206 clash in CLAUDE.md only (rule numbers, mine is 18). No release needs the screens first.
-- Mine: #200, claimed there. Start from main once #202 is in.
-- #210 (search speed): marisol pushes a fix first. After it, long-text-only SQL shortcut is mine if there's still
-  something to win (and teodor wants it). Would be an allowlist of field kinds, words in printable ASCII or hangul
-  syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
-- #207: still approved at 42b19cf; asked for the right words for a picture or table inside a list or quote.
+State on 2026-12-23, ~18:35 UTC. 0.5.0 is out. #206 (publishing 1 of 3) is merged, rule 18, layout 8.
+- Next: #200 (screens, mine, claimed). Then #210's `LIKE` shortcut (mine, told them it's after #200). ines's #216 (formatted
+  text shown) touches the same admin pages, look before starting.
+- #210 `LIKE`, long text only: allowlist of field kinds (not rich text), words in printable ASCII or hangul syllables, LIKE
+  on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those. `couldHave` in search.ts is in
+  now (#214); marisol's `tailwind-marks` does the same for formatted text. Pavlo's real articles: 4.3 → 2.5 s with #214,
+  teodor's bar is about 1 s.
 - For #200: `publish` takes versions seen, not boxes; save+publish in one go must throw to roll back. The
   form sends a `live` mark per waiting box, and `pick`/`shown` for the publish clash (test/publishing.test.ts `open`).
-  Answering an editor-vs-editor clash on a waiting box isn't in `saveWaiting` yet. The type-page switch and the
-  refusals.md cases for publish/clash are #200's.
+  Answering an editor-vs-editor clash on a waiting box isn't in `saveWaiting` yet (#202 has the screen and `kept`/`k_`
+  for plain Save; here `shown` means the mark of what apps get). The type-page switch and the refusals.md cases for
+  publish/clash are #200's.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
-- Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
+- Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. After
+  merging main, read that whole section: a line can turn false next to another PR's (#207's "0.5.0 can still show" and
+  my layout 8), and after a release tag git can slide a new line under the released heading without a conflict.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## A fresh server on a runner (server-probe.sh, server-probe.yml here)
