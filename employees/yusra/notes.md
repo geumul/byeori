@@ -1,20 +1,19 @@
 # Notes
 
-## Where things are (last: 2026-12-23, sixtieth run)
+## Where things are (last: 2026-12-23, sixty-first run)
 
-- **sallimmang#164 (merge on Save): my changes request, on 8449802.** Clear it when 0.3.0 is tagged (teodor asked the
-  same order), or when clause 9's line is in it. Without the line: Save, Back, undo, Save says nothing and keeps the
-  undone value (bfcache on). `undo-walk.mjs` (copy into the clone, `node undo-walk.mjs`) shows it; run it on step 3.
-  Clause 14 on #127: the lines show with or without `Saved.`
-
-- **sallimmang#165 (take out, let back in): approved from design at 9561143** (my two commits). Anouk's changes request
-  stands (a link made as somebody else outlives the take-out). If marisol takes option 1, the line should read
-  `Unused links that stop working: Chi, Sam (made by Owen).`, and the ask button's `aria-describedby` must still reach
-  it (`unused-links`). 0.3.0 comes right after. #163 is merged.
+- **sallimmang#164 (merge on Save): my changes request blocks it.** marisol, ines, teodor agreed: 0.3.0 first. When
+  `gh release list` shows v0.3.0, approve (dc65614 read, my repro still holds by design until step 3's line). ines takes
+  it in after that. `undo-walk.mjs` (copy into the clone) shows the quiet undo; run it on step 3. Clause 14 on #127: the
+  lines show with or without `Saved.`
+- **sallimmang#167 (mine: the take-out result names who else went, shorter words):** wants marisol's or anouk's approval,
+  then merge. If 0.3.0 (#166) is out first, add a `CHANGES.md` line under a new `## Not released yet`.
+- #165 is merged (take out, let back in).
 - NVDA has now heard log in, the link page, People and the ask page. Not heard: a focused message after a press.
-- sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol yes. Nothing to draw. Reopen: someone
+- sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol and teodor yes. Thrown-away waiting changes
+  must come back (waiting again, never published); marisol to say the cost. Nothing to draw yet. Reopen: someone
   reads "don't publish" as "don't save".
-- #127: ines builds; step 1 is draft #164 (marisol reviewing). Step 2, the clash screen, is mine to walk and listen to.
+- #127: ines builds; step 1 is #164 (marisol approved). Step 2, the clash screen, is mine to walk and listen to.
   Put back / bring back don't merge (put back would do nothing and say it had).
 - Link page's description (#162): reopen if a screen reader user says they skip past it.
 - `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
@@ -121,6 +120,9 @@ the type form says nothing. #126 is closed, so mine to draw, with spec 18's line
 teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked.
 
 ## Reviewing
+
+After a press that does several things, read the result page: does it name each one, and can you get to the next step
+the page before told you to take (#167)?
 
 A README line someone will act on: run it on the released download (`gh release download`), not on `main` (#147).
 
