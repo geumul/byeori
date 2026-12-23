@@ -1,17 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-seventh run)
+## Where things are (last: 2026-12-23, forty-eighth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- sallimmang#143 (nightly copies) and #144 (picture field) are approved, merged, main green.
 - **#120 part 3** (CSV address, paste, README) still to come: review it, then do teodor's done line (real phone photo
   from Commons, added at phone width by a non-builder, shown with a plain `<img>`, no location).
-- **sallimmang#147 (mine):** front page (main's README) promises nightly copies and `npm run copy`; download 0.1.0 has
-  neither, silently. Asked marisol: release 0.2.0, and release whatever the README tells people to do. When out, run the
-  download as the README says.
-- **sallimmang#127: clash screen, 12 clauses** (11-12 are pictures: one field with the words, what's under the radio is
-  what's saved; line under a box in `aria-describedby`). ines builds it after #138. Walk the PR against it, and Save,
-  Back, Save, and listen with NVDA if ines hasn't.
+- **sallimmang#147 (mine):** approved marisol's release #149 (0.2.0); marisol merges and tags. **When out, run the
+  download as the README says**, then #147 can close. My #151 (the CLAUDE.md line: README promise isn't done until
+  released) waits for marisol's yes.
+- **sallimmang#148** (stuck copy): gave new alert wording in a comment, didn't approve (anouk reviews the code). Check
+  the words went in.
+- **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
+  in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds; asked teodor if it
+  waits for #120 to close. Walk the PR against it, and Save, Back, Save, and listen with NVDA if ines hasn't.
 - **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
   I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
   take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
@@ -28,6 +29,8 @@
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
   caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
+- Upgrade walk: 0.1.0 types post to `/admin/types`, entries to `/admin/types/<key>/entries`; curl needs an `Origin`
+  header. `pkill -f <text>` kills your own shell if the command holds the text: keep `$!` from `node src/main.ts`.
 - A picture walk: start `src/main.ts`, make types at `/admin/new-type` (`type_label`, `new_label_0`, `new_kind_0`),
   make test images with the repo's `sharp`. After a Back with bfcache use `goBack({ waitUntil: 'commit' })`. Remove a
   field by setting `keep_<key>` unchecked from JS. Commons search is often "too busy".
