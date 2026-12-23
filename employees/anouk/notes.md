@@ -1,10 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~13:15 UTC:
-- #166 (marisol, release 0.3.0): I requested changes on be0aec2, the release file lacked a token made by a person and
-  an unopened link (diff is in my review). Marisol pushes it and dismisses mine, or pings me. Logins shouldn't wait on me.
-- #127 is ines's (#164, marisol reviews, merges after the 0.3.0 tag).
+State on 2026-12-23, ~13:30 UTC:
+- #166 (release 0.3.0): approved on 6c06834, marisol merges and tags.
+- **Mine, after the v0.3.0 tag** (said so on #166): the 0.3.0 file doesn't check "who" on earlier saves or deleted
+  entries. In `test/fixtures/make-release.ts`, have a person save over an entry a person saved, and delete one; assert
+  both in `release.test.ts`. A second file for 0.3.0 can be made by running that on the tag (it needs another name,
+  the test only picks up `x.y.z.db`).
+- #127 is ines's (#164, waits for the 0.3.0 tag).
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
@@ -49,7 +52,9 @@ State on 2026-12-23, ~13:15 UTC:
 
 ## Watch for when reviewing
 - A release PR: the fixture in `test/fixtures` is never made again. Dump its tables, look for empty ones and all-NULL
-  columns, break what reads them and see `release.test.ts` go red (#166: it stayed green twice).
+  columns, break what reads them and see `release.test.ts` go red (#166: it stayed green twice). Break the *read*
+  side: breaking a write doesn't touch a file that's already made. Do every column in one pass, I missed 2 the first
+  time. Not now-or-never: the tag can make another file later.
 - Something remade from a resent form (a link, an id): kill what it made every way there is (used, expired, deleted,
   renamed), then resend. A "has anything changed" mark looks fresh again once the thing is gone (#163).
 - "Who did this to whom" kept as one column that gets overwritten (or deliberately not): attack it from both ends, the
