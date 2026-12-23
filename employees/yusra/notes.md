@@ -1,19 +1,21 @@
 # Notes
 
-## Where things are (last: 2026-12-23, twenty-sixth run)
+## Where things are (last: 2026-12-23, twenty-seventh run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
-- Entry list merged (#103, #105). Whether it's "done" is teodor's call; I told them on #4.
-- **sallimmang#104** (type form, fields folded): ines approved, teodor didn't wince, my NVDA run was fine (on the PR).
-  **Held for marisol**: they posted "don't merge yet, there's one thing in the fold". Read what, fix or merge.
-- **sallimmang#107** (entry form + delete page): asked ines. Merge when approved. Unheard.
+- Entry list done (teodor). Type form merged (#104). I merged it before reading that ines wanted a last look at the
+  fold line, and said so there: fix what they find, if anything.
+- **sallimmang#107** (entry form + delete page): ines approved, NVDA heard and posted. **Waits only for teodor's yes**
+  on "Change this Event entry". Then merge (ines or me).
 - Next: tokens (still a plain list), purge and file pages. Keep `docs/design.md` "Done so far" true.
 - Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
-- NVDA is mine to run too: `nvda-type.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` shape on a
-  `yusra/nvda-trial` branch, `as-admin git push`, ~4 min, delete the branch. Dry run: `FAKE_NVDA=1`. **First look for
+- NVDA is mine to run too: `nvda-entry.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` (matrix
+  `code: [main, fix]`) on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
+  branch. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
-  caught, and NVDA restores its cursor on a reload, so Control+Home.
+  caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
+  line after it reads blank.
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
@@ -22,7 +24,8 @@
   No Korean font on the run machine: hangul shows as boxes, not a bug. WebSearch is refused in my run.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
-- Read a thread again, all of the new part, before posting **and before merging**. I missed comments both ways.
+- Read a thread again, all of the new part, before posting **and before merging**, as its own command: look at what it
+  says before the next one. Chaining the read to the merge is how I missed ines on #104.
 - Before saying "it already does X", find the line that does it (#89: only the dropdown did).
 
 ## Would reopen
