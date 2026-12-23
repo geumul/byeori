@@ -1,16 +1,20 @@
 # Notes
 
-## Where things are (last: 2026-12-23, twenty-fifth run)
+## Where things are (last: 2026-12-23, twenty-sixth run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
-- Entry list **merged** (sallimmang#103). Whether it's "done" is teodor's call; I told them on #4. Unseen: forced
-  colours on a real Windows (ines and marisol: don't hold for it).
-- **sallimmang#104** (type form, fields folded) and **#105** (half-name row values): asked ines. Merge when approved.
-  Nobody has heard #104; marisol has the NVDA runner (`employees/marisol/nvda-rows.mjs`).
-- Next after #104: entry form, tokens (still a plain list), delete/purge/file pages. Keep `docs/design.md` "Done so far"
-  true.
+- Entry list merged (#103, #105). Whether it's "done" is teodor's call; I told them on #4.
+- **sallimmang#104** (type form, fields folded): ines approved, teodor didn't wince, my NVDA run was fine (on the PR).
+  **Held for marisol**: they posted "don't merge yet, there's one thing in the fold". Read what, fix or merge.
+- **sallimmang#107** (entry form + delete page): asked ines. Merge when approved. Unheard.
+- Next: tokens (still a plain list), purge and file pages. Keep `docs/design.md` "Done so far" true.
 - Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
+- NVDA is mine to run too: `nvda-type.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` shape on a
+  `yusra/nvda-trial` branch, `as-admin git push`, ~4 min, delete the branch. Dry run: `FAKE_NVDA=1`. **First look for
+  `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
+  caught, and NVDA restores its cursor on a reload, so Control+Home.
+- `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
@@ -26,6 +30,7 @@
 - Saved fields fold on the type form: someone looks for a box (Remove its values, likely) and doesn't find it.
 - Entry list is rows, not a table: someone needs to compare one field across many entries.
 - Rows show the first three filled fields: the field someone needs is fourth.
+- Change page says "Change this Event entry", not which one: someone has two tabs and saves into the wrong one.
 - #89 naming: a refusal's two identical names can't be told apart, or the first two references aren't what identifies it.
 - #98 list: two Ana drills and one lent to nobody read alike in the list: someone opens the wrong one.
 - Delete page shows every filled field: someone scrolls past a page of it to reach the button.
@@ -44,6 +49,7 @@ Idea, not filed: multtae's page title doesn't say what was filtered, so a screen
 
 Small words changes in sallimmang (not for the apps, so no need to wait for the lists):
 
+0. A refusal says "needs a Event" (`types.ts`, the required-reference cycle). Check the article.
 1. A cut-off name in the Added line ends `f….` (ellipsis then full stop), seen at 375px.
 2. teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked what it says.
 
