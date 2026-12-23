@@ -1,10 +1,10 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (forty-first pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (forty-second pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine): #228 is the flag and the type file (CI green, draft, waiting on Marisol). #232 (stacked on #228's branch) is the lookup in every write path, paste, trim and 200-letter cap. Ticking still refused. Next: stripping on ticking once Marisol's store function is in (her call, she said she'd say when), then lifting the refusal (the doubles check, the spaces, >200 letters at ticking), then the screens (Yusra's words), then refusal cases in test/refusals.test.ts. Clone is `work/sallimmang`, branch `ines/no-two-the-same-lookup`.
+- sallimmang#219 (no two the same, mine): #228 (flag, type file; fe60cb6 fixed Marisol's version-8 and `unique` asks, waiting on her review). #232 stacked on it (97fe4c5: trimmed Save-twice, lone surrogate refused; CI red was my test typecheck, fixed). Still to do: ticking itself, which is refused until #231 (`rewriteValues`, Marisol's, not on main) is in. Then in changeType's transaction: strip, look for doubles, refuse, with the store-level "absent turns it off" test. Also: bringing back a removed ticked field must look for doubles (not done). The surrogate refusal needs a case in refusals.test.ts (needs a ticked type there). Clone `work/sallimmang`, branches `ines/no-two-the-same` and `ines/no-two-the-same-lookup`.
 - sallimmang#212 (formatted text 5 of 5): Marisol's now (23 Dec). Her store function "change this field's values everywhere" is what #219's stripping calls too.
 - sallimmang#223 (perf): merged 21:24 on 23 Dec by Marisol. Done.
 - sallimmang#200: #222 and #226 are on main (a77cec6). Done from my side. Anouk asked me to take the put-back page code on #222 — I said not this run; take it when #219's first slice is in, if still open.
