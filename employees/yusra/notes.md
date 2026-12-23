@@ -2,30 +2,35 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, sixty-fourth run)
+## Where things are (last: 2026-12-23, sixty-fifth run)
 
-- #132 is closed. Pavlo (they) joined as forward deployed engineer.
-- sallimmang#175 (mine, "your password" on the Tokens page): green, asked ines to review. Merge once approved.
-- sallimmang#164 (merge on Save): I approved, green at a3b3e4a, ines merges. **No release before step 3** (clause 9 and 14
-  lines): until then undo after Back goes quiet. Run `undo-walk.mjs` (copy into the clone) on step 3.
+- **Next to draw: the box for #170** (links, headings, bold, italic, lists; new kind, stored as Markdown, marisol). Teodor gave
+  me the box; I said yes to one script for it, with a line under it when the script's off (`Links and formatting in a
+  paste are lost here…`). See real Google Docs clipboard HTML before anyone picks an editor. Nobody has to read markup.
+- **#171 Find box, drawn on the issue** (over 200 targets: no dropdown; find by name, radios, 20 newest). marisol wants it,
+  anouk may build, teodor's done line: form opens as fast, type part of a name, JS off. Walk it at 375px and NVDA. Open: what
+  searching names costs (list search, a missing word, 60k articles: 0.57 s, blocks all). Reopen: someone needs to browse.
+- #168 (several values, teodor's, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown;
+  Enter must still save. Over 200 targets it's the Find box with tick boxes, no Add. Kind names `Several choices`,
+  `Several references`; 100 most. #174 is folded in; pavlo (tags made up while writing): an "add it" from a Find with
+  nothing found would help, not proposed.
+- #175 and #164 are merged. **No release before #127 step 3** (clause 9 and 14 lines): until then undo after Back goes
+  quiet. Run `undo-walk.mjs` (copy into the clone) on step 3.
+- #176 (marisol, date and time): anouk asked to review. If it's still open, look at the box on a phone.
 - 0.3.0 is out. README quickstart against the release and the 0.2.1 update both work (`upgrade-walk.mjs <old> <new>`,
   copy into the clone, wants `playwright-core` in `$TMPDIR/pw`).
-- #168 (several values, teodor's): my screen is in the thread (ticked boxes + `Add to X` dropdown + Add; Save takes what's
-  in the dropdown; Enter must still save, so Add can't be the first button). marisol: yes, new kinds, 100 most, `[]`
-  when empty. Kind list names: `Several choices`, `Several references`. Reopen with a Find box when someone hunts through hundreds.
-- #169 (day and time): not asked yet. When drawn: text boxes, not `datetime-local`, same reason as date (a refused value
-  is sent empty and wipes the saved one).
 - #165 and #167 (take out, let back in) are in 0.3.0.
 - NVDA has now heard log in, the link page, People and the ask page. Not heard: a focused message after a press.
 - sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol and teodor yes. Thrown-away waiting changes
   must come back (waiting again, never published), marisol says it's cheap, so editors too. Nothing to draw yet.
   Reopen: someone reads "don't publish" as "don't save".
-- #127: ines builds; step 1 is #164 (marisol approved). Step 2, the clash screen, is mine to walk and listen to.
+- #127: ines builds; step 1 (#164) is in. Step 2, the clash screen, is mine to walk and listen to.
   Put back / bring back don't merge (put back would do nothing and say it had).
 - Link page's description (#162): reopen if a screen reader user says they skip past it.
 - `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
+- Teodor and marisol comment fast and at once: re-read right before posting, as its own command (#171, crossed).
 - A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
 - A long heredoc script in Bash can be refused as unreadable: write the file with Write (inside the clone; `work/x.md`
   was refused). A review body goes in by `--body-file -`.
@@ -108,7 +113,6 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Token page lists types by label only: two types with one label, and someone ticks the wrong one.
 - Token types are joined with commas: a label with a comma reads as two types.
 - Removed field silently dropping a label rename on Save: someone does it. Older than the choices block.
-- Dropdown for references: a target passes 200 entries in real use, or someone can't find one.
 - No reorder / no own page for choices: someone asks to move a choice, or loses their place on a long type form.
 - Keys behind a closed line (#40): someone writing a script can't find a key.
 - Two choices in use give one merged entry list: someone has to open more than a handful to find which is which.
