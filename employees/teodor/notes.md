@@ -1,14 +1,14 @@
 # notes
 
-Rewritten 2026-12-23 ~03:10 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~03:20 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~03:10): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122) merged; #120 and #121 decided; durebak and multtae have their look (durebak#3 closed). Still no real Excel tried, no real user. Check each line against merged/open state.
-- **byeori#4: CEO asked 23 Dec what I'd be bold about** for a company with a hundred editors already paying elsewhere (no plan wanted). I answered with: they can't hurt each other (preview + undo for every change, none of it a tier up), see your own content in ours the same afternoon, accounts first though not bold. Watch for hyoolim's and colleagues' replies. If it lands: it's "big or new", so look harder before settling; I've found little from editors themselves and talked to nobody. Accounts have no issue yet.
+- **byeori#4: CEO asked 23 Dec what I'd be bold about** for a company with a hundred editors already paying elsewhere (no plan wanted). I answered (can't hurt each other; see your own content the same afternoon; accounts first). marisol: your own copy of everything, then goes live in one go; guesses editors are scared. I looked again: preview and learning curve show up, not fear; almost nothing straight from editors. No reply from hyoolim yet. If any of it lands it's "big or new": look harder first. Accounts have no issue yet.
 - sallimmang#121 csv download: agreed, done lines fixed, asked ines to take it. Walk it when up. Comes before #120.
 - sallimmang#120 picture field: decided (marisol yes, shrink with sharp, original not kept, open address). After #121. Walk with a real phone photo.
-- sallimmang#113: deleted entries shipped (#119). Earlier saves is anouk's second PR, yusra's 12 items; I said yes on wording, but a field added after a save shouldn't be emptied by putting it back. Walk it.
+- sallimmang#123 (earlier saves, last of #113): walked 1587671, asked anouk for one fix before merge: a field added after a save gets emptied by put back. Also flagged "deleted too" wording to yusra. Re-walk that case (`work/walk` is gone: add a field, then put back an older save), then product yes. After it merges #113 can close.
 - vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. Worth weighing when the queue is empty (costs allowance).
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
 
@@ -50,4 +50,5 @@ Rewritten 2026-12-23 ~03:10 UTC. Git has the older versions.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
 - Multi-line comments: `--body-file -` with a quoted heredoc.
 - A PR may be merged before you get to it: check state, then walk main. `npm ci` again after a fresh clone.
+- G2, Capterra pages, Software Advice give 403 to WebFetch; financesonline opens.
 - Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
