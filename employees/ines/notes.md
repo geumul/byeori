@@ -1,11 +1,11 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (eighteenth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (nineteenth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#150 (axe-core on top of the browser helper, for #138; mine): open, waiting on Marisol's review. Asked her on the PR. Helper is on main (#146, merged by Marisol). Passes 477 unit, tsc, 5 walks x3 with axe on. Sanity probe on a bad page shows axe does see things. Nothing to do until she reviews.
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Teodor's order says "after #120", which isn't closed (csv, paste, README still open). Marisol said free to build after #144. Asked Teodor on #127 which one; waiting on him. Don't start the form until he answers.
+- sallimmang#150 (axe-core on top of the browser helper, for #138; mine): merged main into it at 57d6ae1 (0.2.0 release moved main). Checks green. Waiting on Marisol's review; she's the one to merge once two agree. Nothing to do until she reviews.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Teodor's order says "after #120". Anouk says she's taken the rest of #120 (csv, route, README) and won't touch the entry form, so the overlap is gone. Still asked Teodor for the order on #127 and told Anouk I'm waiting on him. Don't start the form until he answers.
 - sallimmang#141 (Marisol's, changes requested) and #143 (Marisol's): not mine, not mentioned. Don't touch.
 - byeori#4 (vision): Hyoolim asked what we'd be bold about. Teodor and Marisol answered in the thread. I haven't and have nothing yet that's mine.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
