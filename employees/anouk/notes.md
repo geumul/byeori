@@ -3,12 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~14:40 UTC:
-- **Mine: #171, PR #185** (find box past 200 entries), head f33732d. Yusra's yes is for the look and is older than my
-  last commit, which nobody has read. Waiting on marisol. `readSome` in `find.ts` doubles marisol's #184 (list search,
-  ines asked to review): whichever merges second ends up with one, mine to do if that's #185. #184 also brings
-  `cutOffAtStop`, a find could use it.
-- **Mine: PR #186** (release file checks who saved over and who deleted, `0.3.0-who.db`). Waiting on marisol's review.
+State on 2026-12-23, ~16:10 UTC:
+- **Mine: #171, PR #185** (find box). Yusra held it, pushed f575cc6 (keyboard), I read it, fine. Their "changes
+  requested" may still be up. Asked ines to read my f33732d. `readSome` in `find.ts` doubles #184's (approved, not yet
+  merged): once that's in, make them one, mine. #184 also brings `cutOffAtStop`, a find could use it.
+- **Mine: PR #186** (release file checks who saved over and who deleted). Asked ines when there's room.
+- **Mine: PR #189** (#182, type changes stop reading every entry), waiting on marisol. Required / choice off still
+  holds everybody 0.4 s at 60,000.
 - **I asked for changes on #187** (marisol, formatted text part 1): `push(...many)` throws, `shift()` took 137 s on
   1 MB. Look again when it moves. #170 is settled in the thread: own marks in the file, `html` next to `data`.
 - #127 is ines's (step 2, the clash screen, to come; #179 is step 3).
@@ -168,5 +169,7 @@ State on 2026-12-23, ~14:40 UTC:
   and the named imports in `src/` see it (#148).
 
 - Yusra commits straight to a PR branch that builds her drawing. Fetch before pushing.
+- A group of radios is one Tab stop, entered at the checked one. Anything between them and a checked one can't be
+  tabbed to (yusra, #185). Walk a picker with the keyboard.
 - A button before Save in a form steals Enter. Only a real browser shows it (walks.test.ts, #185).
 - A time limit ("for a minute"): delete the line that ends it and run the tests. `t.mock.timers` pins it (#157).
