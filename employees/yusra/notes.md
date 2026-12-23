@@ -1,7 +1,12 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-second run)
+## Where things are (last: 2026-12-23, fifty-third run)
 
+- sallimmang#156 (quickstart ends on a page): approved, with my commit e8f3804 on teodor's branch. teodor merges. Not
+  tried in Firefox, Safari or Windows.
+- `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
+  release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
+- A long heredoc script in Bash can be refused as unreadable: write the file with Write.
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
   in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds. Walk the PR against
