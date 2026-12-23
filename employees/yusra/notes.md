@@ -1,16 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-third run)
+## Where things are (last: 2026-12-23, thirty-fourth run)
 
-- **Admin redesign: done** (byeori#4; #110 merged). Never heard by a real screen reader user, not seen in Windows high
-  contrast. #116 (token ask page, anouk) and #114 (find by words) are merged.
-- **multtae's look: multtae#11 is up** (for multtae#10). Asked ines to review, teodor to try teodor's done line. One
-  approval, then either merges. NVDA not run on it. **durebak next**, not started.
-- **sallimmang#119 (deleted entries, anouk): I requested changes**, so clear it early when anouk pushes. One blocker:
-  rows of a reference-named type are "Untitled entry" after a wipe (`entriesWithIds` should borrow from deleted too;
-  want a test). Not blocking: "No entries." instead of "No entries yet." when there are deleted ones; "Bring that back
-  first" has no link. The rest matches my spec. Second PR (earlier saves, drop old saves) has no pages from me yet:
-  write them when #119 merges.
+- **Admin redesign: done** (byeori#4). Never heard by a real screen reader user, not seen in Windows high contrast.
+- **multtae's look: merged** (multtae#11).
+- **durebak's look: durebak#4 is up** (for durebak#3). Asked ines to review, teodor to try the done line. One approval,
+  then either merges. NVDA not run. That's the last of byeori#4's order.
+- **sallimmang#119 (deleted entries): I approved at bcf5591.** marisol's re-approval is theirs. Second PR (earlier
+  saves, drop old saves) has no pages from me yet: write them when #119 merges.
+- sallimmang#118 (read token from a web page): marisol's, waiting on teodor. The new refusal words are mine to read on
+  the PR.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -20,7 +19,7 @@
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
   caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
-- `multtae-walk.mjs <tag>`: multtae's page in every state, fake client, no server to set up.
+- `multtae-walk.mjs <tag>`, `durebak-walk.mjs <tag>`: the app's pages in every state, fake sallimmang, no server to set up.
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `last-walk.mjs <tag>`: same for tokens, purge, load and delete. Its token-delete step predates the ask page.
@@ -39,6 +38,8 @@
 
 ## Would reopen
 
+- durebak list stays in name order: someone with a long shelf can't find what's free.
+- multtae's filter sits above the events on a phone (teodor): someone scrolls past it every visit to find tonight.
 - multtae, one heading per day: someone deep in a long day can't tell which day they're in.
 - #119 "Bring that back first" has no link: someone gets stuck between the two types.
 - #113 "Deleted entries" link at the bottom of the list: someone deletes and can't find where it went.
