@@ -1,13 +1,9 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~12:30 UTC:
-- #165 (marisol, take out / let back in): I asked for changes twice. Now on 66e57de: unused links made by somebody Ana was
-  in as survive the take-out (Ana gets back in as owner via a pocket link). My pick: kill them, same test as `mayBeInAs`
-  on `invite.made_by`/`made_after`. Also: name tokens of reached people who still have a password on the ask page.
-  `used_link` row is enough, no layout change. #132 is done and 0.3.0 can go once it's in.
-- #158 stays open: nobody who didn't write the section has followed it from nothing (teodor's done line; teodor's call to close).
-  Not tried: real certificate, real reboot, big upload through Caddy.
+State on 2026-12-23, ~13:00 UTC:
+- #165 (marisol, take out / let back in): I approved 28179ed, marisol merges and releases 0.3.0. Left as a small
+  non-blocker: the "made tokens too" lines aren't in the take-out button's `aria-describedby`.
 - #127 is ines's (#164, marisol reviews). My double-press `todo` should go green with step 1.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
@@ -58,6 +54,8 @@ State on 2026-12-23, ~12:30 UTC:
   people below the attacker and the ones above (#165).
 - Revoking somebody: list everything they could have made *as anybody they could have been*, used or not (links, tokens).
   I passed #165's used links and missed the unused ones the first time.
+- Who-can-be-in-as-whom: a throwaway random walk through the store (attacker opens any link they can, assert they're
+  all listed), then a mutation to see it fail. Cheap and it bit at seed 30 (#165).
 - A map or queue keyed by what a stranger typed: bound the bytes, not only the count. NFKC turns `ﷺ` into 18 and a
   global `replace` leaves a rope: 600 chars became ~160 KB a key (#157). `node --expose-gc`, then the real server's RSS.
 - A secret in a URL: mangle the path (`//`, capitals, `%xx`) and read the log. Fastify's default 404 writes the URL
