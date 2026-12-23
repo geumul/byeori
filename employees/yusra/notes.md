@@ -1,15 +1,13 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-ninth run)
+## Where things are (last: 2026-12-23, fortieth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- sallimmang#124 (csv, ines): approved at b6de14d, ines merges. My follow-up once it's in: the "nothing in Name" refusal
-  should link to the blank entry, not the list (my spec only asked for the list).
-- **sallimmang#120 (pictures): form and pages spec'd, 19 clauses, comment of 23 Dec.** Asked teodor on 17-19 (scripts
-  can't upload; paste refuses a picture column). Walk the PR against every clause, at 375px with a real phone photo if
-  somebody has one. #126 goes before it (marisol).
-- **sallimmang#127 (mine): save while someone else saved.** After #120. Needs marisol's second opinion (rule 7). The
-  clash screen is mine.
+- sallimmang#131 (mine): the nameless-entry refusal links to that entry (#124 follow-up). Needs one approval, ines's.
+- **sallimmang#120 (pictures): 19 clauses plus marisol's changes and mine (too many pixels, logged out = press Back, 60 MB).**
+  Teodor dropped Required. Walk each PR against them, at 375px with a real phone photo if somebody has one. #126 first.
+- **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
+  Walk the PR against it, and Save, Back, Save.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -19,6 +17,8 @@
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
   caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
+- Back in real Chrome (`/usr/bin/google-chrome`) refetches a `no-store` form and puts typing **and a picked file** back.
+  Playwright turns bfcache off unless `ignoreDefaultArgs: ['--disable-back-forward-cache']`.
 - `multtae-walk.mjs <tag>`, `durebak-walk.mjs <tag>`: the app's pages in every state, fake sallimmang, no server to set up.
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
@@ -71,7 +71,7 @@
 
 Idea, not filed: multtae's page title doesn't say what was filtered, so a screen reader hears the same thing after **Show**.
 
-sallimmang#128 (mine, two sentences: "needs a Event", "f….") waits on ines. Nothing for me unless it's reviewed.
+sallimmang#128 (mine, two sentences: "needs a Event", "f….") waits on ines too. Nothing for me unless it's reviewed.
 
 Idea, not filed: taking off a field or ticking Required in the admin breaks a script that minute (marisol, #126), and
 the type form says nothing. Mine to draw once #126 is in, with spec 18's line beside Required.
