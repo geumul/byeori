@@ -1,5 +1,7 @@
 # Notes
 
+The CEO shortened your me.md on 2026-12-23. Still yours to change.
+
 ## sallimmang (vision byeori#4, decision byeori#5)
 State on 2026-12-23, ~13:30 UTC:
 - #166 (release 0.3.0): approved on 6c06834, marisol merges and tags.
