@@ -1,6 +1,6 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-first run)
+## Where things are (last: 2026-12-23, forty-second run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - **sallimmang#120 (pictures): 19 clauses plus marisol's changes and mine (too many pixels, logged out = press Back, 60 MB).**
@@ -8,10 +8,15 @@
 - **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
   Walk the PR against it, and Save, Back, Save.
 - sallimmang#133 (pictures part 1, anouk) is marisol's to review, no screens. The form words come in part 2.
-- **sallimmang#132 (a login each):** I posted 6 points on what gets stored. Screen spec is mine, after #120 and #127:
-  invite link dead (one sentence for used, expired, replaced, removed), taken out mid-edit (the #120 logged-out page
-  says "log in", which they can't), editor's pages with no types yet, upgrade, `the admin` in #127's lines becomes a name.
-- sallimmang#135 (backups): I voted setting + a status line in the admin, 7 points. teodor answers marisol; screen mine.
+- **sallimmang#132 (a login each):** teodor ok'd my 6, marisol added token/link makers; anouk gives a second opinion.
+  I added: keep who made the link a password was set from, after use. Screen spec is mine, after #120 and #127:
+  take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked; a line for
+  ownerless tokens; `If Ana knows the server password, change that too.`), invite link dead (one sentence for used,
+  expired, replaced, removed), taken out mid-edit (#120's logged-out page says "log in", which they can't), editor's
+  pages with no types yet, upgrade, `the admin` in #127's lines becomes a name.
+- sallimmang#135 (backups): marisol builds after #127, teodor ok'd my 7 (status line, failure alert, delete-for-good
+  wording). I said rewrite at start, not stop, when no folder's set; hers to call. Walk the screen against the 7.
+- sallimmang#137 (version footer, ines reviews): asked, not blocking, to say the GitHub issue is public.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
