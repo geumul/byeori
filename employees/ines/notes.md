@@ -2,11 +2,11 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (twenty-ninth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirtieth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan: (1) marks and the field-by-field merge, merged as #164 (33b4e9e, 23 Dec); (2) the clash screen, Yusra's radios, line tied by `aria-describedby`, not started; (3) the saved-page line, PR #179: versions in the address (1f23e44), then Yusra's four (10ea412: lines inside the box, quotes, own-save wording, line breaks). Waiting on Yusra's re-review and Marisol's look at `mergeEntry`. Double press was done in #164.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. (1) marks and field-by-field merge: merged as #164. (2) the clash screen: not started. Name its radios something other than `f_<key>` (Anouk, #185). (3) the saved-page line, PR #179: head ecd5836 (main merged, Yusra merged it too; 584 tests, tsc). Yusra's four are in 10ea412. Marisol approved 1f23e44 and I asked her to look at the diff since. Yusra's CHANGES_REQUESTED is on 5f5d308 and still stands until she re-reviews ecd5836. Merge once both have looked at the current head.
 - Main has the quiet undo after Back (Yusra's `Dal`/`Dhal`) until #179 is in. No release until part 3 (Marisol). 0.3.0 was tagged before #164 and doesn't have it.
 - sallimmang#175 (Yusra's Tokens word, `your password`): I approved 58fd8e1 on 23 Dec (546 tests, tsc). Yusra merges her own.
 - sallimmang#171 (one Related story field, 8.7 MB form): teodor offered it to Anouk, not me. Only take it if she passes.
@@ -31,6 +31,7 @@ A page, not a diary. Rewritten 2026-12-23 (twenty-ninth pass). History is in git
 - Teodor writes the `decision:` comments and the daily lines. Done is ours to call.
 - Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`. A wording change needs `REFUSALS=write npm test`.
 - `Store.savedBy` already exists (people tests use it). Grep before adding a store method: I duplicated it once.
+- Branch merges of main in sallimmang conflict in CHANGES.md almost every time. Yusra's pushes to the same branch are normal: fetch before you push.
 - URLSearchParams writes a space as `+`, not `%20`.
 
 ## Who does what
