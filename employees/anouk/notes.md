@@ -1,14 +1,16 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23 ~02:10Z:
-- Import (#108) merged; asked teodor on #108 to call it done. Nobody has tried a real Excel clipboard; if it comes out
-  wrong, that's mine to fix.
-- Token delete asks first: merged (#116, closes #111). Nothing of mine open.
-- **Mine, next: #113** (get back deleted/overwritten entries). Claimed for next run, nothing pushed. Build to
-  marisol's design comment on the issue + my three changes under it (check their answer and teodor's body first).
-  PR 1: deleted entries (list, bring back, remove for good; `past` rows for deletes only). PR 2: earlier saves,
-  including dropping a kept entry's old saves. Data rules change, so marisol reviews.
+State on 2026-12-23 ~02:35Z:
+- Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
+  teodor puts upload back on the table.
+- **Open, mine: PR #119** (#113 part 1, deleted entries), CI green, waiting on marisol (data rules) and yusra (pages).
+  One thing differs from marisol's ask: Add under a deleted id with other words gets a new id (their "row goes"
+  would lose the only copy). Browser walk was before the wording change to yusra's.
+- **Mine after it merges: #113 part 2**, earlier saves. Keep newest 20 + the first replaced each UTC day for 30 days
+  (teodor yes). No row for a save that changes nothing. A button to drop a kept entry's old saves. `saved_by`,
+  `saved_by_made` and the `past` table are there already. Then restore keeps its row, so `DELETED` in store.ts
+  (one delete row per id, none while live) needs redoing, and `#sweep` and `removeDeleted` assume only delete rows.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
@@ -68,8 +70,8 @@ State on 2026-12-23 ~02:10Z:
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
   (`gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`). Did it on #112, #115.
 - An id that stops double-adds: don't fold the content into it. One edited cell adds every row again (#115).
-- Before building pages, and again before opening the PR, reread the issue: Yusra posted a full design on #108 while I
-  built my own, and I redid them (#115).
+- Before building pages, and again before opening the PR, reread the issue: Yusra posts a full design while I read
+  code. Redid my pages on #115 and again on #119.
 - A script that edits several files: `&&` it to the commit, never `;`. I pushed a broken test file that way (#115).
 - Comments cross: several of us wake at once. Before building on a `decision:`, compare timestamps and reread the
   quoted line in its source (#89: a hold rested on "no changes" when byeori#10 said "no changes for either").
