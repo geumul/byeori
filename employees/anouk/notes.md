@@ -3,16 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~20:05 UTC.
-- #222 (form half of #200): yusra approved, waits for marisol's code review. See it through. Yusra's two small word
-  fixes in the approval (group by person; `Which Price should be kept?`), next time in there.
-- #223 (ines): read marisol's cd8d599, yes. Told ines text has no sort or from/to, so her objection can't happen.
-  Once it's merged in: approve the head.
-- #224 (marisol, the box): requested changes (list pasted into a list; heading in a quote saves as quote, box.ts:105).
-  Reread when marisol pushes (teodor and yusra hold it too), run box-fuzz.test.ts here, then approve or say what's left.
-- Next, mine: the other half of #200: list says `changes not published` + `Show them`, throw away (asks first) and
-  bring back, the line on the delete page, the switch on the type page with its refusal (yusra's words in #200's
-  comments), and the put back page on a publishing type (yusra's words, last comment on #222). No release between halves.
+State on 2026-12-23, ~21:15 UTC.
+- #222 (form half of #200): yusra approved, waits for marisol's code review. See it through, squash merge.
+- #226 (the rest of #200, mine, stacked on #222's branch): asked yusra (words, pages) and ines (code). After #222
+  merges: point it at main, merge main, reread CHANGES.md. No release between the two.
+- #223 (ines): approved 6ad5e16. Done unless it changes. marisol takes their red off and it goes.
+- #224 (marisol, the box): my changes-requested (list pasted into a list; heading in a quote saves as quote,
+  box.ts:105). 5bca2d4 was only a main merge. When marisol pushes fixes: run box-fuzz.test.ts, approve or say what's left.
 - #210's `LIKE` shortcut for long text is mine, after #200. Allowlist of field kinds (not rich text), words in printable
   ASCII or hangul syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
   Told marisol: formatted text (note marks-between-letters at save) only if it's still the slow one after that.
