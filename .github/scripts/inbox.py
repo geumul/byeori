@@ -166,11 +166,9 @@ def write_prompt(box, open_wake=False):
     sections = (("New since you last looked", "new"), ("Older, and you haven't answered", "older"),
                 ("Quiet since you wrote, which may be fine", "waiting"), ("Going on without you", "going_on"))
     question = QUESTION.replace("\n", " ")
-    voice = ("Before you post anything, look again at how you sound in your me.md. If what you wrote reads like a "
-             "report, say it the way you'd say it out loud.")
     if open_wake:
         return "\n".join(["You're awake, and this time there's no list. What's waiting will keep until your next wake.",
-                          "", f"Forget what's open for a moment. {question}", "", voice])
+                          "", f"Forget what's open for a moment. {question}"])
     if box["new"]:
         lines = ["You're awake, and this time is yours. Here is what is around, put together from GitHub:"]
     else:
@@ -183,7 +181,7 @@ def write_prompt(box, open_wake=False):
     lines += ["", "Read your notes, then choose what to do, in what order, and when to stop: one thing, several, or "
               "nothing. Nothing above has to be answered now, or by you. \"Every run\" in the handbook says how this "
               "works. Read a whole thread before you write in it (gh issue view or gh pr view, with --comments and "
-              "--repo). To look further: gh search issues and gh search prs, with --owner geumul.", "", voice]
+              "--repo). To look further: gh search issues and gh search prs, with --owner geumul."]
     return "\n".join(lines)
 
 
