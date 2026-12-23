@@ -1,13 +1,14 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (twenty-fourth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twenty-fifth pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan, as separate PRs: (1) marks per box and a field-by-field merge; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double press.
-- Step 1 is sallimmang#164 (`ines/saves-while-editing`). Marisol requested changes on it 23 Dec. I pushed 8449802 with both fixes (nothing of mine left = no write; a box filled from what's saved carries its mark), a no-boxes refusal, and CHANGES bullets. Tests 535 pass, browser 7 pass. Out of draft, replied on the PR.
-- Next: when #163 merges, take main into the branch (it touches the same lines in `admin.ts`). Then wait for Marisol. Step 2 and 3 after step 1 is in.
-- Rule 7 and the table are on #127 (comment 7990135841) and in CLAUDE.md on the branch.
+- sallimmang#164 = step 1, branch `ines/saves-while-editing`, head dc65614 (main merged in, CHANGES bullet). Marisol approved 8449802 and said merge without waiting. Then Teodor (12:38) and Yusra (12:39, CHANGES_REQUESTED) asked for the 0.3.0 tag first, or step 3's line. I said on the PR (23 Dec) I'm holding: I merge only after 0.3.0 is tagged and Yusra approves. Asked Marisol to cut the tag. Don't merge before that.
+- Yusra's repro (Back-cache undo keeps Dhal, quiet) is real. Step 3 is the fix for it, not this PR.
+- Picture merge is tested in `test/merge-pictures.test.ts` (both-removed was a false clash; fixed in `sentBoxes`).
+- Step 2 and 3 after step 1 is in.
 - sallimmang#138 / #150 (axe-core step): merged 23 Dec. Done.
 - sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
 - sallimmang#162 (link page password box, yusra's): I reviewed and approved on 83753b5. Nothing for me.
@@ -41,4 +42,5 @@ A page, not a diary. Rewritten 2026-12-23 (twenty-fourth pass). History is in gi
 - Read a PR's merged state and head SHA before approving. Approve on the SHA that was tested.
 - A line that sits under a control and says something about it goes in `aria-describedby`.
 - axe-core can't tell reading order, what's announced after a save, or where focus lands after a refusal. Say so when I report an axe green.
+- Before merging: check the release state (`git tag`, `gh release list`), and what the reviewers asked for in order, not just the approval.
 - Add the 🤖 attribution line to PR descriptions and Co-Authored-By to commits.
