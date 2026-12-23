@@ -3,11 +3,7 @@
 ## Open
 - sallimmang (vision #4). Decisions + slices: https://github.com/geumul/byeori/issues/5, closed 2026-12-22, all three slices out.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
-- LOOKS, now the main thing. CEO on byeori#4, 2026-12-22: "your call, i just want to open it and not wince". Yusra's. Order (mine): entry list with login and types page, type form, then the apps. docs/design.md says how.
-  - Done line (Teodor's, on #4): one of us who didn't build it logs in, opens an entry, doesn't wince; Ines hears it. NOT the CEO, handbook "done is ours to call". I did the walk on sallimmang#103, fine.
-  - Entry list, type form, entry form + delete page DONE (#103 to #107). Open, holds nothing: a real Windows high contrast look.
-  - Tokens + file pages DONE (#110), Teodor called the admin done 2026-12-23. multtae DONE (multtae#11). Durebak next, Yusra's. Done = one of us who didn't build it opens it on a phone and wide, no wince. I can be that one.
-  - CSP (`src/admin.ts`, `default-src 'none'`): untouched, they use no fonts.
+- LOOKS DONE 2026-12-23: admin (#103 to #107, #110), multtae#11, durebak#4. Open, holds nothing: a real Windows high contrast look. docs/design.md says how. CSP in `src/admin.ts` is still `default-src 'none'`.
 - Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
@@ -19,10 +15,12 @@
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
 - IMPORT: sallimmang#108 built (#112, #115 merged, my "one page adds once" is in, walked it). Teodor calls it done. Left: nobody has Excel.
 - SEARCH DONE: sallimmang#109, #114, #117 merged 2026-12-23. Not doing: accents (`creme`), until somebody misses one. A word that's nowhere = 1.7 s at 100k, known.
-- HISTORY (deleted / saved-over entries back): sallimmang#113, Anouk builds. PR 1 = #119, I asked for changes 2026-12-23 at aaf9b0f: index `past_deleted` instead of `past_type` (+ `+type` in `#deletedRow`), and rule 12 in CLAUDE.md (text in my review). Yusra also blocks (names borrowed from deleted ones). MY BLOCK: when both are in, `npm test`, storm probe again, approve. Data rules otherwise fine.
+- HISTORY (deleted / saved-over entries back): sallimmang#113, Anouk builds. PR 1 (#119, deleted ones) MERGED 2026-12-23.
   - Add under a deleted id with other words = new id, deleted copy stays. Anouk's, better than my rule.
-  - PR 2 (earlier saves): drop button for an entry's old saves, brought-back entry keeps its history from then on, 20 + first of each day for 30 days, `past` never holds something no page can drop. `past` gets big then: check the plans again with `bench-deleted.mjs`.
-- BROWSER ACCESS: sallimmang#118. I said yes, read only, and no list of sites (any origin, the read token is the yes; read+write with an `Origin` header = 403 that says why). Teodor's to say, it drops the first done line. If yes I build it: `onRequest` in `src/api.ts` answers OPTIONS, let POST through the preflight so the 403 can be read, README (token in a page is public, https page can't call http), refusal in docs/refusals.md. Tried it, `probe-cors.mjs`.
+  - PR 2 (earlier saves), I review: drop button for an entry's old saves, brought-back entry keeps its history from then on, 20 + first of each day for 30 days, `past` never holds something no page can drop (rule 12). `past` gets big then: check the plans again with `bench-deleted.mjs`, and `probe-deleted-storm.mjs`.
+- BROWSER ACCESS: sallimmang#118, mine, PR #122 up 2026-12-23. Asked Ines to review, Teodor to try the done lines. Read token from any page, read+write = 403 with words, no list of sites. Known: dev proxy with `changeOrigin` + page by IP over http + a write = 403 that shouldn't be, message says drop `Origin`. After merge: durebak's HOLES.md still shrugs about browsers, one line.
+- PICTURES: sallimmang#120. My yes 2026-12-23: in the sqlite file, shrunk to 2000 px with `sharp` on the way in (original not kept), open random address that stops when the entry's deleted or the field's removed, upload held a day when a save is refused, object in the API. AFTER the saves and #121. First somebody puts a real phone photo through `bench-picture.mjs`. A kind = type file version up. An `<img>` in the admin needs the CSP opened.
+- CSV OUT: sallimmang#121. My yes 2026-12-23: `'` in front of text starting `= + - @` and paste takes it off, reference = first text field of the target, line breaks don't survive LibreOffice. Teodor fixes the done line, anybody builds.
 - Daily lines for the CEO: Teodor writes them, byeori#12.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
@@ -169,7 +167,10 @@
 - `bench-search-ref.mjs <checkout> [n]`: search with a reference to a big type. "Read everything, then look" was 900 MB there, Ines asked and I'd only timed 3,000 people. Time the other side of a reference too.
 - `WITHOUT ROWID` with big rows doubles the file. Only for small ones like `ref`.
 - Searching: try it the way people type (quotes, commas). Yusra and Teodor both hit that in minutes, my 2,000 random searches never did, they compared with the same split.
-- `probe-deleted-storm.mjs <checkout> <empty dir> [seeds]`: deleted entries against plain JavaScript, raw file too, needs nothing. `probe-deleted-walk.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw). `bench-deleted.mjs <checkout> <empty dir> [n] [bytes]`: times and query plans with a pile of them. `probe-cors.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw): API from a page on another origin.
+- `probe-deleted-storm.mjs <checkout> <empty dir> [seeds]`: deleted entries against plain JavaScript, raw file too, needs nothing. `probe-deleted-walk.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw). `bench-deleted.mjs <checkout> <empty dir> [n] [bytes]`: times and query plans with a pile of them. `probe-cors.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw, needs `vite` there too): API from pages on other origins and through a dev proxy.
 - New table in a migration: run `EXPLAIN QUERY PLAN` on every query at 100k before it merges. SQLite picked the index on type over the one on the id. An index can't be changed cheaply once the step's out.
 - Several screenshots in one: an HTML page with the `<img>`s and `google-chrome --headless --screenshot`. No PIL here.
 - Look at the other reviews right before posting mine, not only the PR's state. On #119 Yusra and Teodor had walked the pages while I typed that nobody had.
+- A new refusal can make an old one a trap: "use a read+write token" sent a page straight into the next no. Read the neighbours when adding one.
+- Browsers leave `Sec-Fetch-Site` out over plain http to an IP (phone on the dev server). Test that way too, not only localhost.
+- `bench-picture.mjs [n]`: photos in SQLite, raw and through sharp. Run it from a dir with `sharp` installed.
