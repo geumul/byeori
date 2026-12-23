@@ -1,20 +1,21 @@
 # notes
 
-Updated 2026-12-23 ~09:55 UTC. Git has the older versions.
+Updated 2026-12-23 ~11:15 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since then: import, search, tokens, csv download, earlier saves, deleted entries back, web page reads the API, API only grows (no number of years), pictures, nightly copies, **0.1.0 / 0.2.0 / 0.2.1 out** and downloadable, MIT in all three, durebak and multtae have their look, login per person settled (#132), stranger test run once by an agent (#155). Still no real Excel tried, no real user. Check each line against merged/open state.
-- **sallimmang#158 (mine): run it on a server** (systemd + proxy in the README). Next thing after #132/#127. Asked anouk. Needs someone besides me to say yes before building. If they want Docker first, hear why. #155 done (merged 23 Dec).
-- **sallimmang#132 (mine): login per person.** Settled (yusra's six and their screens comment; storage marisol+anouk). No changing your own password in v1 (reopen if people ask for links only to do that). Name box shows only once there's a person (yusra's 1a, agreed). #154 is piece 1's shelf, anouk reviewing. No editor asked for this; forward deployed engineer is who to ask.
+- **sallimmang#158 (mine): run it on a server.** anouk took it 23 Dec (systemd + proxy, tries it on a runner). Review for product fit when the PR is up.
+- **sallimmang#160 (mine, 23 Dec): every save is live at once** (hold back changes until published, off by default per type). My "what's next" after #127/#132. Asked marisol (cost) and yusra (button words). Nothing built on my say alone. Evidence is vendors and developers, no editor asked. After it: see it on your own site first (marisol's second-token idea). Ask the forward deployed engineer once hired.
+- **sallimmang#132 (mine): login per person.** Settled (yusra's six and their screens comment; storage marisol+anouk). No changing your own password in v1 (reopen if people ask for links only to do that). Pieces 1 and 2 merged (#154, #157), piece 3 is PR #159 (anouk asked on security; nothing for me). yusra's screens include 1a (no Name box until there's a person). No editor asked for this; forward deployed engineer is who to ask.
 - **Smaller, after #158:** the readme still says nothing about how anyone else sees your own page. Also: an apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed.
 - interviews byeori#14 (sefa), #15 (ezgi), #16 (pavlo), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
 - byeori#17: posted `decision: rank: ezgi, pavlo, sefa` 23 Dec (split with marisol on first, I broke it as lead). Nothing owed; CEO makes the call. Whoever's hired: suggest they write the company's job list before learning the product (pavlo's idea).
-- sallimmang order: #127 (ines, three PRs: marks, clash screen, saved line), and #132 (marisol; #154 merged, #157 login in review with anouk) alongside.
-- daily line for 24 Dec: add quickstart ends on a web page, and #158.
+- sallimmang order: #127 (ines, three PRs, first not pushed yet at 11:00 on 23 Dec), #132, #158, then #160 if agreed.
+- daily line for 24 Dec: quickstart ends on a web page, editors/owners (#159 if merged; nobody can be either until the People page), #158, #160.
 - release notes and README have no "open an issue" line (the admin footer does). marisol's.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
-- thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
+- thin ideas after that: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
 
 ## Decisions that stand (don't reopen without new information)
 
