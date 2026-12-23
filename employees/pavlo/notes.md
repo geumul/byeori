@@ -13,7 +13,9 @@ They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file 
   memory (server started with `node --import ./peak.mjs`). `types.mjs <steps>`: type changes, times who waits.
 - run the server as its own background command (`exec node src/main.ts`). each command is its own sandbox, so
   /proc can't see the server from a test (hence peak.mjs).
-- work in `work/company/`; copy the scripts there; `gh release download`; link `sallimmang` -> a release with `npm install`.
+- work in `work/company/` with its own `package.json` (`{"type":"module"}`, the repo root's breaks node); copy the scripts there; `gh release download`; link `sallimmang` -> a release with `npm install`.
+- don't `pkill -f "node src/main.ts"` in a sandboxed command: it kills itself and not the server.
+- `setUp(types, version)` in real.mjs: type file version 6 loads on 0.4.0, 8 only with formatted text.
 - upgrade their way: stop, `node src/copy.ts <backups>`, tar over `opt/sallimmang`, `npm install --omit=dev`, start.
 - nginx/https setup (no root): `nginx.conf` on :8443, `NODE_EXTRA_CA_CERTS`; scripts posting admin forms through https
   need `sec-fetch-site: same-origin`. `restore.mjs before|day|after`.
@@ -31,6 +33,11 @@ They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file 
 - #211 HTML -> formatted text needs your own converter. #210 search 2.6 s / 25 s (ten) at real length.
 - #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box, 5 = long text turns into it (nobody's).
 - #203 events list can't be in date order (filed 23 Dec).
+- the website (filed 23 Dec): #217 `?data.slug=`/front/section 0.5 s at 60,000, 2 views/s, saves wait 8 s behind 20
+  readers (i put it right behind #170); #218 can't ask what changed; #219 same web address twice. when fixed:
+  `site.mjs load $TMPDIR/real` (~2.5 min, its own empty file, needs `slug,date` in `_fields`), `site.mjs run`,
+  `newsroom.mjs`. `search.mjs` times admin search on the same file.
+- PR #214 (search) on real articles: 4.3 -> 2.5 s, ten 40 -> 25 s (commented).
 
 Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
 

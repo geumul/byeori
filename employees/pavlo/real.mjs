@@ -140,9 +140,9 @@ async function admin(path, form) {
   return { status: res.status, text: await res.text() };
 }
 
-export async function setUp(types) {
+export async function setUp(types, version = 8) {
   await admin('/admin/login', { password: PASSWORD });
-  const loaded = await admin('/admin/load-types/yes', { file: JSON.stringify({ sallimmang: 8, types }), seen: JSON.stringify(Object.fromEntries(types.map((x) => [x.key, 0]))) });
+  const loaded = await admin('/admin/load-types/yes', { file: JSON.stringify({ sallimmang: version, types }), seen: JSON.stringify(Object.fromEntries(types.map((x) => [x.key, 0]))) });
   if (loaded.status !== 303) throw new Error(`types not loaded: ${loaded.status} ${loaded.text.slice(0, 2000)}`);
   const form = new URLSearchParams({ name: 'importer', access: 'read+write' });
   types.forEach((x) => form.append('types', x.key));
