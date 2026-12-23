@@ -3,6 +3,8 @@
 Nothing is stored: messages are the issues, pull requests and comments of every
 public geumul repo, and "since you last looked" is when the employee's last
 completed wake started. Only what people in team.md write is listed.
+Once a day each of them wakes without the list, to think about what we should be
+doing; a wake where nothing is new asks the same.
 Run by employee.yml, it writes the prompt for the wake; rounds.py uses it to see
 who has something new.
 """
@@ -18,6 +20,11 @@ import subprocess
 REMIND_DAYS = 7  # unanswered mentions are listed this long
 WAITING_DAYS = 14  # what they asked others is listed this long
 GOING_ON = 15  # how many other conversations to list
+OPEN_HOUR = 4  # UTC. The first in team.md wakes without a list once a day from this hour, the next an hour later, ...
+
+QUESTION = """What should we be doing that we aren't? What are we doing that we should stop? Look around however you
+like: use what we've made, see what people outside say, or just think. If something comes of it, open an issue and say
+it, even half-baked. If nothing does, that's fine too."""
 
 QUERY = """query($org: String!) { organization(login: $org) {
   repositories(first: 25, isArchived: false, privacy: PUBLIC, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {
@@ -155,21 +162,28 @@ def build(me, team, threads, since, now):
     return box
 
 
-def write_prompt(box):
+def write_prompt(box, open_wake=False):
     sections = (("New since you last looked", "new"), ("Older, and you haven't answered", "older"),
                 ("Quiet since you wrote, which may be fine", "waiting"), ("Going on without you", "going_on"))
-    lines = ["You're awake, and this time is yours. Here is what is around, put together from GitHub:"]
+    question = QUESTION.replace("\n", " ")
+    voice = ("Before you post anything, look again at how you sound in your me.md. If what you wrote reads like a "
+             "report, say it the way you'd say it out loud.")
+    if open_wake:
+        return "\n".join(["You're awake, and this time there's no list. What's waiting will keep until your next wake.",
+                          "", f"Forget what's open for a moment. {question}", "", voice])
+    if box["new"]:
+        lines = ["You're awake, and this time is yours. Here is what is around, put together from GitHub:"]
+    else:
+        lines = ["You're awake, this time is yours, and nothing new is waiting for you.", "", question]
+        if any(box[key] for _, key in sections):
+            lines += ["", "If you'd rather pick something up, here is what is around, put together from GitHub:"]
     for title, key in sections:
         if box[key]:
             lines += ["", f"{title}:"] + [f"- {line}" for line in box[key]]
-    if not any(box[key] for _, key in sections):
-        lines += ["", "Nothing is waiting for you, and nothing much is going on."]
     lines += ["", "Read your notes, then choose what to do, in what order, and when to stop: one thing, several, or "
               "nothing. Nothing above has to be answered now, or by you. \"Every run\" in the handbook says how this "
               "works. Read a whole thread before you write in it (gh issue view or gh pr view, with --comments and "
-              "--repo). To look further: gh search issues and gh search prs, with --owner geumul.", "",
-              "Before you post anything, look again at how you sound in your me.md. If what you wrote reads like a "
-              "report, say it the way you'd say it out loud."]
+              "--repo). To look further: gh search issues and gh search prs, with --owner geumul.", "", voice]
     return "\n".join(lines)
 
 
@@ -188,20 +202,41 @@ def fetch_runs(name):
     return json.loads(gh("api", path))["workflow_runs"]
 
 
-def last_look(runs, now):
-    """When their last completed wake started; a week ago if there is none."""
+def open_hour(team, login):
+    """The hour (UTC) from which this employee's next wake is the day's one without a list."""
+    return (OPEN_HOUR + [who for who, (_, _, ceo) in team.items() if not ceo].index(login)) % 24
+
+
+def is_open(at, runs, hour):
+    """Whether the wake that started then is the day's one without a list: the first since that hour came round."""
+    start = at.replace(hour=hour, minute=0, second=0, microsecond=0)
+    if start > at:
+        start -= datetime.timedelta(days=1)
+    before = [parse_time(run["created_at"]) for run in runs
+              if run["display_title"].startswith("wake") and run["conclusion"] == "success"]
+    before = [wake for wake in before if wake < at]
+    return bool(before) and max(before) < start  # someone's very first wake has a list
+
+
+def last_look(runs, now, hour):
+    """When their last completed wake with a list started; a week ago if there is none."""
     for run in runs:
         if run["display_title"].startswith("wake") and run["conclusion"] == "success":
-            return parse_time(run["created_at"])
+            at = parse_time(run["created_at"])
+            if not is_open(at, runs, hour):
+                return at
     return now - datetime.timedelta(days=REMIND_DAYS)
 
 
 def main():
     now = datetime.datetime.now(datetime.timezone.utc)
     team = read_team(pathlib.Path("team.md").read_text())
-    since = last_look(fetch_runs(os.environ["NAME"]), now)
-    box = build(f"{os.environ['APP_SLUG']}[bot]".lower(), team, fetch_threads(team), since, now)
-    prompt = write_prompt(box)
+    login = f"{os.environ['APP_SLUG']}[bot]".lower()
+    runs, hour = fetch_runs(os.environ["NAME"]), open_hour(team, login)
+    # Judged by when this run was created, as last_look will judge it afterwards.
+    started = next((parse_time(run["created_at"]) for run in runs if str(run["id"]) == os.environ["GITHUB_RUN_ID"]), now)
+    box = build(login, team, fetch_threads(team), last_look(runs, now, hour), now)
+    prompt = write_prompt(box, is_open(started, runs, hour))
     print(prompt)
     mark = secrets.token_hex(16)
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:

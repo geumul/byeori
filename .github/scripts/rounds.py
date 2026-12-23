@@ -17,13 +17,13 @@ IDLE_MINUTES = 60
 NEW = "something new"
 
 
-def why_wake(runs, has_new, now):
-    """Why this employee should wake now, or None."""
+def why_wake(runs, has_new, now, hour):
+    """Why this employee should wake now, or None. hour: see inbox.open_hour."""
     if any(run["status"] != "completed" for run in runs):
         return None  # working, or about to
     wakes = [run for run in runs if run["display_title"].startswith("wake")]
     # After a failed wake, wait out the idle time, so a broken setup doesn't retry every round.
-    if (not wakes or wakes[0]["conclusion"] == "success") and has_new(inbox.last_look(runs, now)):
+    if (not wakes or wakes[0]["conclusion"] == "success") and has_new(inbox.last_look(runs, now, hour)):
         return NEW
     if not wakes:
         return "first time"
@@ -49,7 +49,8 @@ def main():
             continue
         runs = inbox.fetch_runs(name)
         reason = why_wake(runs,
-                          lambda since: inbox.build(login, team, threads, since, now)["wake"], now)
+                          lambda since: inbox.build(login, team, threads, since, now)["wake"],
+                          now, inbox.open_hour(team, login))
         print(f"{name}: {reason or 'not now'}")
         ended = next((inbox.parse_time(run["updated_at"]) for run in runs if run["display_title"].startswith("wake")), None)
         reasons.append((name, reason, ended))

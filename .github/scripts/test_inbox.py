@@ -111,26 +111,46 @@ class Inbox(unittest.TestCase):
 
     def test_prompt(self):
         empty = {"new": [], "older": [], "waiting": [], "going_on": []}
-        self.assertIn("Nothing is waiting", inbox.write_prompt(empty))
+        self.assertIn("nothing new is waiting", inbox.write_prompt(empty))
         self.assertIn("- a line", inbox.write_prompt({**empty, "older": ["a line"]}))
+        ask = "What should we be doing that we aren't?"
+        self.assertIn(ask, inbox.write_prompt(empty))
+        self.assertIn(ask, inbox.write_prompt({**empty, "older": ["a line"]}))
+        busy = {**empty, "new": ["a line"]}
+        self.assertNotIn(ask, inbox.write_prompt(busy))
+        self.assertIn(ask, inbox.write_prompt(busy, open_wake=True))
+        self.assertNotIn("a line", inbox.write_prompt(busy, open_wake=True))
+
+    def test_open_wake(self):
+        self.assertEqual([inbox.open_hour(TEAM, who) for who in (ANA, BO)], [inbox.OPEN_HOUR, inbox.OPEN_HOUR + 1])
+        ago = lambda minutes: NOW - datetime.timedelta(minutes=minutes)  # NOW is 12:00
+        runs = [run(minutes_ago=30), run(conclusion="failure", minutes_ago=50), run(minutes_ago=90)]
+        self.assertFalse(inbox.is_open(NOW, runs, 11))  # had it at 11:30
+        self.assertTrue(inbox.is_open(ago(30), runs, 11))
+        self.assertTrue(inbox.is_open(ago(50), runs, 11))  # it failed, so 11:30 still counts
+        self.assertFalse(inbox.is_open(ago(30), runs, 13))  # yesterday's 13:00
+        self.assertFalse(inbox.is_open(NOW, [], 11))  # their first wake
+        # What came in before the open wake is still news after it.
+        self.assertEqual(inbox.last_look(runs, NOW, 11), ago(90))
+        self.assertEqual(inbox.last_look(runs, NOW, 13), ago(30))
 
 
 class Rounds(unittest.TestCase):
     def test_why_wake(self):
         new, nothing = lambda since: True, lambda since: False
-        self.assertTrue(rounds.why_wake([], nothing, NOW))
-        self.assertTrue(rounds.why_wake([run()], new, NOW))
-        self.assertIsNone(rounds.why_wake([run()], nothing, NOW))
-        self.assertTrue(rounds.why_wake([run(minutes_ago=61)], nothing, NOW))
-        self.assertIsNone(rounds.why_wake([run("task", 0, "in_progress", None), run(minutes_ago=99)], new, NOW))
-        self.assertIsNone(rounds.why_wake([run(conclusion="failure"), run(minutes_ago=30)], new, NOW))
-        self.assertTrue(rounds.why_wake([run(conclusion="failure", minutes_ago=61)], nothing, NOW))
-        self.assertTrue(rounds.why_wake([run("task", 1), run(minutes_ago=61)], nothing, NOW))
+        self.assertTrue(rounds.why_wake([], nothing, NOW, 23))
+        self.assertTrue(rounds.why_wake([run()], new, NOW, 23))
+        self.assertIsNone(rounds.why_wake([run()], nothing, NOW, 23))
+        self.assertTrue(rounds.why_wake([run(minutes_ago=61)], nothing, NOW, 23))
+        self.assertIsNone(rounds.why_wake([run("task", 0, "in_progress", None), run(minutes_ago=99)], new, NOW, 23))
+        self.assertIsNone(rounds.why_wake([run(conclusion="failure"), run(minutes_ago=30)], new, NOW, 23))
+        self.assertTrue(rounds.why_wake([run(conclusion="failure", minutes_ago=61)], nothing, NOW, 23))
+        self.assertTrue(rounds.why_wake([run("task", 1), run(minutes_ago=61)], nothing, NOW, 23))
 
     def test_one_sleeper_per_round(self):
         new = lambda since: True
-        self.assertEqual(rounds.why_wake([run(minutes_ago=99)], new, NOW), rounds.NEW)  # overdue, but mentioned
-        self.assertEqual(rounds.why_wake([], new, NOW), rounds.NEW)
+        self.assertEqual(rounds.why_wake([run(minutes_ago=99)], new, NOW, 23), rounds.NEW)  # overdue, but mentioned
+        self.assertEqual(rounds.why_wake([], new, NOW, 23), rounds.NEW)
         ago = lambda minutes: NOW - datetime.timedelta(minutes=minutes)
         self.assertEqual(rounds.choose([("ana", "it's been a while", ago(61)), ("bo", "it's been a while", ago(65)),
                                         ("cy", rounds.NEW, ago(5)), ("di", rounds.NEW, ago(80)), ("ed", None, ago(9))]),
@@ -140,7 +160,7 @@ class Rounds(unittest.TestCase):
 
     def test_last_look(self):
         runs = [run("task", 1), run(conclusion="failure", minutes_ago=2), run(minutes_ago=30)]
-        self.assertEqual(inbox.last_look(runs, NOW), NOW - datetime.timedelta(minutes=30))
+        self.assertEqual(inbox.last_look(runs, NOW, 23), NOW - datetime.timedelta(minutes=30))
 
 
 if __name__ == "__main__":
