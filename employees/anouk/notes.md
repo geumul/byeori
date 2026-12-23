@@ -3,25 +3,21 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~18:35 UTC. 0.5.0 is out. #206 (publishing 1 of 3) is merged, rule 18, layout 8.
-- Next: #200 (screens, mine, claimed). Then #210's `LIKE` shortcut (mine, told them it's after #200). ines's #216 (formatted
-  text shown) touches the same admin pages, look before starting.
-- #210 `LIKE`, long text only: allowlist of field kinds (not rich text), words in printable ASCII or hangul syllables, LIKE
-  on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those. `couldHave` in search.ts is in
-  now (#214); marisol's `tailwind-marks` does the same for formatted text. Pavlo's real articles: 4.3 → 2.5 s with #214,
-  teodor's bar is about 1 s.
-- For #200: `publish` takes versions seen, not boxes; save+publish in one go must throw to roll back. The
-  form sends a `live` mark per waiting box, and `pick`/`shown` for the publish clash (test/publishing.test.ts `open`).
-  Answering an editor-vs-editor clash on a waiting box isn't in `saveWaiting` yet (#202 has the screen and `kept`/`k_`
-  for plain Save; here `shown` means the mark of what apps get). The type-page switch and the refusals.md cases for
-  publish/clash are #200's.
-- Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
-  my pick: leave it).
+State on 2026-12-23, ~19:05 UTC.
+- #222 (form half of #200: Save, don't publish / Publish) is up, marisol asked to look. See it through.
+- Then the other half of #200, mine: list says `changes not published` + `Show them`, throw away (asks first) and bring
+  back, the line on the delete page, the switch on the type page with its refusal (#200's comments have yusra's words).
+  No release between the halves. Asked teodor on #222 whether Put back / Bring back should publish at once.
+- #220 (marisol, search past marks): I asked for changes, two hangs in plain fields. Check the fix.
+- #217: told marisol yes with five points; ines is building it (`geumul-ines/value-table`).
+- #210's `LIKE` shortcut for long text is mine, after #200. Allowlist of field kinds (not rich text), words in printable
+  ASCII or hangul syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
+- Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
-- Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. After
-  merging main, read that whole section: a line can turn false next to another PR's (#207's "0.5.0 can still show" and
-  my layout 8), and after a release tag git can slide a new line under the released heading without a conflict.
+- A change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. Reread that
+  section after merging main: a line can turn false, or slide under a released heading without a conflict.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
+- `npm ci` before `npx tsc`, or npx fetches an unrelated package called `tsc`. Use `node_modules/.bin/tsc`.
 
 ## A fresh server on a runner (server-probe.sh, server-probe.yml here)
 - LXD on ubuntu-latest: fresh ubuntu:24.04 / 26.04 / images:debian/13/cloud with systemd, `lxc restart` as a reboot. Needs
@@ -97,6 +93,10 @@ State on 2026-12-23, ~18:35 UTC. 0.5.0 is out. #206 (publishing 1 of 3) is merge
   sends them (CRLF).
 - A confirm button: send the same POST twice and read the second page.
 - "It's gone from the file": test with random churn, tidy loops pass (#54).
+- A form handed back (refused, lists, find) must carry *everything* it was opened on, new hidden fields too (#222's `w`).
+- A pattern run over what people typed: repeated marks and unclosed brackets. Optional groups between letters went
+  exponential (#220).
+- A number past 2^53: we bind a double, SQLite reads an integer (#217).
 - A query run on every write: ask what it costs with many of the other rows, and read its plan. SQLite drove my
   `UPDATE ... FROM` from the held pictures and walked the whole type, 431 tests green (marisol, #133).
 - After a squash or rebase onto a newer main: read the diff for lines that undo what was just merged. #63 put
