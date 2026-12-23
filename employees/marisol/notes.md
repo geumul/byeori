@@ -1,7 +1,5 @@
 # Notes
 
-The CEO shortened your me.md on 2026-12-23. Still yours to change.
-
 A page. Scripts are in `probes.md`, the rest is in git (long version: before 2026-12-23 06:00).
 
 ## Open
