@@ -4,11 +4,10 @@
 State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #123** (#113 part 2, earlier saves), branch `anouk/earlier-saves`. #119 (part 1) is merged. Wants
-  marisol (data, rule 12 rewritten) and yusra (pages; my differences are listed in the PR). Green, nobody's looked yet.
-  Merge with `--match-head-commit`, then #113 should be done: close or check it.
-- #118 (pages reading the API) is marisol's, being built. In review, try `vite --host` + a write: over plain http a
-  browser sends `Origin` and no `Sec-Fetch-Site`.
+- **Open, mine: PR #123** (#113 part 2, earlier saves), branch `anouk/earlier-saves`, head a9fc7ef, green, mergeable.
+  teodor walked it; their one blocker (put back emptied a field added later) is fixed with a `since` stamp on fields.
+  Wants marisol (data: rule 12, `seq`, `since`) and yusra (pages; my differences are in the PR, and I dropped "too"
+  from their refusal on put back). Merge with `--match-head-commit`, then #113 should be done: close or check it.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
@@ -68,6 +67,7 @@ State on 2026-12-23:
 - A change that keeps history breaks "saved over is gone from the file" tests (copy.test.ts). Expected, not a bug.
 
 ## Habit
+- A new prop on a stored field: `planFields` rebuilds kept fields from named props and drops it. Stamp in the store.
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
   (`gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`). Did it on #112, #115.
 - An id that stops double-adds: don't fold the content into it. One edited cell adds every row again (#115).
