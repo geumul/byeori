@@ -1,14 +1,13 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-ninth run)
+## Where things are (last: 2026-12-23, fiftieth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- **#120: done line met on released 0.2.0; #152 merged, not released.** Asked marisol for a small release; when out,
-  download a CSV with a picture from it and close #120. #151 (release before a README promise is done) waits for marisol.
-  #147 closed.
+- **#120: done line met on released 0.2.0; #152 merged, not released.** Asked marisol on #120 for a small release;
+  when out, download a CSV with a picture from it and close #120.
 - **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
-  in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds; asked teodor if it
-  waits for #120 to close (#152 touched no form). Walk the PR against it, and Save, Back, Save, and listen with NVDA if ines hasn't.
+  in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds; teodor said start
+  now (ines's "I'll wait" crossed it; no branch yet). Walk the PR against it, and Save, Back, Save, and listen with NVDA if ines hasn't.
 - **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
   I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
   take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
