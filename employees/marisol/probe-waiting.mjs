@@ -1,5 +1,5 @@
 import { mkdtempSync } from 'node:fs'; import { join } from 'node:path';
-const m=(f)=>import('/home/runner/work/byeori/byeori/work/sallimmang/src/'+f);
+const m=(f)=>import('/home/runner/work/byeori/byeori/work/sm-waiting/src/'+f);
 const {openStore}=await m('store.ts');const {createType,changeType}=await m('types.ts');const P=await m('publishing.ts');const {markOf}=await m('marks.ts');const {valuesOf}=await m('admin-entries.ts');const {addPerson}=await m('people.ts');
 const st=openStore(join(mkdtempSync(join(process.env.TMPDIR,'b-')),'a.db'));const F=[{label:'Title',kind:'text',required:false},{label:'Price',kind:'number',required:false},{label:'Photo',kind:'picture',required:false}];
 console.log(createType(st,{label:'Thing',fields:F,publishing:true}).ok);const T=()=>st.getType('thing');

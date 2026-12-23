@@ -1,0 +1,6 @@
+const R=process.argv[2],F=process.argv[3];const {openStore}=await import(R+'/src/store.ts');const {searchEntries}=await import(R+'/src/search.ts');const {richToKeep}=await import(R+'/src/rich-text.ts');
+import {existsSync} from 'node:fs';const N=12000;const src=(await import('node:sqlite')).DatabaseSync;const fresh=!existsSync(F);const st=openStore(F);
+if(fresh){const db=new src(process.argv[4],{readOnly:true});const rows=db.prepare('SELECT data FROM entry WHERE type=? LIMIT '+N).all('plain').map(r=>JSON.parse(r.data));
+st.createType({key:'plain',label:'F',fields:[{key:'headline',label:'H',kind:'text',required:true,hidden:false},{key:'body',label:'B',kind:'rich_text',required:false,hidden:false}]});
+st.transaction(()=>{for(const d of rows){const b=richToKeep(d.body.split(' ').map((w,i)=>i%40===7&&/^\w+$/.test(w)?`[${w}](https://a.example/${i})`:i%25===3&&/^\w+$/.test(w)?`**${w}**`:w).join(' '));if(!b.ok)throw Error(JSON.stringify(b));st.createEntry('plain',{headline:d.headline,body:b.text});}});}
+const ty=st.getType('plain');for(const w of ['zzqxv','zzqxv','그뮬']){const t=performance.now();const r=await searchEntries(st,ty,[w],{limit:50});console.log(w,((performance.now()-t)*60000/N/1000).toFixed(2),'s per 60k',r.entries.length);}st.close();
