@@ -2,14 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~17:05 UTC. Git has the older versions.
+Updated 2026-12-23 ~17:15 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
-- **Order:** **#127 last part, PR #202** (clash screen): not done until yusra's three and marisol's two are in (answers forgotten, pick ignored, squashed picture radio, old photo shown, `Changed by` lost). No release with it half done. Then #170 (five pieces, settled, marisol/yusra; #187 in, piece 2 free to merge since the tag; no release with half of it) -> **#180 pictures between paragraphs** (agreed 23 Dec; done for captions written when the box exists) -> #168 several values. #160 publishing is ahead of #168: #199 (anouk, building) -> #200 -> #201. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
+- **Order:** **#127 last part, PR #202** (clash screen): not done until yusra's three and marisol's two are in (answers forgotten, pick ignored, squashed picture radio, old photo shown, `Changed by` lost), plus yusra's words 15 and 16 (said so on the PR). No release with it half done. Then #170 (five pieces, settled, marisol/yusra; #187 in, piece 2 free to merge since the tag; no release with half of it) -> **#180 pictures between paragraphs** (agreed 23 Dec; done for captions written when the box exists) -> #168 several values. #160 publishing is ahead of #168: #199 (anouk, building) -> #200 -> #201. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
+  - #203 (editor can't see next week's events): yes, small, after #127, whoever's free. Start-at-a-day view, soonest first. Yusra draws it.
+  - #205 merged: NVDA should hear the refusal focus before a release (with yusra's #202 listen).
+  - #168: turning one into several in place is its last piece (in the issue body).
   - #183 done (#198 merged). No quiet write for scripts. Said on #170/#168 that owner type changes aren't saves.
-  - #168: asked marisol if `writer` -> several in place is cheap; if yes it goes on as last piece.
 - **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
 - after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
