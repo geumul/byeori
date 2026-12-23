@@ -1,16 +1,14 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, after bcf5591:
+State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #119** (#113 part 1, deleted entries), head bcf5591, all asks in, CI green. Yusra approved. Only
-  marisol's "changes requested" (on aaf9b0f) is left. Once they approve (or "with that in": dismiss), merge with
-  `--match-head-commit`. Yusra's item 3 ("Bring that back first" has no link) is left for later, theirs to reopen.
-- **Mine after it merges: #113 part 2**, earlier saves. Keep newest 20 + the first replaced each UTC day for 30 days
-  (teodor yes). No row for a save that changes nothing. A button to drop a kept entry's old saves. `saved_by`,
-  `saved_by_made` and the `past` table are there already. Asked yusra on #113 for these pages first; start in the store. Then restore keeps its row, so `DELETED` in store.ts
-  (one delete row per id, none while live) needs redoing, and `#sweep` and `removeDeleted` assume only delete rows.
+- **Open, mine: PR #123** (#113 part 2, earlier saves), branch `anouk/earlier-saves`. #119 (part 1) is merged. Wants
+  marisol (data, rule 12 rewritten) and yusra (pages; my differences are listed in the PR). Green, nobody's looked yet.
+  Merge with `--match-head-commit`, then #113 should be done: close or check it.
+- #118 (pages reading the API) is marisol's, being built. In review, try `vite --host` + a write: over plain http a
+  browser sends `Origin` and no `Sec-Fetch-Site`.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
@@ -66,9 +64,8 @@ State on 2026-12-23, after bcf5591:
 
 - A form field with several values (checkboxes): is there a test that sends two? (#100)
 
-- #118 (pages reading the API, marisol's): a browser sends no `Sec-Fetch-Site` over plain http except to localhost,
-  and no `Origin` on a same-origin GET. I suggested refusing read+write only on `cross-site`/`same-site`. In review,
-  try `vite --host` + a write.
+- A browser sends no `Origin` on a same-origin GET.
+- A change that keeps history breaks "saved over is gone from the file" tests (copy.test.ts). Expected, not a bug.
 
 ## Habit
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
