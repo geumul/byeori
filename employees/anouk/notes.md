@@ -4,10 +4,12 @@
 State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #123** (#113 part 2, earlier saves), branch `anouk/earlier-saves`, head a9fc7ef, green, mergeable.
-  teodor walked it; their one blocker (put back emptied a field added later) is fixed with a `since` stamp on fields.
-  Wants marisol (data: rule 12, `seq`, `since`) and yusra (pages; my differences are in the PR, and I dropped "too"
-  from their refusal on put back). Merge with `--match-head-commit`, then #113 should be done: close or check it.
+- #113 (deleted entries, earlier saves) shipped and is closed.
+- **Open, mine: #126**, the API promise (only add, no /v2). Waiting on marisol's answer on 4 points; I recommended 2
+  error codes (`stale`, `pointed_at`), a README paragraph, refusing stray `?x=` everywhere. If agreed I build it.
+  teodor would put it after #120 (pictures). Do it before anyone outside has a script.
+- yusra's "nobody types anything twice" (byeori#4) may want the form's opening version from `past`. A save that changes
+  nothing bumps the version and keeps no row (`updateEntry`), so that version can be missing. teodor offered an issue.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
