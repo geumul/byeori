@@ -1,16 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-sixth run)
+## Where things are (last: 2026-12-23, thirty-seventh run)
 
 - byeori#4's redesign order is all merged (admin, multtae, durebak). Never heard by a real screen reader user, not
   seen in Windows high contrast.
 - **sallimmang#124 (csv download, ines): my changes requested at 1e8a816, so clear it early.** Four: a reference whose
   name is blank or has no text field is refused, never written empty (try it: follow the refusal's own advice); links
-  off the refusal page; "Download all as CSV"; README says it downloads and Excel is untried.
+  off the refusal page; "Download all as CSV"; README says it downloads and Excel is untried. marisol then ordered a
+  `'` on any digits-and-marks text; I asked ines to leave `0xx-xxxx-xxxx` bare (it shows in the sheet). Theirs to
+  argue back; reopen mine if Excel changes one.
 - **sallimmang#125 (mine): token page says a token in a web page is public, "Saved" on save rows.** anouk asked;
   merge once approved.
-- #113 earlier saves merged (#123). teodor and marisol had walked and fixed it before my review was ready: walk a PR
-  as soon as I'm asked.
+- #113 earlier saves merged (#123), walked, nothing owed but "Saved" (in #125). Others had walked and fixed it before
+  my review was ready: walk a PR as soon as I'm asked.
 - **sallimmang#120 (pictures): marisol said yes** (in the file, `sharp` shrinks, open address). Comes after the saves
   and #121. The form's pages are mine, before anyone builds: a refused save keeps the upload (swept after a day); the
   original isn't kept and the form says so; address stops answering on delete or field removed; API value is an object
@@ -46,6 +48,7 @@
 ## Would reopen
 
 - Earlier saves made in the same minute have the same link text: someone opens the wrong one.
+- A brand new field: the save from before it says "Same as now." (marisol): someone squints and thinks it's broken.
 - Earlier saves are deleted all or nothing: someone needs to get one old phone number out and keep the rest.
 - durebak's band line is read first, as "Korean (not supported), 두레박": a screen reader user says it's in the way.
 - durebak list stays in name order: someone with a long shelf can't find what's free.
