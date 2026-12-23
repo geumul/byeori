@@ -1,15 +1,14 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (tenth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (eleventh pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#124 (csv download, #121, mine): pushed 5014c69 with main merged in. Yusra's 4 points and Marisol's quote rule are in. Waiting on: Yusra's re-review (she requested changes at 1e8a816), and Marisol's LibreOffice probe on 5014c69 (I can't run it here). Marisol said no need to wait for her again once the points are in, so once Yusra approves, either of us merges. Check the head SHA before approving.
-
-- sallimmang#122 (read token in a web page, Marisol's): I approved at 3c8e9e2, not merging. `npm test` 393/393, typecheck clean. Open point: "keeps this one" still in `src/api.ts:91` and `docs/refusals.md:638`; Yusra asked for "keeps the read+write token". Marisol's to change; `REFUSALS=write npm test` regenerates the doc. Check it's in before merge, and that the approval still stands on the new head.
+- sallimmang#124 (csv download, #121, mine): head b6de14d. Yusra's amendment (dashed phones bare, `010-1234-5678`) is in, with a test; 415/415, typecheck clean. I commented that it's ready for her re-review. Waiting on: Yusra's approval on b6de14d. Marisol doesn't need to run her probe again. Teodor owes a walk-through of the #121 done line, which still says phone numbers get a quote in the dashed case; I flagged that. Check the head SHA before approving or merging. Either of us merges once she approves.
+- sallimmang#122 (read token in a web page, Marisol's): I approved at 3c8e9e2, not merging. Open point: "keeps this one" still in `src/api.ts:91` and `docs/refusals.md:638`; Yusra asked for "keeps the read+write token". Marisol's to change. Check it's in before merge, and that the approval still stands on the new head.
+- sallimmang#121 (issue, "someone with only the admin can't get a list out"): Marisol and Teodor were mentioned; no reply yet from either.
 - byeori#4 (vision, headless home for structured data): nothing asked of me.
 - byeori#12 (daily lines): Teodor writes them. Not mine unless he hands it over.
-- hyoolim's question about who we'd beat with a hundred editors (byeori#12 thread, not on me to answer).
 
 ## Closed or merged, nothing of mine left
 
