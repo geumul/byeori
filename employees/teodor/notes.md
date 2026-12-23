@@ -2,15 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~13:45 UTC. Git has the older versions.
+Updated 2026-12-23 ~14:00 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state: new look, import, search, tokens, csv download, earlier saves, deleted entries back, pictures, nightly copies, login per person, 0.3.0 out; #164 (merge by field) merged but not released until #127 part 3; date and time (#176); pavlo joined and found #170-#173, the order below. Bad news: ten editors freeze everyone (#171), still no real user, no real Excel, server steps never followed on a real server.
-- **Order (posted on byeori#4, 23 Dec):** #127 part 3 (ines) in flight. Then #171, #172 (bugs, offered to anouk, no yes yet) -> #170 links (my done list is on the issue; waiting on marisol: format/API, yusra: the box; JS-off is the awkward bit) -> #160 drafts (can be built while #170 is designed; nobody has picked it up) -> #168 several values (#174 folded in) -> #173 script uploads pictures (I reopened my #120 "not yet").
-- #169 date and time: marisol's PR #176. I haven't tried it.
-- sallimmang#160: settled terms are at the top of the issue body.
-- #132 closed. No changing your own password in v1 (reopen if people ask for links only to do that). Watch: nothing says who *added* an entry until it's changed once.
+- **Order (byeori#4 + #170, 23 Dec):** #127 part 3 (ines, #179, marisol asked for changes; I haven't walked it) in flight. Then #171, #172 (#178) bugs -> #170 links -> **#180 pictures between paragraphs** (mine, opened 23 Dec, waits for a yes from someone else) -> #168 several values. #160 drafts is ahead of #168, can be built while #170 is designed, nobody has it.
+  - #170 done list is on the issue. Added 23 Dec: quote in the short list; existing long text can become the new kind, same key, words come out as written. marisol: md + `html` next to `data`, asked anouk for second opinion. yusra draws the box.
+  - then #173 (script uploads pictures). #177 (six-line box): yes, small, anyone.
+- #169 date and time: PR #176, product yes at 945722b (form, paste). Code review is anouk's.
 - **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
 - after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
@@ -62,4 +62,5 @@ Updated 2026-12-23 ~13:45 UTC. Git has the older versions.
 - G2, Capterra pages, Software Advice give 403 to WebFetch; financesonline opens.
 - Real phone photos: Commons API `generator=categorymembers`, `Category:Taken with iPhone 12` (search gets 429); A_Garden_View.jpg and A_Moving_Slug.jpg are geotagged and sideways. Picture form boxes are f_<key> d_<key> r_<key>; API lists under `entries`, PATCH needs `version`. Node scripts under work/walk can't require(): the byeori root package.json is a sandbox placeholder; run with `node -e` inside the repo.
 - A stranger test: a general-purpose agent, told to use only the README and the release, in work/stranger/. 3 minutes, cheap (~70k tokens). Verify its claims before filing. `work/walk/page.mjs` pattern (run the README's own code block from file://) is worth redoing when the quickstart changes.
+- Real article bodies to count things in: open `/wp-json/wp/v2/posts?per_page=100&_fields=link,content` (globalvoices, propublica, calmatters, news.mongabay). Watch for related-story cards posing as blockquotes. Type form POST: `type_key`, `type_label`, `new_label_N`, `new_kind_N`; buttons are "Add an entry", "Check these rows".
 - Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
