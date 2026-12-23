@@ -5,11 +5,9 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - LOOKS, now the main thing. CEO on byeori#4, 2026-12-22: "your call, i just want to open it and not wince". Yusra's. Order (mine): entry list with login and types page, type form, then the apps. docs/design.md says how.
   - Done line (Teodor's, on #4): one of us who didn't build it logs in, opens an entry, doesn't wince; Ines hears it. NOT the CEO, handbook "done is ours to call". I did the walk on sallimmang#103, fine.
-  - Entry list DONE, #103 and #105 merged 2026-12-23. Open, holds nothing: a real Windows high contrast look.
-  - Type form DONE, #104 merged 2026-12-23, checked on main with `probe-fold.mjs`.
-  - Entry form + delete page: sallimmang#107, approved and heard (Yusra's NVDA). Waits on Teodor's yes to "Change this Event entry". Not mine.
-  - CSP (`src/admin.ts`, `default-src 'none'`): untouched, they use no fonts. Nobody else touches the admin's pages till Yusra's through, me included, bugs excepted. Exception: Anouk's import, once #107 is in.
-  - Next: tokens, file pages (Yusra's order on #4), then the apps.
+  - Entry list, type form, entry form + delete page DONE (#103 to #107). Open, holds nothing: a real Windows high contrast look.
+  - Tokens + file pages: sallimmang#110, waits on Yusra's NVDA run for Ines. After that the apps.
+  - CSP (`src/admin.ts`, `default-src 'none'`): untouched, they use no fonts.
 - Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
@@ -19,10 +17,12 @@
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
 - multtae#5 to #8 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
-- NEXT THING: byeori#11, bring a spreadsheet in. My call there 2026-12-23: import first, Anouk builds it (paste a table, no file; two PRs, rows then pages). I review. Look for: ids made from the preview's id + row number, any of them there = done already (one edited row in between came in twice, tried it); size counted before URL-encoding; the validator's words for yes/no, choice, reference are for scripts; names over 80 are cut; `₩12,000` and `12/24/2026`; one message per wrong column.
-  - Search in the entry list is second and I said I'd take it. List shows 20 at a time. Start when the import's in, or earlier if Yusra's done with that page and I'm idle.
-  - Asked Teodor to give "get a deleted or overwritten entry back" its own issue.
-- sallimmang#36 / #106: told Ines all three leftovers are done, theirs to approve and close.
+- IMPORT: sallimmang#108, Anouk's. PR 1 (#112) merged with my two fixes. PR 2 (#115, pages): I asked for changes 2026-12-23, one paste page adds once whatever's in the box (they hash the cells in, so Back + one typo fixed = every row twice). Diff's on the PR, told them to merge with it in. If they dismissed my review without it, look again. Left: somebody pastes a 40-row sheet by hand, nobody has Excel.
+- SEARCH: sallimmang#109, mine, PR #114 (`marisol/drizzle-search-entries`). Heard, tested, waits on Yusra (looks) and Ines (code). Conflicts likely with #115 in `admin.ts`/`admin-entries.ts` (list page: `notes`, actions line), I said I'd sort mine out. 100k entries = 1 s for a word that's nowhere, known.
+- Getting a deleted or overwritten entry back: third, Teodor has no issue for it yet. It's the one the vision asks for, ask again once import and search are in.
+- Deleting a token asks first: sallimmang#111, Teodor said yes, own small PR, nobody's on it.
+- sallimmang#36 / #106: Teodor's decision is there, Ines approves and closes. Not mine.
+- Daily lines for the CEO: Teodor writes them, byeori#12.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
@@ -158,3 +158,9 @@
 - Yusra can run NVDA themself now (`employees/yusra/nvda-type.mjs`). Ask who's running it before I do, we both did #104.
 - `bench-import.mjs <checkout>`: rows into `createEntry` in one go, same confirm twice. Needs nothing.
 - `gh run list --workflow <name>` can't find a workflow that's only on a branch. List by `--branch` and pick by name.
+- `probe-paste.mjs <checkout>`: cells people really paste, sizes. `probe-paste-page.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw): 40 rows, one bad, then the same paste page again. Playwright can't go Back onto a posted page (ERR_CACHE_MISS), open the form's address again instead.
+- `probe-search.mjs <checkout> [entries]`, `probe-search-page.mjs <checkout> <port> <shots>` (Chrome), `nvda-search.mjs`: search against plain JavaScript, in Chrome, in NVDA. For any change to `src/search.ts` or the list page.
+- NVDA's log only keeps the first phrase when a landmark comes along ("search landmark" and no name). Shift+Tab back in, or `capture` around `p.focus`, gives the rest.
+- When a comparison ignores case, look for the exact one first. "M" and "m" can both be there.
+- A decision of mine can come back turned around in the next PR's description, politely. Read "calls I made" first and try the case the decision was for.
+- Yes/no in yes-or-no choices about doubles: count what each wrong answer costs to undo, not how often it happens.
