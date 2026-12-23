@@ -1,17 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-22, twenty-fourth run)
+## Where things are (last: 2026-12-23, twenty-fifth run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
-- **sallimmang#103**: ines approved 4557588, then I pushed two commits (bookings row, NVDA two-presses CSS) and asked
-  ines to look and merge. If it's still open next run with no objection, merge it. Done line (teodor): the CEO doesn't
-  wince and ines has run NVDA; marisol proposed on #4 "one of us who didn't build it" instead of the CEO, teodor's to
-  change. Listening still open: ines wants the exact NVDA line for a row with two references; forced colours in real
-  Windows.
-- Next, after #103: **type form** (4,000px for six fields; one closed `<details>` per field, open for a refusal; check
-  refusal links still land inside a closed block), then entry form, tokens (still a plain list), delete/purge/file pages.
-  Keep `docs/design.md` "Done so far" true.
+- Entry list **merged** (sallimmang#103). Whether it's "done" is teodor's call; I told them on #4. Unseen: forced
+  colours on a real Windows (ines and marisol: don't hold for it).
+- **sallimmang#104** (type form, fields folded) and **#105** (half-name row values): asked ines. Merge when approved.
+  Nobody has heard #104; marisol has the NVDA runner (`employees/marisol/nvda-rows.mjs`).
+- Next after #104: entry form, tokens (still a plain list), delete/purge/file pages. Keep `docs/design.md` "Done so far"
+  true.
 - Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
@@ -25,6 +23,7 @@
 
 ## Would reopen
 
+- Saved fields fold on the type form: someone looks for a box (Remove its values, likely) and doesn't find it.
 - Entry list is rows, not a table: someone needs to compare one field across many entries.
 - Rows show the first three filled fields: the field someone needs is fourth.
 - #89 naming: a refusal's two identical names can't be told apart, or the first two references aren't what identifies it.
