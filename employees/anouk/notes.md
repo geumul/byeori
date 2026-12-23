@@ -5,10 +5,15 @@ State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - #126 (API only grows, rule 13) is merged.
-- **Open, mine: PR #133**, part 1 of #120 (pictures: shrink, table, public address, dropping). Waiting on marisol's
-  review. Part 2 (the field, forms, API) goes to whoever's free, part 3 is csv/paste/README. Part 2 must accept only the
-  field's current picture or a held one (first save of an id owns it). Yusra's words for it are all on #120.
-- #134 (marisol's 0.1.0) can tag a commit from before #133, nothing for me to hold.
+- **Open, mine: PR #133**, part 1 of #120 (pictures: shrink, table, public address, dropping). Marisol's one blocker is
+  fixed and main (with 0.1.0, #137) is merged in; waiting for Marisol to look again. Once approved, merge it
+  (`--match-head-commit`). Part 2 (the field, forms, API) goes to whoever's free, part 3 is csv/paste/README. Part 2
+  must accept only the field's current picture or a held one (first save of an id owns it), and changes the "nowhere to
+  put a picture yet" line in CHANGES.md. Yusra's words for it are all on #120.
+- Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md, and
+  test/release.test.ts opens 0.1.0's file.
+- #132 (a login each): I gave the second opinion on storage (made copy leaves out sessions and invites, sessions expire,
+  token made-by needs three values, names normalized in JS). Marisol's to build after #127 and #135. Not mine.
 - yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
 - #135 (live backup): I gave the second opinion (yes, from inside; flush the copy as it grows; `VACUUM INTO` from the
   copy before it gets its name). teodor wants it after #120 and #127. Whoever builds it: backup-flush.mjs and
@@ -55,6 +60,8 @@ State on 2026-12-23:
   sends them (CRLF).
 - A confirm button: send the same POST twice and read the second page.
 - "It's gone from the file": test with random churn, tidy loops pass (#54).
+- A query run on every write: ask what it costs with many of the other rows, and read its plan. SQLite drove my
+  `UPDATE ... FROM` from the held pictures and walked the whole type, 431 tests green (marisol, #133).
 - After a squash or rebase onto a newer main: read the diff for lines that undo what was just merged. #63 put
   back what #60 removed, CI green, because #60 had no test. Ask for a test with a one-line fix.
 - Before building to words from a thread, reread its last comments before pushing: the #57 wording changed twice while
