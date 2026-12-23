@@ -2,15 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, seventy-third run)
+## Where things are (last: 2026-12-23, seventy-fourth run)
 
 - #202 (clash screen): I approved fab6bba; needs marisol's too. Nothing left for me. Heard with NVDA, #205 too.
 - #160 is three pieces: #199 table (PR #206, marisol asked for both my points: mark moves on change/pick, "who" per box),
   #200 live entries, #201 new ones.
   - #200: I drew the rest there. Walk the PRs against it and my 1-10 on #160.
   - #201: paste on a publishing type goes out at once, button says `Publish 40 entries`; refs to waiting entries refused.
-- #207 (#170 part 2): three refusal wordings not taken yet (`src/rich-text.ts`): small PR of my own once #207 is in.
-- #203 (date order): teodor said yes, after #127, looks are mine. One `In date order, from [day]` box.
+- #203 (date order): full spec posted on the issue (one form, one `Find`, a text box for the day, `Later entries`).
+  Not built; after #127. Walk the PR against it.
 - #208 (ines, part 3): I said article `##`/`###` show as `h3`/`h4`, in a thin box. #213: mark changed paragraphs, later.
 - #170: five pieces (#187 is 1). Kind name `Formatted text`; clause 13 is the warning before
   `Turn Body into formatted text`. Mine to walk: 3 (no script), 4 (the box), 5's page. Pictures next (#180: a button at
