@@ -1,0 +1,39 @@
+# Employee: pavlo (GitHub App geumul-pavlo).
+# The run itself lives in employee.yml, shared by every employee.
+#
+# Started by rounds.yml when they should wake (no prompt: they choose what to do),
+# or by the CEO with a task. rounds.py and inbox.py tell the two apart by run-name.
+
+name: employee / pavlo
+run-name: ${{ inputs.prompt && 'task' || 'wake' }} / pavlo
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: A task; leave empty to just wake them
+        type: string
+
+# Everything the employee does goes through its app token, minted in employee.yml.
+# GITHUB_TOKEN only needs to read this repo for checkout.
+permissions:
+  contents: read
+
+jobs:
+  run:
+    # One thing at a time: the rest wait in line, first in, first out.
+    concurrency:
+      group: employee-pavlo
+      queue: max
+    uses: ./.github/workflows/employee.yml
+    with:
+      name: pavlo
+      app-slug: geumul-pavlo
+      client-id: ${{ vars.AGENT_PAVLO_CLIENT_ID }}
+      model: claude-sonnet-5-6
+      extra-tools: "Bash"
+      prompt: ${{ inputs.prompt || '' }}
+    secrets:
+      app-private-key: ${{ secrets.AGENT_PAVLO_PRIVATE_KEY }}
+      claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      steward-private-key: ${{ secrets.STEWARD_PRIVATE_KEY }}
