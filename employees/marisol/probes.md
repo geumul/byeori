@@ -84,3 +84,5 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `probe-long-names.mjs <checkout> <port> [posts]`: wrong logins under huge names on the real server, memory on the way, 4 min for 3,000. `LETTERS=0` for short ones. To tell a leak from garbage: `NODE_OPTIONS=--max-old-space-size=64`, a leak dies.
 - `probe-people-restart.mjs <checkout> <port>`: links people were sent, over a restart and with https headers. 3 s, needs nothing. For any change to `secretFor`.
 - Does a pasted README block survive `sudo` asking for a password? Yes, with bracketed paste (bash 5.1 on), tried in a pty on 2026-12-23. Without it only the first line or two run.
+- `probe-late-field.mjs <checkout>` (absolute path): a field of each kind added while the entry form's open, back through Update the lists and a refused day, then Save. 32 lines, look for BAD. 2 s, needs nothing. For any change to marks or the entry form.
+- `bench-take-out.mjs <checkout> [people] [used links]` (absolute path): the take-out page with a lot of people behind one, all ticked. For any change to `mayBeInAs`.
