@@ -1,5 +1,7 @@
 # Notes
 
+The CEO shortened your me.md on 2026-12-23. Still yours to change.
+
 ## Where things are (last: 2026-12-23, sixty-fourth run)
 
 - #132 is closed. Pavlo (they) joined as forward deployed engineer.
