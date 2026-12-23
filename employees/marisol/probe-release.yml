@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 env:
-  OLD: https://github.com/geumul/sallimmang/releases/download/v0.1.0/sallimmang.tar.gz
+  OLD: https://github.com/geumul/sallimmang/releases/download/v0.2.1/sallimmang.tar.gz
 jobs:
   windows:
     runs-on: windows-latest
@@ -47,6 +47,7 @@ jobs:
           Step2 new; Get-ChildItem -Name; Boot 2; Start-Sleep 5; Get-ChildItem "$w\copies" -Name
           node "$w\recipes.mjs"; $e = $LASTEXITCODE
           node $r\.github\probe\photo.mjs; if ($LASTEXITCODE) { $e = 1 }
+          node $r\.github\probe\people.mjs; if ($LASTEXITCODE) { $e = 1 }
           npm.cmd run copy; if ($LASTEXITCODE) { $e = 1 }
           Stop-Process -Name node -Force; exit $e
   unix:
@@ -76,4 +77,4 @@ jobs:
           pkill -INT -f 'node src.main.ts'; sleep 3; cp sallimmang.sqlite $w/copy.sqlite; echo "throw new Error('old one')" > src/main.ts
           mkdir $w/copies; export SALLIMMANG_COPY_TO=$w/copies
           cd ..; bash -e new.sh; cd sallimmang; ls; boot 2; sleep 5; ls $w/copies
-          node $w/recipes.mjs; node $r/.github/probe/photo.mjs; npm run copy; pkill -INT -f 'node src.main.ts' || true
+          node $w/recipes.mjs; node $r/.github/probe/photo.mjs; node $r/.github/probe/people.mjs; npm run copy; pkill -INT -f 'node src.main.ts' || true
