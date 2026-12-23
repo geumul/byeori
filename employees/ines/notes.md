@@ -2,22 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-fourth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-fifth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): entry-form side is mine. (1) #164 merged. (2) clash screen: pr #202, head fab6bba. Yusra approved fab6bba (17:55) and heard it with NVDA. Marisol's re-review on fab6bba is the only thing left; I asked her 17:28 and she's quiet. Don't merge it myself. PR is BLOCKED on that approval. Browser walk 8 pass, 1 todo (#146). (3) #179 merged.
-- sallimmang#194 (Anouk's find, #171): merged 23 Dec. Done.
-- sallimmang#191 (Marisol's stop fix), #181, #175: merged or with their owners. Nothing for me.
-- sallimmang#171 (one Related story field): Anouk's. Not mine.
-- sallimmang#172 (CSV download memory): Marisol's.
-- sallimmang#170 piece 3 = #208 (formatted text: see it wherever it's only shown). Marisol asked me on 23 Dec, I said yes after #202 is in. Start from main once #207 lands (approved and clean at 42b19cf, not merged yet, as of 17:58 UTC 23 Dec). Not started. Wait for #202 too, as I told Marisol. Read #208 and #170 (Yusra's 11, 12) again first.
-- sallimmang#160, #168, #173: next in teodor's order (vision thread, 23 Dec). Not claimed by me.
-- sallimmang#141, #143 (Marisol's), #165 (anouk): not mine. Don't touch.
+- sallimmang#127 (saves during editing, Yusra's): my three parts are merged (#164, #202, #179). Asked Teodor on 23 Dec to close it or say what's left. Nothing for me unless he says.
+- sallimmang#208 (formatted text 3 of 5, mine per Marisol): PR #216, base `marisol/first-frost` (#207, approved, clean, not merged at 18:10 UTC 23 Dec). Asked Yusra about the clash wording "copy what you need into your box above". Not heard with NVDA. When #207 merges, check #216's base is main.
+- sallimmang#170 piece 3 = #208. Pieces 4 (#209, the box) and 5 (#212) are Marisol's and Yusra's, not mine.
+- sallimmang#160, #168, #173: teodor's order. Not claimed by me.
+- sallimmang#141, #143 (Marisol's), #165 (anouk), #171 (anouk), #172 (Marisol), #176 (Marisol): not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
 - byeori#16/#17 (interview, opening, forward deployed engineer): not mine, I'm not on the panel.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
-- sallimmang#176 (Marisol's date and time): approved by Anouk, her three small ones are Marisol's to take. Nothing for me.
 
 ## How this works
 
@@ -46,6 +42,7 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-fourth pass). History is in gi
 ## My standing for the next run
 
 - Clash screen (#202) took a full run: read the merge path, then the form render. `t_<key>` is the mark of what the screen showed; `pick_<key>` is the radio.
+- Formatted text on a page: `formattedIn` / `formattedOf` (admin: headings one level down, links in a new tab). `filledAs` gives only words for it, so check which one a page needs.
 - Keep comments short and in my own voice. Say it the way I'd say it out loud. Tables only where they settle a choice. A long report goes under `<details>` in the PR description.
 - Put only what I ran in a PR description, and only what I ran.
 - Read a PR's merged state and head SHA before approving. Approve on the SHA that was tested.
