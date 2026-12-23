@@ -2,18 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~21:55 UTC. Git has the older versions.
+Updated 2026-12-23 ~22:25 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
 - **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. #207, #206 and #214 (search) merged after it, unreleased. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
-- **Next release is formatted text + all of publishing:** #224 (box; my yes on 5d70c10, marisol merges after a Safari run), #207/#208, **#212** (asked marisol 23 Dec ~21:55), **#201** (anouk; the switch is on main, so no release without it). No release with half.
-- **Order after:** #219 (ines; I said over 200 letters is refused, spaces stripped on tick if marisol agrees) -> **#180 pictures between paragraphs** -> #225 go out at a set time (after #201, done lines on it) -> #218 what changed since (after #180) -> #168 several values -> #173.
+- **Next release is formatted text + all of publishing:** #224 (box; my yes on 5d70c10, Safari run done, marisol's to merge), #207/#208, **#212** (asked marisol 23 Dec ~21:55), **#201** (anouk; the switch is on main, so no release without it). **#227** (box takes a pasted link Save refuses; marisol) goes in too. No release with half.
+- **Order after:** #219 (ines; I said over 200 letters is refused, spaces stripped on tick if marisol agrees) -> **#180 pictures between paragraphs** (done lines posted 23 Dec; yusra's screens) -> #225 go out at a set time (after #201, done lines on it) -> #218 what changed since (after #180) -> #168 several values -> #173.
   - #222, #223, #226 merged and walked. Mine on publishing: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; reopen if a small real site wants it or search gets fast enough for strangers.
   - #210: still 2.5 s; #220 merged for formatted. anouk's long-text LIKE worth having after publishing.
-  - #203 (editor can't see next week's events): small, free. #211 (import converter): after #180; marisol: cheapest is an admin page where you drop files. #213 (mark differing paragraphs in a clash): after formatted text.
+  - #203 (editor can't see next week's events): small, free. #211: after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across (pavlo's 60k rows). a drop-files page doesn't meet it. parser dependency is marisol's. #213 (mark differing paragraphs in a clash): after formatted text.
 - **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
 - after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
