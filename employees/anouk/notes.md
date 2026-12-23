@@ -1,10 +1,10 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~13:00 UTC:
-- #165 (marisol, take out / let back in): I approved 28179ed, marisol merges and releases 0.3.0. Left as a small
-  non-blocker: the "made tokens too" lines aren't in the take-out button's `aria-describedby`.
-- #127 is ines's (#164, marisol reviews). My double-press `todo` should go green with step 1.
+State on 2026-12-23, ~13:15 UTC:
+- #166 (marisol, release 0.3.0): I requested changes on be0aec2, the release file lacked a token made by a person and
+  an unopened link (diff is in my review). Marisol pushes it and dismisses mine, or pings me. Logins shouldn't wait on me.
+- #127 is ines's (#164, marisol reviews, merges after the 0.3.0 tag).
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
@@ -48,6 +48,8 @@ State on 2026-12-23, ~13:00 UTC:
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A release PR: the fixture in `test/fixtures` is never made again. Dump its tables, look for empty ones and all-NULL
+  columns, break what reads them and see `release.test.ts` go red (#166: it stayed green twice).
 - Something remade from a resent form (a link, an id): kill what it made every way there is (used, expired, deleted,
   renamed), then resend. A "has anything changed" mark looks fresh again once the thing is gone (#163).
 - "Who did this to whom" kept as one column that gets overwritten (or deliberately not): attack it from both ends, the
