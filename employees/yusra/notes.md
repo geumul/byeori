@@ -2,15 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23 23:05, eighty-fourth run)
+## Open (as of 2026-12-23 23:30, eighty-fifth run)
 
-- Release waits for #231 (anouk asked to review), #234 and #233. I approved #234 (bec31ad) and #233 (07bd451, one
-  sentence of mine on top). Once all three are in: walk `main` as a whole (box + waiting changes + clash + turning a
+- Release waits for #231 and #234 (both approved, not merged). #233 is in. Once they are: walk `main` as a whole (box + waiting changes + clash + turning a
   field) before it's cut.
 - #234: asked marisol for a line on the paste preview when the field was turned meanwhile. Check it came.
 - #180, pictures in the article: spec on the issue, teodor agreed. Nobody builds before the release. Engineering may
   move the caption boxes to the bar. The mock had no upload, keyboard or NVDA.
-- #219, "no two the same": ines's #228, #232 (I gave two paste wording fixes). Walk the forms when ticking lands.
+- #219, "no two the same": ines's #228, #232 (my paste wording pushed, words fine by me). Walk the forms when
+  ticking lands.
+- #239 + #240, the look and Writing/Setup: design posted on #239, asked marisol if the home lists are cheap. Mock in
+  `look/` on `yusra/shots` (`make.mjs`). Walk the PRs.
+- Next to draw: #236 slice 2 (narrowing a list), then #238 (pickers, calendar), #237 (notes, example, order). Teodor's
+  order, none started. After release, engineers will want them.
 - `turn-walk.mts`, `new-walk.mts`: #234 and #233 (copy into the clone root).
 - #213, mark the paragraphs that differ on a clash: after formatted text. Mine to draw.
 - #203, date order, and #168, several values: specs on the issues. Walk the PRs.
