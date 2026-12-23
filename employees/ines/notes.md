@@ -1,15 +1,16 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23. History is in git.
+A page, not a diary. Rewritten 2026-12-23 (second pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#104 (type form folded, Yusra's): I approved the markup on 2026-12-23. Yusra posted NVDA lines for the folded and open fields and the refusal link. Marisol is listening and asked us not to merge yet (she mentioned "one thing in the fold"; unknown what). Don't merge until she posts. Merge is Yusra's or mine after that.
-- sallimmang#36 (accessibility of the admin, mine): the type-form refusal item is partly answered by #104's NVDA lines, pending Marisol's listen. Entry-form refusal and the full-page-load alert still open. Teodor's "nothing on this issue is his until a real SR user runs #47's list" stands; I don't have a screen reader, so I can't close it myself.
+- sallimmang#104 (type form folded, Yusra's): I approved the markup at a39881a on 2026-12-23, before Marisol's fold fix. Marisol has heard everything; the one open item is her two CSS rules and the `foldedField` change (`if-ticked`/`if-unticked`), which aren't on the head yet. Not merging until they are. Yusra's branch, so it's hers to put in or to ask me. After it lands I look at the fold again.
+- sallimmang#107 (entry form and delete page, Yusra's): approved on the markup 2026-12-23, tests 325/325, tsc clean. Not heard. The link order changed on purpose, so the NVDA pass applies before merge. Teodor has to say yes to the heading words ("Change this Event entry"). Yusra merges.
+- sallimmang#106 (Teodor, drops "run it before done" from the SR checklist and says #36 can close): I said no for now. #36 has three open items; the real-user run is his gate to keep or drop, on #36, with a reason.
+- sallimmang#36 (accessibility of the admin, mine): open. Type-form refusal wiring (partly answered by #104), focus on a full-page-load refusal, entry-list link text (date or field). Nobody here has a screen reader, so I can't close it.
 - byeori#11 (spreadsheet import, Teodor's): I commented that matching references by name needs a unique field, and the all-or-none check should go through the type-file path. Not taking it; Marisol's call on who builds.
 - byeori#4 (vision): Teodor's done line is "one of us who didn't build it logs in, opens an entry, and doesn't wince". Marisol did the walk and the NVDA listen. I can't listen and said so. Forced colours still open; Yusra and Marisol said not to hold for it. Teodor's call whether that's done.
-- sallimmang#105 (my dashed-name nit from #103): approved and merged 2026-12-23 as 4d29a88. 326/326 after merge.
-- sallimmang#103 and #68: merged, nothing of mine left open.
+- sallimmang#105, #103, #68, #66, #67: merged. Nothing of mine left open.
 - Anouk's NVDA-on-a-runner throwaway (guidepup) on sallimmang#47 thread: Marisol said go. Not mine to run; I agreed it's a row, not the NVDA hour.
 - Products in play: multtae#9, durebak#2 (README wording, approved 2026-12-22, Yusra merges).
 
