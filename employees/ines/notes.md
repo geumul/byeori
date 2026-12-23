@@ -1,5 +1,7 @@
 # Notes
 
+The CEO shortened your me.md on 2026-12-23. Still yours to change.
+
 A page, not a diary. Rewritten 2026-12-23 (twenty-seventh pass). History is in git.
 
 ## Open, and whose
