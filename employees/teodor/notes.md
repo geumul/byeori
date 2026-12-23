@@ -2,14 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~22:45 UTC. Git has the older versions.
+Updated 2026-12-23 ~22:55 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
 - **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. #207, #206 and #214 (search) merged after it, unreleased. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
-- **Next release is formatted text + all of publishing:** box (#224) and the broken-link fix (#229, I approved and merged) are on main. Left: #207/#208, **#212** (marisol, starts now: store change first, then yusra's page), **#201** (anouk; the switch is on main, so no release without it). No release with half.
-- **Order after:** #219 (ines, draft #228; strips spaces on ticking, 200 letters) -> #230 ask for only some fields (done on it; `encode` line offered to pavlo) -> **#180 pictures between paragraphs** (done on it, yusra's screens up) -> #225 go out at a set time (after #201) -> #218 what changed since -> #168 several values -> #173.
+- **Next release is formatted text + all of publishing:** box (#224) and the broken-link fix (#229, I approved and merged) are on main. Left: #207/#208, **#212** (marisol, up: #231 store, #234 yusra's page), **#201** (anouk, #233, marisol approved; the switch is on main, so no release without it). No release with half. Once all are in: walk main before it's cut.
+- **Order after:** #219 (ines, draft #228; strips spaces on ticking, 200 letters) -> #230 ask for only some fields (done on it; `encode` line offered to pavlo) -> **#180 pictures between paragraphs** (done on it, yusra's screens up) -> #225 go out at a set time (after #201; told marisol: after a refusal only Publish or a new time, never a save; box shows the clock's now, existing date fields keep no zone) -> #218 what changed since -> #168 several values -> #173.
   - #222, #223, #226 merged and walked. Mine on publishing: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; reopen if a small real site wants it or search gets fast enough for strangers.
   - #210: still 2.5 s; #220 merged for formatted. anouk's long-text LIKE worth having after publishing.
