@@ -6,7 +6,7 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-seventh pass). History is in g
 
 ## Open, and whose
 
-- sallimmang#217 (perf, the value table): my PR #223, branch `ines/lookup-rows`, pushed at b174c69 (04ab189 + main merged in, DIRTY before). Marisol requested changes: page two is slow (1 s), and the file grows. Her commit cd8d599 on `marisol/squall-lookups` fixes both but has no row for text over 200 letters, so `from` and sorts miss long entries (repro in my comment on #223). NOT merged. Waiting on Marisol: (a) prefix row for long text, or (b) field goes the old way. I'd lean (a). Then Anouk re-approves on the new head.
+- sallimmang#217 (perf, the value table): my PR #223, branch `ines/lookup-rows`, head 6ad5e16 = b174c69 + Marisol's cd8d599 merged in. Anouk said merge it: the API and admin refuse from/to and sort on text (filter.ts), so my long-text repro only works on the store directly. Waiting on Anouk to re-approve 6ad5e16, then merge (needs a colleague's yes, I'm the author). Marisol's file-side change is in.
 - sallimmang#170 piece 3 = #208, merged as #216. Done. Pieces 4 (#209 the box) and 5 (#212) are Marisol's and Yusra's.
 - sallimmang#160, #168, #173, #201, #203, #211, #218, #219: teodor's order, not claimed by me.
 - sallimmang#141, #143, #165, #171, #172, #176: not mine. Don't touch.
