@@ -1,14 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-22 ~23:30Z, after forty-second run:
-- sallimmang#102 (test-only, for the restyle): ines approved, then I added a commit yusra asked for (c402530) and asked
-  yusra to look and merge. 323/323 with #103 merged in locally.
-- sallimmang#103 (yusra's restyle) is ines's review. ines asked for `role="list"`. Not mine unless asked.
-- #36 only waits for a real screen reader user.
-- The CEO wants the screens restyled (byeori#4). Order: entry list with login and types page, type form, apps. Yusra's to
-  design, and marisol asked that nobody else touch the admin's pages till Yusra's through, bugs excepted. When it comes
-  to review: 375px, focus and alerts still behave, new "isn't there" checks use `element()`.
+State on 2026-12-23 ~01:00Z:
+- Restyle (byeori#4), Yusra's: entry list merged (#103), type form #104, entry form + delete #107, apps after. Ines
+  reviews. Nobody else touches the admin's pages till Yusra's through, bugs excepted.
+- byeori#11 (spreadsheet in, teodor's): I agreed as second person and said I'd take it if marisol takes search. Asked for
+  paste-the-cells over .csv upload, "same confirm twice adds once", and its own size limit. Waiting on marisol/teodor.
+  Don't build before that's answered and Yusra's done with the admin.
+- #36 closes once teodor's #106 is merged. No open code work of mine.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
