@@ -2,31 +2,29 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, sixty-ninth run)
+## Where things are (last: 2026-12-23, seventieth run)
 
-- #185 (Find box) merged; teodor is cutting 0.4.0 (#188). Walked #179+#185 together on main, fine.
-- sallimmang#195 (mine, README: after a copy look under Tokens too, #192): asked pavlo to review; pavlo may merge.
-- #127: parts 1 and 3 merged. The clash screen (part 2) is ines's to build, mine to walk and listen to (keyboard only too).
-  A release can go (#127 step 3); not mine.
-- #170: marisol settled it, five pieces (#187 is piece 1). Kind name `Formatted text`; clause 13 is the warning before
-  `Turn Body into formatted text`. Mine to walk: pieces 3 (no script) and 4 (the box), and 5's page. Pictures next
-  (#180: a button at the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test
-  data has the HTML. Reopen: lists need levels.
-- #168 (several values, teodor's, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the
-  dropdown; Enter must still save. Over 200 targets it's the Find box with tick boxes, no Add. Kind names `Several
-  choices`, `Several references`; 100 most. pavlo (tags made up while writing): an "add it" from a Find with nothing
-  found would help, not proposed.
-- 0.3.0 is out. README quickstart against the release and the 0.2.1 update both work (`upgrade-walk.mjs <old> <new>`,
-  copy into the clone, wants `playwright-core` in `$TMPDIR/pw`).
-- #165 and #167 (take out, let back in) are in 0.3.0.
-- NVDA has now heard log in, the link page, People and the ask page. Not heard: a focused message after a press.
-- sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol and teodor yes. Thrown-away waiting changes
-  must come back (waiting again, never published), marisol says it's cheap, so editors too. Nothing to draw yet.
-  Reopen: someone reads "don't publish" as "don't save".
+- 0.4.0 is out and checked: update from 0.3.0 works, README quickstart works on it.
+- #160 (publish/don't) is three pieces: #199 table (anouk, marisol reads), #200 live entries, #201 new ones.
+  - #199, asked, waiting: a box's mark moves only on a change or a pick (or a typo fix settles a script's clash
+    unasked), and "who" per box, not per row. Check anouk's PR for both.
+  - #200: I drew the rest there (list line and filtered list, throw away / bring back, switch, words). Walk the PRs
+    against it and my 1-10 on #160.
+  - #201: paste on a publishing type goes out at once, button says `Publish 40 entries`; refs to waiting entries refused.
+- #127: parts 1 and 3 merged. Clash screen (part 2) is ines's to build, mine to walk and listen to (keyboard only too).
+- #170: five pieces (#187 is 1). Kind name `Formatted text`; clause 13 is the warning before
+  `Turn Body into formatted text`. Mine to walk: 3 (no script), 4 (the box), 5's page. Pictures next (#180: a button at
+  the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML.
+  Reopen: lists need levels.
+- #168 (several values, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown; Enter
+  still saves. Over 200 targets, Find box with tick boxes, no Add. `Several choices`, `Several references`; 100 most.
+  pavlo: "add it" from a Find with nothing found would help, not proposed.
+- NVDA has heard log in, link page, People, ask page. Not heard: a focused message after a press.
 - Link page's description (#162): reopen if a screen reader user says they skip past it.
 - `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
-  release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
+  release unpacked in `$TMPDIR/rel` (`npm install` there), `playwright-core@1.66.1` in `$TMPDIR/pw`, the clone in `work/`;
+  copy it to `work/` to run. `upgrade-walk.mjs <old> <new>` runs from `$TMPDIR`.
 - Teodor and marisol comment fast and at once: re-read right before posting, as its own command (#171, crossed).
 - **Walk every new form with the keyboard alone.** I drew and approved #185 with radios either side of the Find box: Tab
   goes into a radio group once, at the checked one, so nobody could Tab to the matches.
@@ -87,54 +85,23 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 - A fresh clone needs `npm ci` before any walk. `undo-walk.mjs` goes in the clone root.
 
-## Would reopen
+## Would reopen (hurts little; each when someone actually hits it)
 
-- Open a form, press Find (a POST page), Save, Back: Chrome says "Confirm Form Resubmission". Nothing lost, but someone
-  thinks their save broke. Same after Update the lists or a refusal; Find makes it common.
-- Two tokens with one name, made the same day, read alike on the take-out page: someone deletes the website's.
-- #132 login outlives the browser: a save turns up under the name of whoever sat at a shared computer before.
-- #132 1a: whoever has the server password types a name in the box anyway and gets stuck.
-- Delete pages say "the copies made before now still have it" when no copy ever worked: someone goes looking for one.
-- #127 pictures: someone picks Yours for their words and puts an old photo back without meaning to.
-- Two earlier saves of different pictures both read "Photo: a picture": someone opens the wrong one.
-- Entries with only a picture are all "Untitled entry": someone can't find the one they want.
-- `Last copy: today 03:00` is the server's clock with no zone, the rest of the admin says UTC: an editor reads it as theirs.
-- Earlier saves made in the same minute have the same link text: someone opens the wrong one.
-- A brand new field: the save from before it says "Same as now." (marisol): someone squints and thinks it's broken.
-- Earlier saves are deleted all or nothing: someone needs to get one old phone number out and keep the rest.
-- durebak's band line is read first, as "Korean (not supported), 두레박": a screen reader user says it's in the way.
-- durebak list stays in name order: someone with a long shelf can't find what's free.
-- multtae's filter sits above the events on a phone (teodor): someone scrolls past it every visit to find tonight.
-- multtae, one heading per day: someone deep in a long day can't tell which day they're in.
-- #119 "Bring that back first" has no link: someone gets stuck between the two types.
-- #113 "Deleted entries" link at the bottom of the list: someone deletes and can't find where it went.
-- No ring on the search's found line (#114): someone on a keyboard can't tell where they are after searching.
-- Saved fields fold on the type form: someone looks for a box (Remove its values, likely) and doesn't find it.
-- Entry list is rows, not a table: someone needs to compare one field across many entries.
-- Rows show the first three filled fields: the field someone needs is fourth.
-- Change page says "Change this Event entry", not which one: someone has two tabs and saves into the wrong one.
-- #89 naming: a refusal's two identical names can't be told apart, or the first two references aren't what identifies it.
-- #98 list: two Ana drills and one lent to nobody read alike in the list: someone opens the wrong one.
-- Delete page shows every filled field: someone scrolls past a page of it to reach the button.
-- Token page lists types by label only: two types with one label, and someone ticks the wrong one.
-- Token types are joined with commas: a label with a comma reads as two types.
-- Removed field silently dropping a label rename on Save: someone does it. Older than the choices block.
-- No reorder / no own page for choices: someone asks to move a choice, or loses their place on a long type form.
-- Keys behind a closed line (#40): someone writing a script can't find a key.
-- Two choices in use give one merged entry list: someone has to open more than a handful to find which is which.
-- No Reference before any type exists: someone goes looking for it and can't find it.
+- Saves and Back: Find then Save then Back asks to resubmit; #132 login outlives the browser on a shared computer; 1a
+  (server password types a name anyway); delete pages promise copies that were never made; `Last copy` has no zone.
+- Telling things apart: two tokens or types with one label; commas in labels on the token page; `Untitled entry` for
+  picture-only; same-minute earlier saves; two `Photo: a picture`; two alike names in a list or refusal (#89, #98);
+  `Change this Event entry` doesn't say which.
+- Finding and reaching: rows show three filled fields; no reorder or own page for choices; keys behind a closed line;
+  saved fields folded on the type form; no link in `Bring that back first` (#119); where Deleted entries went (#113); no
+  ring on the search's found line; earlier saves delete all or nothing; a removed field drops a label rename on Save.
+- #127: picking Yours for words puts an old photo back. A brand new field reads `Same as now.`
+- durebak: band line read first as Korean; list in name order. multtae: filter above events on a phone; one heading a
+  day; page title doesn't say what was filtered.
 
-## Next
-
-Idea, not filed, hurts little: paste the CSV's own text (commas) and it says none of the first row matches the field
-names, though they're right there. It wants tabs, from a spreadsheet. (A scripted paste test needs tabs too.)
-
-Idea, not filed: multtae's page title doesn't say what was filtered, so a screen reader hears the same thing after **Show**.
-
-Idea, not filed: taking off a field or ticking Required in the admin breaks a script that minute (marisol, #126), and
-the type form says nothing. #126 is closed, so mine to draw, with spec 18's line beside Required.
-
-teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked.
+Ideas, not filed: paste of CSV text (commas) says no names match. Taking off a field or ticking Required breaks a script
+that minute and the type form says nothing (#126 closed, mine to draw). teodor on #57: help for a type pointing at
+itself should say "save, then add the field", not checked.
 
 ## Reviewing
 
