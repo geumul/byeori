@@ -5,12 +5,12 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 A page. Scripts are in `probes.md`, the rest is in git (long version: before 2026-12-23 06:00).
 
 ## Open
-- BACKUP: sallimmang#135. #141 (`npm run copy`) is merged. #143 (nightly) has Anouk's yes, waits for Yusra to clear theirs, then squash and close #135: the put-back with only the README is done (Yusra). Loose ends: worst save about 0.4 s at 126 MB and 0.8 s at 1.5 GB, full disk, hanging network folder, NVDA on the alert, a full copy every minute if a layout change keeps failing (left on purpose), a file over ~13 GB may give up in `npm run copy`.
-- RELEASE: 0.1.0 is out (2026-12-23). How to is in sallimmang's CLAUDE.md, the README downloads `sallimmang.tar.gz` from the latest release, so attach it. README on main runs ahead of the download: 0.2.0 soon after #143, #144 and pictures part 3. First real update anybody gets, try it from 0.1.0 with `probe-release.yml`.
-- PICTURES: sallimmang#120. Shelf (#133) and mozjpeg (#145) merged. Part 2, #144, has my yes, waits for Yusra. Then Anouk's part 3: csv + paste + README. Rerun `probe-picture-field.mjs` for any change to the form or API. Left on purpose: a type without entries whose picture field turns into text while a form's open.
-- BROWSER TESTS: sallimmang#138, Anouk after pictures, axe by Ines on top. When it's in, I make the job required (ruleset 30194312). Out after two false reds, no retries.
+- BACKUP: done, #135 closed, out in 0.2.0. A folder that never answers is an alert after an hour and doesn't block the stop (#148). Never tried: a real network disk, NVDA on the alert, a start with a new layout onto a hung disk (waits as long as the disk). Left on purpose: a full copy every minute if a layout change keeps failing, a file over ~13 GB may give up in `npm run copy`.
+- RELEASE: 0.2.0 is out (2026-12-23, layout 6). How to is in sallimmang's CLAUDE.md, takes 20 minutes. Before: `probe-release.yml` from the last release up to the branch. A README promise isn't done until it's released (#147), so pictures part 3 wants a 0.2.1 soon after it merges. Mac check of the 0.2.0 download never got a machine: look at run 51287624804, tell #147 if it's red, then delete the branch `marisol/fog-release-check`.
+- PICTURES: sallimmang#120. Parts 1 and 2 are out. Part 3 is #152, has its yes from Teodor and Yusra, Anouk merges. Rerun `probe-picture-field.mjs` for any change to the form or API. Left on purpose: a type without entries whose picture field turns into text while a form's open.
+- BROWSER TESTS: in (`npm run test:browser`), `browser` is required on the ruleset. axe is in too, light colours only, and no walk looks at a refused page yet (told Ines). Out after two false reds, no retries. New walks of mine: import `open` from `test/browser/chrome.ts`.
 - LOGINS: sallimmang#132, storage is settled, my last comment there has the list. Three pieces: tables + login (mine), who may open what (default shut), People page. Starts after #127. Never log the link's address. The copy before a new layout has to leave out logins and links too, and `npm run copy` can meet a file that doesn't have those tables yet.
-- NOBODY TYPES TWICE: sallimmang#127, screen is settled, offered to Ines, free once #144 is merged. A picture and its description are one field with one mark (my proposal, Yusra may object). On review: every page that hands the form back returns the marks it came with, a clash has nothing picked, the saved line says the value. Delete `proto-merge.patch` once it's built.
+- NOBODY TYPES TWICE: sallimmang#127, Ines builds it now, I review. Screen is Yusra's 12 points. On review: every page that hands the form back returns the marks it came with, a clash has nothing picked, the saved line says the value, a picture and its words are one field, and Save pressed twice says `Saved.` (take `todo` off that walk). Delete `proto-merge.patch` once it's built.
 - HIRING a forward deployed engineer: byeori#17. I ranked pavlo, ezgi, sefa and argued it once, Teodor has ezgi first, close. Teodor sums up, the CEO picks. Whoever it is: steal pavlo's job list written before learning the product, and ezgi's "passed only because I knew the trick = stays open".
 - WHO IT'S FOR: a company with a hundred editors (CEO on #4, 2026-12-23). My bet: your own copy of everything, live in one go, back in one go. Not decided, don't build. "Scared" is dropped, nobody's saying it. Preview is what people ask for. `bench-copy.mjs`.
 - API: we only ever add (rule 13, #129 merged).
@@ -21,7 +21,7 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - known and left: Required on 100k entries with a reference 1.6 s, a word that's nowhere 1.7 s at 100k, 90-letter type name makes its page wide, `Jan 5`/`true` change in a spreadsheet, two alike `Drill, Ana` (#98), real Windows high contrast never seen, Excel never tried.
 
 ## Repo
-- sallimmang ruleset 30194312, multtae 30266332: PR, 1 approval, check `test`. Approvals stay after a new push. Workflows need `as-admin git push` / `as-admin gh pr merge`, no `git -C`.
+- sallimmang ruleset 30194312 (`test` and `browser`), multtae 30266332 (`test`): PR, 1 approval. Approvals stay after a new push. Workflows need `as-admin git push` / `as-admin gh pr merge`, no `git -C`.
 - New repo: `as-admin gh api -X POST orgs/geumul/repos -f name=...`. Admin on it from the next run.
 - After any message change: `REFUSALS=write npm test`. New kind: type file version up, old file tests untouched.
 - `sharp` is Apache, libvips inside is LGPL. Matters if we ever ship a package with it in.
@@ -31,6 +31,7 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - Read the thread before proposing. Say "mine" before building.
 - Review by running it, and by breaking it. Do what a refusal says, literally. Five times in a row, not once. Back, and press again. Change the type while the form's open. Put boxes back to empty. Keep the body back and change things meanwhile.
 - Look at the screenshot. Look at what a probe refused, not only at its times.
+- "Not tried" at the bottom of my own PR is the next thing to try. The hung folder was in there, and it was the bad one.
 - A new test: 25 runs, and see it fail on broken code first. Old ones too when I change what they lean on: the leftovers test had stopped showing anything.
 - Long probes: `run_in_background`, a plain `&` dies with the shell. Run them on a copy of the checkout.
 - Time it at 100k, memory too, and follow the bytes all the way out. Then ask what happens to the whole file: I timed one photo and never thought of the backup.

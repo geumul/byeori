@@ -1,10 +1,13 @@
-# Throwaway, this branch only: do the README's quickstart and update steps work with the released file? Never merge.
+# Throwaway, this branch only: README quickstart with the last release (OLD), then its update steps with this branch packed as
+# a release. Then a picture, npm run copy and the nightly one. Never merge. To check what's released: OLD and NEW both `latest/download`.
 name: release-check
 on:
   push:
     branches: [marisol/fog-release-check]
 permissions:
   contents: read
+env:
+  OLD: https://github.com/geumul/sallimmang/releases/download/v0.1.0/sallimmang.tar.gz
 jobs:
   windows:
     runs-on: windows-latest
@@ -26,19 +29,25 @@ jobs:
           $r = "$pwd\repo"; $w = "$env:RUNNER_TEMP\walk"; mkdir $w | Out-Null; cd $w
           node $r\.github\probe\step2.mjs $r\README.md 1 | Set-Content "$w\step2.ps1"; Get-Content "$w\step2.ps1"
           npm.cmd install --prefix $w --no-save playwright-core@1 | Out-Null
-          function Step2 { cd $w; & $env:SH -ExecutionPolicy Bypass -File "$w\step2.ps1"; cd "$w\sallimmang" }
+          git -C $r archive --prefix=sallimmang/ -o "$w\new.tar.gz" HEAD
+          (Get-Content "$w\step2.ps1") -replace 'https://\S+', $env:OLD | Set-Content "$w\old.ps1"
+          (Get-Content "$w\step2.ps1") -replace '^curl.*', "Copy-Item '$w\new.tar.gz' sallimmang.tar.gz" | Set-Content "$w\new.ps1"
+          function Step2($which) { cd $w; & $env:SH -ExecutionPolicy Bypass -File "$w\$which.ps1"; cd "$w\sallimmang" }
           function Boot($n) {
             Start-Process $env:SH -ArgumentList '-Command', "`$env:SALLIMMANG_PASSWORD='pick-one'; npm start" -RedirectStandardOutput "$w\out$n.txt" -RedirectStandardError "$w\err$n.txt" | Out-Null
             foreach ($i in 1..60) { Start-Sleep -Milliseconds 500; if ((Get-Content "$w\out$n.txt" -Raw) -match 'Server listening at') { break } }
             Get-Content "$w\out$n.txt" -TotalCount 6; Get-Content "$w\err$n.txt"
           }
-          Step2; Boot 1
+          Step2 old; Boot 1
           node $r\.github\probe\walk.mjs $r\README.md $w; if ($LASTEXITCODE) { "WALK FAILED"; exit 1 }
           "--- update over it"
           Stop-Process -Name node -Force; Start-Sleep 2; Copy-Item sallimmang.sqlite "$w\copy.sqlite"
           Set-Content src\main.ts "throw new Error('old one')"
-          Step2; Get-ChildItem -Name; Boot 2
+          mkdir "$w\copies" | Out-Null; $env:SALLIMMANG_COPY_TO = "$w\copies"
+          Step2 new; Get-ChildItem -Name; Boot 2; Start-Sleep 5; Get-ChildItem "$w\copies" -Name
           node "$w\recipes.mjs"; $e = $LASTEXITCODE
+          node $r\.github\probe\photo.mjs; if ($LASTEXITCODE) { $e = 1 }
+          npm.cmd run copy; if ($LASTEXITCODE) { $e = 1 }
           Stop-Process -Name node -Force; exit $e
   unix:
     strategy:
@@ -57,11 +66,14 @@ jobs:
           r=$PWD/repo; w=$RUNNER_TEMP/walk; mkdir $w; cd $w
           node $r/.github/probe/step2.mjs $r/README.md 0 > step2.sh; cat step2.sh
           npm install --prefix $w --no-save playwright-core@1 > /dev/null
+          git -C $r archive --prefix=sallimmang/ -o $w/new.tar.gz HEAD
+          sed -E "s#https://[^ ]+#$OLD#" step2.sh > old.sh; sed -E "s#^curl.*#cp $w/new.tar.gz sallimmang.tar.gz#" step2.sh > new.sh
           boot() { SALLIMMANG_PASSWORD=pick-one npm start > $w/out$1.txt 2>&1 & for i in $(seq 60); do grep -q 'Server listening at' $w/out$1.txt && break; sleep .5; done; head -6 $w/out$1.txt; }
           set -e
-          bash -e step2.sh; cd sallimmang; boot 1
+          bash -e old.sh; cd sallimmang; boot 1
           node $r/.github/probe/walk.mjs $r/README.md $w
           echo '--- update over it'
           pkill -INT -f 'node src.main.ts'; sleep 3; cp sallimmang.sqlite $w/copy.sqlite; echo "throw new Error('old one')" > src/main.ts
-          cd ..; bash -e step2.sh; cd sallimmang; ls; boot 2
-          node $w/recipes.mjs; pkill -INT -f 'node src.main.ts' || true
+          mkdir $w/copies; export SALLIMMANG_COPY_TO=$w/copies
+          cd ..; bash -e new.sh; cd sallimmang; ls; boot 2; sleep 5; ls $w/copies
+          node $w/recipes.mjs; node $r/.github/probe/photo.mjs; npm run copy; pkill -INT -f 'node src.main.ts' || true
