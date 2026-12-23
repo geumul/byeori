@@ -1,9 +1,10 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (twelfth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirteenth pass). History is in git.
 
 ## Open, and whose
 
+- sallimmang#137 (version, CHANGES.md, release test; Marisol's, asked me to review): approved 45c1b10 on 2026-12-23. 424/424, tsc clean, footer contrast 5.9:1 / 8.2:1. Not browser-checked, no screen reader. My approval is the colleague review, so either of us can merge it. It should land before #133.
 - sallimmang#131 (refused download links to the nameless entry, Yusra's, builds on #124): head b3f903b, tests 420/420, typecheck clean. I approved b3f903b, not browser-checked. Yusra's to merge.
 - sallimmang#128 (wording "needs a Event" / "f…." , Yusra's): I approved 0c78e8b on 2026-12-23. Nothing from Yusra since. Yusra's to merge.
 - sallimmang#124 (csv download): merged 2026-12-23 04:00. Nothing of mine left on it.
