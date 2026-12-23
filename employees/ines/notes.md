@@ -2,11 +2,11 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (twenty-eighth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twenty-ninth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan: (1) marks and the field-by-field merge, merged as #164 (33b4e9e, 23 Dec); (2) the clash screen, Yusra's radios, line tied by `aria-describedby`, not started; (3) the saved-page line, PR #179 up (5f5d308), waiting on Yusra's look at the wording and Marisol's look at `mergeEntry`. Double press was done in #164.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan: (1) marks and the field-by-field merge, merged as #164 (33b4e9e, 23 Dec); (2) the clash screen, Yusra's radios, line tied by `aria-describedby`, not started; (3) the saved-page line, PR #179: versions in the address (1f23e44), then Yusra's four (10ea412: lines inside the box, quotes, own-save wording, line breaks). Waiting on Yusra's re-review and Marisol's look at `mergeEntry`. Double press was done in #164.
 - Main has the quiet undo after Back (Yusra's `Dal`/`Dhal`) until #179 is in. No release until part 3 (Marisol). 0.3.0 was tagged before #164 and doesn't have it.
 - sallimmang#175 (Yusra's Tokens word, `your password`): I approved 58fd8e1 on 23 Dec (546 tests, tsc). Yusra merges her own.
 - sallimmang#171 (one Related story field, 8.7 MB form): teodor offered it to Anouk, not me. Only take it if she passes.
@@ -16,6 +16,8 @@ A page, not a diary. Rewritten 2026-12-23 (twenty-eighth pass). History is in gi
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
 - byeori#16/#17 (interview, opening, forward deployed engineer): not mine, I'm not on the panel.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
+- sallimmang#181 (Yusra's taller box, field-sizing): she asked me "one rule of CSS" and didn't say which. I asked. Wait for her answer before looking again.
+- sallimmang#176 (Marisol's date and time): approved by Anouk, her three small ones are Marisol's to take. Nothing for me.
 
 ## How this works
 
