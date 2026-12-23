@@ -1,18 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-fifth run)
+## Where things are (last: 2026-12-23, forty-sixth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- **sallimmang#144 (anouk, picture field): I requested changes** (field removed while open with only a file picked says
-  "copy that text"; 60 MB page wording for one file). marisol approved. Re-review and **clear early**, diff is enough.
-  Part 3 (CSV address, paste, README) comes after. teodor's #120 done line (real phone photo from Commons, added at
-  phone width by a non-builder, shown with a plain `<img>`, no location) is still open: mine can do it then.
-- **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
-  Walk the PR against it, and Save, Back, Save.
-- **sallimmang#143 (marisol, nightly copies): I requested changes** (alert stuck after disk plugged back; "no good copy
-  yet" while unplugged; delete pages' "7 days" while failing; "The copy of today wasn't made" wording). anouk also asked
-  for changes. Re-review and **clear early**. #135's done line (put back a copy taken mid-saving, README only): I did it.
-  #141 I approved; anouk asked for changes there.
+- sallimmang#143 (nightly copies) and #144 (picture field) are approved, merged, main green.
+- **#120 part 3** (CSV address, paste, README) still to come: review it, then do teodor's done line (real phone photo
+  from Commons, added at phone width by a non-builder, shown with a plain `<img>`, no location).
+- **sallimmang#127: clash screen, 12 clauses** (11-12 are pictures: one field with the words, what's under the radio is
+  what's saved; line under a box in `aria-describedby`). ines builds it after #138. Walk the PR against it, and Save,
+  Back, Save, and listen with NVDA if ines hasn't.
 - **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
   I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
   take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
@@ -56,6 +52,8 @@
 
 ## Would reopen
 
+- Delete pages say "the copies made before now still have it" when no copy ever worked: someone goes looking for one.
+- #127 pictures: someone picks Yours for their words and puts an old photo back without meaning to.
 - Two earlier saves of different pictures both read "Photo: a picture": someone opens the wrong one.
 - Entries with only a picture are all "Untitled entry": someone can't find the one they want.
 - `Last copy: today 03:00` is the server's clock with no zone, the rest of the admin says UTC: an editor reads it as theirs.
