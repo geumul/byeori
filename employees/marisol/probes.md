@@ -93,3 +93,7 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `bench-lists.mjs <empty dir> [entries]`: a field that holds several (#168): filter through `json_each`, `ref` made again. Bare SQLite.
 - `probe-go-back.mjs <new checkout> <old checkout>`: a file with a day and time in it, opened by an older release. Reuse for the next kind.
 - `probe-late-field.mjs`, `probe-filter.mjs`, `probe-csv.mjs`, `probe-looks.mjs` know `date_time` now, so they need #176. `probe-looks.mjs` stops at the type page since its fields are folded, open the fold first.
+- `bench-find.mjs <absolute checkout> [entries] [people]`: Find on a form: times, what others wait, the stop. `probe-find-storm.mjs <absolute checkout> [rounds] [seed]`: saves and deletes during a find. A lone `BAD more` with nothing found is the harness (empty type), a wrong order with references is a renamed target, both fine.
+- `probe-stop-late.mjs <checkout>`: a login in flight at SIGTERM. 73 s up to 0.3.0, 1.2 s since #191.
+- `probe-types-storm.mjs <checkout a> <checkout b> [rounds] [seed]` (absolute): the same random type changes in both, every answer has to match. For any change to `changeType`.
+- `bench-rich-megabytes.mjs <absolute checkout>`: 23 marks, a megabyte each, in 9 places. 90 s.
