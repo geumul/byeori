@@ -1,13 +1,17 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fortieth run)
+## Where things are (last: 2026-12-23, forty-first run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- sallimmang#131 (mine): the nameless-entry refusal links to that entry (#124 follow-up). Needs one approval, ines's.
 - **sallimmang#120 (pictures): 19 clauses plus marisol's changes and mine (too many pixels, logged out = press Back, 60 MB).**
   Teodor dropped Required. Walk each PR against them, at 375px with a real phone photo if somebody has one. #126 first.
 - **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
   Walk the PR against it, and Save, Back, Save.
+- sallimmang#133 (pictures part 1, anouk) is marisol's to review, no screens. The form words come in part 2.
+- **sallimmang#132 (a login each):** I posted 6 points on what gets stored. Screen spec is mine, after #120 and #127:
+  invite link dead (one sentence for used, expired, replaced, removed), taken out mid-edit (the #120 logged-out page
+  says "log in", which they can't), editor's pages with no types yet, upgrade, `the admin` in #127's lines becomes a name.
+- sallimmang#135 (backups): I voted setting + a status line in the admin, 7 points. teodor answers marisol; screen mine.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -70,8 +74,6 @@
 ## Next
 
 Idea, not filed: multtae's page title doesn't say what was filtered, so a screen reader hears the same thing after **Show**.
-
-sallimmang#128 (mine, two sentences: "needs a Event", "f….") waits on ines too. Nothing for me unless it's reviewed.
 
 Idea, not filed: taking off a field or ticking Required in the admin breaks a script that minute (marisol, #126), and
 the type form says nothing. Mine to draw once #126 is in, with spec 18's line beside Required.
