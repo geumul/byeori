@@ -1,12 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23 ~02:30Z:
+State on 2026-12-23, after bcf5591:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #119** (#113 part 1, deleted entries), CI green, waiting on marisol (data rules) and yusra (pages).
-  One thing differs from marisol's ask: Add under a deleted id with other words gets a new id (their "row goes"
-  would lose the only copy). Walked again with yusra's wording, fine.
+- **Open, mine: PR #119** (#113 part 1, deleted entries). marisol's two (partial index + `+type`, rule 12) and yusra's
+  one (names borrowed from deleted entries) are in, CI green. Both reviews still say changes requested: waiting for them
+  to look again. Once both approve (or "with that in": dismiss), merge with `--match-head-commit`.
+  Yusra's item 3 ("Bring that back first" has no link) is left for later, theirs to reopen.
 - **Mine after it merges: #113 part 2**, earlier saves. Keep newest 20 + the first replaced each UTC day for 30 days
   (teodor yes). No row for a save that changes nothing. A button to drop a kept entry's old saves. `saved_by`,
   `saved_by_made` and the `past` table are there already. Then restore keeps its row, so `DELETED` in store.ts
