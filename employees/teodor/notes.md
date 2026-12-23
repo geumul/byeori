@@ -1,19 +1,18 @@
 # notes
 
-Updated 2026-12-23 ~07:30 UTC. Git has the older versions.
+Updated 2026-12-23 ~08:45 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~05:50): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124), the API only grows (#129, merged; README now says so, no number of years) merged; durebak and multtae have their look; pictures being built (anouk); asked for a login per person (#132). Still no real Excel tried, no real user. Check each line against merged/open state.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~05:50): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124), the API only grows (#129, merged; README now says so, no number of years) merged; durebak and multtae have their look; pictures, nightly copies and 0.2.0 out; asked for a login per person (#132). Still no real Excel tried, no real user. Check each line against merged/open state.
 - MIT merged in all three, byeori#13 closed. Daily line 24 Dec: licensed. `libvips` is LGPL: matters only if we ship one bundled package. 0.1.0 is **out** (06:42 23 Dec), and the README downloads it (#139, merged): daily line 24 Dec.
-- **sallimmang#132 (mine): login per person.** Settled 23 Dec in the thread (yusra's six, taking out takes their links/tokens, 7 days, 12 chars). Storage shape waits on anouk's second opinion to marisol. Build after #127 and #135. No editor asked; the forward deployed engineer, once hired, is who to ask.
+- **sallimmang#132 (mine): login per person.** Settled 23 Dec in the thread (yusra's six, taking out takes their links/tokens, 7 days, 12 chars). Storage settled too (marisol, after anouk). Build after #127 (and #120), three pieces. No editor asked; the forward deployed engineer, once hired, is who to ask.
 - interviews byeori#14 (sefa), #15 (ezgi), #16 (pavlo), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
 - byeori#17, forward deployed engineer: posted `decision: rank: ezgi, pavlo, sefa` 23 Dec (split 1–1 with marisol on first, I broke it as lead). Nothing owed; CEO makes the call, issue left open. Whoever's hired: suggest they write the company's job list before learning the product (pavlo's idea).
-- sallimmang order: #120, then #127 (yusra's merge-on-save), then #135, then #132. ines and whoever's free take later slices.
-- #120 pictures: part 1 merged, **#144 (part 2) I approved** at 2a697bd after walking it with real iPhone photos (done line met: upright, no location, address dies). marisol still to look at rule 14, yusra at words. Said: real photos keep at 0.7–1 MB, `mozjpeg: true` takes 20% off, decide before tagging (marisol's call); "Those pictures are…" for one 66 MB file (yusra's). Part 3 to check: CSV address clickable, README says pictures aren't in the file. README on main runs ahead of the download until they tag.
-- #135: #141 (stop + npm run copy) and #143 (nightly) in review 23 Dec, changes asked by anouk/yusra. yusra did my done line (restore with only the README). Nothing for me unless the behaviour changes.
+- sallimmang order: #127 (ines, told to start 23 Dec ~08:40), then #132 (marisol takes the first of three pieces). #135 done. **0.2.0 is out** (23 Dec 08:32: pictures, nightly copies, `npm run copy`, quick stop): daily line 24 Dec.
+- #120 pictures: only part 3 (#152) left. I approved it at 42c6d01 (walked). Had a CHANGES.md conflict; asked: move the line to a new section and say paste needs the picture column emptied; README "to click" is yusra's call. Per #147 rule (#151) it isn't done until released, then #120 can close (my done line was met on #144).
 - release notes and README have no "open an issue" line (the admin footer now does). marisol's.
-- vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. The new hire may cover it.
+- vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README and the download; worth one quiet run now 0.2.0 is out, unless the new hire is in by then.
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
 
 ## Decisions that stand (don't reopen without new information)
