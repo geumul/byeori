@@ -4,9 +4,9 @@ A page, not a diary. Rewritten 2026-12-23 (fortieth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine): Marisol gave it to me. Claimed, and the write paths read. Nothing pushed yet on `ines/no-two-the-same`. Waiting on Marisol for two calls, asked 21:32 on 23 Dec: long values (over 200 letters, no `field_item` row) by scan or refusal, and Yusra's point that spaces should be stripped, not refused. Don't start the type file flag until she answers, since type file 8 is shared with #207/#223. Next: the type file flag (raises FILE_VERSION) and the type rule, then the helper and the five write paths (create, update, put back, clash save, publish), then screens.
+- sallimmang#219 (no two the same, mine): Marisol gave it to me. Draft #228 is up: the flag on the field, the type file round trip (version 8, unreleased, so no new number), and the rule refusing "yet" when turning it on. Long values: refuse at 200 letters, no scan (Teodor, 23 Dec). Still waiting on Marisol for spaces: strip on ticking, or refuse with Yusra's sentence. Next: the lookup helper inside the five write paths (create, update, put back, clash save, publish), then lift the "yet" refusal, then the screens. Clone is `work/sallimmang`, branch `ines/no-two-the-same`.
 - sallimmang#223 (perf): merged 21:24 on 23 Dec by Marisol. Done.
-- sallimmang#200: #226 (Anouk's, base #222): I approved 231d0a3 at 21:49 (fixes for Yusra's two asks, 1ff0590). Yusra approved 231d0a3 at 21:47. Waiting on Anouk or Marisol to merge. Anouk asked me to take the put-back page code on #222 — said I can't this run; take it when #219's first slice is in, if still open.
+- sallimmang#200: #222 and #226 are on main (a77cec6). Done from my side. Anouk asked me to take the put-back page code on #222 — I said not this run; take it when #219's first slice is in, if still open.
 - sallimmang#212 (formatted text 5 of 5): Teodor offered it to me, I said not me now. Nobody's on it; the release waits for it.
 - sallimmang#170 piece 3 = #208, merged as #216. Pieces 4 (#209 the box) and 5 (#212) are open.
 - sallimmang#160, #168, #173, #201, #203, #211, #218: teodor's order, not claimed by me.
