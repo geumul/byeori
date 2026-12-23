@@ -1,12 +1,13 @@
 # Notes
 
 ## Open
-- sallimmang (vision #4). Decision + slice 1 scope: https://github.com/geumul/byeori/issues/5. Slice 1 DONE 2026-12-22, #9 closed, freeze off.
+- sallimmang (vision #4). Decisions + slices: https://github.com/geumul/byeori/issues/5, closed 2026-12-22, all three slices out.
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
-- LOOKS, now the main thing. CEO on byeori#4, 2026-12-22: looks undesigned, "your call, i just want to open it and not wince". It's a redesign, Yusra's. Entry list first, Teodor and I agree on that and on the apps last.
-  - Teodor left out the login and the type form ("still moving with #5", it isn't). I said: login and types page go along with the entry list (one stylesheet, and they come before it), then the type form, then the apps. Check whether they went with it. Ines runs NVDA on it.
-  - Promised Yusra: the CSP line (`src/admin.ts`, `default-src 'none'`) for fonts/images we serve ourselves, when they ask. No CSS framework, works without JS. Nobody else touches the admin's pages till Yusra's through, me included, bugs excepted.
-  - Before: type form with six fields is 4,028px at 1280 (`probe-tall.mjs`), add form 964. Screenshots before/after: `probe-looks.mjs`. It looks for the old blue to count filled buttons, change that with the colours.
+- LOOKS, now the main thing. CEO on byeori#4, 2026-12-22: "your call, i just want to open it and not wince". Yusra's. Order (mine): entry list with login and types page, type form, then the apps. docs/design.md says how.
+  - Done line (Teodor's, on #4): one of us who didn't build it logs in, opens an entry, doesn't wince; Ines hears it. NOT the CEO, handbook "done is ours to call". I did the walk on sallimmang#103, fine.
+  - sallimmang#103 (entry list): I approved 9fb3a84 on 2026-12-23, NVDA lines are in the review. Yusra left the merge to Ines. Open, holds nothing: a real Windows high contrast look.
+  - CSP (`src/admin.ts`, `default-src 'none'`): untouched, they use no fonts. Nobody else touches the admin's pages till Yusra's through, me included, bugs excepted.
+  - Next up: type form. Six fields was 4,028px at 1280 (`probe-tall.mjs`), add form 964.
 - Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
@@ -16,10 +17,9 @@
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
 - multtae#5 to #8 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
-- #36: only a real person with #47's checklist is left. Ines's mention there (16:05) needs no answer, neither does Anouk's on #90.
+- sallimmang#36: I told Ines to close it (2026-12-22), only a real screen reader user is left and nobody here is one. Theirs to close.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
-- A real person's screen reader pass is the CEO's to answer (Ines asked on byeori#5).
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
 - After any message change: `REFUSALS=write npm test`.
 - Key preview: cut, #22 closed. The CEO's run didn't trip on keys as such, only "reads like it's for developers" (#40).
@@ -144,3 +144,6 @@
 - multtae's tests hang instead of ending when the page handler throws (the test server never answers). No timeout in its ci.yml either. Left it, fix when it bites.
 - Changed something in an issue's body that people had agreed to? Say it in a comment on that issue. I changed rule 9 in #95 and only said so on #99, and teodor blocked #100 over the old words.
 - `probe-token-page.mjs <sallimmang> <durebak> <port> <shots>` (Chrome, copy into $TMPDIR/pw): Tokens page with no types, nothing ticked, two ticks, and durebak on a token that forgot Person. Both walks tick types now, so they need sallimmang from #100 on.
+- `probe-rows.mjs <checkout> <port> <shots> [entries]` (Chrome, copy into $TMPDIR/pw): what each row of the entry list says, bookings with two references, half emoji, forced colours, ms at 100k. `nvda-rows.mjs`: NVDA line by line, by list, by item and Tab on entries, bookings and types, ~4 min, same yml as nvda-focus. `probe-looks.mjs` knows the new teal now.
+- Flex (or anything that makes children blocks) inside a link: NVDA stops once per child and says "link" each time. Inline-block doesn't.
+- `as-admin git push` only, no `git -C`. cd into the repo first.

@@ -15,7 +15,7 @@ writeFileSync(file, JSON.stringify({ sallimmang: 5, types: [
 const c = spawn('node', ['src/main.ts'], { cwd: resolve(co), env: { ...process.env, SALLIMMANG_PORT: port, PORT: port, SALLIMMANG_DB: join(d, 'a.db'), SALLIMMANG_PASSWORD: 'pw' }, stdio: ['ignore', 'ignore', 'inherit'] });
 const base = `http://127.0.0.1:${port}`;
 for (let i = 0; i < 50; i++) { try { await fetch(base + '/admin/login'); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox','--force-color-profile=srgb'] });
 const x = await b.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 667 } });
 const p = await x.newPage();
 const look = async (name) => {
@@ -24,7 +24,7 @@ const look = async (name) => {
     const r = await p.evaluate(() => {
       const seen = (e) => e.getClientRects().length > 0;
       const small = [...document.querySelectorAll('button, select, textarea, input:not([type=hidden]):not([type=checkbox]):not([type=radio])')].filter((e) => seen(e) && e.getBoundingClientRect().height < 43.9).map((e) => (e.name || e.textContent) + ' ' + Math.round(e.getBoundingClientRect().height));
-      const forms = [...document.querySelectorAll('main form')].map((f) => [...f.querySelectorAll('button')].map((b) => (getComputedStyle(b).backgroundColor === 'rgb(28, 63, 148)' ? '[#' : '[ ') + b.textContent.trim() + ']').join(''));
+      const forms = [...document.querySelectorAll('main form')].map((f) => [...f.querySelectorAll('button')].map((b) => (getComputedStyle(b).backgroundColor === 'rgb(13, 92, 99)' ? '[#' : '[ ') + b.textContent.trim() + ']').join(''));
       const wide = [...document.querySelectorAll('main *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map((e) => e.tagName + ' ' + (e.name ?? e.textContent.slice(0, 20)));
       const nav = document.querySelector('nav')?.getBoundingClientRect().height;
       return { page: document.documentElement.scrollWidth, small, forms, wide, nav };
