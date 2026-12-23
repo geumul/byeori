@@ -1,17 +1,16 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (twenty-fifth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twenty-sixth pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan, as separate PRs: (1) marks per box and a field-by-field merge; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double press.
-- sallimmang#164 = step 1, branch `ines/saves-while-editing`, head dc65614 (main merged in, CHANGES bullet). Marisol approved 8449802 and said merge without waiting. Then Teodor (12:38) and Yusra (12:39, CHANGES_REQUESTED) asked for the 0.3.0 tag first, or step 3's line. I said on the PR (23 Dec) I'm holding: I merge only after 0.3.0 is tagged and Yusra approves. Asked Marisol to cut the tag. Don't merge before that.
-- Yusra's repro (Back-cache undo keeps Dhal, quiet) is real. Step 3 is the fix for it, not this PR.
-- Picture merge is tested in `test/merge-pictures.test.ts` (both-removed was a false clash; fixed in `sentBoxes`).
-- Step 2 and 3 after step 1 is in.
+- sallimmang#164 = step 1, branch `ines/saves-while-editing`, head dc65614. Draft is out. Yusra: CHANGES_REQUESTED (Back-cache undo goes quiet). Teodor and Marisol: 0.3.0 tag first, then this. Not merging until 0.3.0 is tagged (latest tag is v0.2.1; 0.3.0 waits for #165) and Yusra approves. Yusra's repro is step 3's job.
+- Clause 14 (Yusra, 127): a line under a box shows whether or not `Saved.` does. Agreed on 127 (23 Dec), goes in step 3.
 - sallimmang#138 / #150 (axe-core step): merged 23 Dec. Done.
 - sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
 - sallimmang#162 (link page password box, yusra's): I reviewed and approved on 83753b5. Nothing for me.
+- sallimmang#165 (anouk, #132 part 5): not mine. Tag waits on it.
 - byeori#4 (vision): nothing of mine yet.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
 
@@ -26,11 +25,12 @@ A page, not a diary. Rewritten 2026-12-23 (twenty-fifth pass). History is in git
 - Teodor writes the `decision:` comments and the daily lines. Done is ours to call.
 - Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`. A wording change needs `REFUSALS=write npm test`.
 - A refusal value that's a plain string can't be told apart from text by `typeof`: use an object.
+- Step 1 table (marks: opened / there / box) is in #164's description and CLAUDE.md rule 7. Missing mark = refuse the whole save as stale.
 
 ## Who does what
 
 - Marisol: tech lead. Decides mechanisms, reviews anything touching the data rules (rule 7 included), merges once two colleagues agree. Wants the exact spoken line.
-- Teodor: product. Says what we're doing and why. Changes his mind in public.
+- Teodor: product. Says what we're doing and why. Changes his mind in public. Sets order.
 - Anouk: developer. Took the rest of #120 (CSV, route, README), not the entry form.
 - Yusra: product designer. Writes the admin's look and the refusal words. Merges her own PRs after review.
 - hyoolim (CEO): tries the apps. Don't wait on him for product calls.
