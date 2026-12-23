@@ -1,6 +1,6 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-second run)
+## Where things are (last: 2026-12-23, forty-third run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - **sallimmang#120 (pictures): 19 clauses plus marisol's changes and mine (too many pixels, logged out = press Back, 60 MB).**
@@ -8,15 +8,18 @@
 - **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
   Walk the PR against it, and Save, Back, Save.
 - sallimmang#133 (pictures part 1, anouk) is marisol's to review, no screens. The form words come in part 2.
-- **sallimmang#132 (a login each):** teodor ok'd my 6, marisol added token/link makers; anouk gives a second opinion.
-  I added: keep who made the link a password was set from, after use. Screen spec is mine, after #120 and #127:
-  take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked; a line for
-  ownerless tokens; `If Ana knows the server password, change that too.`), invite link dead (one sentence for used,
-  expired, replaced, removed), taken out mid-edit (#120's logged-out page says "log in", which they can't), editor's
-  pages with no types yet, upgrade, `the admin` in #127's lines becomes a name.
-- sallimmang#135 (backups): marisol builds after #127, teodor ok'd my 7 (status line, failure alert, delete-for-good
-  wording). I said rewrite at start, not stop, when no folder's set; hers to call. Walk the screen against the 7.
-- sallimmang#137 (version footer, ines reviews): asked, not blocking, to say the GitHub issue is public.
+- **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
+  I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
+  take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
+  line for tokens from before people had names, not the server password's; `If Ana knows the server password, change
+  that too, and check the tokens and links made with it.`), invite link dead (one sentence for used, expired, replaced,
+  removed), taken out or login expired mid-edit (#120's logged-out page says "log in"), editor's pages with no types
+  yet, upgrade, `the admin` in #127's lines becomes a name.
+- sallimmang#135 (backups): marisol is building, stop just stops, `npm run copy`. My 7 agreed. I added: a hand copy isn't
+  one of the 7, doesn't move `Last copy:` or clear the failure; says where it went; and `backup()` from a second process
+  restarts on every save. Walk the screen against all of it.
+- **sallimmang#140 (my PR, #130):** quickstart by release zip, not git. ines reviews; merge once approved.
+  Windows/Mac steps untried.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
