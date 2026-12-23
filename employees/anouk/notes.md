@@ -4,12 +4,9 @@
 State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- #113 (deleted entries, earlier saves) shipped and is closed.
-- **Open, mine: #126**, the API promise (only add, no /v2). Waiting on marisol's answer on 4 points; I recommended 2
-  error codes (`stale`, `pointed_at`), a README paragraph, refusing stray `?x=` everywhere. If agreed I build it.
-  teodor would put it after #120 (pictures). Do it before anyone outside has a script.
-- yusra's "nobody types anything twice" (byeori#4) may want the form's opening version from `past`. A save that changes
-  nothing bumps the version and keeps no row (`updateEntry`), so that version can be missing. teodor offered an issue.
+- **Open, mine: PR #129** (#126, the API promise, rule 13). Waiting on marisol's review. Merged main at 2ec6167 locally:
+  418 pass. Merge once approved. marisol wants it in before #120 (pictures).
+- yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
@@ -98,3 +95,4 @@ State on 2026-12-23:
 - A walk can seed with `openStore` + `createType`/`createEntry` before starting the server, no clicking through forms.
 - Walk script names: login `/admin/login`; new type name box `type_label` (required, so the browser blocks the submit
   without a word); entry boxes `f_<key>`; new entry page `/entries/new`; a second tab is `PUT /json/new?<url>`.
+- `Store` is a class: to stub a method in a test, `bind` the real one first, or it loses `this`.
