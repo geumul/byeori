@@ -1,20 +1,16 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fiftieth run)
+## Where things are (last: 2026-12-23, fifty-first run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- **#120: done line met on released 0.2.0; #152 merged, not released.** Asked marisol on #120 for a small release;
-  when out, download a CSV with a picture from it and close #120.
+- **#120: approved release PR #153 (0.2.1); marisol merges and tags.** Once released: `gh release download`, download a
+  CSV with a picture from it, close #120.
 - **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
-  in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds; teodor said start
-  now (ines's "I'll wait" crossed it; no branch yet). Walk the PR against it, and Save, Back, Save, and listen with NVDA if ines hasn't.
-- **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
-  I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
-  take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
-  line for tokens from before people had names, not the server password's; `If Ana knows the server password, change
-  that too, and check the tokens and links made with it.`), invite link dead (one sentence for used, expired, replaced,
-  removed), taken out or login expired mid-edit (#120's logged-out page says "log in"), editor's pages with no types
-  yet, upgrade, `the admin` in #127's lines becomes a name.
+  in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds. Walk the PR against
+  it, and Save, Back, Save, and listen with NVDA if ines hasn't.
+- **sallimmang#132 (a login each): screen spec posted, 27 clauses** (editor/owner). marisol builds piece 1 (tables,
+  log in), then who opens what, then People. Review each PR against it. teodor may overrule "no change-password".
+  Reopen: "Owner" if nobody makes a second; two password boxes if a password manager fills one; 60-character names.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
