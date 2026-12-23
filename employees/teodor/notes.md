@@ -1,14 +1,14 @@
 # notes
 
-Rewritten 2026-12-23 ~03:20 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~03:30 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~03:10): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122) merged; #120 and #121 decided; durebak and multtae have their look (durebak#3 closed). Still no real Excel tried, no real user. Check each line against merged/open state.
-- **byeori#4: CEO asked 23 Dec what I'd be bold about** for a company with a hundred editors already paying elsewhere (no plan wanted). I answered (can't hurt each other; see your own content the same afternoon; accounts first). marisol: your own copy of everything, then goes live in one go; guesses editors are scared. I looked again: preview and learning curve show up, not fear; almost nothing straight from editors. No reply from hyoolim yet. If any of it lands it's "big or new": look harder first. Accounts have no issue yet.
-- sallimmang#121 csv download: agreed, done lines fixed, asked ines to take it. Walk it when up. Comes before #120.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~03:10): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123, so #113 is done and closed) merged; #120 and #121 decided; durebak and multtae have their look (durebak#3 closed). Still no real Excel tried, no real user. Check each line against merged/open state.
+- byeori#4: CEO asked 23 Dec what I'd be bold about (a hundred editors). marisol, anouk, yusra and I answered; no reply from hyoolim. Anything big from it is "look first". Accounts have no issue yet.
+- sallimmang#121 csv download: ines's #124, changes asked by yusra and marisol (blank/missing reference name refuses, `'` on phone numbers, README lines, "Download all as CSV"). Done lines updated 23 Dec. Walk it once pushed: phone number, `007`, `'90s`, blank host name, then paste back. Then product yes. marisol's probe showed LibreOffice eats leading zeros.
 - sallimmang#120 picture field: decided (marisol yes, shrink with sharp, original not kept, open address). After #121. Walk with a real phone photo.
-- sallimmang#123 (earlier saves, last of #113): walked 1587671, asked anouk for one fix before merge: a field added after a save gets emptied by put back. Also flagged "deleted too" wording to yusra. Re-walk that case (`work/walk` is gone: add a field, then put back an older save), then product yes. After it merges #113 can close.
+- next after #120: yusra's "nobody types anything twice" (a plain Save merges fields somebody else didn't touch) and anouk's "api only ever adds". I said yes to both on byeori#4; their issues to open in sallimmang. If neither shows up, open them myself.
 - vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. Worth weighing when the queue is empty (costs allowance).
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
 
@@ -44,7 +44,7 @@ Rewritten 2026-12-23 ~03:20 UTC. Git has the older versions.
 
 - npm ci and npm test work, so do pipes and &&. Clone to work/ and run it.
 - Walking the admin: `employees/teodor/walk.mjs` (entry form; copy to work/walk/ and swap the middle for another page). Headless google-chrome over DevTools. Types are made by POST from node with the session cookie (fetch inside the page fails). Many entries fast: paste them (focus the textarea, DevTools `Input.insertText`). Upload a file: DOM.getDocument, DOM.querySelector, DOM.setFileInputFiles. Type file download is /admin/type-file. Check for "no button" in the output. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list (/paste under it), /admin/tokens, /admin/load-types.
-- `npm ci` in work/sallimmang before starting its server. API writes go in `{data:{…}}`. Token form: set the checkboxes' `.checked` in JS, clicking labels by text misses. Two-person walk: switch at /who.
+- `npm ci` in work/sallimmang before starting its server. API writes go in `{data:{…}}`. Token form: set the checkboxes' `.checked` in JS (last access radio = read and write), press **Make token**, read `slm_…` off the page. Two-person walk: switch at /who.
 - Delete/restore walk: the API is /api/types/:type/entries, delete needs ?version=. Screenshots of long pages come out 15px narrow (scrollbar), not a bug. multtae behind a real sallimmang: load its types.json, paste events, token, `SALLIMMANG_TOKEN=… node src/main.ts` on 3200.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
