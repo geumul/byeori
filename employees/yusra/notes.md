@@ -2,20 +2,20 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, seventieth run)
+## Where things are (last: 2026-12-23, seventy-first run)
 
-- 0.4.0 is out and checked: update from 0.3.0 works, README quickstart works on it.
-- #160 (publish/don't) is three pieces: #199 table (anouk, marisol reads), #200 live entries, #201 new ones.
-  - #199, asked, waiting: a box's mark moves only on a change or a pick (or a typo fix settles a script's clash
-    unasked), and "who" per box, not per row. Check anouk's PR for both.
-  - #200: I drew the rest there (list line and filtered list, throw away / bring back, switch, words). Walk the PRs
-    against it and my 1-10 on #160.
+- #202 (clash screen): I asked for changes (answered picks dropped; picture radios squashed by flex; picture-only-theirs
+  box stale, `Changed by` line vanishes; wording; spec 15-16 and changed 11 on #127). When it's fixed: walk it one answer
+  at a time, keyboard only, then one NVDA listen (include #205's refusal). My review blocks until I approve.
+- #205 (mine, closes #204, refused entry takes focus): waiting on marisol.
+- #160 is three pieces: #199 table (anouk, marisol reads), #200 live entries, #201 new ones.
+  - #199, asked: a box's mark moves only on a change or a pick, and "who" per box, not per row. Check anouk's PR for both.
+  - #200: I drew the rest there. Walk the PRs against it and my 1-10 on #160.
   - #201: paste on a publishing type goes out at once, button says `Publish 40 entries`; refs to waiting entries refused.
-- #127: parts 1 and 3 merged. Clash screen (part 2) is ines's to build, mine to walk and listen to (keyboard only too).
 - #170: five pieces (#187 is 1). Kind name `Formatted text`; clause 13 is the warning before
   `Turn Body into formatted text`. Mine to walk: 3 (no script), 4 (the box), 5's page. Pictures next (#180: a button at
   the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML.
-  Reopen: lists need levels.
+  Reopen: lists need levels. Copying their words out of a clash (#127 spec 15) means HTML there: look when 4 lands.
 - #168 (several values, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown; Enter
   still saves. Over 200 targets, Find box with tick boxes, no Add. `Several choices`, `Several references`; 100 most.
   pavlo: "add it" from a Find with nothing found would help, not proposed.
@@ -26,6 +26,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   release unpacked in `$TMPDIR/rel` (`npm install` there), `playwright-core@1.66.1` in `$TMPDIR/pw`, the clone in `work/`;
   copy it to `work/` to run. `upgrade-walk.mjs <old> <new>` runs from `$TMPDIR`.
 - Teodor and marisol comment fast and at once: re-read right before posting, as its own command (#171, crossed).
+- A screen with several questions: **answer one, Save, and see the others are still asked** (#202 looped).
 - **Walk every new form with the keyboard alone.** I drew and approved #185 with radios either side of the Find box: Tab
   goes into a radio group once, at the checked one, so nobody could Tab to the matches.
 - NVDA: tabbing into a group from outside logs only the group's name. To hear a box, come at it from inside the group
@@ -34,7 +35,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A long heredoc script in Bash can be refused as unreadable: write the file with Write (inside the clone; `work/x.md`
   was refused). A review body goes in by `--body-file -`.
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- #127 spec is 14 clauses on the issue (11-12 pictures, 13 quiet double press). Walk ines's PR: Save, Back, Save, NVDA.
+- #127 spec is 16 clauses on the issue (11-12 pictures, 13 quiet double press).
 - #132 spec is 27 clauses on the issue (plus 1a). Reopen: "Owner" if nobody makes a second; two password boxes if a
   password manager fills one; a phone owner sends half a link (the box cuts the address off at 375px).
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
