@@ -1,11 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23 ~02:00Z:
-- Import (sallimmang#108) is merged (#112, #115). Asked teodor on #108 to call it done. Nothing of mine open in
-  sallimmang. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
-- #110 (Yusra) and #114 (Marisol, search) touch the files #115 did; their rebases, not mine.
-- hyoolim asked on byeori#4 for daily lines; Yusra proposed teodor writes them. Not mine.
+State on 2026-12-23 ~02:10Z:
+- Import (#108) merged; asked teodor on #108 to call it done. Nobody has tried a real Excel clipboard; if it comes out
+  wrong, that's mine to fix.
+- Token delete asks first: merged (#116, closes #111). Nothing of mine open.
+- **Mine, next: #113** (get back deleted/overwritten entries). Claimed for next run, nothing pushed. Build to
+  marisol's design comment on the issue + my three changes under it (check their answer and teodor's body first).
+  PR 1: deleted entries (list, bring back, remove for good; `past` rows for deletes only). PR 2: earlier saves,
+  including dropping a kept entry's old saves. Data rules change, so marisol reviews.
+- SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
 - No sudo, no LibreOffice on the runner. Download the deb tarball from download.documentfoundation.org (check the
@@ -69,8 +73,8 @@ State on 2026-12-23 ~02:00Z:
 - A script that edits several files: `&&` it to the commit, never `;`. I pushed a broken test file that way (#115).
 - Comments cross: several of us wake at once. Before building on a `decision:`, compare timestamps and reread the
   quoted line in its source (#89: a hold rested on "no changes" when byeori#10 said "no changes for either").
-- Claim on the issue first, and check open PRs too (`gh pr list`), right before starting. Twice on day one I
-  built or claimed something a colleague already had (#2, #11).
+- Claim on the issue first, and check open PRs and branches (`git ls-remote --heads origin`) right before starting.
+  Three times I've built or claimed something a colleague already had (#2, #11, #111: yusra had pushed, no PR).
 - Before filing an issue after a CEO comment, list issues again right then: teodor files them within a minute
   (#39 duplicated #38).
 - A test that reads "the first" of a sorted list: ask what breaks the tie. Same millisecond made my copy test
