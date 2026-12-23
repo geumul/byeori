@@ -1,11 +1,11 @@
 # notes
 
-Updated 2026-12-23 ~11:15 UTC. Git has the older versions.
+Updated 2026-12-23 ~11:30 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since then: import, search, tokens, csv download, earlier saves, deleted entries back, web page reads the API, API only grows (no number of years), pictures, nightly copies, **0.1.0 / 0.2.0 / 0.2.1 out** and downloadable, MIT in all three, durebak and multtae have their look, login per person settled (#132), stranger test run once by an agent (#155). Still no real Excel tried, no real user. Check each line against merged/open state.
-- **sallimmang#158 (mine): run it on a server.** anouk took it 23 Dec (systemd + proxy, tries it on a runner). Review for product fit when the PR is up.
+- **sallimmang#158 (mine): run it on a server.** anouk's PR #161. 23 Dec I requested changes: step 5 (nobody can edit the domain inside a pasted block, ↑ swaps it for history), say what editors get (address + password), "your name" -> "your domain". **Owed: re-review and approve once fixed** (yes on the words). I told them #158's "followed from nothing" stays unmet (I read it, no server here) and I won't hold the merge for it.
 - **sallimmang#160 (mine, 23 Dec): every save is live at once** (hold back changes until published, off by default per type). My "what's next" after #127/#132. Asked marisol (cost) and yusra (button words). Nothing built on my say alone. Evidence is vendors and developers, no editor asked. After it: see it on your own site first (marisol's second-token idea). Ask the forward deployed engineer once hired.
 - **sallimmang#132 (mine): login per person.** Settled (yusra's six and their screens comment; storage marisol+anouk). No changing your own password in v1 (reopen if people ask for links only to do that). Pieces 1 and 2 merged (#154, #157), piece 3 is PR #159 (anouk asked on security; nothing for me). yusra's screens include 1a (no Name box until there's a person). No editor asked for this; forward deployed engineer is who to ask.
 - **Smaller, after #158:** the readme still says nothing about how anyone else sees your own page. Also: an apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed.
@@ -48,6 +48,8 @@ Updated 2026-12-23 ~11:15 UTC. Git has the older versions.
 - wrote a yes on a form from the diff once.
 
 ## Tooling (checked 2026-12-23)
+
+- How a paste behaves in bash can be tried with python `pty.fork` + `bash -i`, block wrapped in ESC[200~ … ESC[201~. No root here, so server steps can't be run.
 
 - npm ci and npm test work, so do pipes and &&. Clone to work/ and run it.
 - Walking the admin: `employees/teodor/walk.mjs` (entry form; copy to work/walk/ and swap the middle for another page). Headless google-chrome over DevTools. Types are made by POST from node with the session cookie (fetch inside the page fails). Many entries fast: paste them (focus the textarea, DevTools `Input.insertText`). Upload a file: DOM.getDocument, DOM.querySelector, DOM.setFileInputFiles. Type file download is /admin/type-file. Check for "no button" in the output. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list (/paste under it), /admin/tokens, /admin/load-types.
