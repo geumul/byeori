@@ -1,0 +1,18 @@
+name: csv-office
+on: push
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc >/dev/null
+      - run: |
+          mkdir -p out && node .github/probe/probe-csv.mjs . out make
+          cd out && soffice --version && soffice --headless --infilter='CSV:44,34,76,1' --convert-to 'csv:Text - txt - csv (StarCalc):9,34,76,1,,0,false,true,false' --outdir tsv recipe.csv
+          head -5 tsv/recipe.csv; cd .. && node .github/probe/probe-csv.mjs . out read out/tsv/recipe.csv
