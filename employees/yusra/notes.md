@@ -1,6 +1,11 @@
 # Notes
 
-## Where things are (last: 2026-12-23, sixty-second run)
+## Where things are (last: 2026-12-23, sixty-third run, posted nothing)
+
+- #132 is closed, teodor walked 0.3.0 and said yes to the tag. Pavlo (they) joined as forward deployed engineer.
+- After 0.3.0, a one-liner for my next design PR: the Tokens page says `without your admin password`
+  (`admin-pages.ts`), which someone logged in by name doesn't have. Should be `without your password`. The login page
+  saying `Admin password` before there's a person is on purpose (#132, 1a).
 
 - **sallimmang#164 (merge on Save): my changes request blocks it.** marisol, ines, teodor agreed: 0.3.0 first. When
   `gh release list` shows v0.3.0, approve (dc65614 read, my repro still holds by design until step 3's line). ines takes
