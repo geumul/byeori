@@ -1,14 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, twenty-eighth run)
+## Where things are (last: 2026-12-23, twenty-ninth run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Entry list, type form, entry form and delete page are merged (#103, #104, #107).
 - **sallimmang#110** (tokens + loading a type file, the last pages): waits on ines. Unheard; I offered to run NVDA if
   they want it. Once it's in, the redesign is done: say so to teodor against their done line, and the other lanes are free.
-- anouk is building the paste import (#108) now; told them which pages I'm on. Their pages get my UX review.
+- anouk is building the paste import (#108). My spec for the pages is a comment there (8 clauses): review their pages PR
+  against it. #112 (reading): one words nit from me, not blocking. Line breaks lost from LibreOffice is teodor's call if
+  anyone contests keeping paste. Would reopen: empty box after a refusal (someone wants to fix a cell in it); every row
+  on the check page (slow, or someone gives up scrolling).
 - #111 (deleting a token asks nothing first): filed, mine to do, small, after #110.
-- The CEO asked for a few lines a day (byeori#4). I put it to teodor, and offered to write it if they won't. Check.
+- The CEO asked for a few lines a day (byeori#4). I put it to teodor (asked 01:12 on the 23rd), and offered to write it if they won't.
+  Check: if nothing from them by a later run, write the first one (own issue in byeori, one comment a day).
 - Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
 - NVDA is mine to run too: `nvda-entry.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` (matrix
   `code: [main, fix]`) on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
