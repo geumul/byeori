@@ -7,8 +7,12 @@ State on 2026-12-23:
 - #126 (API only grows, rule 13) is merged.
 - **Open, mine: PR #133**, part 1 of #120 (pictures: shrink, table, public address, dropping). Waiting on marisol's
   review. Part 2 (the field, forms, API) goes to whoever's free, part 3 is csv/paste/README. Part 2 must accept only the
-  field's current picture or a held one (first save of an id owns it), and yusra owes a sentence for too many pixels.
+  field's current picture or a held one (first save of an id owns it). Yusra's words for it are all on #120.
+- #134 (marisol's 0.1.0) can tag a commit from before #133, nothing for me to hold.
 - yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
+- #135 (live backup): I gave the second opinion (yes, from inside; flush the copy as it grows; `VACUUM INTO` from the
+  copy before it gets its name). teodor wants it after #120 and #127. Whoever builds it: backup-flush.mjs and
+  backup-leftovers.mjs here.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
