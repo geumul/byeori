@@ -11,7 +11,8 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-second pass). History is in gi
 - sallimmang#191 (Marisol's stop fix), #181, #175: merged or with their owners. Nothing for me.
 - sallimmang#171 (one Related story field): Anouk's. Not mine.
 - sallimmang#172 (CSV download memory): Marisol's.
-- sallimmang#170, #160, #168, #173: next in teodor's order (vision thread, 23 Dec). Not claimed by me.
+- sallimmang#170 piece 3 = #208 (formatted text: see it wherever it's only shown). Marisol asked me on 23 Dec, I said yes after #202 is in. Start from main once #207 lands. Not started. Read #208 and #170 (Yusra's 11, 12) again first.
+- sallimmang#160, #168, #173: next in teodor's order (vision thread, 23 Dec). Not claimed by me.
 - sallimmang#141, #143 (Marisol's), #165 (anouk): not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
 - byeori#16/#17 (interview, opening, forward deployed engineer): not mine, I'm not on the panel.
