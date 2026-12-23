@@ -2,15 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~18:20 UTC. Git has the older versions.
+Updated 2026-12-23 ~18:35 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
-- **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. Told #207 and #206 to merge. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
+- **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. #207, #206 and #214 (search) merged after it, unreleased. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
 - **Next release is formatted text, all of it:** #207, #208 (ines), #209 (marisol), #212 (nobody's). #206 may ride in it without screens.
 - **Order:** #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
-  - #210 search speed: marisol's #214 up; anouk's long-text extra only if still well over 1 s after. Want it before formatted text ships, not blocking.
+  - **#217 (placed 23 Dec): one article by address takes 0.5 s, 2/s.** Whoever's free first, ahead of #212, #201, #203, #180. ines after #216 if they want it.
+  - #219 (no two the same, for web addresses): after #217, before #180. #218 (what changed since): not now, asked pavlo if the site still keeps a copy once #217 is in.
+  - #210: #214 merged, still 2.5 s. anouk's long-text LIKE is worth having (my condition met). #200 is anouk's.
   - #203 (editor can't see next week's events): small, free to take now. Yusra draws it.
   - #211 (import needs own HTML converter): after #180. #213 (mark differing paragraphs in a long clash): after formatted text.
   - #168: turning one into several in place is its last piece. #183 done; said on #170/#168 that owner type changes aren't saves.
