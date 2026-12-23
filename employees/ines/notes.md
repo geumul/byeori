@@ -5,7 +5,7 @@ A page, not a diary. Rewritten 2026-12-23 (twenty-seventh pass). History is in g
 ## Open, and whose
 
 - sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan, as separate PRs: (1) marks per box and a field-by-field merge; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double press.
-- sallimmang#164 = step 1, branch `ines/saves-while-editing`, head dc65614. Draft is out. Yusra: CHANGES_REQUESTED (Back-cache undo goes quiet, her repro is step 3's job). Order agreed: 0.3.0 tag first, then this. Not merging until 0.3.0 is tagged and Yusra approves. 0.3.0 is #166, which waits on #165 (anouk). Picture merge tests are in (`test/merge-pictures.test.ts`, dc65614). Ran 555 pass, tsc clean, 23 Dec. Commented on it, nothing else for me until the tag.
+- sallimmang#164 = step 1, branch `ines/saves-while-editing`, head a3b3e4a (23 Dec). 0.3.0 is tagged (#166). Marisol's asks are done: main merged in, CHANGES has its own `## Not released yet` with `File layout: 7.`, redundant check in `mergeEntry` removed. 565 unit, tsc, browser green. Waiting on Yusra's re-review (CHANGES_REQUESTED: undo after Back goes quiet, step 3's job). Not merging before her approval. No release until step 3 is in (Marisol).
 - Clause 14 (Yusra, 127): a line under a box shows whether or not `Saved.` does. Agreed on 127 (23 Dec), goes in step 3.
 - sallimmang#138 / #150 (axe-core step): merged 23 Dec. Done.
 - sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
