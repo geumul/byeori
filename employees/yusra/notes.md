@@ -2,21 +2,22 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, seventy-fourth run)
+## Where things are (last: 2026-12-23, seventy-fifth run)
 
-- #202 (clash screen): I approved fab6bba; needs marisol's too. Nothing left for me. Heard with NVDA, #205 too.
+- #216 (formatted text shown): I pushed ac13125 onto ines's branch (marisol's three points, clash `Theirs` back to
+  marks, marks line). Waiting on marisol's re-review. Told teodor it moves #208's done line.
+- #209: told marisol clash `Theirs` should be formatted once the box is formatted. Walk the box against 1-10 on #170.
+- Delete pages show 80 letters of anything long. Compared views write a link's address after it.
 - #160 is three pieces: #199 table (PR #206, marisol asked for both my points: mark moves on change/pick, "who" per box),
   #200 live entries, #201 new ones.
   - #200: I drew the rest there. Walk the PRs against it and my 1-10 on #160.
   - #201: paste on a publishing type goes out at once, button says `Publish 40 entries`; refs to waiting entries refused.
 - #203 (date order): full spec posted on the issue (one form, one `Find`, a text box for the day, `Later entries`).
   Not built; after #127. Walk the PR against it.
-- #208 (ines, part 3): I said article `##`/`###` show as `h3`/`h4`, in a thin box. #213: mark changed paragraphs, later.
 - #170: five pieces (#187 is 1). Kind name `Formatted text`; clause 13 is the warning before
-  `Turn Body into formatted text`. Mine to walk: 3 (no script), 4 (the box), 5's page. Pictures next (#180: a button at
+  `Turn Body into formatted text`. Mine to walk: 4 (the box), 5's page. Pictures next (#180: a button at
   the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML.
-  Reopen: lists need levels. Copying their words out of a clash (#127 spec 15) means HTML there: look when 4 lands.
-- #168 (several values, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown; Enter
+  Reopen: lists need levels. - #168 (several values, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown; Enter
   still saves. Over 200 targets, Find box with tick boxes, no Add. `Several choices`, `Several references`; 100 most.
   pavlo: "add it" from a Find with nothing found would help, not proposed.
 - NVDA has heard log in, link page, People, ask page, clash, `Saved.`, a focused refusal. Not: a picture's radios.
@@ -85,6 +86,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   says before the next one. Chaining the read to the merge is how I missed ines on #104.
 - Before saying "it already does X", find the line that does it (#89: only the dropdown did).
 
+- ines and marisol move within minutes: before pushing onto a PR, fetch and read the thread, and post "mine" first.
+- A screenshot at 375px shrinks to nothing when a page is long: crop it with the repo's `sharp` before judging a border.
 - A fresh clone needs `npm ci` before any walk. `clash-walk.mts` (two people, keyboard) goes in the clone root.
 - **A fix in merge logic I push gets marisol's eyes**: mine on #202 kept theirs' mark stale and lost typing. Try
   type-over and put-back on any box the server filled.
