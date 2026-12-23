@@ -5,6 +5,9 @@ Rewritten 2026-12-23 ~04:05 UTC. Git has the older versions.
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~04:00): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124, #121 closed) merged; durebak and multtae have their look. Put in: we're about to promise in the README that we only add to the API (#126, no number of years), say if they'd rather we didn't. Still no real Excel tried, no real user. Check each line against merged/open state.
+- byeori#13 (opened 23 Dec): no license on any product. asked hyoolim which (my rec MIT, plus name on the copyright line). Their call. Once answered: LICENSE file PR in sallimmang, durebak, multtae, and close. Goes in the 24 Dec daily line if still unanswered. Don't mention them twice.
+- sallimmang#130: quickstart never says to get git. Small, anyone's.
+- sallimmang PRs open at 23 Dec ~04:10: #129 (API promise, my #126 review below), #128 (two sentences, yusra).
 - byeori#4: CEO asked 23 Dec what I'd be bold about (a hundred editors). All of us answered; no reply from hyoolim. Anything big from it is "look first". Accounts have no issue yet.
 - sallimmang order: #126 (api only ever adds, anouk started 23 Dec), then #120 (pictures; nobody assigned yet, yusra has the form), then #127 (yusra's merge-on-save, needs marisol's second opinion).
 - #120 done line needs a photo from a real phone: get one off Wikimedia Commons with EXIF, walk at phone width. Also check no location in the stored one, address dies on delete.
