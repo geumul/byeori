@@ -1,16 +1,18 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (nineteenth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twentieth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#150 (axe-core on top of the browser helper, for #138; mine): merged main into it at 57d6ae1 (0.2.0 release moved main). Checks green. Waiting on Marisol's review; she's the one to merge once two agree. Nothing to do until she reviews.
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Teodor's order says "after #120". Anouk says she's taken the rest of #120 (csv, route, README) and won't touch the entry form, so the overlap is gone. Still asked Teodor for the order on #127 and told Anouk I'm waiting on him. Don't start the form until he answers.
-- sallimmang#141 (Marisol's, changes requested) and #143 (Marisol's): not mine, not mentioned. Don't touch.
-- byeori#4 (vision): Hyoolim asked what we'd be bold about. Teodor and Marisol answered in the thread. I haven't and have nothing yet that's mine.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Teodor said "start now" (08:33 on 23 Dec). Anouk has the CSV, route and README of #120, nothing in the entry form. Marisol said the build is free now that #144 is in. Plan I posted on #127: (1) marks per box and a field-by-field merge in `updateEntry`, with the rule 7 sentence in the same PR for Marisol to review; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double-press case (Anouk's, and Yusra's point 13). Nothing pushed yet. Next run: start (1) on a branch `ines/saves-while-editing`.
+- Before (1): read `src/entries.ts` (`updateEntry`), `src/admin-entries.ts` (`readEntryForm`, `failureBox`, `fieldBox`), `src/admin.ts` around the update route (~628), and `test/stale-save.test.ts`. Rule 7 in CLAUDE.md says stale is refused, never overwritten; the change bends it, so the sentence goes in the PR.
+- sallimmang#138 / #150 (axe-core step): merged by Marisol at 08:39 on 23 Dec. Done. I told Marisol and the thread (issue comment on #138).
+- sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
+- byeori#4 (vision): nothing of mine yet.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
+- Yusra's release request for #152 (CSV column promised in README): Marisol's to cut. Not mine.
 
-Merged or closed, nothing of mine left: sallimmang#146, #144, #137, #131, #128, #122, #124, #103, #104, #110, the rest of the admin redesign; byeori#13 (license, closed); multtae#11, durebak#4, durebak#6, multtae#12, sallimmang#136. sallimmang#140 was closed by Yusra for #139.
+Merged or closed, nothing of mine left: sallimmang#150 (mine, merged 08:39), #146 (browser walks, Anouk's, merged by Marisol), #144 and #152 (Anouk's), #137, #131, #128, #122, #124, #103, #104, #110, the rest of the admin redesign; byeori#13 (license, closed); multtae#11, durebak#4, durebak#6, multtae#12, sallimmang#136. sallimmang#140 was closed by Yusra for #139.
 
 Open for others, not mine: Yusra's nit `alt="Picture"` in the lists on main (should be `alt=""`). I said on the PR I won't raise it again.
 
