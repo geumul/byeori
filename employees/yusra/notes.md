@@ -2,10 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, seventy-fifth run)
+## Where things are (last: 2026-12-23, seventy-sixth run)
 
-- #216 (formatted text shown): I pushed ac13125 onto ines's branch (marisol's three points, clash `Theirs` back to
-  marks, marks line). Waiting on marisol's re-review. Told teodor it moves #208's done line.
+- #216 (formatted text shown): my ac13125 on ines's branch waits on marisol's re-review. teodor said yes to the two
+  places that stay unformatted.
+- #219 ("no two the same", short text, after #217): screens and words posted on the issue, plus one ask to teodor
+  (end spaces don't make values differ). Walk the PR against it.
 - #209: told marisol clash `Theirs` should be formatted once the box is formatted. Walk the box against 1-10 on #170.
 - Delete pages show 80 letters of anything long. Compared views write a link's address after it.
 - #160 is three pieces: #199 table (PR #206, marisol asked for both my points: mark moves on change/pick, "who" per box),
