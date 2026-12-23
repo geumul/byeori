@@ -32,7 +32,7 @@ if (mode === 'load') {
   const start = Date.now();
   let next = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
-    while (next < 60000) {
+    while (next < Number(process.env.N ?? 60000)) {
       const i = next++;
       const p = posts[i % posts.length];
       await post('article', { headline: p.title, slug: `${p.slug}-${i}`, body: p.body, section: sections[i % 30], published: new Date(Date.UTC(2014, 0, 1) + ((i * 7919) % 4700) * 864e5).toISOString().slice(0, 10), status: i % 20 ? 'published' : 'draft' });

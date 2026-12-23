@@ -40,8 +40,10 @@ that kind must say version 7). SEO title is required, so a new article needs it.
   can't get a link. told teodor that puts it before #180 (on #170, 23 Dec).
 - 23 Dec: rehearsed 0.5.0 -> main aa9826c, clean. publishing job passed (`pub.mjs`, after `upgrade.mjs after`). when the
   next release is out, move Harbour Press for real (`upgrade.mjs before`, `downtime.mjs`, `after`).
-- #227 pasted link Save refuses (teodor filed from mine): re-run `clip.mjs` when fixed.
-- #230 lists send every field (20 headlines 514 KB), nothing compressed. filed 23 Dec.
+- #230 lists send every field (20 headlines 514 KB). filed 23 Dec. the `encode` line is my PR #235 (anouk asked to
+  review; merge once approved and green). picking fields not built yet: when it is, `site.mjs` again.
+  caddy: release binary from GitHub runs without root (`tls internal`, `skip_install_trust`,
+  `auto_https disable_redirects`, port 8443). loading 600 for a site: `N=600 node site.mjs load <wp dir>` (add the N).
 - #211 teodor: script sends html with title etc, told what didn't come across. after #180. then drop my converter.
 - #219 no-two-the-same (ines building): when out, time ticking it on 60,000 (marisol: not timed).
 - #203 events list can't be in date order (filed 23 Dec).
@@ -55,11 +57,13 @@ Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
 - public WordPress API: `<site>/wp-json/wp/v2/posts?per_page=100&page=N&_fields=id,title,content`, for globalvoices.org
   (files `gv*.json`), news.mongabay.com (`news*.json`), calmatters.org. into $TMPDIR, never committed. median ~8,200
   characters of words, 4x my Harbour Press bodies: size Harbour Press up to this next rebuild.
+- `clip.mjs <wp dir> <out>`: 300 real articles pasted into the box, ~2 min.
 - `real.mjs <dir>` converts and imports (`npm install parse5`), `big.mjs <dir>` makes 60,000 and times them.
 
 ## checked fixed
 
 #217 on main 23 Dec (4 ms, 700 views/s).
+#227/#229 pasted link on a773ec7: 300 of 300 real-clipboard articles save.
 #171, #172, #177, #182 on 0.4.0, 23 Dec (numbers on #188). #192 docs (PR #195). #127 and #183 on 0.5.0.
 
 ## jobs not done yet
