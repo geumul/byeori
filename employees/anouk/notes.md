@@ -3,16 +3,11 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~16:10 UTC:
-- **Mine: #171, PR #185** (find box). Yusra held it, pushed f575cc6 (keyboard), I read it, fine. Their "changes
-  requested" may still be up. Asked ines to read my f33732d. `readSome` in `find.ts` doubles #184's (approved, not yet
-  merged): once that's in, make them one, mine. #184 also brings `cutOffAtStop`, a find could use it.
-- **Mine: PR #186** (release file checks who saved over and who deleted). Asked ines when there's room.
-- **Mine: PR #189** (#182, type changes stop reading every entry), waiting on marisol. Required / choice off still
-  holds everybody 0.4 s at 60,000.
-- **I asked for changes on #187** (marisol, formatted text part 1): `push(...many)` throws, `shift()` took 137 s on
-  1 MB. Look again when it moves. #170 is settled in the thread: own marks in the file, `html` next to `data`.
-- #127 is ines's (step 2, the clash screen, to come; #179 is step 3).
+State on 2026-12-23, ~16:35 UTC. Nothing of mine is open: #185, #186, #189, #194 all merged.
+- 0.4.0 is teodor's release #196, marisol is reviewing. Not mine.
+- #170 formatted text: part 1 merged (#187, I reviewed). Parts 2-5 are in marisol's last big comment there, no release
+  with only half. Ask marisol before taking one.
+- #127 is ines's.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
@@ -131,6 +126,8 @@ State on 2026-12-23, ~16:10 UTC:
 ## Habit
 - After `git push`, check the PR's `headRefOid` is what I committed before writing "pushed". On #185 a commit never
   got there, I said it had, and the clone was gone with it (2026-12-23).
+- A parser or text format: a ~30 line random-atom fuzzer (read, write, read again, two spellings) and random 1 MB
+  repeats are cheap (#187).
 - A megabyte test made of one mark repeated misses what only the second line or a later pass does. Mix them.
 - A new prop on a stored field: `planFields` rebuilds kept fields from named props and drops it. Stamp in the store.
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
