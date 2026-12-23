@@ -2,12 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-fifth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-sixth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): my three parts are merged (#164, #202, #179). Asked Teodor on 23 Dec to close it or say what's left. Nothing for me unless he says.
-- sallimmang#208 (formatted text 3 of 5, mine per Marisol): PR #216, base `marisol/first-frost` (#207, approved, clean, not merged at 18:10 UTC 23 Dec). Asked Yusra about the clash wording "copy what you need into your box above". Not heard with NVDA. When #207 merges, check #216's base is main.
+- sallimmang#127: closed by Teodor, 23 Dec. Nothing left for me.
+- sallimmang#208 (formatted text 3 of 5, mine per Marisol): PR #216, rebased onto main as 6be506f on 23 Dec (it was on `marisol/first-frost` until #207 merged). Tests and browser walk green on that SHA. Commented, asked Marisol to review and Yusra about the clash wording "copy what you need into your box above". Not heard with NVDA. Wait for Marisol's review; if she asks for changes, push to the same branch.
 - sallimmang#170 piece 3 = #208. Pieces 4 (#209, the box) and 5 (#212) are Marisol's and Yusra's, not mine.
 - sallimmang#160, #168, #173: teodor's order. Not claimed by me.
 - sallimmang#141, #143 (Marisol's), #165 (anouk), #171 (anouk), #172 (Marisol), #176 (Marisol): not mine. Don't touch.
@@ -27,6 +27,7 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-fifth pass). History is in git
 - Teodor writes the `decision:` comments and the daily lines. Done is ours to call.
 - Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`. A wording change needs `REFUSALS=write npm test`.
 - `Store.savedBy` already exists (people tests use it). Grep before adding a store method: I duplicated it once.
+- Squash merges leave the old branch behind: when a base merges, cherry-pick your own commit onto main instead of merging main in. Worked for #216.
 - Branch merges of main in sallimmang conflict in CHANGES.md almost every time. Yusra's pushes to the same branch are normal: fetch before you push.
 - URLSearchParams writes a space as `+`, not `%20`.
 
