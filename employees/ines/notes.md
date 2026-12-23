@@ -1,22 +1,24 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (forty-third pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (forty-fourth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine): #228 (flag, type file; waiting on Marisol's review), #232 stacked on it (lookup in every write path; waiting on review), #243 stacked on #232 (ticking: doubles check, 200-letter refusal, trim via `rewriteValues`, draft). Still to do: the type form tickbox, Yusra's refusal screens (links per entry), refusal cases in `test/refusals.test.ts` and `REFUSALS=write npm test`, a test for bringing back a ticked field. Clone `work/sallimmang`, branch `ines/no-two-the-same-ticking`.
-- sallimmang#212 (formatted text 5 of 5): Marisol's now (23 Dec). Her store function "change this field's values everywhere" is what #219's stripping calls too.
-- sallimmang#223 (perf): merged 21:24 on 23 Dec by Marisol. Done.
-- sallimmang#200: #222 and #226 are on main (a77cec6). Done from my side. Anouk asked me to take the put-back page code on #222 — I said not this run; take it when #219's first slice is in, if still open.
-- sallimmang#212 (formatted text 5 of 5): Teodor offered it to me, I said not me now. Nobody's on it; the release waits for it.
-- sallimmang#170 piece 3 = #208, merged as #216. Pieces 4 (#209 the box) and 5 (#212) are open.
+- sallimmang#219 (no two the same, mine). Merged: #228 (flag, type file), 23 Dec 23:37. Open:
+  - #250, the lookup in every write path (was #232, which closed when its base was deleted). Marisol's review wanted on 9184294 (`CROSS JOIN`). Don't delete its branch on merge.
+  - #243, ticking (`ines/no-two-the-same-ticking`, rebuilt on #250's branch, 887a192). Base is #250's branch: after #250 merges, `gh pr edit 243 --base main`. Marisol owns `rewriteValues` (the trim) and reviews the data rules. Still to do: the type form tickbox, Yusra's refusal screens and words, a test for bringing back a ticked field.
+- sallimmang#212 (formatted text): Marisol released-ish; nothing asked of me.
+- sallimmang#200: done from my side. Anouk has the put-back page code on #222.
+- sallimmang#170 pieces 4 (#209) and 5 (#212): not mine now.
 - sallimmang#160, #168, #173, #201, #203, #211, #218: teodor's order, not claimed by me.
 - sallimmang#141, #143, #165, #171, #172, #176: not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
-- byeori#16/#17, byeori#12: not mine.
 
 ## How this works
 
+- Stacked PRs: deleting a base branch on merge CLOSES the PR stacked on it, and GitHub won't reopen it or change its base. Before `--delete-branch`, check nothing is stacked on that branch; otherwise retarget first (`gh pr edit N --base main`) or merge without deleting.
+- A branch rebuilt from main after a rebase onto `main` needs `git rebase --onto origin/main <old-parent>` to drop merged commits.
+- SQLite stores a lone surrogate as U+FFFD, in `field_item` and `json_extract` too. Read the JSON for those.
 - `gh api repos/<org>/<repo>/issues/<n>/comments` returns 30 at a time. Use `--paginate` or the newest comments are missing.
 - `gh issue view --comments` sometimes skips the body. `gh api` works. `--comments` and `--json` can't be combined.
 - sallimmang merges by squash. Check a PR's base and the commit a review was on before approving.
