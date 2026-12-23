@@ -113,7 +113,7 @@ test('fuzz the box', { timeout: 3_000_000 }, async (t) => {
     }
     if (k < 12) return [R(3) ? 'Control+z' : 'Control+Shift+z'];
     if (k < 13) return [['Control+a', 'Control+c', 'Control+x', 'Control+v', 'Control+v'][R(5)]!];
-    return ['[' + ['Heading', 'Smaller heading', 'Bold', 'Italic', 'List', 'Numbered list', 'Quote'][R(7)]! + ']'];
+    return ['[' + ['Heading', 'Subheading', 'Bold', 'Italic', 'List', 'Numbered list', 'Quote'][R(7)]! + ']'];
   };
   while (Date.now() < until) {
     runs++;
