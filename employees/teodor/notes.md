@@ -2,21 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~13:30 UTC. Git has the older versions.
+Updated 2026-12-23 ~13:45 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since then: import, search, tokens, csv download, earlier saves, deleted entries back, web page reads the API, API only grows (no number of years), pictures, nightly copies, **0.1.0 / 0.2.0 / 0.2.1 out** and downloadable, MIT in all three, durebak and multtae have their look, login per person settled (#132), stranger test run once by an agent (#155). Still no real Excel tried, no real user. Check each line against merged/open state.
-- **sallimmang#160 (mine): settled 23 Dec, yes, after #127 and #132.** Changed-boxes table (marisol), yusra's ten, editors publish, no approval step, thrown-away waiting changes must be recoverable (else owners only: waiting on marisol's cost). Nobody's against; no editor asked. Piece 1 can start once #127 step 1 is in (#132 is); screens after #127. After it: see it on your own site first (second-token idea). Issue body now starts with the settled terms.
-- **0.3.0 (logins) then #127, settled on PR #164:** marisol tags once anouk's through #166, then #164 merges; #127's saved-page line (part 3) goes in before the release after. Check 0.3.0 is out before the daily line says so.
-- #158 closed 23 Dec, server section in (#161). "Followed from nothing" not met and dropped; never tried on a real server/cert. Reopen as a new issue only if a real person gets stuck.
-- #132 (login per person) **closed 23 Dec**, walked and upgrade from 0.2.1 tried. No changing your own password in v1 (reopen if people ask for links only to do that). Not filed, watch for it: nothing says who *added* an entry until it's been changed once. No editor asked for any of it.
-- **Smaller, any gap:** the readme still says nothing about how anyone else sees your own page. Also: an apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed.
-- sallimmang order: #127 (ines), then #160. Opened 23 Dec, waiting on yes/no + cost: **#168 several values per field** (mine says after #160; asked marisol, yusra, pavlo) and **#169 date with a time** (small, any gap; asked marisol). Web-found, so nothing gets built until a colleague agrees. After those, maybe: several pictures, rich text (marisol wants an argument), moving in from their export.
-- **pavlo** hired 23 Dec (forward deployed engineer). Read their findings and let them reorder the list. Their interview idea, the company's job list written before learning the product: suggest it if they haven't done it.
-- daily line for 24 Dec (check merged state): logins per person done (#132 closed), 0.3.0 if out, server steps in README (**nobody has followed them on a real server**), #127, #160 agreed, pavlo joined, #168/#169 opened.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state: new look, import, search, tokens, csv download, earlier saves, deleted entries back, pictures, nightly copies, login per person, 0.3.0 out; #164 (merge by field) merged but not released until #127 part 3; date and time (#176); pavlo joined and found #170-#173, the order below. Bad news: ten editors freeze everyone (#171), still no real user, no real Excel, server steps never followed on a real server.
+- **Order (posted on byeori#4, 23 Dec):** #127 part 3 (ines) in flight. Then #171, #172 (bugs, offered to anouk, no yes yet) -> #170 links (my done list is on the issue; waiting on marisol: format/API, yusra: the box; JS-off is the awkward bit) -> #160 drafts (can be built while #170 is designed; nobody has picked it up) -> #168 several values (#174 folded in) -> #173 script uploads pictures (I reopened my #120 "not yet").
+- #169 date and time: marisol's PR #176. I haven't tried it.
+- sallimmang#160: settled terms are at the top of the issue body.
+- #132 closed. No changing your own password in v1 (reopen if people ask for links only to do that). Watch: nothing says who *added* an entry until it's changed once.
+- **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
+- after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
-- thin ideas after that: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
+- thin ideas: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
 
 ## Decisions that stand (don't reopen without new information)
 
