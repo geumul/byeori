@@ -9,14 +9,14 @@ const b = await pw[kind].launch(kind === 'chromium' ? { channel: 'chrome' } : {}
 p.on('pageerror', (e) => console.log('PAGE ERROR', e.message)); p.on('console', (c) => { if (c.type() === 'error') console.log('CONSOLE', c.text()); });
 await p.goto('/admin/login'); await p.fill('input[type=password]', 'pw'); await p.click('button.main, main button'); await p.waitForURL('**/admin');
 const E = '/admin/types/art/entries'; let bad = 0; const same = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) bad++; console.log(ok ? 'ok ' : 'BAD', name, ok ? '' : `\n   got  ${JSON.stringify(got)}\n   want ${JSON.stringify(want)}`); };
-const mod = kind === 'webkit' ? 'Meta' : 'Control'; const box = () => p.locator('.box').first(); const btn = (n) => p.getByRole('button', { name: n, exact: true });
-let id; const fresh = async (body) => { id = store.createEntry('art', { title: 'T', body: body || null }).id; await p.goto(`${E}/${id}`); await box().click(); await p.keyboard.press(kind === 'webkit' ? 'Meta+ArrowDown' : 'Control+End'); };
+const mod = kind === 'webkit' && process.platform === 'darwin' ? 'Meta' : 'Control'; const box = () => p.locator('.box').first(); const btn = (n) => p.getByRole('button', { name: n, exact: true });
+let id; const fresh = async (body) => { id = store.createEntry('art', { title: 'T', body: body || null }).id; await p.goto(`${E}/${id}`); await box().click(); await p.keyboard.press(kind === 'webkit' && process.platform === 'darwin' ? 'Meta+ArrowDown' : 'Control+End'); };
 const html = () => p.evaluate(() => document.querySelector('.box').innerHTML);
 const save = async () => { await Promise.all([p.waitForEvent('load'), btn('Save entry').click()]); return store.getEntry('art', id).data.body; };
 const paste = (h, t = '') => p.evaluate(([h, t]) => { const d = new DataTransfer(); if (h) d.setData('text/html', h); d.setData('text/plain', t); const e = new ClipboardEvent('paste', { bubbles: true, cancelable: true }); Object.defineProperty(e, 'clipboardData', { value: d }); document.querySelector('.box').dispatchEvent(e); }, [h, t]);
 const said = async () => { await p.waitForTimeout(80); return p.textContent('.pasted'); };
 const step = async (name, body, act, want) => { try { await fresh(body); await act(); const h = await html(); const got = await save(); same(name, got, want); if (got !== want) console.log('   html', h); } catch (e) { bad++; console.log('BAD', name, e.message.split('\n')[0]); } };
-const type = (t) => p.keyboard.type(t), key = (k) => p.keyboard.press(k);
+const type = (t) => p.keyboard.type(t), key = async (k) => { await p.keyboard.press(k); if (kind === 'webkit' && /z$/.test(k)) await p.waitForTimeout(30); };
 await step('Enter in an empty heading', '', async () => { await btn('Heading').click(); await key('Enter'); await type('a'); }, 'a');
 const doc = '## Pier\n\nIt is **new** and [open](https://a.example).\ntwo lines\n\n### Small\n\n- one\n- two\n\n1. a\n2. b\n\n> said\n>\n> so';
 await fresh(doc); same('nothing touched: what would be sent is what came', await p.evaluate(() => document.querySelector('textarea[name=f_body]').value), doc); const v = store.getEntry('art', id).version; await save(); same('and no new version', store.getEntry('art', id).version, v);
@@ -24,7 +24,7 @@ await step('one letter more', doc, () => type('!'), doc + '!');
 await step('typing, Enter, Shift+Enter', '', async () => { await type('one'); await key('Enter'); await type('two'); await key('Shift+Enter'); await type('three'); }, 'one\n\ntwo\nthree');
 await step('marks typed stay marks', '', () => type('**a** - b'), '\\*\\*a\\*\\* - b');
 await step('heading, Enter, words', '', async () => { await btn('Heading').click(); await type('Head'); await key('Enter'); await type('after'); }, '## Head\n\nafter');
-await step('smaller heading, and plain again', 'a', async () => { await btn('Smaller heading').click(); await btn('Smaller heading').click(); await type('b'); }, 'ab');
+await step('smaller heading, and plain again', 'a', async () => { await btn('Subheading').click(); await btn('Subheading').click(); await type('b'); }, 'ab');
 await step('heading in a list item', '- a\n- b', () => btn('Heading').click(), '- a\n\n## b');
 await step('list, two, Enter twice, out', '', async () => { await btn('List').click(); await type('one'); await key('Enter'); await type('two'); await key('Enter'); await key('Enter'); await type('out'); }, '- one\n- two\n\nout');
 await step('list to numbered', '- a\n- b', async () => { await key(`${mod}+a`); await btn('Numbered list').click(); }, '1. a\n2. b');
@@ -61,11 +61,38 @@ await step('and Ctrl+Z takes it back', 'before', async () => { await paste(gdoc)
 await step('a few words into a line', 'a c', async () => { await key('ArrowLeft'); await paste('<p><b>b</b>&nbsp;</p>', 'b '); }, 'a **b** c');
 await step('plain text', '', () => paste('', 'one\ntwo\n\nthree * [x]'), 'one\ntwo\n\nthree \\* \\[x\\]');
 await step('a list into a list', '- a\n- b', async () => { await key('Enter'); await paste('<ul><li>c</li><li>d</li></ul>'); }, '- a\n- b\n- c\n- d');
-await step('paragraphs into a heading', '## a', () => paste('<p>b</p><p>c</p>'), '## ab\n\nc');
+await step('paragraphs into a heading', '## a', () => paste('<p>b</p><p>c</p>'), '## a\n\nb\n\nc');
 await step('paragraphs into a quote', '> a', () => paste('<p>b</p><p>c</p>'), '> a\n>\n> b\n>\n> c');
 await step('nasty', '', async () => { await paste('<p onclick=x>a<script>alert(1)</script><a href="javascript:alert(1)">b</a><img src=x onerror=alert(1)></p><style>p{}</style>'); same('  html', (await html()).replace('<br>', ''), '<p>ab</p>'); }, 'ab');
 if (kind !== 'webkit') { await fresh('a'); await type(' typed'); await p.waitForTimeout(300); await p.fill('[name=f_title]', 'TT'); await Promise.all([p.waitForURL('**/admin'), p.goto('/admin')]); await p.goBack(); await p.waitForTimeout(400); console.log('  Title after Back:', await p.inputValue('[name=f_title]')); same('Back has the typing', (await box().innerText()).trim(), 'a typed'); }
-await fresh('a'); await key(`${mod}+a`); await key('Tab'); same('Tab leaves the box', await p.evaluate(() => document.activeElement.textContent), 'Save entry');
+// a paste over things (Teodor, Anouk on #224)
+const all = () => key(`${mod}+a`); const two = '<p>x</p><p>y</p>'; const li2 = '<ul><li>x</li><li>y</li></ul>';
+await step('over all, from a heading', '## h\n\np\n\n- a\n- b', async () => { await all(); await paste(two); await type('!'); }, 'x\n\ny!');
+await step('  one paragraph', '## h\n\np', async () => { await all(); await paste('<p>x</p>'); await type('!'); }, 'x!');
+await step('  one heading over a paragraph', 'p', async () => { await all(); await paste('<h2>x</h2>'); }, '## x');
+await step('over a list item', '- a', async () => { await all(); await paste('<h2>x</h2><p>y</p>'); await type('!'); }, '## x\n\ny!');
+await step('over a quote', '> a', async () => { await all(); await paste('<h2>x</h2><p>y</p>'); }, '## x\n\ny');
+await step('over a heading in the middle', 'a\n\n## h\n\nb', async () => { await key('ArrowLeft'); await key('ArrowLeft'); await key('Shift+ArrowLeft'); await paste(two); await type('!'); }, 'a\n\nx\n\ny!\n\nb');
+await step('into an empty heading', 'a', async () => { await key('Enter'); await btn('Heading').click(); await paste(two); }, 'a\n\nx\n\ny');
+await step('into the middle of words', 'abcd', async () => { await key('ArrowLeft'); await key('ArrowLeft'); await paste(two); await type('!'); }, 'ab\n\nx\n\ny!\n\ncd');
+await step('into the middle of a heading', '## abcd', async () => { await key('ArrowLeft'); await key('ArrowLeft'); await paste('<p>x</p><ul><li>y</li></ul>'); await type('!'); }, '## ab\n\nx\n\n- y!\n\n## cd');
+await step('list into an empty list', '', async () => { await btn('List').click(); await paste(li2); await type('!'); }, '- x\n- y!');
+await step('list at the end of an item', '- aa\n- bb', async () => { await paste(li2); await type('!'); }, '- aa\n- bb\n- x\n- y!');
+await step('list in the middle of a numbered one', '1. aa\n2. bbcc\n3. dd', async () => { for (let i = 0; i < 5; i++) await key('ArrowLeft'); await paste(li2); await type('!'); }, '1. aa\n2. bb\n3. x\n4. y!\n5. cc\n6. dd');
+await step('paragraphs in the middle of a list', '- a\n- b', async () => { await key('ArrowLeft'); await key('ArrowLeft'); await paste(two); await type('!'); }, '- a\n\nx\n\ny!\n\n- b');
+await step('into an empty quote', '', async () => { await btn('Quote').click(); await paste(two); await type('!'); }, '> x\n>\n> y!');
+await step('over half of two blocks', '## abc\n\ndef', async () => { await key('ArrowLeft'); for (let i = 0; i < 4; i++) await key('Shift+ArrowLeft'); await paste(two); await type('!'); }, '## ab\n\nx\n\ny!\n\nf');
+for (const [n, body, go] of [['all', '## h\n\np\n\n- a\n- b', all], ['the end', '- a\n- b', async () => {}], ['the middle of a heading', 'k\n\n## abcd\n\nm', async () => { for (let i = 0; i < 4; i++) await key('ArrowLeft'); }]]) {
+  await step(`one Ctrl+Z after a paste over ${n}`, body, async () => { await go(); await paste('<p>x <u>u</u></p><ol><li>y</li></ol>'); same('  said', await said(), 'Left out of that paste: underlining.'); await key(`${mod}+z`); same('  said no more', await said(), ''); }, body);
+  await step(`  and again: redo`, body, async () => { await go(); await paste(two); const h = await html(); await key(`${mod}+z`); await key(kind === 'chromium' ? 'Control+y' : `${mod}+Shift+z`); same('  the same', await html(), h); await key(`${mod}+z`); }, body);
+}
+await step('heading in a quote', '> aa\n>\n> bb', async () => { await key('ArrowUp'); await btn('Heading').click(); }, '## aa\n\n> bb');
+await step('Shift+Enter in a heading', '## a', async () => { await key('Shift+Enter'); await type('b'); }, '## a\n\nb');
+await step('two paragraphs, Heading', 'a\n\nb', async () => { await all(); await btn('Heading').click(); }, '## a\n\n## b');
+await fresh('## a'); await key(kind === 'webkit' && process.platform === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab'); same('one Tab stop, Heading', await p.evaluate(() => document.activeElement.textContent), 'Heading');
+for (const [k, want] of [['ArrowRight', 'Subheading'], ['ArrowRight', 'Bold'], ['ArrowRight', 'Italic'], ['End', 'Quote'], ['ArrowRight', 'Heading'], ['ArrowLeft', 'Quote'], ['Home', 'Heading']]) { await key(k); same(`  ${k}`, await p.evaluate(() => document.activeElement.textContent), want); }
+await key('ArrowRight'); await key('ArrowRight'); await key('Space'); same('Bold in a heading: nothing', await html(), '<h3>a</h3>');
+await fresh('a'); await key(`${mod}+a`); await key(kind === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'); same('Tab leaves the box', await p.evaluate(() => document.activeElement.textContent), 'Save entry');
 await fresh(doc); if (shots) { await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${shots}/box-${kind}.png`, fullPage: true }); }
 await p.fill('[name=f_title]', 'x'); await p.focus('[name=f_title]'); await Promise.all([p.waitForEvent('load'), key('Enter')]); same('Enter in Title saves', store.getEntry('art', id).data.title, 'x');
 // the clash
