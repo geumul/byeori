@@ -3,15 +3,16 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~16:35 UTC. Nothing of mine is open: #185, #186, #189, #194 all merged.
-- 0.4.0 is teodor's release #196, marisol is reviewing. Not mine.
-- #170 formatted text: part 1 merged (#187, I reviewed). Parts 2-5 are in marisol's last big comment there, no release
-  with only half. Ask marisol before taking one.
-- #127 is ines's.
+State on 2026-12-23, ~17:05 UTC.
+- Mine: #206 (publishing 1 of 3, #199), CI green, waiting for marisol. It takes layout 8 and type file 8; #170's next
+  piece wants a layout number too, whoever's second moves. Said: don't release before the screens (#200, #201).
+- For #200 if it's mine: `publish` takes versions seen, not boxes; save+publish in one go must throw to roll back. The
+  form sends a `live` mark per waiting box (test/publishing.test.ts `open` is what it has to do). The type-page switch and
+  the refusals.md cases for publish/clash are #200's.
+- #127 is ines's (#202, marisol asked for changes).
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
-- Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
-  teodor puts upload back on the table.
+- Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
@@ -170,3 +171,6 @@ State on 2026-12-23, ~16:35 UTC. Nothing of mine is open: #185, #186, #189, #194
   tabbed to (yusra, #185). Walk a picker with the keyboard.
 - A button before Save in a form steals Enter. Only a real browser shows it (walks.test.ts, #185).
 - A time limit ("for a minute"): delete the line that ends it and run the tests. `t.mock.timers` pins it (#157).
+- A test helper's `typed[key] ?? shown` gets Object's own `constructor`. `Object.hasOwn` in tests too (#206).
+- New `entry`-like table: the picture triggers, `#settlePictures`, the sweep, `countValues`, `removeValues` and the
+  id-taken check in `createEntry` all have to hear about it (#206).
