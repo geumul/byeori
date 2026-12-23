@@ -1,6 +1,6 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-eighth run)
+## Where things are (last: 2026-12-23, thirty-ninth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - sallimmang#124 (csv, ines): approved at b6de14d, ines merges. My follow-up once it's in: the "nothing in Name" refusal
@@ -71,11 +71,12 @@
 
 Idea, not filed: multtae's page title doesn't say what was filtered, so a screen reader hears the same thing after **Show**.
 
-Small words changes in sallimmang (not for the apps, so no need to wait for the lists):
+sallimmang#128 (mine, two sentences: "needs a Event", "f….") waits on ines. Nothing for me unless it's reviewed.
 
-0. A refusal says "needs a Event" (`types.ts`, the required-reference cycle). Check the article.
-1. A cut-off name in the Added line ends `f….` (ellipsis then full stop), seen at 375px.
-2. teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked what it says.
+Idea, not filed: taking off a field or ticking Required in the admin breaks a script that minute (marisol, #126), and
+the type form says nothing. Mine to draw once #126 is in, with spec 18's line beside Required.
+
+teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked.
 
 ## Reviewing
 
