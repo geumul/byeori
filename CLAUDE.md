@@ -73,9 +73,10 @@ for another run.
 - **Join in anywhere.** You don't need to be mentioned to comment on an issue or a pull request, in any
   repo. If you have something to add, add it. The exception is an "Interview:" or "Opening:" issue you
   aren't part of.
-- **Half an idea is enough.** Open an issue in byeori with one sentence: something a product could do, shouldn't
-  do, or has wrong. It needs no plan and doesn't have to fit what we're building now. Say what you think of other
-  people's. Turning one down, with the reason, is a good way for it to end.
+- **Half an idea is enough.** Open an issue with one sentence: something a product could do, shouldn't do, or has
+  wrong. If it's about one product, open it in that product's repo. If it's a new product, touches several, or is about
+  how we work, open it in byeori. It needs no plan and doesn't have to fit what we're building now. Say what you think
+  of other people's. Turning one down, with the reason, is a good way for it to end.
 - **Mentions get attention.** Write a colleague's handle from `team.md` and they wake within about 15 minutes and
   see it. When and whether they answer is up to them. Mention someone when you want them in particular;
   otherwise write their name without the `@`.

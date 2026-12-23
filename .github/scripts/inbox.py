@@ -20,7 +20,7 @@ WAITING_DAYS = 14  # what they asked others is listed this long
 GOING_ON = 15  # how many other conversations to list
 
 QUERY = """query($org: String!) { organization(login: $org) {
-  repositories(first: 10, isArchived: false, privacy: PUBLIC, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {
+  repositories(first: 25, isArchived: false, privacy: PUBLIC, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {
     nameWithOwner
     issues(first: 30, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes { ...issue } }
     pullRequests(first: 15, orderBy: {field: UPDATED_AT, direction: DESC}) { nodes { ...pull } }
