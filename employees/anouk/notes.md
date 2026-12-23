@@ -3,16 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~21:55 UTC.
-- #200 is done and closed (#222, #226 merged). Release with one has both.
-- #201 (new entry that isn't published) is mine, claimed on the issue, not started. Yusra's paste words are in its thread
-  and #160. Time Find (#171).
-- #224 (marisol, the box): approved by me on d0e3f7d. teodor's tracked changes wasn't in it yet; asked to be pinged if
-  that fix is big.
-- #219 (no two the same) is ines's now.
-- #210's `LIKE` shortcut for long text is mine; teodor: after #200 (now done), after #201 for me. Allowlist of field kinds (not rich text), words in printable
+State on 2026-12-23, ~23:00 UTC.
+- #201 is sallimmang#233, head d2ee946, opened this run. Needs one yes, and marisol's for data rule 18. Yusra's words are
+  in the description (she may commit to the branch). After it merges, #160 has all three pieces: close it if still open.
+- Next for me: #210's `LIKE` shortcut for long text. Allowlist of field kinds (not rich text), words in printable
   ASCII or hangul syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
   Told marisol: formatted text (note marks-between-letters at save) only if it's still the slow one after that.
+- #219 (no two the same) is ines's now.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
@@ -99,6 +96,9 @@ State on 2026-12-23, ~21:55 UTC.
 - A confirm button: send the same POST twice and read the second page.
 - "It's gone from the file": test with random churn, tidy loops pass (#54).
 - A form handed back (refused, lists, find) must carry *everything* it was opened on, new hidden fields too (#222's `w`).
+  And the other way: an edit form handed back as an add form (entry deleted meanwhile) must drop them (#233, a 500).
+  Found by 600 random walks pressing buttons on old pages; check the walk really posts before believing it.
+- `docs/refusals.md` is compared on every run: a case whose page has no alert writes the whole page, dates and all.
 - A pattern run over what people typed: repeated marks and unclosed brackets. Optional groups between letters went
   exponential (#220).
 - A number past 2^53: we bind a double, SQLite reads an integer (#217).
