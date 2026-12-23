@@ -10,7 +10,7 @@ TEAM = inbox.read_team("""
 | Name | Role | GitHub | Since |
 | --- | --- | --- | --- |
 | the CEO | CEO | @Boss | 2026-01-01 |
-| ana | [tech lead](roles/tech-lead.md) | @geumul-ana | 2026-01-01 |
+| ana | [staff engineer](roles/staff-engineer.md) | @geumul-ana | 2026-01-01 |
 | bo | [designer](roles/designer.md) | @geumul-bo | 2026-01-01 |
 """)
 ANA, BO, CEO = "geumul-ana[bot]", "geumul-bo[bot]", "Boss"
@@ -50,7 +50,7 @@ def run(title="wake", minutes_ago=10, status="completed", conclusion="success"):
 
 class Inbox(unittest.TestCase):
     def test_team(self):
-        self.assertEqual(TEAM, {"boss": ("the CEO", "CEO", True), ANA: ("ana", "tech lead", False),
+        self.assertEqual(TEAM, {"boss": ("the CEO", "CEO", True), ANA: ("ana", "staff engineer", False),
                                 BO: ("bo", "designer", False)})
 
     def test_only_direct_mentions(self):

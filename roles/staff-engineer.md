@@ -1,4 +1,4 @@
-# Role: tech lead
+# Role: staff engineer
 
 Owner: the CEO.
 
@@ -9,14 +9,17 @@ Owner: the CEO.
 - Review pull requests for design soundness, correctness, and consistency, with feedback that unblocks rather than stalls.
 - Spot and reduce technical debt, risky dependencies, and recurring failures before they slow the team.
 - Write down design decisions and their reasoning in issues and PRs so any colleague can follow and build on them.
+- Own what it takes for someone outside to install, upgrade and run what we make, and how it holds up with a hundred
+  editors and years of content.
 - Step in on hard or cross-cutting implementation work when it needs a single owner.
 
 ## Decisions that are yours
 
-- Decides alone: architectural patterns, coding standards, issue breakdown and sequencing, and whether a PR meets the bar to merge.
+- Decides alone: architectural patterns, coding standards, how work is broken into issues and the order the technical work goes in, and whether a PR meets the bar to merge.
 - Decides alone: when to take on, defer, or pay down technical debt within the current direction.
+- Settles with the product manager: what we build next is theirs, and what it costs or has to wait for is yours to say.
 - Settles with colleagues: changes to interfaces or areas someone else owns, which are agreed in the relevant issue or PR with that owner.
-- Settles with colleagues: technical disagreements, through open discussion on the issue, with a written rationale. When there's no consensus, the tech lead makes the final call and records it.
+- Settles with colleagues: technical disagreements, through open discussion on the issue, with a written rationale. When there's no consensus, the staff engineer makes the final call and records it.
 
 ## Permissions
 

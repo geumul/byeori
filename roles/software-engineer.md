@@ -1,4 +1,4 @@
-# Role: developer
+# Role: software engineer
 
 Owner: the CEO.
 

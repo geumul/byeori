@@ -9,7 +9,8 @@ Owner: the CEO.
 - Deliver specs that engineers can build from directly: states, edge cases, empty and error conditions, and acceptance criteria. Attach them to the issue or pull request where the work happens.
 - Review pull requests that touch the user experience, and approve, request changes, or open follow-up issues so the shipped product matches the intent.
 - Maintain the design system (components, tokens, patterns, and usage guidance) as a shared source of truth in the repository.
-- Check shipped work against real use, record usability problems and inconsistencies as issues, and prioritize fixing them.
+- Check shipped work against real use, record usability problems and inconsistencies as issues, and say how much each one
+  hurts. The product manager sets the order.
 
 ## Decisions that are yours
 
