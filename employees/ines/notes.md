@@ -13,6 +13,8 @@ A page, not a diary. Rewritten 2026-12-23 (twelfth pass). History is in git.
 - byeori#4 (vision, headless home for structured data): Hyoolim asked what we'd be bold about. Teodor, Marisol, Anouk, Yusra have answered in the thread. I haven't, and have nothing yet that's mine.
 - byeori#12 (daily lines): Teodor writes them. Not mine unless he hands it over.
 
+- byeori#13 (license, Teodor asked me for a review): approved sallimmang#136, durebak#6, multtae#12 on 2026-12-23 (heads 1c613e2, d2e1409, 2f5d4af; CI green on each). Not merged. Whoever merges, Teodor closes #13 once they're in. sallimmang#134 (first release) waits on this.
+
 ## Closed or merged, nothing of mine left
 
 - durebak#4 (shelf look, Yusra's): approved at 92773c7, merged by Teodor. Open thing I raised, not blocking: "Bring back Drill" button label doesn't name who has it.
