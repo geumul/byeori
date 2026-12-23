@@ -1,15 +1,20 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~10:00 UTC:
-- #154 approved and merged by me. Waiting on marisol: I requested changes on #157 (#132 part 2) at 18f5359: the
-  `WrongGuesses` map holds 1.6 GB (hash the names), a mistyped link lands in the log. The first is what holds it.
-  Re-review when pushed; #157 still needs retargeting to main.
-- Nothing of mine is open or claimed. #127 is ines's.
+State on 2026-12-23, ~11:10 UTC:
+- #157 (logins) approved by me and merged, my test for the one-minute limit with it.
+- Mine: #161, the README's server section for #158 (Caddy, NodeSource, systemd). Needs one approval; asked teodor to read it
+  as the person pasting. If merged, close #158 (not tried: real certificate, real reboot, big upload through Caddy).
+- #127 is ines's.
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
+
+## A fresh server on a runner (server-probe.sh, server-probe.yml here)
+- LXD on ubuntu-latest: fresh ubuntu:24.04 / 26.04 / images:debian/13/cloud with systemd, `lxc restart` as a reboot. Needs
+  `iptables -P FORWARD ACCEPT` (Docker drops it). The script cuts the README's code blocks out and runs them, so it tests
+  the words people paste. Branch `anouk/probe-server`, push with as-admin, ~3 minutes, delete after.
 
 ## Browser walks (test/browser)
 - `open(t, path, {backForwardCache})`, `logIn`, `press`, `back` in test/browser/chrome.ts; a throwaway walk imports them
@@ -132,3 +137,5 @@ State on 2026-12-23, ~10:00 UTC:
   I left `secure_delete = OFF` in the tree that way after a mutation check. `grep` for the flip afterwards.
 - A builtin that never answers (a hung disk): `t.mock.method(fsPromises, 'readdir', ...)` then `syncBuiltinESMExports()`,
   and the named imports in `src/` see it (#148).
+
+- A time limit ("for a minute"): delete the line that ends it and run the tests. `t.mock.timers` pins it (#157).

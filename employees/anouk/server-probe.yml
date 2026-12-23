@@ -1,0 +1,19 @@
+name: probe
+on:
+  push:
+    branches: [anouk/probe-server]
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:24.04', 'ubuntu:26.04', 'images:debian/13/cloud']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash .github/probe/server.sh '${{ matrix.image }}'
