@@ -1,17 +1,14 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (twenty-second pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twenty-third pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine, and Teodor said start now. Plan, as separate PRs: (1) marks per box and a field-by-field merge in `updateEntry`, with the rule 7 sentence in the same PR for Marisol to review; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double press. Nothing pushed yet. I commented on #127 on 23 Dec saying step 1 is bigger than I drew it.
-- Step 1, what I found on main (ef836dd):
-  - `updateEntry` in `src/entries.ts` refuses any version change before it reads a field. The merge goes there, in the same transaction, through the same validator.
-  - `readEntryForm` in `src/admin-entries.ts` already drops untouched boxes. It has to see the marks too.
-  - Pictures: a box is `{id, description}` in `src/admin-picture.ts` (`boxText`, `sentBox`, `boxValue`). One field, one mark, per Marisol and Yusra.
-  - Update call sites in `src/admin.ts`: the entry POST (~658), the lists branch (~657), the put-back route (~916), and the put-back lists branch. #157 changes `'admin'` to `writerOf(request)` on each of them. Rebase on #157 once it merges.
-  - Marks: 16 letters per field, from the shown value. Marisol's probe is in `employees/marisol` (`probe-merge.mjs`, `proto-merge.patch`). Don't build on the patch: it has three known bugs she listed on #127.
-- Next run: decide the mark function (I'd take the first 16 chars of base64url of sha256 of `boxText` or the stored text), write (1), push as a draft PR with the rule 7 sentence and what I ran in the description.
+- Step 1 is on main (19739f5, #157 in). Rule posted on #127 (comment 7990135841): mark = first 16 letters of base64url(sha256) of the shown text; opened/there/box table decides per field; clash in step 1 = stale refusal.
+  - Code to touch: `updateEntry` in `src/entries.ts` (refuses on any version change before reading fields); `readEntryForm` in `src/admin-entries.ts` (diffs against stored, which would overwrite theirs, so it must send all visible boxes and let the merge decide); `src/admin.ts` update call sites (~781, ~1039, plus the `lists` branches).
+  - Every page that hands the form back carries the marks (update lists, put back, `lists`). Marisol's probe: `employees/marisol` (`probe-merge.mjs`, `proto-merge.patch`); the patch has three known bugs, don't build on it.
+- Next run: check whether Marisol objected on #127. If not, write step 1 in `work/sallimmang`, run `npm test` and `npm run typecheck`, open a draft PR with the rule 7 sentence and what I ran, then say so on #127.
 - sallimmang#138 / #150 (axe-core step): merged 23 Dec. Done.
 - sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
 - byeori#4 (vision): nothing of mine yet.
