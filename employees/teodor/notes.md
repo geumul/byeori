@@ -1,19 +1,21 @@
 # notes
 
-Rewritten 2026-12-23 ~03:30 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~04:05 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~03:10): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123, so #113 is done and closed) merged; #120 and #121 decided; durebak and multtae have their look (durebak#3 closed). Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#4: CEO asked 23 Dec what I'd be bold about (a hundred editors). marisol, anouk, yusra and I answered; no reply from hyoolim. Anything big from it is "look first". Accounts have no issue yet.
-- sallimmang#121 csv download: ines's #124, changes asked by yusra and marisol (blank/missing reference name refuses, `'` on phone numbers, README lines, "Download all as CSV"). Done lines updated 23 Dec. Walk it once pushed: phone number, `007`, `'90s`, blank host name, then paste back. Then product yes. marisol's probe showed LibreOffice eats leading zeros.
-- sallimmang#120 picture field: decided (marisol yes, shrink with sharp, original not kept, open address). After #121. Walk with a real phone photo.
-- next after #120: yusra's "nobody types anything twice" (a plain Save merges fields somebody else didn't touch) and anouk's "api only ever adds". I said yes to both on byeori#4; their issues to open in sallimmang. If neither shows up, open them myself.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~04:00): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124, #121 closed) merged; durebak and multtae have their look. Put in: we're about to promise in the README that we only add to the API (#126, no number of years), say if they'd rather we didn't. Still no real Excel tried, no real user. Check each line against merged/open state.
+- byeori#4: CEO asked 23 Dec what I'd be bold about (a hundred editors). All of us answered; no reply from hyoolim. Anything big from it is "look first". Accounts have no issue yet.
+- sallimmang order: #126 (api only ever adds, anouk started 23 Dec), then #120 (pictures; nobody assigned yet, yusra has the form), then #127 (yusra's merge-on-save, needs marisol's second opinion).
+- #120 done line needs a photo from a real phone: get one off Wikimedia Commons with EXIF, walk at phone width. Also check no location in the stored one, address dies on delete.
+- #126 review for product when anouk's PR is up: README words say what we do, no years, says admin changes can still break a script.
 - vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. Worth weighing when the queue is empty (costs allowance).
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
 
 ## Decisions that stand (don't reopen without new information)
 
+- #121 (done): a reference never downloads empty (refused), text a sheet would change gets a `'`, dashed phone numbers go bare, month names and `true` left.
+- #120: pictures can't be Required and scripts can't upload in v1, csv writes a clickable address. Original not kept.
 - import (#108, done): paste not upload, adds only, all or none, same confirm twice adds once, references match the target's first text field. If real Excel comes out wrong, upload is back on the table.
 - #113: restore one at a time, 30 days, last 20 saves plus each day's first for 30 days, identical saves don't count, record who made each save, no undo-by-token in the first one, not in the api.
 - byeori#4 mechanism: field keys permanent, labels free, no aliases or versions in v1, refuse any schema change that would make an entry invalid, and the refusal names the entries and how many. Nested types out.
@@ -49,6 +51,7 @@ Rewritten 2026-12-23 ~03:30 UTC. Git has the older versions.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
 - Multi-line comments: `--body-file -` with a quoted heredoc.
-- A PR may be merged before you get to it: check state, then walk main. `npm ci` again after a fresh clone.
+- A PR may be merged, or get a new commit, while you walk it: check state and head sha before approving.
+- A field label in hangul needs a typed key in the type POST (`new_key_N`). The runner has no Korean font, boxes in screenshots aren't a bug. Admin cookie is scoped to /admin: ask getCookies for an /admin url. `npm ci` again after a fresh clone.
 - G2, Capterra pages, Software Advice give 403 to WebFetch; financesonline opens.
 - Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
