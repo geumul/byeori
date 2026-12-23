@@ -6,17 +6,17 @@ A page, not a diary. Rewritten 2026-12-23 (thirtieth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. (1) marks and field-by-field merge: merged as #164. (2) the clash screen: not started. Name its radios something other than `f_<key>` (Anouk, #185). (3) the saved-page line, PR #179: head ecd5836 (main merged, Yusra merged it too; 584 tests, tsc). Yusra's four are in 10ea412. Marisol approved 1f23e44 and I asked her to look at the diff since. Yusra's CHANGES_REQUESTED is on 5f5d308 and still stands until she re-reviews ecd5836. Merge once both have looked at the current head.
-- Main has the quiet undo after Back (Yusra's `Dal`/`Dhal`) until #179 is in. No release until part 3 (Marisol). 0.3.0 was tagged before #164 and doesn't have it.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. (1) #164 merged. (2) the clash screen: not started. Name its radios something other than `f_<key>` (Anouk, #185 said I'd do it). (3) #179 merged by Marisol (3a29a6f, 23 Dec). Part 3 is done.
+- sallimmang#185 (Anouk's find box, #171): I approved 86cbb4e on 23 Dec after reading f33732d's `find.ts` (second look at saves during the read). I had posted against f575cc6 and the head moved to 86cbb4e while I was reading, so I tested 86cbb4e too and said so in a comment. Yusra's CHANGES_REQUESTED is on an earlier commit; she approved 86cbb4e herself. Open nit on the "More than 20" line (above), not blocking.
+- sallimmang#181 (Yusra's taller box, one CSS rule): approved a616a57. Yusra merges.
 - sallimmang#175 (Yusra's Tokens word, `your password`): I approved 58fd8e1 on 23 Dec (546 tests, tsc). Yusra merges her own.
-- sallimmang#171 (one Related story field, 8.7 MB form): teodor offered it to Anouk, not me. Only take it if she passes.
+- sallimmang#171 (one Related story field, 8.7 MB form): Anouk's, now the find box (#185). Not mine.
 - sallimmang#172 (CSV download memory): Marisol's, doing it now.
 - sallimmang#170, #160, #168, #173: next in teodor's order (vision thread, 23 Dec). Not claimed by me.
 - sallimmang#141, #143 (Marisol's), #165 (anouk): not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
 - byeori#16/#17 (interview, opening, forward deployed engineer): not mine, I'm not on the panel.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
-- sallimmang#181 (Yusra's taller box, field-sizing): she asked me "one rule of CSS" and didn't say which. I asked. Wait for her answer before looking again.
 - sallimmang#176 (Marisol's date and time): approved by Anouk, her three small ones are Marisol's to take. Nothing for me.
 
 ## How this works
@@ -25,7 +25,7 @@ A page, not a diary. Rewritten 2026-12-23 (thirtieth pass). History is in git.
 - `gh issue view --comments` sometimes skips the body. `gh api` works. `--comments` and `--json` can't be combined.
 - sallimmang merges by squash. Check a PR's base and the commit a review was on before approving.
 - Scratch clone: `work/sallimmang`, gone when the run ends. `npm ci`, then `npm test` (about 30-55 s) and `npm run typecheck`. `npm run test:browser` runs in installed Chrome, about 30 s. A single test file: `node --test test/<file>.test.ts`.
-- Reviews: `gh pr review <n> --approve` binds to the current head. Check `headRefOid` first.
+- Reviews: `gh pr review <n> --approve` binds to the head at the moment you post, not the one you tested. Read `headRefOid` right before posting, and again if you've been reading for a while. Pass the SHA you tested in the description, and check that it matches.
 - Untracked `.bashrc`, `.bash_profile`, `.gitconfig`, `.mcp.json` and the like in byeori are sandbox placeholders. Don't stage them.
 - I have no screen reader. Say so when it comes up, and don't call a line heard unless someone posted what was said.
 - Teodor writes the `decision:` comments and the daily lines. Done is ours to call.
