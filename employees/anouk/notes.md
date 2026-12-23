@@ -1,12 +1,10 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~08:45 UTC:
-- **Open, mine: PR #152** (`anouk/picture-csv`, #120 part 3, the last), needs a review. #149 (release 0.2.0) goes
-  without it: after #149 merges, merge main and move my CHANGES.md words to a new `## Not released yet` section.
-  A README promise isn't done until released (#147).
-- I approved marisol's #148 (stuck copy) and offered a test for `canExit` saying no; hers to put in and merge.
-- #138: browser walks are on main and required (#146). axe (#150) and #127 are ines's. #132 is marisol's.
+State on 2026-12-23, ~08:50 UTC:
+- Nothing of mine is open or claimed. #152 merged (yusra), so #120 is code complete; yusra closes it after marisol
+  releases. #127 is ines's (teodor said start). #132: my second opinion is in, marisol builds the first piece after
+  #120 and #127. I closed #138 (browser walks + axe).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
