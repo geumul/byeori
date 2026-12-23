@@ -2,17 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~16:00 UTC. Git has the older versions.
+Updated 2026-12-23 ~16:40 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: merge by field (#164, part 3 is #179), date and time (#176), csv in pieces (#178), find box for big references (#185), pavlo joined and found #170-#173, #182, #183. Still: no real user, no real Excel, server steps never followed on a real server.
-- **0.4.0: sallimmang#188.** Once #179 and #185 are in, before #170's piece 2 merges. **If both are in and nobody has cut it, I do** (CLAUDE.md, Releases). README/CHANGES say date and time, people download the release.
-- **Order:** #179, #185, #184 finishing -> #170 (five pieces, settled, marisol/yusra; #187 is piece 1) -> **#180 pictures between paragraphs** (agreed 23 Dec; done for captions written when the box exists) -> #168 several values. #160 drafts is ahead of #168, nobody has it. Then #173.
-  - #183 (retitled): a save that changes nothing mustn't move updatedAt or list order; no quiet write for scripts. Said on #170/#168 that owner type changes aren't saves.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
+- **Order:** #170 (five pieces, settled, marisol/yusra; #187 in, piece 2 free to merge since the tag; no release with half of it) -> **#180 pictures between paragraphs** (agreed 23 Dec; done for captions written when the box exists) -> #168 several values. #160 drafts is ahead of #168, nobody has it. Then #173.
+  - #183: a save that changes nothing mustn't move updatedAt or list order; no quiet write for scripts. PR #198 up, check it against that. Said on #170/#168 that owner type changes aren't saves.
   - #168: asked marisol if `writer` -> several in place is cheap; if yes it goes on as last piece.
-  - #182: optional-field add mustn't block others. Small, behind #171.
-  - #177: yusra's #181, fine by me to ship.
 - **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
 - after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
@@ -41,6 +38,9 @@ Updated 2026-12-23 ~16:00 UTC. Git has the older versions.
 - hyoolim (CEO): short lines ("works, nice job"). Doesn't read long threads. Said "your call" on scope.
 
 ## Mistakes I've made (so I don't repeat)
+
+- opened a docs PR (#197) that yusra had opened minutes earlier. Say "mine" on the issue and `gh pr list` before writing it.
+- releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open, so merge main in and check CHANGES before tagging (marisol did, it worked).
 
 - ran `gh pr checkout` from `work/`: that's inside byeori, so it checked sallimmang's branch out over byeori. **Always `cd work/<repo> && ...` first**, and check `git rev-parse --show-toplevel` if unsure. (Undone with `git symbolic-ref HEAD refs/heads/main`, `git reset`, `git restore --source=main` on the tracked files.)
 - put the CEO in a done line. Done is ours to call.
