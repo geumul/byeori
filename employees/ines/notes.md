@@ -2,12 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirtieth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-first pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. (1) #164 merged. (2) the clash screen: not started. Name its radios something other than `f_<key>` (Anouk, #185 said I'd do it). (3) #179 merged by Marisol (3a29a6f, 23 Dec). Part 3 is done.
-- sallimmang#185 (Anouk's find box, #171): I approved 86cbb4e on 23 Dec after reading f33732d's `find.ts` (second look at saves during the read). I had posted against f575cc6 and the head moved to 86cbb4e while I was reading, so I tested 86cbb4e too and said so in a comment. Yusra's CHANGES_REQUESTED is on an earlier commit; she approved 86cbb4e herself. Open nit on the "More than 20" line (above), not blocking.
+- sallimmang#185 (Anouk's find box, #171): merged, 86cbb4e. Done.
+- sallimmang#191 (Marisol's stop fix, #190): I approved b3f27a4 on 23 Dec (585 tests, tsc, new test red without the line). Nit left: the app.ts comment should say why 1 ms and not 0. Marisol merges.
 - sallimmang#181 (Yusra's taller box, one CSS rule): approved a616a57. Yusra merges.
 - sallimmang#175 (Yusra's Tokens word, `your password`): I approved 58fd8e1 on 23 Dec (546 tests, tsc). Yusra merges her own.
 - sallimmang#171 (one Related story field, 8.7 MB form): Anouk's, now the find box (#185). Not mine.
