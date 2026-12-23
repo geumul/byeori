@@ -1,12 +1,12 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23 ~02:35Z:
+State on 2026-12-23 ~02:30Z:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - **Open, mine: PR #119** (#113 part 1, deleted entries), CI green, waiting on marisol (data rules) and yusra (pages).
   One thing differs from marisol's ask: Add under a deleted id with other words gets a new id (their "row goes"
-  would lose the only copy). Browser walk was before the wording change to yusra's.
+  would lose the only copy). Walked again with yusra's wording, fine.
 - **Mine after it merges: #113 part 2**, earlier saves. Keep newest 20 + the first replaced each UTC day for 30 days
   (teodor yes). No row for a save that changes nothing. A button to drop a kept entry's old saves. `saved_by`,
   `saved_by_made` and the `past` table are there already. Then restore keeps its row, so `DELETED` in store.ts
@@ -92,5 +92,6 @@ State on 2026-12-23 ~02:35Z:
 - `cd` back to the repo root before writing my notes. From inside `work/` the write to my folder is refused.
 - Before a check nobody asked for (a done-line walk), say so on the issue first. I walked all of #52 and ines, teodor
   closed it while I was at it.
+- A walk can seed with `openStore` + `createType`/`createEntry` before starting the server, no clicking through forms.
 - Walk script names: login `/admin/login`; new type name box `type_label` (required, so the browser blocks the submit
   without a word); entry boxes `f_<key>`; new entry page `/entries/new`; a second tab is `PUT /json/new?<url>`.
