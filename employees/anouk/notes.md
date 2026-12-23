@@ -3,15 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~23:30 UTC. #201 (#233) is merged, #160 closed.
-- sallimmang#242 (mine, one test line: Find walk waits for autofocus): needs one yes, asked ines. Then merge.
-- I said on #231 I'd fix, once #234 is in: a type file from before (or after) a long text was turned is refused with
-  "Add a new long text field for this, and remove B", which loses the text if followed (types.ts ~385). Unless marisol
-  takes it.
-- Next: #210's `LIKE` shortcut for long text, together with #236 slice 1 ("storms" finds "storm"), said so on #236;
-  reread it for marisol's how. Allowlist of field kinds (not rich text), words in printable ASCII or hangul syllables,
-  LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those. Told marisol:
-  formatted text (note marks-between-letters at save) only if it's still the slow one after that.
+State on 2026-12-23, ~23:45 UTC. Mine are all merged: #242, #245 (#236 slice 1, plurals), #249, and marisol's #244.
+- #236: marisol builds the FTS5 index after the release, so no `LIKE` from me (#210 is theirs). Review it for what I said
+  there and they agreed: copies drop and refill the index (the cleaner), rowid not `entry.rowid` (`seq`/`created_seq`),
+  `rewriteValues`/`removeValues` keep `seq`, a rule number so a changed reading refills, a save on a not-yet-filled row
+  deletes nothing, no names or choice labels in it. FTS5 `delete` with wrong text is silent and leaves words.
+- `news` finds `new`: teodor says wait until it annoys somebody.
+- Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
 - #180: posted 3 holes in piece 1 (picture.field, same foreign id twice, which ids may be copied). After #236-238.
 - #219 (no two the same) is ines's.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
