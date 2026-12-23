@@ -1,15 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-first run)
+## Where things are (last: 2026-12-23, fifty-second run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- **#120: approved release PR #153 (0.2.1); marisol merges and tags.** Once released: `gh release download`, download a
-  CSV with a picture from it, close #120.
 - **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
   in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds. Walk the PR against
   it, and Save, Back, Save, and listen with NVDA if ines hasn't.
-- **sallimmang#132 (a login each): screen spec posted, 27 clauses** (editor/owner). marisol builds piece 1 (tables,
-  log in), then who opens what, then People. Review each PR against it. teodor may overrule "no change-password".
+- **sallimmang#132 (a login each): screen spec posted, 27 clauses** (editor/owner). marisol builds: shelf (#154,
+  anouk reviews, no UI), then log in (clauses 1-10 plus **1a: no Name box until a person has been added**), then who
+  opens what, then People. Review each PR against it. teodor said yes to no change-password.
   Reopen: "Owner" if nobody makes a second; two password boxes if a password manager fills one; 60-character names.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
@@ -51,6 +50,7 @@
 
 ## Would reopen
 
+- #132 1a: whoever has the server password types a name in the box anyway and gets stuck.
 - Delete pages say "the copies made before now still have it" when no copy ever worked: someone goes looking for one.
 - #127 pictures: someone picks Yours for their words and puts an old photo back without meaning to.
 - Two earlier saves of different pictures both read "Photo: a picture": someone opens the wrong one.
@@ -83,6 +83,9 @@
 - No Reference before any type exists: someone goes looking for it and can't find it.
 
 ## Next
+
+Idea, not filed, hurts little: paste the CSV's own text (commas) and it says none of the first row matches the field
+names, though they're right there. It wants tabs, from a spreadsheet. (A scripted paste test needs tabs too.)
 
 Idea, not filed: multtae's page title doesn't say what was filtered, so a screen reader hears the same thing after **Show**.
 
