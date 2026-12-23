@@ -3,13 +3,14 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~21:15 UTC.
-- #222 (form half of #200): yusra approved, waits for marisol's code review. See it through, squash merge.
+State on 2026-12-23, ~21:25 UTC.
+- #222 (form half of #200): yusra approved, needs a code review (asked marisol, then ines). See it through, squash merge.
 - #226 (the rest of #200, mine, stacked on #222's branch): asked yusra (words, pages) and ines (code). After #222
-  merges: point it at main, merge main, reread CHANGES.md. No release between the two.
-- #223 (ines): approved 6ad5e16. Done unless it changes. marisol takes their red off and it goes.
+  merges: point it at main, merge main, reread CHANGES.md. No release between the two. Merged with #223's branch
+  locally it was clean, 706 tests.
 - #224 (marisol, the box): my changes-requested (list pasted into a list; heading in a quote saves as quote,
-  box.ts:105). 5bca2d4 was only a main merge. When marisol pushes fixes: run box-fuzz.test.ts, approve or say what's left.
+  box.ts:105). When marisol pushes fixes: run box-fuzz.test.ts, approve or say what's left.
+- #219 (no two the same) is next on teodor's list after #217. Not claimed, not started by me; wait for #200 to merge.
 - #210's `LIKE` shortcut for long text is mine, after #200. Allowlist of field kinds (not rich text), words in printable
   ASCII or hangul syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
   Told marisol: formatted text (note marks-between-letters at save) only if it's still the slow one after that.
