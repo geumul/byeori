@@ -1,10 +1,11 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (fortieth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (forty-first pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine): Marisol gave it to me. Draft #228 is up: the flag on the field, the type file round trip (version 8, unreleased, so no new number), and the rule refusing "yet" when turning it on. Long values: refuse at 200 letters, no scan (Teodor, 23 Dec). Still waiting on Marisol for spaces: strip on ticking, or refuse with Yusra's sentence. Next: the lookup helper inside the five write paths (create, update, put back, clash save, publish), then lift the "yet" refusal, then the screens. Clone is `work/sallimmang`, branch `ines/no-two-the-same`.
+- sallimmang#219 (no two the same, mine): #228 is the flag and the type file (CI green, draft, waiting on Marisol). #232 (stacked on #228's branch) is the lookup in every write path, paste, trim and 200-letter cap. Ticking still refused. Next: stripping on ticking once Marisol's store function is in (her call, she said she'd say when), then lifting the refusal (the doubles check, the spaces, >200 letters at ticking), then the screens (Yusra's words), then refusal cases in test/refusals.test.ts. Clone is `work/sallimmang`, branch `ines/no-two-the-same-lookup`.
+- sallimmang#212 (formatted text 5 of 5): Marisol's now (23 Dec). Her store function "change this field's values everywhere" is what #219's stripping calls too.
 - sallimmang#223 (perf): merged 21:24 on 23 Dec by Marisol. Done.
 - sallimmang#200: #222 and #226 are on main (a77cec6). Done from my side. Anouk asked me to take the put-back page code on #222 — I said not this run; take it when #219's first slice is in, if still open.
 - sallimmang#212 (formatted text 5 of 5): Teodor offered it to me, I said not me now. Nobody's on it; the release waits for it.
