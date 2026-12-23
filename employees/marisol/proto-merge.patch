@@ -1,0 +1,112 @@
+diff --git a/src/admin-entries.ts b/src/admin-entries.ts
+index 01fd912..403e253 100644
+--- a/src/admin-entries.ts
++++ b/src/admin-entries.ts
+@@ -7,6 +7,7 @@
+ // A reference is a dropdown of the other type's entries, by name. It's filled when the page is made, so the form has
+ // a second button that brings it back with fresh lists and saves nothing.
+ 
++import { createHash } from 'node:crypto';
+ import { html, type Html } from './html.ts';
+ import { layout, status } from './admin-pages.ts';
+ import type { PointingGroup } from './entries.ts';
+@@ -44,7 +45,12 @@ export function lineEndings(text: string): string {
+   return text.replace(/\r\n?/g, '\n');
+ }
+ 
++export const markOf = (text: string): string => createHash('sha256').update(lineEndings(text)).digest('base64url').slice(0, 16);
++
+ export type EntryForm = {
++  was?: ReadonlyMap<string, string>;
++  kept?: string[];
++  clash?: string[];
+   type: TypeRecord;
+   // The entry being changed. Absent for a new one.
+   entry?: Entry;
+@@ -496,13 +502,14 @@ export function entryFormPage(form: EntryForm): Html {
+   return layout(
+     heading,
+     html`<h1>${heading}</h1>
+-${form.saved ? status('Saved.') : ''}
++${form.saved ? status(form.kept?.length ? `Saved. ${form.kept.join(', ')} was changed while you had this open, and that is kept.` : 'Saved.') : ''}
++${form.clash?.length ? html`<div role="alert"><p>CLASH ${form.clash.join(', ')}</p></div>` : ''}
+ ${form.back ? status(BACK[form.back]) : ''}
+ ${form.added ? addedLine(type, form.added, form.count!) : ''}
+ ${form.updated ? updatedLine([...gone.values()], landing !== undefined) : ''}
+ ${refused ? failureBox(type, entry, refused, form.pickers) : ''}
+ <form method="post" action="${action}" class="sheet" novalidate>
+-${entry ? html`<input type="hidden" name="version" value="${form.version}">` : html`<input type="hidden" name="id" value="${form.newId ?? ''}">`}
++${entry ? html`<input type="hidden" name="version" value="${form.version}">${fields.map((f) => html`<input type="hidden" name="was_${f.key}" value="${form.was?.get(f.key) ?? markOf(form.values.get(f.key) ?? '')}">`)}` : html`<input type="hidden" name="id" value="${form.newId ?? ''}">`}
+ ${
+   fields.length === 0
+     ? html`<p>This type has no fields to fill in. Add one to the type first.</p>`
+diff --git a/src/admin.ts b/src/admin.ts
+index 914e721..0a1b123 100644
+--- a/src/admin.ts
++++ b/src/admin.ts
+@@ -48,6 +48,7 @@ import {
+   readEntryForm,
+   rowDetails,
+   valuesOf,
++  markOf,
+   versionSent,
+   visibleFieldsOf,
+   type EntryFailure,
+@@ -546,7 +547,7 @@ export async function admin(app: FastifyInstance, options: AdminOptions): Promis
+   // An entry that isn't there, with the way back to it if it was deleted lately.
+   const gone = (typeKey: string, id: string) => entryGonePage(typeKey, store.getDeleted(typeKey, id) ? id : undefined);
+ 
+-  app.get<{ Params: { key: string; id: string }; Querystring: { saved?: string; back?: string } }>(
++  app.get<{ Params: { key: string; id: string }; Querystring: { saved?: string; back?: string; kept?: string } }>(
+     '/types/:key/entries/:id',
+     async (request, reply) => {
+       const type = store.getType(request.params.key);
+@@ -555,7 +556,7 @@ export async function admin(app: FastifyInstance, options: AdminOptions): Promis
+       if (!entry) return sendHtml(reply, 404, gone(type.key, request.params.id));
+       const back = request.query.back;
+       const said = back !== undefined && Object.hasOwn(BACK, back) ? (back as keyof typeof BACK) : undefined;
+-      const notes = { saved: request.query.saved === '1', back: said };
++      const notes = { saved: request.query.saved === '1', back: said, kept: request.query.kept?.split(',').map((k) => type.fields.find((f) => f.key === k)?.label ?? '') };
+       return sendForm(reply, 200, { type, entry, values: valuesOf(type, entry), version: entry.version, ...notes });
+     },
+   );
+@@ -584,8 +585,28 @@ export async function admin(app: FastifyInstance, options: AdminOptions): Promis
+     }
+     // The version stays the one the form was opened at, so saving after this is still refused if someone saved first.
+     if (sent.has('lists')) return sendForm(reply, 200, { type, entry: stored, values, version, updated: true });
+-    const result = updateEntry(store, type.key, request.params.id, version, data, 'admin');
+-    if (result.ok) return reply.redirect(`/admin/types/${type.key}/entries/${result.entry.id}?saved=1`, 303);
++    const now = valuesOf(type, stored);
++    const was = new Map<string, string>();
++    const kept: string[] = [];
++    const clash: string[] = [];
++    let merged = stored.version !== version;
++    if (merged) {
++      for (const [key, shown] of now) {
++        const opened = sent.get(`was_${key}`);
++        if (!sent.has(`f_${key}`)) continue;
++        if (opened === null) { merged = false; break; }
++        const mine = markOf(sent.get(`f_${key}`)!);
++        const theirs = markOf(shown);
++        was.set(key, theirs);
++        if (mine === theirs || opened === theirs) continue;
++        if (mine === opened) { kept.push(key); delete data[key]; values.set(key, shown); }
++        else clash.push(key);
++      }
++    }
++    if (merged && clash.length > 0) return sendForm(reply, 422, { type, entry: stored, values, version: stored.version, was, clash });
++    if (!merged) for (const key of now.keys()) if (sent.has(`was_${key}`)) was.set(key, sent.get(`was_${key}`)!);
++    const result = updateEntry(store, type.key, request.params.id, merged ? stored.version : version, data, 'admin');
++    if (result.ok) return reply.redirect(`/admin/types/${type.key}/entries/${result.entry.id}?saved=1${kept.length ? `&kept=${kept}` : ''}`, 303);
+     if (result.reason === 'no-type') return sendHtml(reply, 404, notFoundPage());
+     if (result.reason === 'no-entry') return sendHtml(reply, 404, gone(type.key, request.params.id));
+     // The entry as it is now, so a stale form can show what someone else saved.
+@@ -594,7 +615,7 @@ export async function admin(app: FastifyInstance, options: AdminOptions): Promis
+       result.reason === 'stale'
+         ? { message: '', fields: [], stale: true, current: entry }
+         : { message: result.message, fields: result.fields };
+-    return sendForm(reply, 422, { type, entry, values, version, failure });
++    return sendForm(reply, 422, { type, entry, values, version: merged ? stored.version : version, was, failure });
+   });
+ 
+   app.get<{ Params: { key: string; id: string } }>('/types/:key/entries/:id/delete', async (request, reply) => {

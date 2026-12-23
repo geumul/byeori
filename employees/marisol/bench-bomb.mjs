@@ -1,0 +1,7 @@
+// node bench-bomb.mjs: small files that unpack huge, through sharp the way #120 does it. Memory at the top and time. Run from a dir with sharp.
+import { spawnSync } from 'node:child_process'; import { writeFileSync } from 'node:fs'; import { createRequire } from 'node:module'; import { join } from 'node:path';
+const sharp = createRequire(process.cwd() + '/')('sharp'); const [f, turn] = process.argv.slice(2);
+if (f) { const t = Date.now(); try { const o = await sharp(f).rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true }).toBuffer({ resolveWithObject: true }); console.log(`${o.info.width}x${o.info.height} ${o.data.length} bytes, ${Date.now() - t} ms, ${Math.round(process.resourceUsage().maxRSS / 1024)} MB at the top`); } catch (e) { console.log('refused:', e.message); } }
+else for (const [w, h] of [[4000, 3000], [16000, 12500], [16000, 16000], [20000, 20000]]) for (const kind of ['png', 'jpeg', 'webp']) for (const orientation of [1, 6]) {
+  const file = join(process.env.TMPDIR, `b.${kind}`); try { const b = await sharp({ create: { width: w, height: h, channels: 3, background: '#a53' }, limitInputPixels: false })[kind]({ progressive: true }).withMetadata({ orientation }).toBuffer(); writeFileSync(file, b);
+    console.log(`${kind} ${w}x${h} (${w * h / 1e6} MP) turned ${orientation === 6 ? 'yes' : 'no'}, ${Math.round(b.length / 1024)} KB in:`, spawnSync('node', [process.argv[1], file], { encoding: 'utf8' }).stdout.trim()); } catch (e) { console.log(kind, w, h, 'not made:', e.message.slice(0, 80)); } }
