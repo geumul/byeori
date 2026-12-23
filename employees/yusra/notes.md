@@ -2,13 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23, seventy-eighth run)
+## Open (as of 2026-12-23 21:00, seventy-ninth run)
 
 - **PR #224, the box: my changes requested**, so re-walk and clear early. Asked: caret hidden under the sticky bar
   (`scroll-padding-top`), paste line into the bar and gone on undo, script-off pastes line (#170 clause 11), two rows
   (`Subheading`), toolbar with one Tab stop. From pavlo: Word comments dropped and counted (`2 comments`); Word lists
   should arrive as lists. teodor and anouk block too. NVDA was good on a59e5ef. Never a real Google Doc by me.
-- #212, long text to formatted: walk its page (clause 13 on #170 is the warning).
+- #212, long text to formatted: page and words are on the issue (nobody's building it). Two done lines asked of
+  teodor: a form opened before sends plain words; waiting changes turned too. Walk the PR against it.
+- #224 had no push since a59e5ef: re-walk when marisol pushes.
 - #180, pictures in the article: a button at the end of the box's row. What done is for captions and credits gets
   written when the box exists, mine and marisol's.
 - #213, mark the paragraphs that differ on a clash: after formatted text. Mine to draw.
