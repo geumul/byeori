@@ -2,18 +2,20 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23, seventy-seventh run)
+## Open (as of 2026-12-23, seventy-eighth run)
 
-- #209, the box (marisol building, no PR yet): walk it against 1-10 on #170. Clash `Theirs` turns formatted with it
-  (marisol said that's theirs to do). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test data
-  has the HTML. Reopen: lists need levels.
+- **PR #224, the box: my changes requested**, so re-walk and clear early. Asked: caret hidden under the sticky bar
+  (`scroll-padding-top`), paste line into the bar and gone on undo, script-off pastes line (#170 clause 11), two rows
+  (`Subheading`), toolbar with one Tab stop. From pavlo: Word comments dropped and counted (`2 comments`); Word lists
+  should arrive as lists. teodor and anouk block too. NVDA was good on a59e5ef. Never a real Google Doc by me.
 - #212, long text to formatted: walk its page (clause 13 on #170 is the warning).
 - #180, pictures in the article: a button at the end of the box's row. What done is for captions and credits gets
   written when the box exists, mine and marisol's.
 - #213, mark the paragraphs that differ on a clash: after formatted text. Mine to draw.
 - #219, "no two the same": screens and words on the issue, end spaces asked of teodor. Walk the PR against it.
-- #200 / #201, publishing: walk the PRs against what I drew there and my 1-10 on #160. On #201, paste on a publishing
-  type goes out at once (`Publish 40 entries`); refs to waiting entries are refused.
+- Publishing: #222 (form, entry that's out) approved from design; marisol has the code. Two small words asked. #201
+  second half: check my put back lines (on #222), list markers, throw away, switch, delete page. On #201, paste on a
+  publishing type goes out at once (`Publish 40 entries`); refs to waiting entries are refused.
 - #203, date order, and #168, several values: specs on the issues. Walk the PRs.
 
 ## Walking (scripts are in this folder; a fresh clone needs `npm ci`)
@@ -21,7 +23,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Quickest, as a person: a `.mts` in the clone, `buildApp` in process, `addPerson` + `setPassword(makeLink(...))`,
   `chromium.launch({ channel: 'chrome' })` from the repo's `playwright-core`, screenshots to `../walk/`. CDP
   `Accessibility.getFullAXTree` for descriptions. `people-walk.mts`, `clash-walk.mts` (two people) go in the clone root.
-- `walk.mjs` + `seed.mts`: the admin. `entry-walk.mjs <tag>` (from the clone): entry form and delete pages.
+- `box-walk.mts` (in the clone): the box, pastes, caret, clash. `walk.mjs` + `seed.mts`: the admin. `entry-walk.mjs <tag>` (from the clone): entry form and delete pages.
   `last-walk.mjs <tag>`: tokens, purge, load, delete (token-delete step is old). `multtae-walk.mjs`,
   `durebak-walk.mjs <tag>`: app pages, fake sallimmang. For an app by hand: sallimmang on 3000, load types, token on
   /admin/tokens (`#type_<key>`, `#access_write`).
@@ -36,11 +38,11 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   `ignoreDefaultArgs: ['--disable-back-forward-cache']`; use `goBack({ waitUntil: 'commit' })`.
 - Real phone photos: Commons API, `iiprop=url|metadata`, 429s soon. Test pictures: the repo's `sharp`. PR screenshots:
   orphan branch `yusra/shots` in sallimmang, linked by sha.
-- **NVDA, mine to run**: `nvda-clash.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
+- **NVDA, mine to run**: `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
   `yusra/nvda-trial` off the PR branch, `as-admin git push`, ~6 min, delete the branch. First look for
-  `marisol/nvda-trial`. Dry run `FAKE_NVDA=1`. Hook every `speak` (`spokenPhraseLog` stops at 1 s quiet), press with
+  `marisol/nvda-trial`. `said()` misses speech no key caused (a paste, a live line): hook `all` for those. Dry run `FAKE_NVDA=1`. Hook every `speak` (`spokenPhraseLog` stops at 1 s quiet), press with
   `nvda.press`. Inside a box Control+Home does nothing; tabbing into a group from outside logs only its name; one Tab
-  past the last link reads blank. Autofocused box: `tabIndex = 0`, focus header button, Tab. Not heard yet: a picture's
+  past the last link reads blank. Escape out of a field takes two presses (the first leaves focus mode). Autofocused box: `tabIndex = 0`, focus header button, Tab. Not heard yet: a picture's
   radios.
 
 ## Reviewing

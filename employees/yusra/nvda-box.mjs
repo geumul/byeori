@@ -68,52 +68,99 @@ try {
   await p.press('#password', 'Enter');
   await p.waitForSelector('text=Make a type');
   const F = (key, label, kind, more = {}) => ({ key, label, kind, required: false, ...more });
-  writeFileSync(join(scratch, 'types.json'), JSON.stringify({ sallimmang: 7, types: [
-    { key: 'recipe', label: 'Recipe', fields: [F('title', 'Title', 'text', { required: true }), F('steps', 'Steps', 'long_text'), F('minutes', 'Minutes', 'number')] }] }));
+  writeFileSync(join(scratch, 'types.json'), JSON.stringify({ sallimmang: 8, types: [
+    { key: 'article', label: 'Article', fields: [F('title', 'Title', 'text', { required: true }), F('body', 'Body', 'rich_text', { required: true }), F('byline', 'Byline', 'text')] }] }));
   await p.goto(`${base}/admin/load-types`);
   await p.setInputFiles('input[type=file]', join(scratch, 'types.json'));
   await p.locator('main button').press('Enter');
   await button('Load');
   await p.waitForSelector('text=Loaded.');
-  await p.goto(`${base}/admin/types/recipe/entries/new`);
-  await p.getByLabel('Title').fill('Soup');
-  await p.getByLabel('Steps').fill('Boil it.');
-  await p.getByLabel('Minutes').fill('30');
+  const newPage = `${base}/admin/types/article/entries/new`;
+  await p.goto(newPage);
+  await p.getByLabel('Title').fill('Pier');
+  const box = () => p.getByRole('textbox', { name: /^Body/ });
+  await box().click();
+  for (const [tool, words] of [['Heading', 'The pier'], [null, 'It is new and open.'], ['List', 'steel']]) {
+    if (tool) await p.getByRole('button', { name: tool, exact: true }).click();
+    await p.keyboard.type(words);
+    await p.keyboard.press('Enter');
+  }
+  await p.keyboard.type('timber');
+  await p.keyboard.press('Enter');
+  await p.keyboard.press('Enter');
+  await p.getByRole('button', { name: 'Quote', exact: true }).click();
+  await p.keyboard.type('said');
   await button('Add entry');
   await p.waitForSelector('main [role=status]');
-  await p.goto(`${base}/admin/types/recipe/entries`);
-  const change = base + await p.getByRole('link', { name: /Soup/ }).first().getAttribute('href');
-  await p.goto(change);
-  const them = await context.newPage();
-  await them.goto(change);
-  await them.getByLabel('Title').fill('Leek soup');
-  await them.getByLabel('Steps').fill('Boil it slowly, with the lid on, and stir it now and then so that it does not catch at the bottom.');
-  await them.getByLabel('Minutes').fill('45');
-  await them.getByRole('button', { name: 'Save entry' }).press('Enter');
-  await them.waitForSelector('main [role=status]');
-  await them.close();
-  await p.getByLabel('Title').fill('Lentil soup');
-  await p.getByLabel('Steps').fill('Fry it, then boil.');
+  await p.goto(`${base}/admin/types/article/entries`);
+  const change = base + await p.getByRole('link', { name: /Pier/ }).first().getAttribute('href');
 
   await nvda.start({ settings: { virtualBuffers: { autoSayAllOnPageLoad: false } } });
   await p.bringToFront();
   await windowsActivate('chrome.exe', 'Google Chrome');
   await sleep(3000);
 
-  if (!process.env.ONLY) {
-  console.log('\n===== CLASH');
+  console.log('\n===== TAB from Title to the box');
+  await p.goto(change);
+  await sleep(2000);
+  await p.getByLabel('Title').focus();
+  await sleep(1500);
+  for (let i = 0; i < 9; i++) await key('Tab');
+  console.log('\n===== arrows in the box');
+  await key('Control+Home');
+  for (let i = 0; i < 6; i++) await key('ArrowDown');
+  console.log('\n===== Shift+Tab back to the buttons, press one');
+  await key('Shift+Tab');
+  await key('Shift+Tab');
+  await key('Enter', 2500);
+  console.log('\n===== Bold in the box');
+  await box().focus();
+  await sleep(1000);
+  await key('Control+b', 2000);
+  await key('Control+b', 2000);
+  console.log('\n===== link row');
+  await p.getByRole('button', { name: 'Link', exact: true }).focus();
+  await sleep(1500);
+  await key('Enter', 2500);
+  await p.keyboard.type('a.example');
+  await sleep(2000);
+  await key('Enter', 4000);
+  await key('Escape', 2500);
+  console.log('\n===== paste');
+  await box().focus();
+  await sleep(1500);
+  await key('Control+End');
+  await said('paste', () => p.evaluate(() => {
+    const data = new DataTransfer();
+    data.setData('text/html', '<p>one <s>two three</s></p><p><img src="x"></p><table><tr><td>a</td></tr></table>');
+    document.querySelector('.box').dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+  }), 6000);
+  console.log('\n===== browse mode through the page');
+  await p.goto(change);
+  await sleep(2000);
+  await down(24);
+  console.log('\n===== add with an empty body');
+  await p.goto(newPage);
+  await p.getByLabel('Title').fill('Empty');
+  await submit('after Add', 'Add entry');
+  await key('Tab', 2500);
+  await key('Enter', 3000);
+  console.log('\n===== clash');
+  await p.goto(change);
+  const them = await context.newPage();
+  await them.goto(change);
+  await them.getByRole('textbox', { name: /^Body/ }).locator('p').first().click();
+  await them.keyboard.press('End');
+  await them.keyboard.type(' Theirs.');
+  await them.getByRole('button', { name: 'Save entry' }).press('Enter');
+  await them.waitForSelector('main [role=status]');
+  await them.close();
+  await p.bringToFront();
+  await box().locator('p').first().click();
+  await p.keyboard.press('End');
+  await p.keyboard.type(' Mine.');
   await submit('after Save', 'Save entry');
-  await submit('after Save again', 'Save entry');
-  await p.locator('input[name=pick_title][value=yours]').check();
-  await p.locator('input[name=pick_steps][value=yours]').check();
-  await submit('after picking both', 'Save entry');
-  }
-  for (const go of [1, 2, 3, 4, 5]) {
-    console.log(`\n===== #205 REFUSAL, go ${go}: add with no title`);
-    await p.goto(`${base}/admin/types/recipe/entries/new`);
-    await p.getByLabel('Minutes').fill('soon');
-    await submit('after Add', 'Add entry');
-  }
+  for (let i = 0; i < 14; i++) await key('Tab');
 } catch (e) {
   console.log('STOPPED', e.stack);
   process.exitCode = 1;
