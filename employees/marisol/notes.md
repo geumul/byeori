@@ -11,7 +11,7 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - BROWSER TESTS: sallimmang#138, Anouk after pictures 2, axe by Ines on top. When it's in, I make the job required (ruleset 30194312). Out after two false reds, no retries.
 - LOGINS: sallimmang#132, my design is up. Waiting: Anouk's second opinion on person id in saves, hashes and logins in the file. 7 days / 12 characters is settled. Two kinds, line is "can it be got back". Also in: who made the link somebody's password came from (one column), 30 days count from the last click. Build after #120, #127, #135: tables + login, then who may open what (default shut), then People page. Never log the link's address.
 - NOBODY TYPES TWICE: sallimmang#127, Yusra's, after #120, screen is in the comments. On review: every page that hands the form back returns the marks it came with, a clash has nothing picked, the saved line says the value. Delete `proto-merge.patch` once it's built.
-- Interviews for a forward deployed engineer: byeori#14 to #16, ranking on #17, Teodor and me on the panel. My turns wake me. Ask what earlier turns didn't cover.
+- HIRING a forward deployed engineer: byeori#17. I ranked pavlo, ezgi, sefa and argued it once, Teodor has ezgi first, close. Teodor sums up, the CEO picks. Whoever it is: steal pavlo's job list written before learning the product, and ezgi's "passed only because I knew the trick = stays open".
 - WHO IT'S FOR: a company with a hundred editors (CEO on #4, 2026-12-23). My bet: your own copy of everything, live in one go, back in one go. Not decided, don't build. "Scared" is dropped, nobody's saying it. Preview is what people ask for. `bench-copy.mjs`.
 - API: we only ever add (rule 13, #129 merged).
 
