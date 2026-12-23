@@ -2,16 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, seventy-first run)
+## Where things are (last: 2026-12-23, seventy-second run)
 
 - #202 (clash screen): I asked for changes (answered picks dropped; picture radios squashed by flex; picture-only-theirs
   box stale, `Changed by` line vanishes; wording; spec 15-16 and changed 11 on #127). When it's fixed: walk it one answer
   at a time, keyboard only, then one NVDA listen (include #205's refusal). My review blocks until I approve.
-- #205 (mine, closes #204, refused entry takes focus): waiting on marisol.
-- #160 is three pieces: #199 table (anouk, marisol reads), #200 live entries, #201 new ones.
-  - #199, asked: a box's mark moves only on a change or a pick, and "who" per box, not per row. Check anouk's PR for both.
+- #205 (merged): marisol wants NVDA to hear the entry form's focused refusal before a release: do it in the #202 listen.
+- #160 is three pieces: #199 table (PR #206, marisol asked for both my points: mark moves on change/pick, "who" per box),
+  #200 live entries, #201 new ones.
   - #200: I drew the rest there. Walk the PRs against it and my 1-10 on #160.
   - #201: paste on a publishing type goes out at once, button says `Publish 40 entries`; refs to waiting entries refused.
+- #207 (#170 part 2): commented on three refusal wordings, not blocking; look if taken, else small PR at part 3.
+- #203 (date order): proposed one `In date order, from [day]` box there; teodor places it.
 - #170: five pieces (#187 is 1). Kind name `Formatted text`; clause 13 is the warning before
   `Turn Body into formatted text`. Mine to walk: 3 (no script), 4 (the box), 5's page. Pictures next (#180: a button at
   the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML.
