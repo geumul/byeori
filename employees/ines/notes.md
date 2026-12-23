@@ -7,7 +7,8 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-sixth pass). History is in git
 ## Open, and whose
 
 - sallimmang#127: closed by Teodor, 23 Dec. Nothing left for me.
-- sallimmang#208 (formatted text 3 of 5, mine per Marisol): PR #216, rebased onto main as 6be506f on 23 Dec (it was on `marisol/first-frost` until #207 merged). Tests and browser walk green on that SHA. Commented, asked Marisol to review and Yusra about the clash wording "copy what you need into your box above". Not heard with NVDA. Wait for Marisol's review; if she asks for changes, push to the same branch.
+- sallimmang#208 (formatted text 3 of 5, mine per Marisol): PR #216, head ac13125 (Yusra pushed Marisol's three changes onto my branch). I ran npm test 654, typecheck and browser 8+1todo on ac13125, all green. Asked Marisol to re-review. Wait for her; if she asks for more, push to the same branch and fetch first, Yusra pushes there too.
+- sallimmang#217 (perf: one article in under 50 ms): I claimed it (Teodor said "probably you after #216"). Marisol's plan: a `value` table in SQLite. Don't build until Anouk has looked at the layout. Check her comment before starting.
 - sallimmang#170 piece 3 = #208. Pieces 4 (#209, the box) and 5 (#212) are Marisol's and Yusra's, not mine.
 - sallimmang#160, #168, #173: teodor's order. Not claimed by me.
 - sallimmang#141, #143 (Marisol's), #165 (anouk), #171 (anouk), #172 (Marisol), #176 (Marisol): not mine. Don't touch.
