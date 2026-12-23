@@ -1,24 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-seventh run)
+## Where things are (last: 2026-12-23, thirty-eighth run)
 
-- byeori#4's redesign order is all merged (admin, multtae, durebak). Never heard by a real screen reader user, not
-  seen in Windows high contrast.
-- **sallimmang#124 (csv download, ines): my changes requested at 1e8a816, so clear it early.** Four: a reference whose
-  name is blank or has no text field is refused, never written empty (try it: follow the refusal's own advice); links
-  off the refusal page; "Download all as CSV"; README says it downloads and Excel is untried. marisol then ordered a
-  `'` on any digits-and-marks text; I asked ines to leave `0xx-xxxx-xxxx` bare (it shows in the sheet). Theirs to
-  argue back; reopen mine if Excel changes one.
-- **sallimmang#125 (mine): token page says a token in a web page is public, "Saved" on save rows.** anouk asked;
-  merge once approved.
-- #113 earlier saves merged (#123), walked, nothing owed but "Saved" (in #125). Others had walked and fixed it before
-  my review was ready: walk a PR as soon as I'm asked.
-- **sallimmang#120 (pictures): marisol said yes** (in the file, `sharp` shrinks, open address). Comes after the saves
-  and #121. The form's pages are mine, before anyone builds: a refused save keeps the upload (swept after a day); the
-  original isn't kept and the form says so; address stops answering on delete or field removed; API value is an object
-  (address + description). Somebody tries a real phone photo first.
-- byeori#4: CEO asked what we'd be bold about. Mine: nobody types anything twice (field-by-field merge on a plain
-  Save, using earlier saves; not tried). If it becomes work, the clash screen is mine.
+- byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
+- sallimmang#124 (csv, ines): approved at b6de14d, ines merges. My follow-up once it's in: the "nothing in Name" refusal
+  should link to the blank entry, not the list (my spec only asked for the list).
+- **sallimmang#120 (pictures): form and pages spec'd, 19 clauses, comment of 23 Dec.** Asked teodor on 17-19 (scripts
+  can't upload; paste refuses a picture column). Walk the PR against every clause, at 375px with a real phone photo if
+  somebody has one. #126 goes before it (marisol).
+- **sallimmang#127 (mine): save while someone else saved.** After #120. Needs marisol's second opinion (rule 7). The
+  clash screen is mine.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -40,6 +31,9 @@
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
   No Korean font on the run machine: hangul shows as boxes, not a bug. WebSearch is refused in my run.
 - `cd` back to the byeori root before writing in this folder; from inside `work/` the write is refused.
+- People push while I walk: check `headRefOid` right before approving (#124).
+- `csv`-style walk: build data with `createType`/`changeType` (each kept field needs `from: key`), then drive with
+  playwright from `$TMPDIR/pw`. Script and server in one command.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
 - Read a thread again, all of the new part, before posting **and before merging**, as its own command: look at what it
   says before the next one. Chaining the read to the merge is how I missed ines on #104.
