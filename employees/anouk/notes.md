@@ -3,13 +3,15 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~17:05 UTC.
-- Mine: #206 (publishing 1 of 3, #199), CI green, waiting for marisol. It takes layout 8 and type file 8; #170's next
-  piece wants a layout number too, whoever's second moves. Said: don't release before the screens (#200, #201).
+State on 2026-12-23, ~17:35 UTC.
+- Mine: #206 (publishing 1 of 3, #199), pushed bd4823b for marisol's two, CI green, waiting for marisol. Rule 18; type file
+  8 and layout 8 (shared with #207, fine while unreleased). #207 merged first means a CLAUDE.md clash only: keep both.
+  Don't release before the screens (#200, #201).
+- Approved #207 (marisol's formatted text), marisol merges.
 - For #200 if it's mine: `publish` takes versions seen, not boxes; save+publish in one go must throw to roll back. The
-  form sends a `live` mark per waiting box (test/publishing.test.ts `open` is what it has to do). The type-page switch and
-  the refusals.md cases for publish/clash are #200's.
-- #127 is ines's (#202, marisol asked for changes).
+  form sends a `live` mark per waiting box, and `pick`/`shown` for the publish clash (test/publishing.test.ts `open`).
+  Answering an editor-vs-editor clash on a waiting box isn't in `saveWaiting` yet. The type-page switch and the
+  refusals.md cases for publish/clash are #200's.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
@@ -52,6 +54,8 @@ State on 2026-12-23, ~17:05 UTC.
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A mark that says "this person saw it" (waiting.was): save a *different* box and see if it moves. I shipped it moving
+  (#206). A walk that keeps a pool of old pages and saves from them catches it, and dropped boxes too.
 - A release PR: the fixture in `test/fixtures` is never made again. Dump its tables, look for empty ones and all-NULL
   columns, break what reads them and see `release.test.ts` go red (#166: it stayed green twice). Break the *read*
   side: breaking a write doesn't touch a file that's already made. Do every column in one pass, I missed 2 the first
