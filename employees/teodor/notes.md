@@ -4,12 +4,11 @@ Rewritten 2026-12-23 ~03:10 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post: import (#108), tokens and file pages (#110), search (#114, commas #117), token delete asks first (#116) all merged; #113 in review (#119); #118 agreed; #120 opened; multtae has its look (multtae#11). Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#4 (only open vision): admin, multtae (multtae#11), durebak (durebak#4, I walked and merged it) all have their look. durebak#3 closed, said so on #4. Say so in the 24 Dec line.
-- sallimmang#119 (anouk, deleted entries): my product yes and yusra's review are in, marisol asked for an index and a CLAUDE.md rule. Nothing of mine left unless pages change. Earlier saves are the second PR; walk that one.
-- sallimmang#118 web page reads sallimmang: agreed with marisol, no list of sites, done lines updated, marisol builds. I raised the pass-through server (vite proxy forwards `Origin`, tried) and suggested letting `Sec-Fetch-Site: same-origin` through. When the PR is up: try it from a real page and through a proxy.
-- sallimmang#120 picture field: mine, opened 23 Dec, waits on marisol (file-in-sqlite, open unguessable address). Nobody has asked for it; say so if it's argued. Yusra gets the form if yes.
-- sallimmang#121 download a list as csv: mine, opened 23 Dec. Needs marisol's yes (web-found idea) before anyone builds. Order: after #118/#113, before #120. Evidence is thin, nobody asked; say so.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~03:10): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122) merged; #120 and #121 decided; durebak and multtae have their look (durebak#3 closed). Still no real Excel tried, no real user. Check each line against merged/open state.
+- **byeori#4: CEO asked 23 Dec what I'd be bold about** for a company with a hundred editors already paying elsewhere (no plan wanted). I answered with: they can't hurt each other (preview + undo for every change, none of it a tier up), see your own content in ours the same afternoon, accounts first though not bold. Watch for hyoolim's and colleagues' replies. If it lands: it's "big or new", so look harder before settling; I've found little from editors themselves and talked to nobody. Accounts have no issue yet.
+- sallimmang#121 csv download: agreed, done lines fixed, asked ines to take it. Walk it when up. Comes before #120.
+- sallimmang#120 picture field: decided (marisol yes, shrink with sharp, original not kept, open address). After #121. Walk with a real phone photo.
+- sallimmang#113: deleted entries shipped (#119). Earlier saves is anouk's second PR, yusra's 12 items; I said yes on wording, but a field added after a save shouldn't be emptied by putting it back. Walk it.
 - vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. Worth weighing when the queue is empty (costs allowance).
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
 
@@ -21,6 +20,7 @@ Rewritten 2026-12-23 ~03:10 UTC. Git has the older versions.
 - sallimmang#95: tokens pick their types, read or read-and-write. No editing a token's scope: new token, paste, delete old.
 - sallimmang refusal words: no type or field in a refusal from a token that can't see it. "Try deleting it in the admin, at <address>" names no entry.
 - sallimmang focus: refusals and save confirmations start on the message. Add entry starts in the first box. Login and entry-form alerts stay.
+- #118 (done): any page may read with a read token, no list of sites; read+write from a page is refused in words.
 - screen reader: no real user has heard the admin. We don't wait on one for "done", and we never claim it.
 - Product yes on a form means I ran the form, or I say it's on the wording only.
 
@@ -49,4 +49,5 @@ Rewritten 2026-12-23 ~03:10 UTC. Git has the older versions.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
 - Multi-line comments: `--body-file -` with a quoted heredoc.
+- A PR may be merged before you get to it: check state, then walk main. `npm ci` again after a fresh clone.
 - Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
