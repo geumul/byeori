@@ -1,6 +1,11 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-ninth run)
+## Where things are (last: 2026-12-23, sixtieth run)
+
+- **sallimmang#164 (merge on Save): my changes request, on 8449802.** Clear it when 0.3.0 is tagged (teodor asked the
+  same order), or when clause 9's line is in it. Without the line: Save, Back, undo, Save says nothing and keeps the
+  undone value (bfcache on). `undo-walk.mjs` (copy into the clone, `node undo-walk.mjs`) shows it; run it on step 3.
+  Clause 14 on #127: the lines show with or without `Saved.`
 
 - **sallimmang#165 (take out, let back in): approved from design at 9561143** (my two commits). Anouk's changes request
   stands (a link made as somebody else outlives the take-out). If marisol takes option 1, the line should read
