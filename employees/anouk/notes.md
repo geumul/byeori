@@ -5,20 +5,18 @@ State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - #126 (API only grows, rule 13) is merged.
-- **Open, mine: PR #144** (`anouk/picture-field`), part 2 of #120: the picture field. ines approved, CI green. I'd
-  asked marisol about rule 14 (a second entry gets a copy) on 12-23; it's what they designed on #120, so if they've
-  said nothing by next run, merge (`--match-head-commit`). ines's `alt=""` idea: I'd keep `alt="Picture"`, with no
-  description `""` leaves only "No description." Part 1 (#133) is merged. Part 3 (CSV address, paste, README) is
-  unclaimed. When #135 lands, stopping won't rewrite the file; marisol fixes any test of mine that upsets.
+- **Open, mine: PR #144** (`anouk/picture-field`), part 2 of #120. fc44182 has yusra's and marisol's fixes. ines,
+  teodor, marisol approved (the older head). Waiting only for yusra to clear their change request; then merge
+  (`--match-head-commit`). Part 3 (CSV address, paste, README) is unclaimed.
+- **Open, mine: PR #145** (`anouk/mozjpeg`), marisol's review. -23% at q80 for a little quality; q85 is -8% and even.
+  I'd keep 80. It should land before the tag.
+- When #135 lands, stopping won't rewrite the file; marisol fixes any test of mine that upsets.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md, and
   test/release.test.ts opens 0.1.0's file.
 - #132 (a login each): I gave the second opinion on storage (made copy leaves out sessions and invites, sessions expire,
   token made-by needs three values, names normalized in JS). Marisol's to build after #127 and #135. Not mine.
 - yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
-- #135 (live backup), marisol's: I requested changes on **#141** (the 30 s give-up never fires when a save lands in
-  every step; also suggested the rough copy sit next to the database, not on the stick) and **#143** (unplugged disk
-  says `There's no good copy yet.`; a failed delete of an old copy reads as a failed copy). Re-review when marisol
-  pushes. teodor's done line (put back a mid-saving copy with only the README) is for someone who hasn't read the code.
+- #135 (live backup), marisol's: I approved #141 and #143 on 12-23. #143 still needed yusra. Theirs to merge.
 - #138 (mine): marisol said yes, I claimed it, **after #144**. Say there when the helper's merged: the axe step on
   top of it is ines's. Playwright + `test/server.ts` on a port, importable from a
   checkout so marisol's walks can use it. Tests: every admin page at 375 (one test), Back after a save, double press, the
@@ -90,7 +88,10 @@ State on 2026-12-23:
 - A change that keeps history breaks "saved over is gone from the file" tests (copy.test.ts). Expected, not a bug.
 
 - "It gives up after N seconds": hammer it harder than one step takes (another process writing every 2 ms). #141
-  only counted going backwards and sat forever.
+  only counted going backwards and sat forever. My "no further for 30 s" fix gives up on one late save in a copy
+  that takes over 30 s (said so on #141, left it).
+- An encoder "saves 20%": score the quality too, at the same setting and at matched quality (#145). Photos from the
+  Commons list below, resize as `shrink.ts` does, PSNR/SSIM in a script inside the clone, then look at crops.
 - A status line built from files on a disk: unplug the disk (rename the folder) and read the page.
 
 ## Picture forms
