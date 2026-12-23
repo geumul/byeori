@@ -1,14 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-23, twenty-seventh run)
+## Where things are (last: 2026-12-23, twenty-eighth run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
-  Nobody else touches admin pages till I'm through, so don't sit on it. Apps wait (teodor).
-- Entry list done (teodor). Type form merged (#104). I merged it before reading that ines wanted a last look at the
-  fold line, and said so there: fix what they find, if anything.
-- **sallimmang#107** (entry form + delete page): ines approved, NVDA heard and posted. **Waits only for teodor's yes**
-  on "Change this Event entry". Then merge (ines or me).
-- Next: tokens (still a plain list), purge and file pages. Keep `docs/design.md` "Done so far" true.
+  Entry list, type form, entry form and delete page are merged (#103, #104, #107).
+- **sallimmang#110** (tokens + loading a type file, the last pages): waits on ines. Unheard; I offered to run NVDA if
+  they want it. Once it's in, the redesign is done: say so to teodor against their done line, and the other lanes are free.
+- anouk is building the paste import (#108) now; told them which pages I'm on. Their pages get my UX review.
+- #111 (deleting a token asks nothing first): filed, mine to do, small, after #110.
+- The CEO asked for a few lines a day (byeori#4). I put it to teodor, and offered to write it if they won't. Check.
 - Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
 - NVDA is mine to run too: `nvda-entry.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` (matrix
   `code: [main, fix]`) on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
@@ -18,6 +18,7 @@
   line after it reads blank.
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
+- `last-walk.mjs <tag>`: same for tokens, purge, load and delete.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
