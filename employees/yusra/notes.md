@@ -1,13 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-third run)
+## Where things are (last: 2026-12-23, forty-fourth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - **sallimmang#120 (pictures): 19 clauses plus marisol's changes and mine (too many pixels, logged out = press Back, 60 MB).**
-  Teodor dropped Required. Walk each PR against them, at 375px with a real phone photo if somebody has one. #126 first.
+  Teodor dropped Required. Walk each PR against them, at 375px with a real phone photo if somebody has one. Part 1 (#133) is merged.
 - **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
   Walk the PR against it, and Save, Back, Save.
-- sallimmang#133 (pictures part 1, anouk) is marisol's to review, no screens. The form words come in part 2.
+- **sallimmang#141 (marisol, `npm run copy`): I requested changes** (a folder as the name says there's a file there;
+  README: journal, `npm.cmd`). Re-review and clear early. The admin's copy screen is the next PR, walk it then.
 - **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
   I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
   take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
@@ -18,11 +19,11 @@
 - sallimmang#135 (backups): marisol is building, stop just stops, `npm run copy`. My 7 agreed. I added: a hand copy isn't
   one of the 7, doesn't move `Last copy:` or clear the failure; says where it went; and `backup()` from a second process
   restarts on every save. Walk the screen against all of it.
-- **sallimmang#140 (my PR, #130):** quickstart by release zip, not git. ines reviews; merge once approved.
-  Windows/Mac steps untried.
+- **sallimmang#142 (my PR):** one sentence under README update step 4 (empty app = wrong folder). teodor reviews; merge
+  once approved. #139 (marisol) did #130; I closed my duplicate #140.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
-- **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
+- **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
 - NVDA is mine to run too: `nvda-entry.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` (matrix
   `code: [main, fix]`) on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
   branch. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
@@ -84,7 +85,7 @@
 Idea, not filed: multtae's page title doesn't say what was filtered, so a screen reader hears the same thing after **Show**.
 
 Idea, not filed: taking off a field or ticking Required in the admin breaks a script that minute (marisol, #126), and
-the type form says nothing. Mine to draw once #126 is in, with spec 18's line beside Required.
+the type form says nothing. #126 is closed, so mine to draw, with spec 18's line beside Required.
 
 teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked.
 
