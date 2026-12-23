@@ -2,20 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23 21:55, eighty-second run)
+## Open (as of 2026-12-23 22:30, eighty-third run)
 
-- PR #226 (waiting list / switch / throw away): approved 231d0a3, anouk merges. My put-back page words are in it.
-- PR #224, the box: my yes stands (teodor's tracked changes fix is 5d70c10, theirs to clear). Told marisol the paste
-  line stays while typing; if someone hits 7 lines on a phone, give it a `Close`. Small: ring and red edge have no top
-  under the sticky bar. Never a real Google Doc or Word by me.
-- #212, long text to formatted: words and both done lines are in, ines passed, nobody on it (release waits). Walk the PR.
-- #219, "no two the same": ines building, marisol reviews. My screens are on the issue; asked that ticking strip end
-  spaces instead of refusing (nobody can see them), with words if it must refuse. Walk the PR.
-- #180, pictures in the article: a button at the end of the box's row. What done is for captions and credits gets
-  written when the box exists, mine and marisol's.
+- The box (#224) and publishing on existing entries (#222, #226) are in. Release waits for #212 (marisol) and #201
+  (anouk). Walk each PR, then `main` as a whole (box + waiting changes + clash) before it's cut.
+- #180, pictures in the article: my spec and mock are on the issue (23 Dec). Nobody builds before the release. Waiting:
+  teodor on adding "cut and paste keeps our own pictures" to done. Engineering may move the caption boxes to the bar.
+  Not asked yet: the mock had no upload, keyboard or NVDA.
+- #219, "no two the same": ines's draft #228, marisol settled strip-on-tick. My screens are on the issue; walk the PR
+  with the forms.
 - #213, mark the paragraphs that differ on a clash: after formatted text. Mine to draw.
-- Publishing: #201's paste goes out at once on a publishing type (`Publish 40 entries`); refs to waiting entries refused.
 - #203, date order, and #168, several values: specs on the issues. Walk the PRs.
+- Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
 ## Walking (scripts are in this folder; a fresh clone needs `npm ci`)
 
