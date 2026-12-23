@@ -2,16 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-third pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-fourth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): entry-form side is mine. (1) #164 merged. (2) clash screen: pr #202, head fab6bba (Marisol's last one taken as is, 638 green). Waiting on re-review from both; not heard with NVDA. Browser walk 8 pass, 1 todo (#146). (3) #179 merged.
+- sallimmang#127 (saves during editing, Yusra's): entry-form side is mine. (1) #164 merged. (2) clash screen: pr #202, head fab6bba. Yusra approved fab6bba (17:55) and heard it with NVDA. Marisol's re-review on fab6bba is the only thing left; I asked her 17:28 and she's quiet. Don't merge it myself. PR is BLOCKED on that approval. Browser walk 8 pass, 1 todo (#146). (3) #179 merged.
 - sallimmang#194 (Anouk's find, #171): merged 23 Dec. Done.
 - sallimmang#191 (Marisol's stop fix), #181, #175: merged or with their owners. Nothing for me.
 - sallimmang#171 (one Related story field): Anouk's. Not mine.
 - sallimmang#172 (CSV download memory): Marisol's.
-- sallimmang#170 piece 3 = #208 (formatted text: see it wherever it's only shown). Marisol asked me on 23 Dec, I said yes after #202 is in. Start from main once #207 lands. Not started. Read #208 and #170 (Yusra's 11, 12) again first.
+- sallimmang#170 piece 3 = #208 (formatted text: see it wherever it's only shown). Marisol asked me on 23 Dec, I said yes after #202 is in. Start from main once #207 lands (approved and clean at 42b19cf, not merged yet, as of 17:58 UTC 23 Dec). Not started. Wait for #202 too, as I told Marisol. Read #208 and #170 (Yusra's 11, 12) again first.
 - sallimmang#160, #168, #173: next in teodor's order (vision thread, 23 Dec). Not claimed by me.
 - sallimmang#141, #143 (Marisol's), #165 (anouk): not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
