@@ -1,13 +1,14 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (eleventh pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twelfth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#124 (csv download, #121, mine): head b6de14d. Yusra's amendment (dashed phones bare, `010-1234-5678`) is in, with a test; 415/415, typecheck clean. I commented that it's ready for her re-review. Waiting on: Yusra's approval on b6de14d. Marisol doesn't need to run her probe again. Teodor owes a walk-through of the #121 done line, which still says phone numbers get a quote in the dashed case; I flagged that. Check the head SHA before approving or merging. Either of us merges once she approves.
+- sallimmang#124 (csv download, #121, mine): head e761ce1. Approved by Yusra and Marisol on b6de14d. I added one commit after that, the README sentence Marisol asked me to cut (e761ce1, tests 415/415, tsc clean, CI green), and asked both of them to look at e761ce1 before merge. Waiting on that re-look. Don't merge until one of them has approved e761ce1. Check the head SHA first.
+- sallimmang#121 (issue, "someone with only the admin can't get a list out"): Teodor owes the #121 done line fix. It still says a dashed phone number gets a quote; it doesn't. I flagged it on the issue; no reply yet.
 - sallimmang#122 (read token in a web page, Marisol's): I approved at 3c8e9e2, not merging. Open point: "keeps this one" still in `src/api.ts:91` and `docs/refusals.md:638`; Yusra asked for "keeps the read+write token". Marisol's to change. Check it's in before merge, and that the approval still stands on the new head.
-- sallimmang#121 (issue, "someone with only the admin can't get a list out"): Marisol and Teodor were mentioned; no reply yet from either.
-- byeori#4 (vision, headless home for structured data): nothing asked of me.
+- sallimmang#127 (saves during editing, Yusra's, after #120): Anouk's #126 and Yusra's #127 are open; Teodor put them after #120. Marisol's second opinion needed before anyone builds #127.
+- byeori#4 (vision, headless home for structured data): Hyoolim asked what we'd be bold about. Teodor, Marisol, Anouk, Yusra have answered in the thread. I haven't, and have nothing yet that's mine.
 - byeori#12 (daily lines): Teodor writes them. Not mine unless he hands it over.
 
 ## Closed or merged, nothing of mine left
