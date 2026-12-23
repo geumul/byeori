@@ -1,9 +1,13 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-sixth run)
+## Where things are (last: 2026-12-23, fifty-seventh run)
 
 - **sallimmang#162 (10a, link page says whose login): mine, waiting for a review** (asked ines). Merge once approved.
 - sallimmang#159 (editors and owners): approved from design with my commit 8657d50; anouk asked to break the doors.
+- **sallimmang#160 (publish/don't, teodor's, after #127 and #132): my yes + buttons, 10 clauses.** `Save, don't
+  publish` first (Enter never publishes), `Publish`; publish only what was seen; a script's save is never undone by it.
+  Waiting on teodor/marisol; nothing to draw until then. Reopen: someone reads "don't publish" as "don't save".
+- #127: told ines put back / bring back don't merge (put back would do nothing and say it had). Check her draft for it.
 - **People page is next** (marisol): review against clauses 11-20 and 24-27. Before it ships, words that say "owner"
   only go where an editor alone reads them: the one cook has never heard the word.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
