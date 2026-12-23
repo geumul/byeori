@@ -79,3 +79,4 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - A double press only shows on a slow line: `probe-add-twice.mjs` has the proxy that waits.
 - `probe-copy-stop.mjs <checkout> <big db> <empty dir>`: Ctrl+C at 41 moments of `npm run copy`, what's left behind. 250 MB is a good size, ~1 min.
 - `probe-copy-hang.mjs <checkout> <port> <hang.so>` + `hang.c`: a folder that never answers, or a full disk, under the real server. `gcc -shared -fPIC -o hang.so hang.c -ldl`. `ONLY=1..4` picks one. Node's `fs.stat` gets past the shim, `readdir` doesn't.
+- `bench-people.mjs <old checkout> <new checkout> <empty dir>`: 100k entries in an old file opened by new code, saves with 5,000 logins in it, query plans. Good shape for timing the next layout. `probe-copy-secrets.mjs`, `probe-update-csv.mjs`: first line says how.

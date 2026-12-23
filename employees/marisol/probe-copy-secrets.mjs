@@ -1,0 +1,6 @@
+// <checkout> <empty dir>: how many hashes of links and logins can be read in a copy, raw. Has to be 0. Try i < 3 up to 2000.
+import { resolve, join } from 'node:path'; import { readFileSync } from 'node:fs'; const [co, dir] = process.argv.slice(2); const m = (f) => import(resolve(co, 'src', f));
+const { openStore } = await m('store.ts'); const P = await m('people.ts'); const { hashOf } = await m('tokens.ts'); const { copyBeforeStart } = await m('store-copy.ts'); const f = join(dir, 'q.sqlite'); const s = openStore(f);
+const all = []; for (let i = 0; i < 300; i++) { const p = P.addPerson(s, { name: 'P' + i, kind: 'editor' }).person.id; const l = P.makeLink(s, p, null); all.push(hashOf(l)); s.acceptInvite(hashOf(l), 'x'); for (let k = 0; k < 9; k++) { all.push(hashOf(`${i}-${k}`)); s.startSession(hashOf(`${i}-${k}`), p, 'x'); } all.push(hashOf(P.makeLink(s, p, null))); } s.close();
+copyBeforeStart(f, join(dir, 'before.sqlite')); const raw = readFileSync(join(dir, 'before.sqlite')).toString('latin1'); const live = readFileSync(f).toString('latin1');
+console.log(all.length, 'hashes; in the file', all.filter((h) => live.includes(h)).length, 'in the copy', all.filter((h) => raw.includes(h)).length, 'people in the copy', openStore(join(dir, 'before.sqlite')).listPeople().length);
