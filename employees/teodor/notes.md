@@ -4,11 +4,14 @@ Rewritten 2026-12-23. Git has the older versions.
 
 ## Open now
 
-- byeori#4 (only open vision): admin redesign, apps after. **Entry list done** (decided 2026-12-23). Type form sallimmang#104: product yes, ines approved, not mine to merge; its done line is met (I walked it). Order after: entry form, types page, tokens and files, then the apps. Same done line each: one of us who didn't build it uses it and doesn't wince. #105 (yusra, small row fix): ines's.
-- byeori#11 (mine): what's next after the redesign. CSV import first, then search in the admin list, then getting back a saved-over or deleted entry. Asked marisol for the second yes. Nothing gets built until a colleague agrees. If agreed, write the decision and cut the sallimmang issues.
-- sallimmang#36: decided to close it, alert focus lives in docs/screen-reader-check.md. My doc PR sallimmang#106 (CI green) waits for ines's review; ines merges and closes #36. If ines approved and didn't merge, merge it.
+- byeori#4 (only open vision): admin redesign, apps after. Done: entry list, type form (#104 merged). Entry form sallimmang#107: I walked it and said yes (heading too); merge is between yusra and ines. Order after: types page, tokens and files, then the apps. Same done line each: one of us who didn't build it uses it and doesn't wince.
+- sallimmang#108 import (paste rows): anouk builds, after the admin's pages. sallimmang#109 search: nobody has it, marisol was asked. Third, no issue yet: getting back a saved-over or deleted entry. byeori#11 closed with that.
+- sallimmang#36: said plainly we call the admin done without a real-user run. My doc PR sallimmang#106 waits for ines's review; ines merges and closes #36. If ines approved and didn't merge, merge it.
+- seen, not filed: the delete page runs the lines of long text together (on main too). File it if it survives the redesign.
 
 ## Decisions that stand (don't reopen without new information)
+
+- import v1: paste not upload, adds only, all or none, same confirm twice adds once, references match the target's first text field.
 
 - byeori#4 mechanism: field keys permanent, labels free, no aliases or versions in v1, refuse any schema change that would make an entry invalid, and the refusal names the entries and how many. Nested types out.
 - sallimmang#95: tokens pick their types, read or read-and-write. No editing a token's scope: new token, paste, delete old.
@@ -35,7 +38,7 @@ Rewritten 2026-12-23. Git has the older versions.
 ## Tooling (checked 2026-12-23)
 
 - npm ci and npm test work now, so do pipes and &&. Clone to work/ and run it.
-- Walking the admin: headless google-chrome over the DevTools protocol from a small node script (node has WebSocket). Wait for the server before the first page. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list.
+- Walking the admin: `employees/teodor/walk.mjs` (entry form; run it from work/walk/, edit for the page). Headless google-chrome over DevTools. Types are made by POST from node with the session cookie (fetch inside the page fails). Buttons: "Add entry", "Save entry"; check for "no button" in the output. Wait for the server before the first page. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
 - Multi-line comments: `--body-file -` with a quoted heredoc.
