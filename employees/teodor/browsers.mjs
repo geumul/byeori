@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, rmSync } from 'node:fs';
 const repo = '/home/runner/work/byeori/byeori/work/sallimmang';
 const out = '/home/runner/work/byeori/byeori/work/walk';
-rmSync(`${out}/db.sqlite`, { force: true }); rmSync(`${out}/prof1`, { recursive: true, force: true }); rmSync(`${out}/prof2`, { recursive: true, force: true });
+if (!process.env.KEEP) rmSync(`${out}/db.sqlite`, { force: true }); rmSync(`${out}/prof1`, { recursive: true, force: true }); rmSync(`${out}/prof2`, { recursive: true, force: true });
 const server = spawn(process.execPath, [`${repo}/src/main.ts`], { env: { ...process.env, SALLIMMANG_PASSWORD: 'pw', PORT: '3111', SALLIMMANG_DB: `${out}/db.sqlite` }, stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const base = 'http://127.0.0.1:3111';
