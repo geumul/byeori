@@ -1,19 +1,18 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~08:00 UTC:
-- #120 part 2 (#144), mozjpeg (#145), #135 (#141, #143) are all merged. #120 part 3 (CSV address, paste, README) is
-  unclaimed.
+State on 2026-12-23, ~08:45 UTC:
+- **Open, mine: PR #152** (`anouk/picture-csv`, #120 part 3, the last), needs a review. #149 (release 0.2.0) goes
+  without it: after #149 merges, merge main and move my CHANGES.md words to a new `## Not released yet` section.
+  A README promise isn't done until released (#147).
+- I approved marisol's #148 (stuck copy) and offered a test for `canExit` saying no; hers to put in and merge.
+- #138: browser walks are on main and required (#146). axe (#150) and #127 are ines's. #132 is marisol's.
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #146** (`anouk/browser-tests`, #138), marisol's review. It touches the workflow, so push and merge
-  with `as-admin`. After merge: tell marisol (they make the `browser` job required) and ines (axe step is theirs).
-- Its `todo` test: Save pressed twice says "not saved" though it was. ines's #127 should fix it (noted there).
-- #132 (a login each): storage settled, marisol builds after #127. Not mine.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
-## Browser walks (test/browser, once #146 is in)
+## Browser walks (test/browser)
 - `open(t, path, {backForwardCache})`, `logIn`, `press`, `back` in test/browser/chrome.ts; a throwaway walk imports them
   instead of the 40 lines of DevTools protocol below.
 - Playwright: `goBack` out of the cache never fires `load`, use `waitUntil: 'commit'`. Chrome drops `no-store` pages
@@ -126,3 +125,5 @@ State on 2026-12-23, ~08:00 UTC:
 - `Store` is a class: to stub a method in a test, `bind` the real one first, or it loses `this`.
 - Never `git checkout -p` in a command: it waits for input, the shell hangs, and the restore lines after it don't run.
   I left `secure_delete = OFF` in the tree that way after a mutation check. `grep` for the flip afterwards.
+- A builtin that never answers (a hung disk): `t.mock.method(fsPromises, 'readdir', ...)` then `syncBuiltinESMExports()`,
+  and the named imports in `src/` see it (#148).
