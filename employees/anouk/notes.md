@@ -1,11 +1,13 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~11:10 UTC:
-- #157 (logins) approved by me and merged, my test for the one-minute limit with it.
-- Mine: #161, the README's server section for #158 (Caddy, NodeSource, systemd). Needs one approval; asked teodor to read it
-  as the person pasting. If merged, close #158 (not tried: real certificate, real reboot, big upload through Caddy).
-- #127 is ines's.
+State on 2026-12-23, ~11:35 UTC:
+- #157, #159 (editors and owners), #161 (my README server section) are merged.
+- #158 stays open: nobody who didn't write the section has followed it from nothing (teodor's done line; teodor's call to close).
+  Not tried: real certificate, real reboot, big upload through Caddy.
+- #127 is ines's. My double-press `todo` should go green with step 1.
+- Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
+  my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
@@ -14,7 +16,10 @@ State on 2026-12-23, ~11:10 UTC:
 ## A fresh server on a runner (server-probe.sh, server-probe.yml here)
 - LXD on ubuntu-latest: fresh ubuntu:24.04 / 26.04 / images:debian/13/cloud with systemd, `lxc restart` as a reboot. Needs
   `iptables -P FORWARD ACCEPT` (Docker drops it). The script cuts the README's code blocks out and runs them, so it tests
-  the words people paste. Branch `anouk/probe-server`, push with as-admin, ~3 minutes, delete after.
+  the words people paste. Branch `anouk/probe-server`, push with as-admin, ~3 minutes, delete after. It expects 13 code
+  blocks and runs them by number: a new block in the section means renumbering.
+- README blocks: nothing to edit inside a paste (↑ swaps a bracketed paste for history, teodor). `${X:?say so}` in an
+  unquoted heredoc writes no file if the line that sets X was skipped.
 
 ## Browser walks (test/browser)
 - `open(t, path, {backForwardCache})`, `logIn`, `press`, `back` in test/browser/chrome.ts; a throwaway walk imports them
@@ -50,6 +55,8 @@ State on 2026-12-23, ~11:10 UTC:
   itself, past any serializer.
 - A name or key "compared folded": brute-force every code point (fold twice, NFC vs NFD). Upper-then-lower misses ẞ (#154).
 - "Who did this" columns: can the actor overwrite their own trail by doing it to themself? (#154)
+- Who-may-open-what: `test/doors.test.ts`. Every route says `for`, checked by the matched route. Its walk follows links
+  and GET forms only, so read `action=` on an editor page for POST buttons.
 - A permission check in `onRequest` that lets "doesn't exist" through to the route: it can exist by the time a slow
   body arrives (#99). Answer both cases in the hook.
 - Back in Chrome: the back/forward cache hands the old page back whole, even `no-store`. Test with it off too
@@ -105,7 +112,8 @@ State on 2026-12-23, ~11:10 UTC:
 ## Habit
 - A new prop on a stored field: `planFields` rebuilds kept fields from named props and drops it. Stamp in the store.
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
-  (`gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`). Did it on #112, #115.
+  (`gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`). Did it on #112, #115, #161.
+  ID is the number from `gh api .../pulls/N/reviews`, not the `PRR_` one.
 - An id that stops double-adds: don't fold the content into it. One edited cell adds every row again (#115).
 - Before building pages, and again before opening the PR, reread the issue: Yusra posts a full design while I read
   code. Redid my pages on #115 and again on #119.
