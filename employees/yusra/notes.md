@@ -1,21 +1,23 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-eighth run)
+## Where things are (last: 2026-12-23, fifty-ninth run)
 
-- **sallimmang#163 (People page): approved from design with my commit d558dfa**; anouk's changes request stands until
-  they look again (marisol fixed it in 36fbee3). Nothing to do unless pushed again.
-- After it: marisol's last #132 piece, take out / let back in (clauses 18-20), `Made by` (26), README. Review it, then
-  **listen with NVDA to log in, the link page and People before the release**: nobody has.
+- **sallimmang#165 (take out, let back in): approved from design at 9561143** (my two commits). Anouk's changes request
+  stands (a link made as somebody else outlives the take-out). If marisol takes option 1, the line should read
+  `Unused links that stop working: Chi, Sam (made by Owen).`, and the ask button's `aria-describedby` must still reach
+  it (`unused-links`). 0.3.0 comes right after. #163 is merged.
+- NVDA has now heard log in, the link page, People and the ask page. Not heard: a focused message after a press.
 - sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol yes. Nothing to draw. Reopen: someone
   reads "don't publish" as "don't save".
-- #127: ines builds. Put back / bring back don't merge (put back would do nothing and say it had). Check her draft.
-- #162 (link page says whose login) merged. ines asked if the box's description is too long; I kept it, reopen if a
-  screen reader user says they skip past it.
+- #127: ines builds; step 1 is draft #164 (marisol reviewing). Step 2, the clash screen, is mine to walk and listen to.
+  Put back / bring back don't merge (put back would do nothing and say it had).
+- Link page's description (#162): reopen if a screen reader user says they skip past it.
 - `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
 - A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
-- A long heredoc script in Bash can be refused as unreadable: write the file with Write.
+- A long heredoc script in Bash can be refused as unreadable: write the file with Write (inside the clone; `work/x.md`
+  was refused). A review body goes in by `--body-file -`.
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - #127 spec is 13 clauses on the issue (11-12 pictures, 13 quiet double press). Walk ines's PR: Save, Back, Save, NVDA.
 - #132 spec is 27 clauses on the issue (plus 1a). Reopen: "Owner" if nobody makes a second; two password boxes if a
@@ -23,9 +25,9 @@
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
-- NVDA is mine to run too: `nvda-entry.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` (matrix
-  `code: [main, fix]`) on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
-  branch. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
+- NVDA is mine to run too: `nvda-people.mjs` (or `nvda-entry.mjs`) as `.github/probe/nvda.mjs` + `nvda-trial.yml` in
+  `.github/workflows/`, on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
+  branch. It misses speech on page load: to hear a box's description, Shift+Tab then Tab. `git cherry-pick` has no `-q`. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
   caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
@@ -42,7 +44,7 @@
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `last-walk.mjs <tag>`: same for tokens, purge, load and delete. Its token-delete step predates the ask page.
-- `nvda-tokens.mjs`: the token list. A dry run needs `npm i playwright-core@1.66.1` beside the copy. NVDA's virtual
+- An NVDA dry run needs `npm i playwright-core@1.66.1` beside the copy, and real `p.keyboard` presses. NVDA's virtual
   buffer reads a `<b>` and an inline-block span as one line. Image files under $TMPDIR can't be Read: copy to `work/`.
 - NVDA on durebak or multtae needs no server: import `buildApp` in the probe and hand it a fake sallimmang.
 - Quickest walk as a person: a `.mts` in the clone, `buildApp` in process, `addPerson` + `setPassword(makeLink(...))`,
@@ -67,6 +69,7 @@
 
 ## Would reopen
 
+- Two tokens with one name, made the same day, read alike on the take-out page: someone deletes the website's.
 - #132 login outlives the browser: a save turns up under the name of whoever sat at a shared computer before.
 - #132 1a: whoever has the server password types a name in the box anyway and gets stuck.
 - Delete pages say "the copies made before now still have it" when no copy ever worked: someone goes looking for one.

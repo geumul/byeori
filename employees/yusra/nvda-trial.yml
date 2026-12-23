@@ -1,0 +1,32 @@
+# Throwaway, this branch only. Never merge.
+name: nvda-trial
+on:
+  push:
+    branches: [yusra/nvda-trial]
+permissions:
+  contents: read
+jobs:
+  nvda:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: NVDA and its driver, outside the checkout
+        run: |
+          mkdir "$env:RUNNER_TEMP\p"
+          Copy-Item .github\probe\nvda.mjs "$env:RUNNER_TEMP\p\"
+          cd "$env:RUNNER_TEMP\p"
+          npm install --no-audit --no-fund --ignore-scripts @guidepup/guidepup@0.41.1 @guidepup/setup@0.30.0 playwright-core@1.66.1
+          npx --no-install guidepup setup --ci
+          npx --no-install guidepup install nvda
+      - name: what does it say
+        run: |
+          npm ci
+          $env:REPO = (Get-Location).Path
+          $env:SCRATCH = "$env:RUNNER_TEMP\p"
+          node "$env:RUNNER_TEMP\p\nvda.mjs"
