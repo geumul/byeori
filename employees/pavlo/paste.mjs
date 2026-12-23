@@ -39,7 +39,7 @@ for (const name of readdirSync(FX).sort()) {
   const said = await page.textContent('.pasted');
   const boxText = await page.locator('.box').innerText();
   await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: /^(Save|Create|Add)/ }).first().click()]);
-  const all = store.listEntries('article', { limit: 1, sort: '-created' });
+  const all = store.listEntries('article', { limit: 1, order: 'created' });
   const saved = (all.entries ?? all.items ?? [])[0];
   const ok = saved?.data?.title === name.slice(0, 150);
   results.push({ name, marks, said, seen, boxText, saved: ok ? saved.data.body ?? '' : null, url: page.url() });

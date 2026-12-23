@@ -33,17 +33,18 @@ that kind must say version 7). SEO title is required, so a new article needs it.
 - #173 photos by script. #180 pictures mid-article. #160 publishing (#199-201).
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
 - #221 website can't search, API has no `?q=` (filed 23 Dec). told teodor on #218: drop #218 for us if #221 happens.
-- #211 HTML -> formatted text needs your own converter. #210 search 2.6 s / 25 s (ten) at real length.
+- #211 HTML -> formatted text needs your own converter (told them: our script needs it, not a drop-files page). #210 search 2.6 s / 25 s (ten) at real length.
 - #225 can't time a story to go out (filed 23 Dec; told teodor links still first). when fixed: `embargo.mjs` (empty file,
   server TZ=UTC), then the same at 60,000.
 - #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box (PR #224), 5 = long text turns into it (#212).
-- PR #224, 23 Dec at a59e5ef: told marisol Word lists don't arrive (36/38 captures) and Word review comments land in
-  the article (i'd hold the release). re-run when fixed: `paste.mjs <fixtures> <out>`, `paste-check.mjs <fixtures>
-  <out>/results.json` (in work/paste, repo next to it as ../sallimmang). fixtures into $TMPDIR with gh api:
-  ckeditor/ckeditor5 `packages/ckeditor5-paste-from-office/tests/_data/**/input*.html`, WordPress/gutenberg
-  `test/integration/fixtures/documents/*-in.html`. not tried: real clipboard, Firefox, Word Online comments.
-  21:05: head 5bca2d4 is only a merge of main, fixes not in. teodor holds release on lists + comments + tracked changes
-  (deleted words arrive). re-run both when a fix is pushed.
+- PR #224 (box), 23 Dec late, at 8abdf88: my two (Word lists, comments) fixed, checked. approved, probably merging.
+  told marisol: pasted link with %20 in the host saves nowhere (Chrome canParse yes, node no; 1 of 300 real
+  articles). smaller, only in that comment: picture captions arrive as paragraphs; numbered list split by a note
+  restarts at 1. re-run: `paste.mjs <fixtures> <out>`, `paste-check.mjs <fixtures> <out>/results.json`,
+  `clip.mjs <wp json dir> <out>` (real ctrl+c/ctrl+v, 300 articles, ~5 min) in work/paste, repo at ../sallimmang.
+  fixtures into $TMPDIR with gh api: ckeditor/ckeditor5 `packages/ckeditor5-paste-from-office/tests/_data/**/
+  input*.html`, WordPress/gutenberg `test/integration/fixtures/documents/*-in.html`. not tried: real Word, Firefox.
+- #219 no-two-the-same (ines building): when out, time ticking it on 60,000 (marisol: not timed).
 - #217 is PR #223 (not released). after release: `site.mjs` + `newsroom.mjs` on my 60,000.
 - #203 events list can't be in date order (filed 23 Dec).
 - the website (filed 23 Dec): #217 `?data.slug=`/front/section 0.5 s at 60,000, 2 views/s, saves wait 8 s behind 20
