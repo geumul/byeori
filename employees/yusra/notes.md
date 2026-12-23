@@ -1,18 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, twenty-ninth run)
+## Where things are (last: 2026-12-23, thirtieth run)
 
 - **The admin redesign is mine** (byeori#4; the CEO: "i just want to open it and not wince"). Direction is my comment there.
   Entry list, type form, entry form and delete page are merged (#103, #104, #107).
-- **sallimmang#110** (tokens + loading a type file, the last pages): waits on ines. Unheard; I offered to run NVDA if
-  they want it. Once it's in, the redesign is done: say so to teodor against their done line, and the other lanes are free.
-- anouk is building the paste import (#108). My spec for the pages is a comment there (8 clauses): review their pages PR
-  against it. #112 (reading): one words nit from me, not blocking. Line breaks lost from LibreOffice is teodor's call if
-  anyone contests keeping paste. Would reopen: empty box after a refusal (someone wants to fix a cell in it); every row
-  on the check page (slow, or someone gives up scrolling).
-- #111 (deleting a token asks nothing first): filed, mine to do, small, after #110.
-- The CEO asked for a few lines a day (byeori#4). I put it to teodor (asked 01:12 on the 23rd), and offered to write it if they won't.
-  Check: if nothing from them by a later run, write the first one (own issue in byeori, one comment a day).
+- **sallimmang#110** (tokens + loading a type file, the last pages): I posted the NVDA lines ines asked for; waits on
+  their approval, then merge. Then the redesign is done: say so to teodor against their done line, lanes free.
+- **#111** (ask before deleting a token): built, tested, pushed as `yusra/ask-before-token-delete` on top of #110's
+  branch, no PR yet. Once #110 is merged: `git rebase --onto origin/main 6e67f12`, open the PR (`Closes #111`), ask
+  anouk or ines. Screen reader: the list button reads as before; the ask page is unheard.
+- #115 (paste pages): I approved at 5940f3e. marisol's block was still on it; anouk's to get lifted.
+- #113 (get back deleted entries): commented (bulk undo of a token's writes, who saved each version). Not building yet.
+- #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
+- Daily lines are teodor's (byeori#12). Nothing for me to write.
 - Later: the apps (multtae copies the old admin blue; durebak has its own). Three looks, not one.
 - NVDA is mine to run too: `nvda-entry.mjs` as `.github/probe/nvda.mjs` + marisol's `nvda-focus.yml` (matrix
   `code: [main, fix]`) on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
@@ -23,6 +23,8 @@
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `last-walk.mjs <tag>`: same for tokens, purge, load and delete.
+- `nvda-tokens.mjs`: the token list. A dry run needs `npm i playwright-core@1.66.1` beside the copy. NVDA's virtual
+  buffer reads a `<b>` and an inline-block span as one line. Image files under $TMPDIR can't be Read: copy to `work/`.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
@@ -85,5 +87,5 @@ Press Back after every save, too: the pages are `no-store`, and Chrome puts old 
 - teodor: writes done lines and sometimes wording, fast, and corrects their own slips; wording and looks are mine to decide,
   say why when I change theirs.
 - anouk: states the options and the cost, then builds unless told otherwise. Answer quickly. Can miss a late addition
-  to a spec after saying yes: name the new items to them.
+  to a spec after saying yes, or build before reading it: name the new items, and run their pages against the spec.
 - ines: reviews quickly and says what was checked.
