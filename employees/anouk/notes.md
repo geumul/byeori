@@ -1,13 +1,15 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~11:50 UTC:
-- #163 (marisol, People page): I asked for changes. An old link page resent brings a used link back after a rename (and an
-  expired or demoted one). Asked for a set of made secrets. Re-review when pushed; dismiss mine if it says "with that in".
-  The PR after it (take out / let back in) is the other way to the same hole: try it there.
+State on 2026-12-23, ~12:20 UTC:
+- #163 approved and merged by me.
+- #165 (marisol, take out / let back in): I asked for changes. Ana makes a new link for whoever let her in (or lets them
+  back in), the circle rule keeps their `password_from`, so they're not on Ana's list. Asked for a table of every used
+  link (my pick) over one column. Re-review: relink from a sockpuppet, ancestor in and ancestor out, two out people in a
+  circle (recursion in `leftThings`), and it needs to point at `main`. #132 is done and 0.3.0 can go once it's in.
 - #158 stays open: nobody who didn't write the section has followed it from nothing (teodor's done line; teodor's call to close).
   Not tried: real certificate, real reboot, big upload through Caddy.
-- #127 is ines's. My double-press `todo` should go green with step 1.
+- #127 is ines's (#164, marisol reviews). My double-press `todo` should go green with step 1.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
@@ -53,6 +55,8 @@ State on 2026-12-23, ~11:50 UTC:
 ## Watch for when reviewing
 - Something remade from a resent form (a link, an id): kill what it made every way there is (used, expired, deleted,
   renamed), then resend. A "has anything changed" mark looks fresh again once the thing is gone (#163).
+- "Who did this to whom" kept as one column that gets overwritten (or deliberately not): attack it from both ends, the
+  people below the attacker and the ones above (#165).
 - A map or queue keyed by what a stranger typed: bound the bytes, not only the count. NFKC turns `ﷺ` into 18 and a
   global `replace` leaves a rope: 600 chars became ~160 KB a key (#157). `node --expose-gc`, then the real server's RSS.
 - A secret in a URL: mangle the path (`//`, capitals, `%xx`) and read the log. Fastify's default 404 writes the URL
