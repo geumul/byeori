@@ -82,3 +82,5 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `bench-people.mjs <old checkout> <new checkout> <empty dir>`: 100k entries in an old file opened by new code, saves with 5,000 logins in it, query plans. Good shape for timing the next layout. `probe-copy-secrets.mjs`, `probe-update-csv.mjs`: first line says how.
 - `probe-login-flood.mjs <checkout> <port>`: 200 connections guessing at new names, what a page, a photo and a login take meanwhile, memory, how long the stop takes. ~25 s, needs nothing. For any change to `turns.ts` or the login.
 - `probe-long-names.mjs <checkout> <port> [posts]`: wrong logins under huge names on the real server, memory on the way, 4 min for 3,000. `LETTERS=0` for short ones. To tell a leak from garbage: `NODE_OPTIONS=--max-old-space-size=64`, a leak dies.
+- `probe-people-restart.mjs <checkout> <port>`: links people were sent, over a restart and with https headers. 3 s, needs nothing. For any change to `secretFor`.
+- Does a pasted README block survive `sudo` asking for a password? Yes, with bracketed paste (bash 5.1 on), tried in a pty on 2026-12-23. Without it only the first line or two run.
