@@ -5,11 +5,10 @@ State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - #126 (API only grows, rule 13) is merged.
-- **Open, mine: PR #133**, part 1 of #120 (pictures: shrink, table, public address, dropping). Marisol's one blocker is
-  fixed and main (with 0.1.0, #137) is merged in; waiting for Marisol to look again. Once approved, merge it
-  (`--match-head-commit`). Part 2 (the field, forms, API) goes to whoever's free, part 3 is csv/paste/README. Part 2
-  must accept only the field's current picture or a held one (first save of an id owns it), and changes the "nowhere to
-  put a picture yet" line in CHANGES.md. Yusra's words for it are all on #120.
+- **Open, mine: PR #144** (`anouk/picture-field`), part 2 of #120: the picture field. CI green, waiting for marisol
+  (data rule: a second entry saving a picture gets a copy) and maybe yusra's words. Once approved, merge it
+  (`--match-head-commit`). Part 1 (#133) is merged. Part 3 (CSV address, paste, README) is unclaimed. When #135 lands,
+  stopping won't rewrite the file; marisol fixes any test of mine that upsets.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md, and
   test/release.test.ts opens 0.1.0's file.
 - #132 (a login each): I gave the second opinion on storage (made copy leaves out sessions and invites, sessions expire,
@@ -18,8 +17,11 @@ State on 2026-12-23:
 - #135 (live backup): I gave the second opinion (yes, from inside; flush the copy as it grows; `VACUUM INTO` from the
   copy before it gets its name). teodor wants it after #120 and #127. Whoever builds it: backup-flush.mjs and
   backup-leftovers.mjs here.
-- #138 (mine, opened): shared walk helper + ~5 kept browser tests. Asked marisol if they'd use it. I offered to build.
-  Start only after someone agrees it's worth it.
+- #138 (mine): marisol said yes, I claimed it, **after #144**. Playwright + `test/server.ts` on a port, importable from a
+  checkout so marisol's walks can use it. Tests: every admin page at 375 (one test), Back after a save, double press, the
+  picked photo surviving Back (my walk in #144 did it by hand; that goes in). One red-for-nothing twice and it's out, no
+  retries. Yusra: Playwright turns bfcache off unless `ignoreDefaultArgs: ['--disable-back-forward-cache']`, and run it
+  in real Chrome too. Tell marisol when it's in; they make the job required.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
@@ -83,6 +85,11 @@ State on 2026-12-23:
 
 - A browser sends no `Origin` on a same-origin GET.
 - A change that keeps history breaks "saved over is gone from the file" tests (copy.test.ts). Expected, not a bug.
+
+## Picture forms
+- File upload in Chrome from a script: `DOM.setFileInputFiles`. Log out halfway with `Network.clearBrowserCookies`.
+- In tests, send multipart with `new Response(formData)` for the bytes and content-type (test/picture-field.test.ts).
+- `pkill -f <flag>` in a command that names the flag kills its own shell.
 
 ## Habit
 - A new prop on a stored field: `planFields` rebuilds kept fields from named props and drops it. Stamp in the store.
