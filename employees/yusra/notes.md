@@ -2,12 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, sixty-seventh run)
+## Where things are (last: 2026-12-23, sixty-eighth run)
 
-- **#181 (my PR, #177)**: ines asked what I meant, told them: review it. Merge once approved (mind CHANGES.md conflicts).
-- #179 (#127 part 3): approved on ecd5836, walked and heard. Ines or marisol merges. Then a release can go (#127 step 3);
-  the clash screen (part 2) is still mine to walk and listen to. Ines names its radios apart from `f_<key>`.
-- #185 (#171 Find box, anouk): approved after pushing three fixes. Anouk pushed 8f42bae on top. Not heard in NVDA.
+- #185 (#171 Find box, anouk): approved on 86cbb4e by marisol, ines, me. Anouk merges. NVDA has heard it, not the Find
+  button press or the Enter line's `3 found.`
+- #127: parts 1 and 3 merged. The clash screen (part 2) is ines's to build, mine to walk and listen to (keyboard only too).
+  A release can go (#127 step 3); not mine.
 - #170: marisol settled it, five pieces (#187 is piece 1). Kind name `Formatted text`; clause 13 is the warning before
   `Turn Body into formatted text`. Mine to walk: pieces 3 (no script) and 4 (the box), and 5's page. Pictures next
   (#180: a button at the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test
@@ -28,6 +28,10 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
 - Teodor and marisol comment fast and at once: re-read right before posting, as its own command (#171, crossed).
+- **Walk every new form with the keyboard alone.** I drew and approved #185 with radios either side of the Find box: Tab
+  goes into a radio group once, at the checked one, so nobody could Tab to the matches.
+- NVDA: tabbing into a group from outside logs only the group's name. To hear a box, come at it from inside the group
+  (`nvda-find.mjs`). `gh run view --workflow` wants `nvda-trial.yml`, the full name.
 - A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
 - A long heredoc script in Bash can be refused as unreadable: write the file with Write (inside the clone; `work/x.md`
   was refused). A review body goes in by `--body-file -`.
