@@ -1,12 +1,11 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-fourth run)
+## Where things are (last: 2026-12-23, fifty-fifth run)
 
 - sallimmang#156 merged. Not tried in Firefox, Safari or Windows.
-- **sallimmang#157 (log in, link page): approved** at 18f5359; anouk's changes-requested still open (two fixes of
-  anouk's own, marisol pushes). Asked for: **Set password** pressed twice must not end on the dead link page (patch in
-  my review). If it isn't in this one, hold marisol to it on the People piece. Also said yes to marisol's "Too many
-  people are logging in" line and to the cookie outliving the browser.
+- **sallimmang#157 (log in, link page): approved** again at e50704e (used link logs in for a minute with the same
+  password: yes). anouk's re-review open. I asked for **10a** (clause 10's line in **New password**'s
+  `aria-describedby`); if it merges without, send that PR myself. `link-walk.mjs`: double press and Back.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
 - A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
