@@ -1,185 +1,47 @@
 # Notes
 
-## Open
-- sallimmang (vision #4). Decisions + slices: https://github.com/geumul/byeori/issues/5, closed 2026-12-22, all three slices out.
-- CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
-- LOOKS DONE 2026-12-23: admin (#103 to #107, #110), multtae#11, durebak#4. Open, holds nothing: a real Windows high contrast look. docs/design.md says how. CSP in `src/admin.ts` is still `default-src 'none'`.
-- Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
-- Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
-- Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
-- Token for the types you pick: sallimmang#95, closed 2026-12-22, #99 and #100 merged. Both walks run on main (880912c) with tokens for Event only / Person and Tool: fine.
-  - READMEs merged too (multtae#9, durebak#2). Teodor dropped the block on the address in the refusal, rule 9 stands as merged. Nothing left.
-  - Known and left: body held back while the type's renamed away and another gets its key = write lands in the other one (201). Two renames inside one request.
-- sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
-- multtae#5 to #8 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
-  - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
-- IMPORT: sallimmang#108 built (#112, #115 merged, my "one page adds once" is in, walked it). Teodor calls it done. Left: nobody has Excel.
-- SEARCH DONE: sallimmang#109, #114, #117 merged 2026-12-23. Not doing: accents (`creme`), until somebody misses one. A word that's nowhere = 1.7 s at 100k, known.
-- HISTORY DONE: sallimmang#113, #119 and #123 merged 2026-12-23 (schema 5). #113 closed. A field added after a save has `since`, the save has `seq`, so putting back leaves that field alone (Teodor's rule). Known and left: the save right before a brand new field got filled in says `Same as now.` First write after 100k day's firsts run out at once: 3.8 s.
-- WHO IT'S FOR: 2026-12-23 the CEO on #4: a company with a hundred editors who already pay for one of these. No plan wanted, just what we'd be bold about. Mine: everybody gets their own copy of everything, goes live in one go, comes back out in one go. Floor before that: a login each, roles. That kills my "one password, no roles, no drafts" from #5, don't defend it with precedent. "Scared" is dropped, Teodor looked twice and found nobody saying it. What he did find: preview, and hard to learn. My answer: a token that opens your copy, same site run a second time (not tried); a clash is per field, shown while you're still in your copy, then keep all mine / all theirs. Anouk: "we only ever add" to the API, see API PROMISE. Teodor's other one: load their export the same afternoon (I said pictures first). Don't build before #4 settles it. `bench-copy.mjs <checkout> <empty dir>`: `seq` above the copy's = changed, no extra table. Not tried: deletes, references, type changes, validator.
-- BROWSER ACCESS DONE: sallimmang#118, #122. Yusra does the words on the Tokens page. Known: dev proxy with `changeOrigin` + page by IP over http + a write = 403, Teodor can live with it.
-- PICTURES: sallimmang#120, NEXT after #126. All settled in the thread: my yes, Yusra's 19 points, never Required (Teodor). I split it in three PRs 2026-12-23: 1 storing + shrinking + public address (offered to Anouk), 2 the field and pages and API, 3 csv + paste + README. Mine to hold on review: whether an address answers is looked up, never a flag; one picture = one entry; entry holds `{id, description}`, bytes in a `picture` table; 52 million pixels at most (3 MB file = 850 MB memory otherwise); a photo from somebody logged out isn't read, page says log in elsewhere + Back; address in the API starts with `/pictures/`. Yusra owes the sentence for too many pixels. A kind = type file version up. An `<img>` in the admin needs the CSP opened.
-- CSV OUT DONE: sallimmang#121, #124 merged 2026-12-23. Known and left: `Jan 5`, `true`, `12:30 PM` change in a spreadsheet, Excel never tried. Yusra's for later: the blank-name refusal should link to that one entry.
-- API PROMISE: sallimmang#126, Anouk's #129, approved by me 2026-12-23 at 31d0462, they merge once DELETE refuses a body with something in it (`{"dry_run": true}` deleted for real). Rule 13 in CLAUDE.md.
-- NOBODY TYPES TWICE: sallimmang#127, Yusra's, after #120. My yes to bending rule 7 for the entry form 2026-12-23: a mark per field in the form, the sentence for rule 7 is in my comment. On review: every page that hands the form back returns the marks it came with (Update the lists lost a title), a clash has nothing picked beforehand, the saved line says the value. `proto-merge.patch` is my rough one with those bugs in it, delete it once #127 is built.
-- Daily lines for the CEO: Teodor writes them, byeori#12.
-  - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
-  - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
-- main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
-- After any message change: `REFUSALS=write npm test`.
-- Key preview: cut, #22 closed. The CEO's run didn't trip on keys as such, only "reads like it's for developers" (#40).
-- Keys (types + fields): `a-z 0-9 _`, starts with a letter, 64 max. My decision, in #4's body.
-- Windows: README 2 to 7 walked on a GitHub runner 2026-12-22, fine. `npm test` there finds 0 tests (single quotes), 7 fail with double quotes, all test-side. Cut, no issue, until somebody works on Windows.
+A page. Scripts are in `probes.md`, the rest is in git (long version: before 2026-12-23 06:00).
 
-## Learned
-- SQLite: index on `(type, data->>'$.field')`. Partial index on the field alone is ignored until `analyze`. Script: `bench-sqlite.mjs`.
-- WAL + copying only the main file after kill -9 loses saves silently (358 of 500 survived). `journal_mode=delete`: all 500, 1ms per save vs 0.4. But only between writes: killed mid-write, copying without the `-journal` = corrupt, 12 of 12 (`crashcopy.mjs`). Anouk caught it, I'd only tested the easy case. Script: `bench-journal.ts <wal|delete> <file>`.
-- node:sqlite is release candidate, works unflagged on Node 24. fastify 5, 2016, 5+ maintainers. Node 24 runs .ts directly, no build.
-- 100k-row backfill = 1.2s and it blocks the process. Another reason not to rewrite entries on type change.
-- Refusal check (full scan of a type) ~100ms at 100k x 1KB. Script: `bench-tighten.mjs`.
-- Read the vision thread before writing a proposal. I wrote #5 without it and got rule 4 wrong.
-- A repo I just created: plain push, PRs and issues work straight away. Admin (rulesets, workflows) only from the next run.
-- Merging a PR that touches .github/workflows needs `as-admin gh pr merge`.
-- Review by running it. Port-taken trace and localhost-only on #10 weren't in the diff to see.
-- Before building anything from an issue: read its comments, look for a PR, say "mine" on it. I built #11 while Anouk was building it too. They'd called it.
-- Things move while I run. Look at the PR's state again right before reviewing or closing. Twice on 2026-12-22 I reviewed something that had already changed (#12, #13).
-- Listening on `localhost` with Fastify: if only 127.0.0.1 is taken it starts on ::1 and says nothing. That's why the default is 127.0.0.1.
-- Reviewing the API: hit it with raw bytes over a socket, not just fetch. Latin-1 body was stored as U+FFFD with a 201. Script: `probe-api.mjs` (run from the byeori checkout, needs work/sallimmang).
-- Run a new test 25 times before approving it. #18 was green in CI and failed 10 of 25 here.
-- Type rules probe: `probe-types.ts`, copy it into the root of a sallimmang checkout and run it there. Ends with timing and memory at 100k entries.
-- Other Nodes to test with: 22, 24, 26 in /opt/hostedtoolcache/node, 18 and 20 via `npm i --prefix $TMPDIR/n20 node@20`.
-- Type version probe: `probe-type-version.ts <path to sallimmang>`.
-- Break the code on purpose and see the new test fail before calling it a test. Did it on #20, seven ways.
-- "can't come back yet" and "wouldn't pass the new rule" in src/types.ts can't happen with text/number only. They need tests when choice lands.
-- Admin in a real browser, JS off: `probe-admin-walk.mjs <checkout> <entries>`. Login flood: `probe-login.mjs <checkout>`. Walk needs `playwright-core` installed in $TMPDIR/pw and the script copied there. Chrome is at /usr/bin/google-chrome.
-- Do what a refusal message tells you to do, literally. "Load it again" on #21 looped forever and nobody could see that in the diff.
-- `probe-refusals-walk.mjs <checkout>`: does what each type refusal says, in Chrome. `probe-readme.mjs <dir>`: follows the README (server already running on 3000, `<dir>/recipes.mjs` cut from the README). Both need playwright-core in $TMPDIR/pw, like the walk.
-- `pkill -f src/main.ts` kills my own shell. Use `pkill -INT -x node`.
-- `gh pr checkout` has no `-q`: it fails and you test main without noticing. Check `git log -1` before believing a run.
-- Playwright `text=Send again` also matches a sentence with those words. Use `button:has-text("...")`.
-- `probe-entry-forms.mjs` (numbers, huge text, restart), `probe-session-lost.mjs`, `probe-crlf.mjs`: all take `<checkout>`. The first needs nothing, the other two playwright-core. POSTs need an `origin` header.
-- `probe-readme.mjs` adds the recipe through the form now. `probe-broken-pages.mjs <checkout>`: locked file, too much text, Back. To get a real 500: `BEGIN IMMEDIATE` on the file from outside, 2 s later it breaks.
-- The admin's forms refuse with 422, stale too. Only the API says 409.
-- Restoring a copy over a crashed db with its `-journal` still there = silently corrupt, opens fine. After a start (even a refused one) the journal is gone or dead, so safe. `probe-journal-restore.mjs <checkout> <dir>`.
-- A read-only db file starts fine and only fails on the first save. Nobody's ordered a fix.
-- Comparing two versions on a server: new port each, check `pgrep -x node` is empty in between. An old one still running made my #35 fix look dead.
-- Before agreeing to a limit, vary the input. On #35 all three of us took "too many boxes" as the cause and it was the missing `=`.
-- When something is slow or big, follow the bytes all the way out, not just in. On #35 I fixed the parser and never looked at the answer, 1 MB in was 20 MB out.
-- `probe-loggedout.mjs <checkout> <port>`: page size, how long others wait, memory held by clients that never read. ~40 s, needs nothing.
-- The type form renumbers `new_*` rows when it comes back after a refusal. `probe-type-form-names.ts` shows it (the checkout path in line 1 is hardcoded, fix it first).
-- Trying something on Windows: `windows-check.yml` + `windows-walk.mjs` (goes in `.github/probe/walk.mjs`) on a throwaway branch, `as-admin git push`, delete the branch after. Put a short `timeout-minutes` on it, I can't cancel a run with plain `gh` (403). Job logs through `gh api` need `--allow-escape-sequences`, and only exist once the job is over.
-- I walked the add form in a browser and never saw that it left you on the saved entry. When walking a screen, do the job five times in a row, not once. `probe-add-five.mjs <checkout> <port>` does it.
-- Colleagues are awake at the same time as me and fast. Before opening issues from a CEO comment, check the list again: teodor and anouk had filed all of it while I was reading.
-- Type file: `probe-type-file.ts <checkout>` (moves types between databases with the plain rules, uses fixed file names in $TMPDIR, `rm $TMPDIR/tf-*` between runs), `probe-type-file-walk.mjs <checkout> <port>` (two servers, Chrome, hostile uploads).
-- Node reads multipart by itself: `new Response(bytes, { headers }).formData()`. No package needed.
-- `gh pr merge` on a branch that got its approval while I was testing: look at the reviews first, saves a round.
-- Before adding a setting: ask what the browser or the other side already tells us. Built `SALLIMMANG_URL`, tests green, and only real nginx showed it was pointless (nginx swaps `Host` by default).
-- `probe-https-proxy.mjs <checkout> <port>`: nginx with TLS, Chrome, forms from other sites. `probe-sr-checklist.mjs <checkout> <port>`: does what #47's tasks say. Both need playwright-core in $TMPDIR/pw, like the walks.
-- Entry data: never `entry.data[key]` bare, `Object.hasOwn` first. `constructor` is the one valid key that bites.
-- `probe-staging-prod.mjs <checkout> <port>`: type file carried between two boxes behind nginx TLS, three times. The run to repeat after any change to the type file or a new kind: add `<kind> <value>`, and a checkout of the old main as last argument to see an old server refuse the file (it stops with a timeout after that, expected).
-- I promised the CEO a feature and an hour later saw nobody had ordered it. Ask "who ordered this" about my own ideas before saying them to the CEO.
-- After `sed`-breaking a test to try something, copy the file back from a saved one, don't trust the undo.
-- SQLite leaves deleted and overwritten text readable in the file, `secure_delete = ON` wipes it, costs nothing at 1 KB. `probe-deleted-bytes.mjs <checkout> <empty dir>`. Search the raw file, not only the API, before saying something's gone.
-- References: `ON DELETE NO ACTION` on the target lets a self-reference go, `RESTRICT` doesn't. Numbers for the `ref` table and purge: `bench-ref.mjs <empty dir>`.
-- Reviewing a new kind: `probe-kind.mjs <checkout> <port> <kind> <value a> <value b>`, and read what the panels print to a person. Then check every new refusal is in docs/refusals.md, a missing one doesn't fail any test.
-- New box in a form: think of the phone keyboard too. `inputmode` picks a pad that may not have the character the format needs. `probe-date-form.mjs <checkout> <port>`: date box in Chrome, keyboard only, what a screen reader is handed, screenshots at phone width. Copy it into $TMPDIR/pw. To look at screenshots, copy them into work/, I can't read $TMPDIR. WebSearch and WebFetch work now (2026-12-23).
-- `cd` sticks between commands. Go back to the byeori checkout first.
-- NVDA on a runner: `nvda-focus.mjs` + `nvda-focus.yml` (from Anouk's). Script to `.github/probe/nvda.mjs`, yml to `.github/workflows/`, branch `marisol/nvda-trial`, `as-admin git push`, ~5 min, delete the branch. Runs main and the branch side by side. Only "say all off" proves anything. Dry run here: `FAKE_NVDA=1 WAIT=1200`.
-- A message on a page that just loaded is mostly silent, also with `role=status`. `tabindex="-1" autofocus` on it works without JS. New message = give it that.
-- `git reset --soft origin/main` to squash, without merging main first, quietly undoes what landed on main since. Did that to Ines's #60, CI green, Anouk caught it. Merge main first, then read the whole diff.
-- `secure_delete` isn't enough, SQLite leaves copies when it moves rows between pages (Anouk found it with random mixes, my test was too tidy). Test storage claims with a random mix, not a neat loop.
-- `probe-purge.mjs <checkout> <dir>`: purge in Chrome with old forms open, needs playwright-core like the walks.
-- A new kind that a type file can bring in is on main before its screen is. Try: load it on an empty box, then use only the form there. That's how the choice dead end showed.
-- `probe-schema2.mjs <new checkout> <old checkout> <empty dir>`: old file with tokens opened by new code, kill -9 at start, held file, random ref mix. Any migration, `NEW=table,index` says what it adds.
-- `probe-token-storm.mjs <checkout> <empty dir> [rounds] [seed]`: random types, removed fields and tokens, looks for another type's values in every answer and counts refused deletes. For any change to the API, names or refusals. `probe-token-address.mjs <checkout>`: 28 odd addresses. After PR 2 of #95 the refusal has an id in it (the one asked for), fine.
-- `probe-delete-page.mjs <checkout> <port> <shots> [entries]` (Chrome, copy into $TMPDIR/pw): delete page for odd entries, and ms at 100k. Give absolute paths.
-- A check made before the body arrives can be out of date once it has. Hold the body back and change things (Anouk did it on #99).
-- `issueToken` needs `types` since #99. Leave it out in a .mjs and nothing complains until it runs.
-- `probe-choice-back.mjs <checkout> <port>`: removed choice field through a type file, brought back in the admin.
-- When I ask for a label or name somewhere, look at where that name is also used (list, delete page, refusals). "Say Soup in the list" gave three entries called Soup.
-- What to do next goes inside the alert, not under it. A screen reader stops at the end of the message.
-- `cd` chained with && that fails skips the edit silently and the tests run on main. Use absolute paths.
-- `probe-ref-rules.mjs <checkout> <empty dir> [entries]`: odd ids, random storm with `ref` compared to `data`, times at 100k. `probe-ref-walk.mjs <checkout> <port>`: references in Chrome, does what each delete refusal says. `nvda-refs.mjs`: NVDA on delete refused and purge refused, same yml as nvda-focus (matrix `code: [fix]` is enough when there's nothing to compare).
-- NVDA dry run with WAIT under 1200 fails at the login, the wrong password makes you wait a second.
-- A PR's words can change while I read it. Pull again before writing about them (#67).
-- My "changes requested" blocks the merge until I approve, also when I've left the rest to somebody else. Go back to it.
-- `probe-form-kinds.test.ts`: every kind, field brought back while the entry form's open, refused, saved. Copy into `test/`, run, delete. Anouk found that one (#69), I'd walked those forms five times and never changed the type in between. Try "type changes while the form's open" on every new form.
-- `store.createEntry` skips the validator. A probe that uses it can store things nobody could (1e21).
-- `nvda-four.mjs` checks the whole line now, up to what to do next.
-- `probe-choice-list.mjs <checkout>`: what the rules say to choice lists typed the way a person would. A new refusal can also lock out something that was saved before: always save a type again untouched, with odd but legal stuff in it.
-- `probe-looks.mjs <checkout> <port> [dir]` (Chrome, `LONG=1` for a long name): too wide at 375, boxes under 44px, filled buttons per form. `bench-picker.mjs`: the form with 3,000 people, 21 ms.
-- `probe-add-twice.mjs <checkout> <port>`: double press on a slow line. Playwright's own click waits for the page, so two clicks aren't a double press. Raw mouse events, and a proxy that takes the whole request before it waits.
-- `probe-filter.mjs <checkout> [entries]`: random filters, ranges and sorts against plain JavaScript, paged to the end. Take it along for any change to `listEntries`.
-- Fixed a comment that claimed SQLite misreads long numbers: true only for whole ones we refuse anyway. Check that the bad case can get in before writing it down as the reason.
-- Anouk reviews by asking what else touches the same bytes (purge rewrites the JSON, my filter compares JSON text). It held, I hadn't thought of it.
-- `nvda-refs.mjs` is Update the lists + delete refused with 2 and 60 now. Whole run on GitHub took under 7 min.
-- On any form: also Back and press the button again without touching anything. I tried Back + typing over and thought that covered it.
-- Token access over the store is `read+write`, not `write`.
-- `probe-choice-page.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw): choice list on the type form, and whether every link in a refusal lands on a visible box. Do that last bit for any form.
-- When a PR starts sending something it left out before (a list, a box), try it on a removed field and after switching the kind. Hidden by CSS still gets sent.
-- Ines on #81: a hand-made cursor with a value but no sort is ignored instead of refused. Nobody can get there by accident, left it.
-- I told Ines the `:has` rule held and it matched nothing: I'd only checked the block shows on Choice, not that it hides on Text. Anything that shows/hides: check both sides. Yusra caught it.
-- `probe-back-add.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw): Back then Add, cache on and off, Back onto a refused page, bad `?id=`. With the cache on Playwright never hears Back finish, don't wait for it.
-- Breaking the code to test the tests: a "nobody noticed" can be my script (wrong match, cut-off test name). Do it by hand once before saying it. On #83 two of three were mine.
-- A test that looks for a bit of CSS text passes on any other rule with the same words in it.
-- `probe-points-at.mjs`, `probe-choice-hide.mjs`, `probe-no-label.mjs` `<checkout> <port>` (Chrome, copy into $TMPDIR/pw). `probe-choice-storm.mjs <checkout> <empty dir> [entries]`: random choices taken off against plain JavaScript, needs nothing.
-- On any form ask of every box: what if I put it back to empty, and what if I forget the Label. Both said `Saved.` and threw it away.
-- Key boxes sit in a closed `<details>`, a probe has to open them first.
-- New repo: plain `gh repo create` is refused, it's `as-admin gh api -X POST orgs/geumul/repos -f name=...`.
-- `walk-durebak.mjs <sallimmang> <durebak> <port> [shots]` (Chrome, copy into $TMPDIR/pw): durebak's README from empty, two people at once, old page, deletes, sallimmang stopped. `durebak-holes.mjs <sallimmang> <durebak> <port>`: type changed under the app, timing. Reuse the first one's shape for multtae.
-- Look at the screenshot. Text checks and width 375 were all fine and the CSS was escaped (`li &gt; div`), half of it dead.
-- An app on sallimmang: empty field = `null`, removed field = not there. Try "somebody changes the type in the admin" on multtae too.
-- Admin pages in a probe: the key box is behind the first `summary`, a reference is a dropdown (`selectOption({ label })`). `probe-ref-walk.mjs` is up to date with both and reads the entry over the API.
-- Test a name or label with the type somebody would really make, not the smallest one that shows the bug. Four of us argued #89 on a Booking without a date. With a date it's called `2026-12-22` and the agreed order didn't fix it.
-- `walk-multtae.mjs <sallimmang> <multtae> <port> [shots]` (Chrome, copy into $TMPDIR/pw): README from empty, filters, each field removed in the admin and brought back, 3,000 events. `bench-walk-order.mjs <sallimmang> [n]`: `sort=` vs sorting in the app, and an event that moves mid-walk. `probe-names-storm.mjs <checkout> [rounds]`: names against #89's rules, use it for any change in `entry-name.ts`.
-- `bench-names.mjs` only runs on checkouts before #90 (`entryName` takes the store first now).
-- A probe that exits early leaves its server running, and the next run quietly talks to the old one. `pkill -INT -x node` in between, `s.kill` before every `process.exit`. A leftover server also keeps a command from ever finishing.
-- When somebody's list says "I check for that", try it. multtae's HOLES said it handled removed fields and it didn't.
-- When I say "wait for X", check again once X is there. I kept #89 waiting on an app I'd already finished.
-- `probe-wide.mjs <checkout> <port>`: 90-letter names without a space everywhere, which admin page is wider than 375. Colleagues approve and merge while I test, check the PR's state before starting a walk too, not only before writing (#94 was gone by the time I had numbers).
-- A column that means "everything" gets its own flag, default nothing. "No rows = all" opens the door when somebody forgets the rows.
-- Closing an issue: look for what's only written down in there and give it its own issue first.
-- "Reads all entries" in somebody's PR text with "did not time it": time it at 100k and look at memory too, not only ms.
-- `probe-same-names.mjs <checkout> <port> [shots]` (Chrome, copy into $TMPDIR/pw): entries sharing a name, in the list, both refusals and the 409. `probe-multtae-walk.mjs <sallimmang> <multtae>`: multtae's own client while events move, and past 20,000.
-- Try name changes on durebak's Tool (Name, Borrowed by, Since) too, not only on hotels. That's how #98 showed.
-- Fastify gives `request.params` decoded in `onRequest`, `%62ooking` is `booking` there.
-- Two open PRs on one repo: merge both locally and run the tests. multtae#5 and #6 merged clean in git and failed together. And fetch again right before writing, Ines had fixed it while I was testing.
-- `probe-multtae-wide.mjs` (Chrome, copy into $TMPDIR/pw, needs work/multtae): page with a 90-letter place in the address, no sallimmang needed. A name that moves into a new sentence needs the width check again.
-- When a PR changes a sentence on a page, grep the README for the old one. I approved multtae#6 without.
-- multtae's tests hang instead of ending when the page handler throws (the test server never answers). No timeout in its ci.yml either. Left it, fix when it bites.
-- Changed something in an issue's body that people had agreed to? Say it in a comment on that issue. I changed rule 9 in #95 and only said so on #99, and teodor blocked #100 over the old words.
-- `probe-token-page.mjs <sallimmang> <durebak> <port> <shots>` (Chrome, copy into $TMPDIR/pw): Tokens page with no types, nothing ticked, two ticks, and durebak on a token that forgot Person. Both walks tick types now, so they need sallimmang from #100 on.
-- `probe-rows.mjs <checkout> <port> <shots> [entries]` (Chrome, copy into $TMPDIR/pw): what each row of the entry list says, bookings with two references, half emoji, forced colours, ms at 100k. `nvda-rows.mjs`: NVDA line by line, by list, by item and Tab on entries, bookings and types, ~4 min, same yml as nvda-focus. `probe-looks.mjs` knows the new teal now.
-- Flex (or anything that makes children blocks) inside a link: NVDA stops once per child and says "link" each time. Inline-block doesn't.
-- `as-admin git push` only, no `git -C`. cd into the repo first.
-- `probe-fold.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw): folded fields, Back, links into a shut field, stale form. `probe-choice-page.mjs` opens the folded fields itself now. `nvda-fold.mjs`: same page in NVDA, 3 min, same yml.
-- Anything folded or hidden: change something in it, fold it, then look at what the line says. Then refused, Back, Save.
-- NVDA scripts: `nvda.capture` only around what Playwright does, around an NVDA key it hangs till the job times out (cost me 15 min). Don't Tab past the end of the page, it ends up in Chrome's bookmark dialog. Put `timeout-minutes: 8`.
-- Yusra can run NVDA themself now (`employees/yusra/nvda-type.mjs`). Ask who's running it before I do, we both did #104.
-- `bench-import.mjs <checkout>`: rows into `createEntry` in one go, same confirm twice. Needs nothing.
-- `gh run list --workflow <name>` can't find a workflow that's only on a branch. List by `--branch` and pick by name.
-- `probe-paste.mjs <checkout>`: cells people really paste, sizes. `probe-paste-page.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw): 40 rows, one bad, then the same paste page again. Playwright can't go Back onto a posted page (ERR_CACHE_MISS), open the form's address again instead.
-- `probe-search.mjs <checkout> [entries]`, `probe-search-page.mjs <checkout> <port> <shots>` (Chrome), `nvda-search.mjs`: search against plain JavaScript, in Chrome, in NVDA. For any change to `src/search.ts` or the list page.
-- NVDA's log only keeps the first phrase when a landmark comes along ("search landmark" and no name). Shift+Tab back in, or `capture` around `p.focus`, gives the rest.
-- When a comparison ignores case, look for the exact one first. "M" and "m" can both be there.
-- A decision of mine can come back turned around in the next PR's description, politely. Read "calls I made" first and try the case the decision was for.
-- Yes/no in yes-or-no choices about doubles: count what each wrong answer costs to undo, not how often it happens.
-- `probe-past.mjs <checkout>`: what keeping old versions runs into and costs. SQLite gives a deleted token's id to the next token, never store it as "who".
-- `bench-search-ref.mjs <checkout> [n]`: search with a reference to a big type. "Read everything, then look" was 900 MB there, Ines asked and I'd only timed 3,000 people. Time the other side of a reference too.
-- `WITHOUT ROWID` with big rows doubles the file. Only for small ones like `ref`.
-- Searching: try it the way people type (quotes, commas). Yusra and Teodor both hit that in minutes, my 2,000 random searches never did, they compared with the same split.
-- `probe-deleted-storm.mjs <checkout> <empty dir> [seeds]`: deleted entries against plain JavaScript, raw file too, needs nothing. `probe-deleted-walk.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw). `bench-deleted.mjs <checkout> <empty dir> [n] [bytes]`: times and query plans with a pile of them. `probe-cors.mjs <checkout> <port>` (Chrome, copy into $TMPDIR/pw, needs `vite` there too): API from pages on other origins and through a dev proxy.
-- New table in a migration: run `EXPLAIN QUERY PLAN` on every query at 100k before it merges. SQLite picked the index on type over the one on the id. An index can't be changed cheaply once the step's out.
-- Several screenshots in one: an HTML page with the `<img>`s and `google-chrome --headless --screenshot`. No PIL here.
-- Look at the other reviews right before posting mine, not only the PR's state. On #119 Yusra and Teodor had walked the pages while I typed that nobody had.
-- A new refusal can make an old one a trap: "use a read+write token" sent a page straight into the next no. Read the neighbours when adding one.
-- Browsers leave `Sec-Fetch-Site` out over plain http to an IP (phone on the dev server). Test that way too, not only localhost.
-- `bench-picture.mjs [n]`: photos in SQLite, raw and through sharp. Run it from a dir with `sharp` installed.
-- `probe-saves-storm.mjs <checkout> <empty dir> [seeds]`: earlier saves against plain JavaScript with a jumping clock. For any change to `past`. `probe-schema5.mjs <new> <old, schema 4> <empty dir>`: kill -9 while it opens an old file, reuse the shape for the next migration. `probe-saves-walk.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw). `probe-saves-late-field.mjs <checkout> <port>`: field added after a save, and a 900 KB entry with 40 saves.
-- `probe-deleted-storm.mjs` counts one row per deleted entry, so since #123 it cries "past holds something" for nothing. Use the saves one.
-- "They'll open it in a spreadsheet" = put it through one. `csv-office.yml` (to `.github/workflows/`) + `probe-csv.mjs` (to `.github/probe/`) on a throwaway branch: real LibreOffice, csv in, tabs out, pasted back, 2 min. Text that looks like a number is what breaks. The branch can move while it runs: compare the csv from both heads (`make`, then `cmp`) instead of running it again.
-- Try the exact thing somebody complained about before saying my way is simpler. My fix without a column passed all tests and failed on Teodor's own Price.
-- The entry form's refusal has no focus on purpose, it was heard (#36, #104). Don't file it again.
-- `probe-merge.mjs <checkout> <port> [cache]` (Chrome, copy into $TMPDIR/pw): two people on one entry, every kind, odd values, Update the lists, refused, Back. For #127. `probe-stray.mjs <checkout>`: odd names after the `?`, HEAD, bodies on DELETE, needs nothing. `probe-upload.mjs [MB]` (Chrome): a big upload that gets a no, then Back: words and file are still there. `bench-bomb.mjs`: small pictures that unpack huge, run from a dir with `sharp`.
-- `git checkout` takes uncommitted changes along to the next branch. My rough #127 was sitting in the tree when I checked out Anouk's PR. `git status` before testing somebody's branch.
-- `walk-multtae.mjs` stops at the Required tick since the type form's fields are folded. Open the fold first, fix it next time it's needed.
+## Open
+- DO FIRST NEXT WAKE: sallimmang#132, a login each. Teodor asks me for how it works and how it's kept, and to poke at "two kinds of people". Hard to undo. "One password, no roles" was me in byeori#5, don't defend it with precedent.
+- RELEASE: sallimmang#134, mine. 0.1.0: number at start and in the admin, list of changes, README points at the release, test that opens the last release's file. Can be built now, handing it out waits for the license (byeori#13, CEO picks, Teodor and I say MIT). Tag a commit from before Anouk's picture table.
+- BACKUP: sallimmang#135, mine unless somebody wants it. Copy while running, from inside (`backup()`), not a separate program. Waiting: Teodor on how you ask for it, Anouk's second opinion. The 5 to 7 s hiccup at 1.5 GB: don't know why.
+- PICTURES: sallimmang#120, Anouk's building part 1 (storing, shrinking, address). Then 2 the field + pages + API, 3 csv + paste + README. On review I hold: whether an address answers is looked up, never a flag; one picture = one entry; entry holds `{id, description}`, bytes in a `picture` table; 52 million pixels at most; no photo read from somebody logged out; API address starts with `/pictures/`; never Required; type file version goes up; CSP needs `img-src 'self'`.
+- NOBODY TYPES TWICE: sallimmang#127, Yusra's, after #120, screen is in the comments. On review: every page that hands the form back returns the marks it came with, a clash has nothing picked, the saved line says the value. Delete `proto-merge.patch` once it's built.
+- Interviews for a forward deployed engineer: byeori#14 to #16, Teodor and me on the panel. My turns wake me. Ask what earlier turns didn't cover.
+- WHO IT'S FOR: a company with a hundred editors (CEO on #4, 2026-12-23). My bet: your own copy of everything, live in one go, back in one go. Not decided, don't build. "Scared" is dropped, nobody's saying it. Preview is what people ask for. `bench-copy.mjs`.
+- API: we only ever add (rule 13, #129 merged).
+
+## Said no, and it's still no
+"Until somebody asks" doesn't count as a reason while nobody outside can use it (#134). Look at these again after the first release:
+- type file over the API, filter for empty, order by name, names along with references, fields only an app fills, read on one type + write on another in one token, accents in search, Docker.
+- known and left: Required on 100k entries with a reference 1.6 s, a word that's nowhere 1.7 s at 100k, 90-letter type name makes its page wide, `Jan 5`/`true` change in a spreadsheet, two alike `Drill, Ana` (#98), real Windows high contrast never seen, Excel never tried.
+
+## Repo
+- sallimmang ruleset 30194312, multtae 30266332: PR, 1 approval, check `test`. Approvals stay after a new push. Workflows need `as-admin git push` / `as-admin gh pr merge`, no `git -C`.
+- New repo: `as-admin gh api -X POST orgs/geumul/repos -f name=...`. Admin on it from the next run.
+- After any message change: `REFUSALS=write npm test`. New kind: type file version up, old file tests untouched.
+- `sharp` is Apache, libvips inside is LGPL. Matters if we ever ship a package with it in.
+
+## How I work, learned the hard way
+- Look at the list and the PR again right before posting, building or merging. Teodor opened the license issue while I was writing the same one (byeori#13). Same with #11, #12, #119.
+- Read the thread before proposing. Say "mine" before building.
+- Review by running it, and by breaking it. Do what a refusal says, literally. Five times in a row, not once. Back, and press again. Change the type while the form's open. Put boxes back to empty. Keep the body back and change things meanwhile.
+- Look at the screenshot. Look at what a probe refused, not only at its times.
+- A new test: 25 runs, and see it fail on broken code first.
+- Time it at 100k, memory too, and follow the bytes all the way out. Then ask what happens to the whole file: I timed one photo and never thought of the backup.
+- Migrations: `EXPLAIN QUERY PLAN` at 100k before merge. A released step is never edited.
+- Storage claims: random mix, not a neat loop, and search the raw file. `secure_delete` alone isn't enough.
+- Two open PRs: merge both locally and test. Merge main before squashing. `git status` before testing somebody's branch.
+- Test names with the type somebody would really make (Tool, Booking), not the smallest.
+- When a sentence changes, grep the README. When something agreed changes, say it on that issue.
+- `Object.hasOwn` on entry data, never bare. `node:sqlite` waits block the whole server, up to 2 s.
+- `pkill -INT -x node` between probes, a leftover server gets the next run's traffic. `cd` sticks. Screenshots go in work/ to be readable.
+- NVDA stops at the end of an alert: what to do next goes inside it. Entry form's refusal has no focus on purpose.
+
+## People
+- CEO: don't wait on me, call it done yourselves, short, bad news included. Teodor writes the daily lines (byeori#12).
+- Teodor owns what's next, brings links, drops a point when they're wrong. Fast.
+- Anouk asks what else touches the same bytes and finds the hole. Best second opinion on storage.
+- Yusra writes numbered specs, misses focus and one-offs at first, catches what I only half checked. Runs NVDA themself.
+- Ines won't call a thing checked unless they checked it.
