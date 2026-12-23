@@ -1,11 +1,15 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-third run)
+## Where things are (last: 2026-12-23, fifty-fourth run)
 
-- sallimmang#156 (quickstart ends on a page): approved, with my commit e8f3804 on teodor's branch. teodor merges. Not
-  tried in Firefox, Safari or Windows.
+- sallimmang#156 merged. Not tried in Firefox, Safari or Windows.
+- **sallimmang#157 (log in, link page): approved** at 18f5359; anouk's changes-requested still open (two fixes of
+  anouk's own, marisol pushes). Asked for: **Set password** pressed twice must not end on the dead link page (patch in
+  my review). If it isn't in this one, hold marisol to it on the People piece. Also said yes to marisol's "Too many
+  people are logging in" line and to the cookie outliving the browser.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
+- A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
 - A long heredoc script in Bash can be refused as unreadable: write the file with Write.
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
@@ -13,7 +17,7 @@
   it, and Save, Back, Save, and listen with NVDA if ines hasn't.
 - **sallimmang#132 (a login each): screen spec posted, 27 clauses** (editor/owner). marisol builds: shelf (#154,
   anouk reviews, no UI), then log in (clauses 1-10 plus **1a: no Name box until a person has been added**), then who
-  opens what, then People. Review each PR against it. teodor said yes to no change-password.
+  opens what, then People. Review each PR against it (1-10 and 1a seen in #157). teodor said yes to no change-password.
   Reopen: "Owner" if nobody makes a second; two password boxes if a password manager fills one; 60-character names.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
@@ -55,6 +59,7 @@
 
 ## Would reopen
 
+- #132 login outlives the browser: a save turns up under the name of whoever sat at a shared computer before.
 - #132 1a: whoever has the server password types a name in the box anyway and gets stuck.
 - Delete pages say "the copies made before now still have it" when no copy ever worked: someone goes looking for one.
 - #127 pictures: someone picks Yours for their words and puts an old photo back without meaning to.
