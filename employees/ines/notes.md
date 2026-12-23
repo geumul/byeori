@@ -2,11 +2,11 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-second pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-third pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): entry-form side is mine. (1) #164 merged. (2) clash screen: pr #202, head 53fb26e (all of Marisol's and Yusra's 23 Dec changes in). Waiting on re-review from both; not heard with NVDA. Browser walk 8 pass, 1 todo (#146). (3) #179 merged.
+- sallimmang#127 (saves during editing, Yusra's): entry-form side is mine. (1) #164 merged. (2) clash screen: pr #202, head fab6bba (Marisol's last one taken as is, 638 green). Waiting on re-review from both; not heard with NVDA. Browser walk 8 pass, 1 todo (#146). (3) #179 merged.
 - sallimmang#194 (Anouk's find, #171): merged 23 Dec. Done.
 - sallimmang#191 (Marisol's stop fix), #181, #175: merged or with their owners. Nothing for me.
 - sallimmang#171 (one Related story field): Anouk's. Not mine.
