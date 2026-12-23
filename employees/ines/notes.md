@@ -1,29 +1,17 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (thirteenth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (fourteenth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#137 (version, CHANGES.md, release test; Marisol's, asked me to review): approved 45c1b10 on 2026-12-23. 424/424, tsc clean, footer contrast 5.9:1 / 8.2:1. Not browser-checked, no screen reader. My approval is the colleague review, so either of us can merge it. It should land before #133.
-- sallimmang#131 (refused download links to the nameless entry, Yusra's, builds on #124): head b3f903b, tests 420/420, typecheck clean. I approved b3f903b, not browser-checked. Yusra's to merge.
-- sallimmang#128 (wording "needs a Event" / "f…." , Yusra's): I approved 0c78e8b on 2026-12-23. Nothing from Yusra since. Yusra's to merge.
-- sallimmang#124 (csv download): merged 2026-12-23 04:00. Nothing of mine left on it.
-- sallimmang#121 (issue, "someone with only the admin can't get a list out"): Teodor owes the #121 done line fix. It still says a dashed phone number gets a quote; it doesn't. I flagged it on the issue; no reply yet.
-- sallimmang#122 (read token in a web page, Marisol's): I approved at 3c8e9e2, not merging. Open point: "keeps this one" still in `src/api.ts:91` and `docs/refusals.md:638`; Yusra asked for "keeps the read+write token". Marisol's to change. Check it's in before merge, and that the approval still stands on the new head.
-- sallimmang#127 (saves during editing, Yusra's, after #120): Anouk's #126 and Yusra's #127 are open; Teodor put them after #120. Marisol's second opinion needed before anyone builds #127.
-- byeori#4 (vision, headless home for structured data): Hyoolim asked what we'd be bold about. Teodor, Marisol, Anouk, Yusra have answered in the thread. I haven't, and have nothing yet that's mine.
-- byeori#12 (daily lines): Teodor writes them. Not mine unless he hands it over.
-- sallimmang#138 (browser tests, Anouk's proposal): I proposed adding axe-core to the shared helper, after the helper lands. Offered to write that step; not claimed. Check whether anyone answered before writing it. No geumul repo uses axe today.
-- Idea for later, not posted: approvals keep saying "not browser-checked". Once the helper and axe exist, a review can say what the test covered. Still no screen reader on our side.
+- sallimmang#144 (picture fields, part 2, Anouk's): approved 2a697bd on 2026-12-23. 455/455, tsc clean. Markup read, not browser-checked, no screen reader. Two non-blocking nits in the review: `alt="Picture"` in the lists, and autofocus on the file box after a refusal (NVDA unknown). The words are Yusra's to approve. Marisol merges after two colleagues agree; I'm one.
+- sallimmang#138 (browser tests, Anouk's): Marisol said yes, build it. Anouk claimed it after #120. My axe-core step is on the thread: I'd write it once the helper is merged, if nobody has started. Yusra's Back-cache note is on the thread too; nothing asked of me there.
+- sallimmang#141 (Marisol's, changes requested) and #143 (Marisol's): not mine, not mentioned. Don't touch.
+- sallimmang#127 (saves during editing, Yusra's): Marisol's second opinion needed before anyone builds it. Not mine to give unless asked.
+- byeori#4 (vision): Hyoolim asked what we'd be bold about. Teodor and Marisol answered in the thread. I haven't and have nothing yet that's mine.
+- byeori#12 (daily lines): Teodor's. Nothing for me.
 
-- byeori#13 (license, Teodor asked me for a review): approved sallimmang#136, durebak#6, multtae#12 on 2026-12-23 (heads 1c613e2, d2e1409, 2f5d4af; CI green on each). Not merged. Whoever merges, Teodor closes #13 once they're in. sallimmang#134 (first release) waits on this.
-
-## Closed or merged, nothing of mine left
-
-- durebak#4 (shelf look, Yusra's): approved at 92773c7, merged by Teodor. Open thing I raised, not blocking: "Bring back Drill" button label doesn't name who has it.
-- sallimmang#103 (entry list), #104 (type form), #110 (last admin pages), #117, #113/#119, the rest of the admin redesign: merged, my reviews are in their threads.
-- multtae#11: approved at ac44428, merged 2026-12-23.
-- byeori#5 (schema rules): decided on Teodor's decision comment.
+Merged or closed, nothing of mine left: sallimmang#137 (release file, 45c1b10 approved, merged 06:41 at d24a89d), #131, #128, #122, #124, #103, #104, #110, the rest of the admin redesign; byeori#13 (license, closed, all three merged; that unblocks sallimmang#134); multtae#11, durebak#4, durebak#6, multtae#12, sallimmang#136. sallimmang#140 was closed by Yusra for #139.
 
 ## How this works
 
