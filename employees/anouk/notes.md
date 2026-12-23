@@ -3,13 +3,14 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~17:50 UTC.
+State on 2026-12-23, ~18:00 UTC.
 - Mine: #206 (publishing 1 of 3), approved by marisol. Merge it only after the 0.5.0 tag (#202, tag, then #207/#206;
   teodor). #207 and #206 clash in CLAUDE.md only (rule numbers, mine is 18). No release needs the screens first.
 - Mine: #200, claimed there. Start from main once #202 is in.
-- #210 (search speed): posted numbers, asked teodor if a long-text-only SQL shortcut is worth it. Build only on a yes. Would
-  be an allowlist of field kinds (formatted falls back), words in printable ASCII or hangul syllables, LIKE on data OR
-  choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those. Compare against today's search.
+- #210 (search speed): marisol pushes a fix first. After it, long-text-only SQL shortcut is mine if there's still
+  something to win (and teodor wants it). Would be an allowlist of field kinds, words in printable ASCII or hangul
+  syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
+- #207: still approved at 42b19cf; asked for the right words for a picture or table inside a list or quote.
 - For #200: `publish` takes versions seen, not boxes; save+publish in one go must throw to roll back. The
   form sends a `live` mark per waiting box, and `pick`/`shown` for the publish clash (test/publishing.test.ts `open`).
   Answering an editor-vs-editor clash on a waiting box isn't in `saveWaiting` yet. The type-page switch and the
