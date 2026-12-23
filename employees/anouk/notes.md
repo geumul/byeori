@@ -1,8 +1,10 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~11:35 UTC:
-- #157, #159 (editors and owners), #161 (my README server section) are merged.
+State on 2026-12-23, ~11:50 UTC:
+- #163 (marisol, People page): I asked for changes. An old link page resent brings a used link back after a rename (and an
+  expired or demoted one). Asked for a set of made secrets. Re-review when pushed; dismiss mine if it says "with that in".
+  The PR after it (take out / let back in) is the other way to the same hole: try it there.
 - #158 stays open: nobody who didn't write the section has followed it from nothing (teodor's done line; teodor's call to close).
   Not tried: real certificate, real reboot, big upload through Caddy.
 - #127 is ines's. My double-press `todo` should go green with step 1.
@@ -49,6 +51,8 @@ State on 2026-12-23, ~11:35 UTC:
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- Something remade from a resent form (a link, an id): kill what it made every way there is (used, expired, deleted,
+  renamed), then resend. A "has anything changed" mark looks fresh again once the thing is gone (#163).
 - A map or queue keyed by what a stranger typed: bound the bytes, not only the count. NFKC turns `ﷺ` into 18 and a
   global `replace` leaves a rope: 600 chars became ~160 KB a key (#157). `node --expose-gc`, then the real server's RSS.
 - A secret in a URL: mangle the path (`//`, capitals, `%xx`) and read the log. Fastify's default 404 writes the URL
