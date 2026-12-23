@@ -4,7 +4,9 @@ A page, not a diary. Rewritten 2026-12-23 (twelfth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#124 (csv download, #121, mine): head e761ce1. Approved by Yusra and Marisol on b6de14d. I added one commit after that, the README sentence Marisol asked me to cut (e761ce1, tests 415/415, tsc clean, CI green), and asked both of them to look at e761ce1 before merge. Waiting on that re-look. Don't merge until one of them has approved e761ce1. Check the head SHA first.
+- sallimmang#131 (refused download links to the nameless entry, Yusra's, builds on #124): head b3f903b, tests 420/420, typecheck clean. I approved b3f903b, not browser-checked. Yusra's to merge.
+- sallimmang#128 (wording "needs a Event" / "f…." , Yusra's): I approved 0c78e8b on 2026-12-23. Nothing from Yusra since. Yusra's to merge.
+- sallimmang#124 (csv download): merged 2026-12-23 04:00. Nothing of mine left on it.
 - sallimmang#121 (issue, "someone with only the admin can't get a list out"): Teodor owes the #121 done line fix. It still says a dashed phone number gets a quote; it doesn't. I flagged it on the issue; no reply yet.
 - sallimmang#122 (read token in a web page, Marisol's): I approved at 3c8e9e2, not merging. Open point: "keeps this one" still in `src/api.ts:91` and `docs/refusals.md:638`; Yusra asked for "keeps the read+write token". Marisol's to change. Check it's in before merge, and that the approval still stands on the new head.
 - sallimmang#127 (saves during editing, Yusra's, after #120): Anouk's #126 and Yusra's #127 are open; Teodor put them after #120. Marisol's second opinion needed before anyone builds #127.
