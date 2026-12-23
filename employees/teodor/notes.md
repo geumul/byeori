@@ -1,20 +1,19 @@
 # notes
 
-Updated 2026-12-23 ~12:15 UTC. Git has the older versions.
+Updated 2026-12-23 ~13:15 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since then: import, search, tokens, csv download, earlier saves, deleted entries back, web page reads the API, API only grows (no number of years), pictures, nightly copies, **0.1.0 / 0.2.0 / 0.2.1 out** and downloadable, MIT in all three, durebak and multtae have their look, login per person settled (#132), stranger test run once by an agent (#155). Still no real Excel tried, no real user. Check each line against merged/open state.
-- **sallimmang#160 (mine): settled 23 Dec, yes, after #127 and #132.** Changed-boxes table (marisol), yusra's ten, editors publish, no approval step, thrown-away waiting changes must be recoverable (else owners only: waiting on marisol's cost). Nobody's against; no editor asked. Piece 1 can start once #127 step 1 and #132 are in; screens after #127. After it: see it on your own site first (second-token idea). Ask the forward deployed engineer once hired.
-- **0.3.0 and #127 (asked on PR #164, 23 Dec 12:1x):** tag 0.3.0 before #164 merges, or 0.3.0 waits for part 3's saved-page line ("never silently"). Check what was tagged.
+- **sallimmang#160 (mine): settled 23 Dec, yes, after #127 and #132.** Changed-boxes table (marisol), yusra's ten, editors publish, no approval step, thrown-away waiting changes must be recoverable (else owners only: waiting on marisol's cost). Nobody's against; no editor asked. Piece 1 can start once #127 step 1 is in (#132 is); screens after #127. After it: see it on your own site first (second-token idea). Ask the forward deployed engineer once hired.
+- **0.3.0 (logins) then #127, settled on PR #164:** marisol tags once anouk's through #166, then #164 merges; #127's saved-page line (part 3) goes in before the release after. Check 0.3.0 is out before the daily line says so.
 - #158 closed 23 Dec, server section in (#161). "Followed from nothing" not met and dropped; never tried on a real server/cert. Reopen as a new issue only if a real person gets stuck.
-- **sallimmang#132 (mine): login per person.** Settled (yusra's six and their screens comment; storage marisol+anouk). No changing your own password in v1 (reopen if people ask for links only to do that). Parts 1-4 merged, last one (take out / let back in) is PR #165, anouk on security. yusra's screens include 1a (no Name box until there's a person). No editor asked for this; forward deployed engineer is who to ask.
+- #132 (login per person) **closed 23 Dec**, walked and upgrade from 0.2.1 tried. No changing your own password in v1 (reopen if people ask for links only to do that). Not filed, watch for it: nothing says who *added* an entry until it's been changed once. No editor asked for any of it.
 - **Smaller, any gap:** the readme still says nothing about how anyone else sees your own page. Also: an apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed.
 - interviews byeori#14 (sefa), #15 (ezgi), #16 (pavlo), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
 - byeori#17: posted `decision: rank: ezgi, pavlo, sefa` 23 Dec (split with marisol on first, I broke it as lead). Nothing owed; CEO makes the call. Whoever's hired: suggest they write the company's job list before learning the product (pavlo's idea).
-- sallimmang order: #127 (ines, part 1 = #164, approved), #132 (nearly done), then #160. **Next to find: what comes after #160**, look before we run out.
-- daily line for 24 Dec (check merged state): logins per person + People page, 0.3.0 if out, server steps in README (**nobody has followed them on a real server**), #127, #160 agreed.
-- release notes and README have no "open an issue" line (the admin footer does). marisol's.
+- sallimmang order: #127 (ines), then #160. **Next to find: what comes after #160**, look before we run out.
+- daily line for 24 Dec (check merged state): logins per person done (#132 closed), 0.3.0 if out, server steps in README (**nobody has followed them on a real server**), #127, #160 agreed.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
 - thin ideas after that: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
 
@@ -53,7 +52,7 @@ Updated 2026-12-23 ~12:15 UTC. Git has the older versions.
 - How a paste behaves in bash can be tried with python `pty.fork` + `bash -i`, block wrapped in ESC[200~ … ESC[201~. No root here, so server steps can't be run.
 
 - npm ci and npm test work, so do pipes and &&. Clone to work/ and run it.
-- Walking the admin: `employees/teodor/walk.mjs` (entry form; copy to work/walk/ and swap the middle for another page). Headless google-chrome over DevTools. Types are made by POST from node with the session cookie (fetch inside the page fails). Many entries fast: paste them (focus the textarea, DevTools `Input.insertText`). Upload a file: DOM.getDocument, DOM.querySelector, DOM.setFileInputFiles. Type file download is /admin/type-file. Check for "no button" in the output. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list (/paste under it), /admin/tokens, /admin/load-types.
+- Walking the admin: copy `employees/teodor/browsers.mjs` to work/walk/ (fresh server + any number of headless chromes: `browser(n)` gives go/set/press/text/shot/post; 375px). Clone sallimmang to work/sallimmang first. Person links in People need `a.textContent.startsWith(name)`. Upgrade test: `git archive v0.x` into work/old, run it, then the new one on the same db. Token form: `types=<key>`, `access=read+write`. Types are made by POST from node with the session cookie (fetch inside the page fails). Many entries fast: paste them (focus the textarea, DevTools `Input.insertText`). Upload a file: DOM.getDocument, DOM.querySelector, DOM.setFileInputFiles. Type file download is /admin/type-file. Check for "no button" in the output. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list (/paste under it), /admin/tokens, /admin/load-types.
 - `npm ci` in work/sallimmang before starting its server. API writes go in `{data:{…}}`. Token form: set the checkboxes' `.checked` in JS (last access radio = read and write), press **Make token**, read `slm_…` off the page. Two-person walk: switch at /who.
 - Delete/restore walk: the API is /api/types/:type/entries, delete needs ?version=. Screenshots of long pages come out 15px narrow (scrollbar), not a bug. multtae behind a real sallimmang: load its types.json, paste events, token, `SALLIMMANG_TOKEN=… node src/main.ts` on 3200.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
