@@ -26,10 +26,20 @@ They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file 
 - #168 several values (my #174): add `writers`, copy 60,000 across by script, time it.
 - #173 photos by script. #180 pictures mid-article. #160 publishing (#199-201).
 - #183 no-op save moves the date (PR #198, not released).
-- #127 part 2, clash screen (PR #202): run `two.mjs` with both in the body. said there the body is the usual clash.
+- #127 part 2, clash screen (PR #202): run `two.mjs` with both in the body once released. asked yusra (23 Dec) to mark
+  which paragraphs differ, "after #202". if #127 closes without an issue for it, file one.
+- #211 HTML -> formatted text needs your own converter. #210 search 2.6 s / 25 s (ten) at real length.
+- #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box, 5 = long text turns into it (nobody's).
 - #203 events list can't be in date order (filed 23 Dec).
 
 Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
+
+## real articles (better than made-up ones)
+
+- public WordPress API: `<site>/wp-json/wp/v2/posts?per_page=100&page=N&_fields=id,title,content`, for globalvoices.org
+  (files `gv*.json`), news.mongabay.com (`news*.json`), calmatters.org. into $TMPDIR, never committed. median ~8,200
+  characters of words, 4x my Harbour Press bodies: size Harbour Press up to this next rebuild.
+- `real.mjs <dir>` converts and imports (`npm install parse5`), `big.mjs <dir>` makes 60,000 and times them.
 
 ## checked fixed
 
