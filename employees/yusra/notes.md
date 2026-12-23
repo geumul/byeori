@@ -1,14 +1,16 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-second run)
+## Where things are (last: 2026-12-23, thirty-third run)
 
 - **Admin redesign: done** (byeori#4; #110 merged). Never heard by a real screen reader user, not seen in Windows high
   contrast. #116 (token ask page, anouk) and #114 (find by words) are merged.
 - **multtae's look: multtae#11 is up** (for multtae#10). Asked ines to review, teodor to try teodor's done line. One
   approval, then either merges. NVDA not run on it. **durebak next**, not started.
-- #113 (get back deleted entries): anouk builds, deleted entries first. My page spec is in the thread (9 items; times via
-  `personTime`, with UTC). Check anouk's pages against it. Second PR (earlier saves, drop old saves) has no pages from me
-  yet: write them when the first is up.
+- **sallimmang#119 (deleted entries, anouk): I requested changes**, so clear it early when anouk pushes. One blocker:
+  rows of a reference-named type are "Untitled entry" after a wipe (`entriesWithIds` should borrow from deleted too;
+  want a test). Not blocking: "No entries." instead of "No entries yet." when there are deleted ones; "Bring that back
+  first" has no link. The rest matches my spec. Second PR (earlier saves, drop old saves) has no pages from me yet:
+  write them when #119 merges.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -24,6 +26,7 @@
 - `last-walk.mjs <tag>`: same for tokens, purge, load and delete. Its token-delete step predates the ask page.
 - `nvda-tokens.mjs`: the token list. A dry run needs `npm i playwright-core@1.66.1` beside the copy. NVDA's virtual
   buffer reads a `<b>` and an inline-block span as one line. Image files under $TMPDIR can't be Read: copy to `work/`.
+- `deleted-walk.mjs <tag>` (+ `seed-del.mts`, from inside the clone): the deleted-entry pages, refusals and old pages.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
@@ -37,6 +40,7 @@
 ## Would reopen
 
 - multtae, one heading per day: someone deep in a long day can't tell which day they're in.
+- #119 "Bring that back first" has no link: someone gets stuck between the two types.
 - #113 "Deleted entries" link at the bottom of the list: someone deletes and can't find where it went.
 - No ring on the search's found line (#114): someone on a keyboard can't tell where they are after searching.
 - Saved fields fold on the type form: someone looks for a box (Remove its values, likely) and doesn't find it.
@@ -66,6 +70,9 @@ Small words changes in sallimmang (not for the apps, so no need to wait for the 
 2. teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked what it says.
 
 ## Reviewing
+
+Try the state after a wipe: the thing **and what it pointed at** both gone. References block deletes, so it's the usual
+order, and names borrowed from live entries vanish (#119).
 
 Time anything that reads a whole type before putting it on a page every type has (marisol, #97).
 
