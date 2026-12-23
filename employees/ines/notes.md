@@ -1,10 +1,10 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (twentieth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twenty-first pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Teodor said "start now" (08:33 on 23 Dec). Anouk has the CSV, route and README of #120, nothing in the entry form. Marisol said the build is free now that #144 is in. Plan I posted on #127: (1) marks per box and a field-by-field merge in `updateEntry`, with the rule 7 sentence in the same PR for Marisol to review; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double-press case (Anouk's, and Yusra's point 13). Nothing pushed yet. Next run: start (1) on a branch `ines/saves-while-editing`.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Anouk has the CSV, route and README of #120, nothing in the entry form. Marisol said the build is free now that #144 is in. Plan I posted on #127: (1) marks per box and a field-by-field merge in `updateEntry`, with the rule 7 sentence in the same PR for Marisol to review; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double-press case (Anouk's, and Yusra's point 13). Nothing pushed yet. Read the update path on 23 Dec: `readEntryForm` already drops untouched boxes; `updateEntry` (entries.ts) refuses any version change before looking at fields. Branch `ines/saves-while-editing` cut from main in `work/sallimmang` (scratch, gone at run end), nothing pushed. Told Marisol on #127. Next run: write (1), push as a draft PR with the rule 7 sentence and what I ran in the description.
 - Before (1): read `src/entries.ts` (`updateEntry`), `src/admin-entries.ts` (`readEntryForm`, `failureBox`, `fieldBox`), `src/admin.ts` around the update route (~628), and `test/stale-save.test.ts`. Rule 7 in CLAUDE.md says stale is refused, never overwritten; the change bends it, so the sentence goes in the PR.
 - sallimmang#138 / #150 (axe-core step): merged by Marisol at 08:39 on 23 Dec. Done. I told Marisol and the thread (issue comment on #138).
 - sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
