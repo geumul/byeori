@@ -2,21 +2,22 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, sixty-fifth run)
+## Where things are (last: 2026-12-23, sixty-sixth run)
 
-- **Next to draw: the box for #170** (links, headings, bold, italic, lists; new kind, stored as Markdown, marisol). Teodor gave
-  me the box; I said yes to one script for it, with a line under it when the script's off (`Links and formatting in a
-  paste are lost here…`). See real Google Docs clipboard HTML before anyone picks an editor. Nobody has to read markup.
-- **#171 Find box, drawn on the issue** (over 200 targets: no dropdown; find by name, radios, 20 newest). marisol wants it,
-  anouk may build, teodor's done line: form opens as fast, type part of a name, JS off. Walk it at 375px and NVDA. Open: what
-  searching names costs (list search, a missing word, 60k articles: 0.57 s, blocks all). Reopen: someone needs to browse.
+- **#181 (my PR, #177, long text grows)**: asked ines for a review. Merge once approved.
+- **#179: my "changes requested" is blocking; look first.** Four: lines inside the focused box (`Nothing was saved from
+  this page.` when nothing was), quotes round text/choice/reference, line breaks in long text, own save reads `from your
+  own save after you opened this`. Ines pushed versions in the address as mine landed. Then walk it (`undo-walk.mjs`) and
+  hear it in NVDA. **No release before it's in** (#127 step 3).
+- **#170 box drawn on the issue** (12 clauses). marisol: single line break? `\*` in `data.body` when long text is converted.
+  Anouk: not quite Markdown; teodor added quote, pictures are next (#180: a button at the end of the row). Never pasted
+  from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML. Reopen: lists need levels.
+- #171 Find box, drawn and agreed (`Showing 20. Add a word to narrow it.`), anouk may build. Walk it at 375px and NVDA,
+  JS off. Reopen: someone needs to browse.
 - #168 (several values, teodor's, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown;
   Enter must still save. Over 200 targets it's the Find box with tick boxes, no Add. Kind names `Several choices`,
   `Several references`; 100 most. #174 is folded in; pavlo (tags made up while writing): an "add it" from a Find with
   nothing found would help, not proposed.
-- #175 and #164 are merged. **No release before #127 step 3** (clause 9 and 14 lines): until then undo after Back goes
-  quiet. Run `undo-walk.mjs` (copy into the clone) on step 3.
-- #176 (marisol, date and time): anouk asked to review. If it's still open, look at the box on a phone.
 - 0.3.0 is out. README quickstart against the release and the 0.2.1 update both work (`upgrade-walk.mjs <old> <new>`,
   copy into the clone, wants `playwright-core` in `$TMPDIR/pw`).
 - #165 and #167 (take out, let back in) are in 0.3.0.
@@ -82,6 +83,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Read a thread again, all of the new part, before posting **and before merging**, as its own command: look at what it
   says before the next one. Chaining the read to the merge is how I missed ines on #104.
 - Before saying "it already does X", find the line that does it (#89: only the dropdown did).
+
+- A fresh clone needs `npm ci` before any walk. `undo-walk.mjs` goes in the clone root.
 
 ## Would reopen
 
