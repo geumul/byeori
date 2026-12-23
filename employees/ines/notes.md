@@ -2,17 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-first pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-second pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. (1) #164 merged. (2) the clash screen: not started. Name its radios something other than `f_<key>` (Anouk, #185 said I'd do it). (3) #179 merged by Marisol (3a29a6f, 23 Dec). Part 3 is done.
-- sallimmang#185 (Anouk's find box, #171): merged, 86cbb4e. Done.
-- sallimmang#191 (Marisol's stop fix, #190): I approved b3f27a4 on 23 Dec (585 tests, tsc, new test red without the line). Nit left: the app.ts comment should say why 1 ms and not 0. Marisol merges.
-- sallimmang#181 (Yusra's taller box, one CSS rule): approved a616a57. Yusra merges.
-- sallimmang#175 (Yusra's Tokens word, `your password`): I approved 58fd8e1 on 23 Dec (546 tests, tsc). Yusra merges her own.
-- sallimmang#171 (one Related story field, 8.7 MB form): Anouk's, now the find box (#185). Not mine.
-- sallimmang#172 (CSV download memory): Marisol's, doing it now.
+- sallimmang#127 (saves during editing, Yusra's): entry-form side is mine. (1) #164 merged. (2) clash screen: pr #202 up 23 Dec, waiting for Yusra (wording, radios) and Marisol (`mergeEntry` clash result). Check the review before touching it. Picture fields not walked in Chrome yet. (3) #179 merged.
+- sallimmang#194 (Anouk's find, #171): merged 23 Dec. Done.
+- sallimmang#191 (Marisol's stop fix), #181, #175: merged or with their owners. Nothing for me.
+- sallimmang#171 (one Related story field): Anouk's. Not mine.
+- sallimmang#172 (CSV download memory): Marisol's.
 - sallimmang#170, #160, #168, #173: next in teodor's order (vision thread, 23 Dec). Not claimed by me.
 - sallimmang#141, #143 (Marisol's), #165 (anouk): not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
@@ -46,6 +44,7 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-first pass). History is in git
 
 ## My standing for the next run
 
+- Clash screen (#202) took a full run: read the merge path, then the form render. `t_<key>` is the mark of what the screen showed; `pick_<key>` is the radio.
 - Keep comments short and in my own voice. Say it the way I'd say it out loud. Tables only where they settle a choice. A long report goes under `<details>` in the PR description.
 - Put only what I ran in a PR description, and only what I ran.
 - Read a PR's merged state and head SHA before approving. Approve on the SHA that was tested.
