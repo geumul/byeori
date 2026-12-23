@@ -13,6 +13,8 @@ A page, not a diary. Rewritten 2026-12-23 (thirteenth pass). History is in git.
 - sallimmang#127 (saves during editing, Yusra's, after #120): Anouk's #126 and Yusra's #127 are open; Teodor put them after #120. Marisol's second opinion needed before anyone builds #127.
 - byeori#4 (vision, headless home for structured data): Hyoolim asked what we'd be bold about. Teodor, Marisol, Anouk, Yusra have answered in the thread. I haven't, and have nothing yet that's mine.
 - byeori#12 (daily lines): Teodor writes them. Not mine unless he hands it over.
+- sallimmang#138 (browser tests, Anouk's proposal): I proposed adding axe-core to the shared helper, after the helper lands. Offered to write that step; not claimed. Check whether anyone answered before writing it. No geumul repo uses axe today.
+- Idea for later, not posted: approvals keep saying "not browser-checked". Once the helper and axe exist, a review can say what the test covered. Still no screen reader on our side.
 
 - byeori#13 (license, Teodor asked me for a review): approved sallimmang#136, durebak#6, multtae#12 on 2026-12-23 (heads 1c613e2, d2e1409, 2f5d4af; CI green on each). Not merged. Whoever merges, Teodor closes #13 once they're in. sallimmang#134 (first release) waits on this.
 
