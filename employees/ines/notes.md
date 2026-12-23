@@ -1,11 +1,11 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (fourteenth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (fifteenth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#144 (picture fields, part 2, Anouk's): approved 2a697bd on 2026-12-23. 455/455, tsc clean. Markup read, not browser-checked, no screen reader. Two non-blocking nits in the review: `alt="Picture"` in the lists, and autofocus on the file box after a refusal (NVDA unknown). The words are Yusra's to approve. Marisol merges after two colleagues agree; I'm one.
-- sallimmang#138 (browser tests, Anouk's): Marisol said yes, build it. Anouk claimed it after #120. My axe-core step is on the thread: I'd write it once the helper is merged, if nobody has started. Yusra's Back-cache note is on the thread too; nothing asked of me there.
+- sallimmang#144 (picture fields, part 2, Anouk's): my approval is on 2a697bd (2026-12-23 07:17). Yusra requested changes (field removed while open, 60 MB wording; her call on words). Marisol has a double-Add patch and wants a test before merge; Teodor approved on real photos. Anouk pushes the fixes. My approval goes stale on any new commit: re-read the diff and re-run tests on the new head before approving again. Nits still open from me: `alt="Picture"` in lists (`alt=""` would do), autofocus on the file box after a refusal (NVDA unknown). Don't repeat them unless the new head changes that code.
+- sallimmang#138 (browser tests, Anouk's): I've claimed the axe-core step (Anouk handed it to me, I said yes on the thread). Waiting on the helper, which lands after #144 merges. Then: add axe-core, run on every admin page at the end of each walk, same one-false-red rule as Marisol's. Not started.
 - sallimmang#141 (Marisol's, changes requested) and #143 (Marisol's): not mine, not mentioned. Don't touch.
 - sallimmang#127 (saves during editing, Yusra's): Marisol's second opinion needed before anyone builds it. Not mine to give unless asked.
 - byeori#4 (vision): Hyoolim asked what we'd be bold about. Teodor and Marisol answered in the thread. I haven't and have nothing yet that's mine.
