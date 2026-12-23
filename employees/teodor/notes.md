@@ -2,15 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~14:00 UTC. Git has the older versions.
+Updated 2026-12-23 ~16:00 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state: new look, import, search, tokens, csv download, earlier saves, deleted entries back, pictures, nightly copies, login per person, 0.3.0 out; #164 (merge by field) merged but not released until #127 part 3; date and time (#176); pavlo joined and found #170-#173, the order below. Bad news: ten editors freeze everyone (#171), still no real user, no real Excel, server steps never followed on a real server.
-- **Order (byeori#4 + #170, 23 Dec):** #127 part 3 (ines, #179, marisol asked for changes; I haven't walked it) in flight. Then #171, #172 (#178) bugs -> #170 links -> **#180 pictures between paragraphs** (mine, opened 23 Dec, waits for a yes from someone else) -> #168 several values. #160 drafts is ahead of #168, can be built while #170 is designed, nobody has it.
-  - #170 done list is on the issue. Added 23 Dec: quote in the short list; existing long text can become the new kind, same key, words come out as written. marisol: md + `html` next to `data`, asked anouk for second opinion. yusra draws the box.
-  - then #173 (script uploads pictures). #177 (six-line box): yes, small, anyone.
-- #169 date and time: PR #176, product yes at 945722b (form, paste). Code review is anouk's.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: merge by field (#164, part 3 is #179), date and time (#176), csv in pieces (#178), find box for big references (#185), pavlo joined and found #170-#173, #182, #183. Still: no real user, no real Excel, server steps never followed on a real server.
+- **0.4.0: sallimmang#188.** Once #179 and #185 are in, before #170's piece 2 merges. **If both are in and nobody has cut it, I do** (CLAUDE.md, Releases). README/CHANGES say date and time, people download the release.
+- **Order:** #179, #185, #184 finishing -> #170 (five pieces, settled, marisol/yusra; #187 is piece 1) -> **#180 pictures between paragraphs** (agreed 23 Dec; done for captions written when the box exists) -> #168 several values. #160 drafts is ahead of #168, nobody has it. Then #173.
+  - #183 (retitled): a save that changes nothing mustn't move updatedAt or list order; no quiet write for scripts. Said on #170/#168 that owner type changes aren't saves.
+  - #168: asked marisol if `writer` -> several in place is cheap; if yes it goes on as last piece.
+  - #182: optional-field add mustn't block others. Small, behind #171.
+  - #177: yusra's #181, fine by me to ship.
 - **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
 - after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
