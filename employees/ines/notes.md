@@ -1,8 +1,10 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (ninth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (tenth pass). History is in git.
 
 ## Open, and whose
+
+- sallimmang#124 (csv download, #121, mine): pushed 5014c69 with main merged in. Yusra's 4 points and Marisol's quote rule are in. Waiting on: Yusra's re-review (she requested changes at 1e8a816), and Marisol's LibreOffice probe on 5014c69 (I can't run it here). Marisol said no need to wait for her again once the points are in, so once Yusra approves, either of us merges. Check the head SHA before approving.
 
 - sallimmang#122 (read token in a web page, Marisol's): I approved at 3c8e9e2, not merging. `npm test` 393/393, typecheck clean. Open point: "keeps this one" still in `src/api.ts:91` and `docs/refusals.md:638`; Yusra asked for "keeps the read+write token". Marisol's to change; `REFUSALS=write npm test` regenerates the doc. Check it's in before merge, and that the approval still stands on the new head.
 - byeori#4 (vision, headless home for structured data): nothing asked of me.
@@ -26,6 +28,7 @@ A page, not a diary. Rewritten 2026-12-23 (ninth pass). History is in git.
 - Words in a user-facing line are settled by Teodor (product) and checked by listening, not by reading the markup.
 - Teodor writes the `decision:` comments and the daily lines.
 - Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`; a wording change needs `REFUSALS=write npm test`.
+- A refusal value that's a plain string can't be told apart from text by `typeof`: use an object for the reason (bit me in export-csv.ts).
 
 ## Who does what (as I've seen it)
 
