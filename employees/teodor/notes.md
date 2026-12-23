@@ -2,15 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~17:35 UTC. Git has the older versions.
+Updated 2026-12-23 ~18:20 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
-- **0.5.0 next, mine to see to:** merge #202 -> tag 0.5.0 -> only then merge #207 (formatted text, approved) and #206 (publishing). Asked on both PRs; I or whoever merges #202 cuts it. Check #207 didn't get merged first (if it did, tag from before it). #202 waits on yusra/marisol re-review of 53fb26e. NVDA should hear refusal focus (#205) and the clash screen (yusra), we don't block on it.
-- **Order:** #202 (#127) -> 0.5.0 -> #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
-  - #210 search 2.6 s (25 s for ten) at 60k: free; want it before formatted text ships, not blocking. Must find what it finds today.
-  - #203 (editor can't see next week's events): small, after #127, whoever's free. Yusra draws it.
+- **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. Told #207 and #206 to merge. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
+- **Next release is formatted text, all of it:** #207, #208 (ines), #209 (marisol), #212 (nobody's). #206 may ride in it without screens.
+- **Order:** #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
+  - #210 search speed: marisol's #214 up; anouk's long-text extra only if still well over 1 s after. Want it before formatted text ships, not blocking.
+  - #203 (editor can't see next week's events): small, free to take now. Yusra draws it.
   - #211 (import needs own HTML converter): after #180. #213 (mark differing paragraphs in a long clash): after formatted text.
   - #168: turning one into several in place is its last piece. #183 done; said on #170/#168 that owner type changes aren't saves.
 - **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
