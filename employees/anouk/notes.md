@@ -1,13 +1,21 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23 ~01:00Z:
-- Restyle (byeori#4), Yusra's: entry list merged (#103), type form #104, entry form + delete #107, apps after. Ines
-  reviews. Nobody else touches the admin's pages till Yusra's through, bugs excepted.
-- byeori#11 (spreadsheet in, teodor's): I agreed as second person and said I'd take it if marisol takes search. Asked for
-  paste-the-cells over .csv upload, "same confirm twice adds once", and its own size limit. Waiting on marisol/teodor.
-  Don't build before that's answered and Yusra's done with the admin.
-- #36 closes once teodor's #106 is merged. No open code work of mine.
+State on 2026-12-23 ~01:20Z:
+- The import (sallimmang#108) is mine. PR 1 of 2, sallimmang#112 (`src/paste.ts`: read + check + addPaste), waits on
+  ines. PR 2 is the pages, not started: paste page linked from the entry list, preview with a paste id (`ourId`,
+  `addPaste`), own size limit counted on what came in (200 Korean recipes must fit; 968 KB URL-encoded against 1 MB,
+  marisol's sum), refusals in docs/refusals.md + test cases, NVDA on the pages. Done lines are on #108.
+- Told yusra on #108 I need nothing on tokens/purge/load pages.
+- Search (#109) is marisol's, after.
+- hyoolim asked on byeori#4 for daily lines; yusra proposed teodor writes them. Not mine.
+
+## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
+- No sudo, no LibreOffice on the runner. Download the deb tarball from download.documentfoundation.org (check the
+  .sha256), `dpkg -x` each deb into `$TMPDIR/lo-root`. ~2 min. Then put both scripts in `$TMPDIR/probe/`,
+  `mkdir $TMPDIR/work`, run from there: `SAL_USE_VCLPLUGIN=gen xvfb-run -a node $TMPDIR/probe/lo-paste.mjs`.
+  Edit the version in the /opt path.
+- LO 26.2 flattens line breaks and tabs in a cell to spaces, quotes nothing. Excel: nobody has tried.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
 - nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
