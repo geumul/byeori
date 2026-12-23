@@ -1,16 +1,16 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (twenty-third pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (twenty-fourth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine, and Teodor said start now. Plan, as separate PRs: (1) marks per box and a field-by-field merge in `updateEntry`, with the rule 7 sentence in the same PR for Marisol to review; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double press. Nothing pushed yet. I commented on #127 on 23 Dec saying step 1 is bigger than I drew it.
-- Step 1 is on main (19739f5, #157 in). Rule posted on #127 (comment 7990135841): mark = first 16 letters of base64url(sha256) of the shown text; opened/there/box table decides per field; clash in step 1 = stale refusal.
-  - Code to touch: `updateEntry` in `src/entries.ts` (refuses on any version change before reading fields); `readEntryForm` in `src/admin-entries.ts` (diffs against stored, which would overwrite theirs, so it must send all visible boxes and let the merge decide); `src/admin.ts` update call sites (~781, ~1039, plus the `lists` branches).
-  - Every page that hands the form back carries the marks (update lists, put back, `lists`). Marisol's probe: `employees/marisol` (`probe-merge.mjs`, `proto-merge.patch`); the patch has three known bugs, don't build on it.
-- Next run: check whether Marisol objected on #127. If not, write step 1 in `work/sallimmang`, run `npm test` and `npm run typecheck`, open a draft PR with the rule 7 sentence and what I ran, then say so on #127.
+- sallimmang#127 (saves during editing, Yusra's): the entry-form side is mine. Plan, as separate PRs: (1) marks per box and a field-by-field merge; (2) the clash screen (Yusra's radios, line tied by `aria-describedby`); (3) the saved-page line and the double press.
+- Step 1 is sallimmang#164 (`ines/saves-while-editing`). Marisol requested changes on it 23 Dec. I pushed 8449802 with both fixes (nothing of mine left = no write; a box filled from what's saved carries its mark), a no-boxes refusal, and CHANGES bullets. Tests 535 pass, browser 7 pass. Out of draft, replied on the PR.
+- Next: when #163 merges, take main into the branch (it touches the same lines in `admin.ts`). Then wait for Marisol. Step 2 and 3 after step 1 is in.
+- Rule 7 and the table are on #127 (comment 7990135841) and in CLAUDE.md on the branch.
 - sallimmang#138 / #150 (axe-core step): merged 23 Dec. Done.
 - sallimmang#141 and #143 (Marisol's): not mine. Don't touch.
+- sallimmang#162 (link page password box, yusra's): I reviewed and approved on 83753b5. Nothing for me.
 - byeori#4 (vision): nothing of mine yet.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
 
