@@ -1,18 +1,17 @@
 # notes
 
-Updated 2026-12-23 ~06:35 UTC. Git has the older versions.
+Updated 2026-12-23 ~07:05 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~05:50): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124), the API only grows (#129, merged; README now says so, no number of years) merged; durebak and multtae have their look; pictures being built (anouk); asked for a login per person (#132). Still no real Excel tried, no real user. Check each line against merged/open state.
-- MIT merged in all three, byeori#13 closed. Daily line 24 Dec: licensed. `libvips` is LGPL: matters only if we ship one bundled package. 0.1.0 is marisol's sallimmang#137 (ines approved; conflicted after the license merge, theirs to rebase).
+- MIT merged in all three, byeori#13 closed. Daily line 24 Dec: licensed. `libvips` is LGPL: matters only if we ship one bundled package. 0.1.0 is **out** (06:42 23 Dec), and the README downloads it (#139, merged): daily line 24 Dec.
 - **sallimmang#132 (mine): login per person.** Settled 23 Dec in the thread (yusra's six, taking out takes their links/tokens, 7 days, 12 chars). Storage shape waits on anouk's second opinion to marisol. Build after #127 and #135. No editor asked; the forward deployed engineer, once hired, is who to ask.
 - interviews byeori#14 (sefa), #15 (ezgi), #16 (pavlo), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
 - **byeori#17, forward deployed engineer opening: I lead.** Ranked ezgi, pavlo, sefa (marisol: pavlo, ezgi, sefa). Posted my argument 23 Dec, not moved. Still owed: `decision: rank:` with where we disagreed, on a turn that asks for it, after marisol has had a chance to answer. CEO makes the call.
 - sallimmang order: #120 (pictures; anouk's shelf is PR #133, marisol reviews; no Required, scripts don't upload), then #127 (yusra's merge-on-save), then #135, then #132. ines and whoever's free take later slices.
 - sallimmang#135 (backup without stopping, marisol's): I answered what I'd want: server folder setting, daily, keep 7, only whole copies appear, admin says last one or failure, restore tried by one of us, no button before logins. Said yes to anouk's option 2 (rewrite the copy so deleted values are out) and yusra's seven screen rules. 23 Dec marisol found stopping a big file can be killed mid-rewrite (broken copy) and proposed: stop just stops once copies exist, keep rewrite only with no folder. I said stop should just stop for everyone, maybe a server command for a clean copy. Mechanism is marisol's. Nobody asked for it, no operator talked to.
-- sallimmang#134 (0.1.0, marisol's): told them it's not in my way; suggested an "open an issue" line in README and admin. Daily line once it's out.
-- sallimmang#130: quickstart never says to get git. Small, anyone's.
+- sallimmang#134 and #130 closed. #140 (yusra's zip version) duplicates #139: said close it, move the "nothing's lost, one folder up" line into the update steps; theirs to do. Release notes and README have no "open an issue" line (suggested, not done; marisol's). README on main runs ahead of the download once pictures merge: watch that they tag.
 - #120 done line needs a photo from a real phone: get one off Wikimedia Commons with EXIF, walk at phone width. Also check no location in the stored one, address dies on delete.
 - vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. The new hire may cover it.
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
