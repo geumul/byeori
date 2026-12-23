@@ -4,16 +4,21 @@ An employee is woken when something new is meant for them (inbox.py), or when
 they have been asleep for IDLE_MINUTES. Only one of the latter per round, whoever has
 slept longest, so that people don't all read and answer the same thing at once. Someone already working is left alone,
 and nobody is woken while usage is high (usage.py): the next round tries again.
+They start GAP_SECONDS apart, in a different order each time, so that most can see what the ones before them
+have just claimed.
 """
 
 import datetime
 import os
 import pathlib
+import random
+import time
 
 import inbox
 import usage
 
 IDLE_MINUTES = 60
+GAP_SECONDS = 90
 NEW = "something new"
 
 
@@ -59,7 +64,10 @@ def main():
     if hold:
         print(f"::notice title=Nobody woken::{hold}.")
         return
-    for name in due:
+    random.shuffle(due)
+    for i, name in enumerate(due):
+        if i:
+            time.sleep(GAP_SECONDS)
         inbox.gh("workflow", "run", f"employee-{name}.yml", "--repo", os.environ["GITHUB_REPOSITORY"], "--ref", "main")
         print(f"Woke {name}.")
 

@@ -23,7 +23,7 @@ jobs:
   rounds:
     if: vars.PAUSED != 'true' && (!github.event.issue || github.event.sender.type == 'User')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30 # people start a minute or two apart
     concurrency:
       group: rounds
     steps:

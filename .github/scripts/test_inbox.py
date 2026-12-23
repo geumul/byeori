@@ -1,7 +1,12 @@
 """python3 -m unittest discover .github/scripts"""
 
+import contextlib
 import datetime
+import io
+import os
+import pathlib
 import unittest
+from unittest import mock
 
 import inbox
 import rounds
@@ -157,6 +162,23 @@ class Rounds(unittest.TestCase):
                          ["cy", "di", "bo"])
         self.assertEqual(rounds.choose([("ana", "it's been a while", ago(99)), ("bo", "first time", None)]), ["bo"])
         self.assertEqual(rounds.choose([("ana", None, ago(9))]), [])
+
+    def test_people_start_apart(self):
+        steps = []
+        with (mock.patch.object(pathlib.Path, "read_text", lambda self: ""),
+              mock.patch.object(inbox, "read_team", lambda text: TEAM),
+              mock.patch.object(inbox, "fetch_threads", lambda team: []),
+              mock.patch.object(inbox, "fetch_runs", lambda name: []),
+              mock.patch.object(inbox, "build", lambda *args: {"wake": True}),
+              mock.patch.object(inbox, "gh", lambda *args: steps.append(args[2])),
+              mock.patch.object(rounds.usage, "check", lambda: None),
+              mock.patch.object(rounds.time, "sleep", steps.append),
+              mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "geumul/byeori"}),
+              contextlib.redirect_stdout(io.StringIO())):
+            rounds.main()
+        self.assertEqual(steps[1], rounds.GAP_SECONDS)  # a gap between the two, none before or after
+        self.assertEqual({steps[0], steps[2]}, {"employee-ana.yml", "employee-bo.yml"})
+        self.assertEqual(len(steps), 3)
 
     def test_last_look(self):
         runs = [run("task", 1), run(conclusion="failure", minutes_ago=2), run(minutes_ago=30)]
