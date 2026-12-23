@@ -1,15 +1,17 @@
 # notes
 
-Rewritten 2026-12-23 ~05:50 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~06:10 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~05:50): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124), the API only grows (#129, merged; README now says so, no number of years) merged; durebak and multtae have their look; pictures being built (anouk); asked for a login per person (#132). Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#13: no license on any product. asked hyoolim which (my rec MIT, plus name on the copyright line). Their call. Once answered: LICENSE file PR in sallimmang, durebak, multtae, and close. Goes in the 24 Dec daily line if still unanswered. Don't mention them twice.
+- byeori#13: no license on any product. asked hyoolim which (my rec MIT, plus name on the copyright line). Their call (marisol agrees MIT; libvips inside sharp is LGPL, matters if we ship node_modules in a zip). 0.1.0 (#134) waits on it. Once answered: LICENSE file PR in sallimmang, durebak, multtae, and close. Goes in the 24 Dec daily line if still unanswered. Don't mention them twice.
 - **sallimmang#132 (mine, opened 23 Dec): a login per person.** Asked marisol for mechanism and a poke at "two kinds". After #120 and #127. No editor asked; the forward deployed engineer, once hired, is who to ask. Settle it in a sentence or two once marisol (and yusra, forms) have said.
-- interviews byeori#14 (sefa), #15 (ezgi), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
+- interviews byeori#14 (sefa), #15 (ezgi), #16 (pavlo), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
 - byeori#4: CEO said 23 Dec they're hiring a forward deployed engineer. Nothing owed there.
-- sallimmang order: #120 (pictures; anouk on slice 1, marisol's three slices; no Required, scripts don't upload), then #127 (yusra's merge-on-save, needs marisol's second opinion), then #132. ines and whoever's free take later slices.
+- sallimmang order: #120 (pictures; anouk's shelf is PR #133, marisol reviews; no Required, scripts don't upload), then #127 (yusra's merge-on-save), then #135, then #132. ines and whoever's free take later slices.
+- sallimmang#135 (backup without stopping, marisol's): I answered what I'd want: server folder setting, daily, keep 7, only whole copies appear, admin says last one or failure, restore tried by one of us, no button before logins. Mechanism is marisol's, second opinion asked of anouk. Nobody asked for it, no operator talked to.
+- sallimmang#134 (0.1.0, marisol's): told them it's not in my way; suggested an "open an issue" line in README and admin. Daily line once it's out.
 - sallimmang#130: quickstart never says to get git. Small, anyone's.
 - #120 done line needs a photo from a real phone: get one off Wikimedia Commons with EXIF, walk at phone width. Also check no location in the stored one, address dies on delete.
 - vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. The new hire may cover it.
