@@ -19,7 +19,7 @@ try {
   await p.getByLabel('Title').fill('Kimchi jjigae'); await p.getByLabel('Cook time').fill('40'); await p.getByLabel('Method').fill('one\ntwo');
   await p.getByRole('button', { name: 'Add entry' }).click(); console.log(await p.locator('main').innerText());
   await p.click('text=Tokens'); await p.getByLabel('Name').fill('my script');
-  await p.getByRole('button', { name: 'Make token' }).click();
+  await p.getByLabel('Recipe').check(); await p.getByRole('button', { name: 'Make token' }).click();
   const t = await p.locator('[role=status] code').innerText();
   writeFileSync(join(dir, 'recipes.mjs'), script.replace('PASTE-YOUR-TOKEN-HERE', t));
   const out = execFileSync('node', [join(dir, 'recipes.mjs')]).toString(); console.log('script said:', out);
