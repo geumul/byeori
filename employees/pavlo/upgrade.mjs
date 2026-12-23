@@ -26,7 +26,7 @@ const browser = () => {
   let cookie = '';
   return async (path, form) => {
     const start = performance.now();
-    const res = await fetch(BASE + path, { method: form ? 'POST' : 'GET', redirect: 'manual', headers: { cookie, ...(form ? { origin: BASE, 'content-type': 'application/x-www-form-urlencoded' } : {}) }, body: form ? new URLSearchParams(form) : undefined });
+    const res = await fetch(BASE + path, { method: form ? 'POST' : 'GET', redirect: 'manual', headers: { cookie, ...(form ? { origin: BASE, 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' } : {}) }, body: form ? new URLSearchParams(form) : undefined });
     const set = res.headers.get('set-cookie');
     if (set) cookie = set.split(';')[0];
     return { status: res.status, text: await res.text(), to: res.headers.get('location'), ms: Math.round(performance.now() - start) };

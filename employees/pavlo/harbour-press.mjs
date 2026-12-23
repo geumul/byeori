@@ -43,7 +43,7 @@ async function admin(path, form) {
   const res = await fetch(BASE + path, {
     method: form ? 'POST' : 'GET',
     redirect: 'manual',
-    headers: { cookie, ...(form ? { origin: BASE, 'content-type': 'application/x-www-form-urlencoded' } : {}) },
+    headers: { cookie, ...(form ? { origin: BASE, 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' } : {}) },
     body: form ? new URLSearchParams(form) : undefined,
   });
   const set = res.headers.get('set-cookie');

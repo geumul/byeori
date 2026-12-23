@@ -4,7 +4,7 @@ const BASE = process.env.BASE ?? 'http://127.0.0.1:3000';
 const PASSWORD = process.env.PASSWORD ?? 'harbour-admin-pw';
 const { default: sharp } = await import(process.env.SHARP);
 const n = Number(process.argv[2] ?? 100);
-const login = await fetch(`${BASE}/admin/login`, { method: 'POST', redirect: 'manual', headers: { origin: BASE, 'content-type': 'application/x-www-form-urlencoded' }, body: `password=${PASSWORD}` });
+const login = await fetch(`${BASE}/admin/login`, { method: 'POST', redirect: 'manual', headers: { origin: BASE, 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' }, body: `password=${PASSWORD}` });
 const cookie = login.headers.get('set-cookie').split(';')[0];
 const noise = Buffer.alloc(3000 * 2000 * 3); for (let i = 0; i < noise.length; i += 97) noise[i] = i % 255;
 const jpeg = await sharp(noise, { raw: { width: 3000, height: 2000, channels: 3 } }).jpeg({ quality: 85 }).toBuffer();

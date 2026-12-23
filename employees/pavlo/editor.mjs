@@ -13,7 +13,7 @@ for (let i = 0; i < raw.length; i++) raw[i] = ((i % 251) + Math.random() * 60) |
 const photo = await sharp(raw, { raw: { width: 4032, height: 3024, channels: 3 } }).jpeg({ quality: 85 }).toBuffer();
 
 const browser = await chromium.launch({ channel: 'chrome' });
-const open = async () => (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+const open = async () => (await browser.newContext({ viewport: { width: 1280, height: 800 }, ignoreHTTPSErrors: true })).newPage();
 const press = async (page, name) => { const s = Date.now(); await page.getByRole('button', { name }).first().click(); await page.waitForLoadState('load'); return `${Date.now() - s} ms`; };
 
 const owner = await open();

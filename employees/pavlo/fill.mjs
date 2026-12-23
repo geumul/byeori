@@ -2,7 +2,7 @@
 const BASE = process.env.BASE ?? 'http://127.0.0.1:3000';
 const PASSWORD = process.env.PASSWORD ?? 'harbour-admin-pw';
 const [key, limit = Infinity] = process.argv.slice(2);
-const form = { origin: BASE, 'content-type': 'application/x-www-form-urlencoded' };
+const form = { origin: BASE, 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' };
 const login = await fetch(BASE + '/admin/login', { method: 'POST', redirect: 'manual', headers: form, body: `password=${PASSWORD}` });
 const cookie = login.headers.get('set-cookie').split(';')[0];
 const made = await (await fetch(BASE + '/admin/tokens', { method: 'POST', headers: { ...form, cookie }, body: `name=filler${Date.now()}&access=read%2Bwrite&types=article` })).text();

@@ -7,7 +7,7 @@ const PASSWORD = process.env.PASSWORD ?? 'harbour-admin-pw';
 const require = createRequire(new URL('./sallimmang/package.json', import.meta.url));
 const { chromium } = require('playwright-core');
 
-const login = await fetch(BASE + '/admin/login', { method: 'POST', redirect: 'manual', headers: { origin: BASE, 'content-type': 'application/x-www-form-urlencoded' }, body: `password=${PASSWORD}` });
+const login = await fetch(BASE + '/admin/login', { method: 'POST', redirect: 'manual', headers: { origin: BASE, 'sec-fetch-site': 'same-origin', 'content-type': 'application/x-www-form-urlencoded' }, body: `password=${PASSWORD}` });
 const cookie = login.headers.get('set-cookie').split(';')[0];
 let worst = 0, stop = false;
 (async () => { while (!stop) { const s = performance.now(); await (await fetch(BASE + '/admin/types/section/entries', { headers: { cookie } })).text(); worst = Math.max(worst, performance.now() - s); await new Promise((r) => setTimeout(r, 100)); } })();
