@@ -2,7 +2,8 @@
 //   node site.mjs load <dir of WP *.json with slug,date>   on an empty file (60,000 real-length articles, long text)
 //   node site.mjs run                                      times it
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-import { setUp } from './real.mjs';
+import { setUp, blocksOfHtml, marksOf } from './real.mjs';
+const KIND = process.env.KIND ?? 'rich_text';
 
 const BASE = process.env.BASE ?? 'http://127.0.0.1:3000';
 const [mode, dir] = process.argv.slice(2);
@@ -21,13 +22,13 @@ const post = async (type, data) => {
 if (mode === 'load') {
   token = await setUp([
     { key: 'section', label: 'Section', fields: [f('name', 'Name', 'text', { required: true })] },
-    { key: 'article', label: 'Article', fields: [f('headline', 'Headline', 'text', { required: true }), f('slug', 'Web address', 'text'), f('body', 'Body', 'long_text'), f('section', 'Section', 'reference', { target: 'section' }), f('published', 'Published', 'date'), f('status', 'Status', 'choice', { choices: ['draft', 'published'].map((k) => ({ key: k, label: k })) })] },
-  ], 6);
+    { key: 'article', label: 'Article', fields: [f('headline', 'Headline', 'text', { required: true }), f('slug', 'Web address', 'text'), f('body', 'Body', KIND), f('section', 'Section', 'reference', { target: 'section' }), f('published', 'Published', 'date'), f('status', 'Status', 'choice', { choices: ['draft', 'published'].map((k) => ({ key: k, label: k })) })] },
+  ], KIND === 'rich_text' ? 8 : 6);
   auth = { authorization: `Bearer ${token}` };
   const sections = [];
   for (let i = 0; i < 30; i++) sections.push((await post('section', { name: `Desk ${i + 1}` })).id);
   const text = (html) => html.replace(/<(script|style|figure|iframe)[\s\S]*?<\/\1>/g, '').replace(/<\/(p|h\d|li|blockquote)>/g, '\n\n').replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim();
-  const posts = readdirSync(dir).filter((x) => x.endsWith('.json')).sort().flatMap((x) => JSON.parse(readFileSync(`${dir}/${x}`, 'utf8'))).map((p) => ({ title: text(p.title.rendered).slice(0, 180), slug: p.slug, body: text(p.content.rendered) }));
+  const posts = readdirSync(dir).filter((x) => x.endsWith('.json')).sort().flatMap((x) => JSON.parse(readFileSync(`${dir}/${x}`, 'utf8'))).map((p) => ({ title: text(p.title.rendered).slice(0, 180), slug: p.slug, body: KIND === 'rich_text' ? marksOf(blocksOfHtml(p.content.rendered, 'https://globalvoices.org/', false)) : text(p.content.rendered) })).filter((b) => !/\[\s*\]\(|\[\*+\]\(|^\* /m.test(b.body));
   const start = Date.now();
   let next = 0;
   await Promise.all(Array.from({ length: 8 }, async () => {
