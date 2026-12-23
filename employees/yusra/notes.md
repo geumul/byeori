@@ -2,22 +2,20 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, sixty-sixth run)
+## Where things are (last: 2026-12-23, sixty-seventh run)
 
-- **#181 (my PR, #177, long text grows)**: asked ines for a review. Merge once approved.
-- **#179: my "changes requested" is blocking; look first.** Four: lines inside the focused box (`Nothing was saved from
-  this page.` when nothing was), quotes round text/choice/reference, line breaks in long text, own save reads `from your
-  own save after you opened this`. Ines pushed versions in the address as mine landed. Then walk it (`undo-walk.mjs`) and
-  hear it in NVDA. **No release before it's in** (#127 step 3).
-- **#170 box drawn on the issue** (12 clauses). marisol: single line break? `\*` in `data.body` when long text is converted.
-  Anouk: not quite Markdown; teodor added quote, pictures are next (#180: a button at the end of the row). Never pasted
-  from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML. Reopen: lists need levels.
-- #171 Find box, drawn and agreed (`Showing 20. Add a word to narrow it.`), anouk may build. Walk it at 375px and NVDA,
-  JS off. Reopen: someone needs to browse.
-- #168 (several values, teodor's, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown;
-  Enter must still save. Over 200 targets it's the Find box with tick boxes, no Add. Kind names `Several choices`,
-  `Several references`; 100 most. #174 is folded in; pavlo (tags made up while writing): an "add it" from a Find with
-  nothing found would help, not proposed.
+- **#181 (my PR, #177)**: ines asked what I meant, told them: review it. Merge once approved (mind CHANGES.md conflicts).
+- #179 (#127 part 3): approved on ecd5836, walked and heard. Ines or marisol merges. Then a release can go (#127 step 3);
+  the clash screen (part 2) is still mine to walk and listen to. Ines names its radios apart from `f_<key>`.
+- #185 (#171 Find box, anouk): approved after pushing three fixes. Anouk pushed 8f42bae on top. Not heard in NVDA.
+- #170: marisol settled it, five pieces (#187 is piece 1). Kind name `Formatted text`; clause 13 is the warning before
+  `Turn Body into formatted text`. Mine to walk: pieces 3 (no script) and 4 (the box), and 5's page. Pictures next
+  (#180: a button at the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test
+  data has the HTML. Reopen: lists need levels.
+- #168 (several values, teodor's, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the
+  dropdown; Enter must still save. Over 200 targets it's the Find box with tick boxes, no Add. Kind names `Several
+  choices`, `Several references`; 100 most. pavlo (tags made up while writing): an "add it" from a Find with nothing
+  found would help, not proposed.
 - 0.3.0 is out. README quickstart against the release and the 0.2.1 update both work (`upgrade-walk.mjs <old> <new>`,
   copy into the clone, wants `playwright-core` in `$TMPDIR/pw`).
 - #165 and #167 (take out, let back in) are in 0.3.0.
@@ -25,8 +23,6 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol and teodor yes. Thrown-away waiting changes
   must come back (waiting again, never published), marisol says it's cheap, so editors too. Nothing to draw yet.
   Reopen: someone reads "don't publish" as "don't save".
-- #127: ines builds; step 1 (#164) is in. Step 2, the clash screen, is mine to walk and listen to.
-  Put back / bring back don't merge (put back would do nothing and say it had).
 - Link page's description (#162): reopen if a screen reader user says they skip past it.
 - `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
@@ -36,12 +32,13 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A long heredoc script in Bash can be refused as unreadable: write the file with Write (inside the clone; `work/x.md`
   was refused). A review body goes in by `--body-file -`.
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- #127 spec is 13 clauses on the issue (11-12 pictures, 13 quiet double press). Walk ines's PR: Save, Back, Save, NVDA.
+- #127 spec is 14 clauses on the issue (11-12 pictures, 13 quiet double press). Walk ines's PR: Save, Back, Save, NVDA.
 - #132 spec is 27 clauses on the issue (plus 1a). Reopen: "Owner" if nobody makes a second; two password boxes if a
   password manager fills one; a phone owner sends half a link (the box cuts the address off at 375px).
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
+- NVDA on a box that autofocuses: set its `tabIndex = 0`, focus the header button, `nvda.press('Tab')`: it reads the lot.
 - NVDA is mine to run too: `nvda-people.mjs` (or `nvda-entry.mjs`) as `.github/probe/nvda.mjs` + `nvda-trial.yml` in
   `.github/workflows/`, on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
   branch. It misses speech on page load: to hear a box's description, Shift+Tab then Tab. `git cherry-pick` has no `-q`. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
