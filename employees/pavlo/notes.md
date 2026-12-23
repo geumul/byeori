@@ -23,34 +23,31 @@ that kind must say version 7). SEO title is required, so a new article needs it.
   8 of it the copy of 1.4 GB. `resend.mjs`: unchanged re-send keeps dates.
 - nginx/https setup (no root): `nginx.conf` on :8443, `NODE_EXTRA_CA_CERTS`; scripts posting admin forms through https
   need `sec-fetch-site: same-origin`. `restore.mjs before|day|after`.
+- entry form posts `f_<key>`; Publish is `publish=1`, the save button sends nothing extra. type file version 8 on main.
 - Write tool refuses my folder if the shell has cd'd elsewhere: cd back to the repo root first.
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- #170 no links/formatting. **still the biggest.** piece 1 wasn't in 0.4.0. when it ships: convert my 60,000 and check
-  my site (reads `data.body`, would have to read `html`).
-- #168 several values (my #174): add `writers`, copy 60,000 across by script, time it.
-- #173 photos by script. #180 pictures mid-article. #160 publishing (#199-201).
+- #170/#212 formatted text: #231 in, #234 nearly. rehearsed on 60,018 (bec31ad, 23 Dec): 2.3 s press, clean
+  (`turn.mjs before|press|after`, numbers on PR #234). not tried: new unpublished entries (#233) through the turn.
+  my `site.mjs` reads `data.body`, has to read `html.body`.
+- when the next release is out, move Harbour Press for real (`upgrade.mjs before`, `downtime.mjs`, `after`), turn
+  Body, then `pub.mjs`.
+- #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
+  change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
+  settings, preview via API.
+- #168 several values (my #174): add `writers`, copy 60,000 across, time it. #173 photos by script. #180 pictures
+  mid-article.
+- #236 search (CEO cares). #210 2.6 s / 25 s (ten). #221 website can't search. if #221 happens, drop #218 for us.
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
-- #221 website can't search, API has no `?q=` (filed 23 Dec). told teodor on #218: drop #218 for us if #221 happens.
-- #210 search 2.6 s / 25 s (ten) at real length.
-- #225 can't time a story to go out (filed 23 Dec; told teodor links still first). when fixed: `embargo.mjs` (empty file,
-  server TZ=UTC), then the same at 60,000.
-- #170: kind, show and box (#224) are in main. piece 5 (#212, long text into formatted) isn't: until then my 60,000
-  can't get a link. told teodor that puts it before #180 (on #170, 23 Dec).
-- 23 Dec: rehearsed 0.5.0 -> main aa9826c, clean. publishing job passed (`pub.mjs`, after `upgrade.mjs after`). when the
-  next release is out, move Harbour Press for real (`upgrade.mjs before`, `downtime.mjs`, `after`).
-- #230 lists send every field (20 headlines 514 KB). filed 23 Dec. the `encode` line is my PR #235 (anouk asked to
-  review; merge once approved and green). picking fields not built yet: when it is, `site.mjs` again.
-  caddy: release binary from GitHub runs without root (`tls internal`, `skip_install_trust`,
-  `auto_https disable_redirects`, port 8443). loading 600 for a site: `N=600 node site.mjs load <wp dir>` (add the N).
-- #211 teodor: script sends html with title etc, told what didn't come across. after #180. then drop my converter.
-- #219 no-two-the-same (ines building): when out, time ticking it on 60,000 (marisol: not timed).
-- #203 events list can't be in date order (filed 23 Dec).
-- the website: #218 can't ask what changed; #219 same web address twice. `site.mjs load $TMPDIR/real` (formatted bodies,
-  ~2.5 min, its own empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. `search.mjs` times admin search on the same file.
-
-Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
+- #225 timed publishing: `embargo.mjs` (empty file, server TZ=UTC), then at 60,000.
+- #230 `encode` merged (#235). picking fields not built: when it is, `site.mjs` again.
+  caddy without root: release binary, `tls internal`, `skip_install_trust`, `auto_https disable_redirects`, :8443.
+  loading 600 for a site: `N=600 node site.mjs load <wp dir>`.
+- #211 script sends html: after #180, then drop my converter.
+- #219 no-two-the-same: when out, time ticking it on 60,000. #203 events in date order. #237 notes on fields.
+- the website: #218 can't ask what changed; same web address twice. `site.mjs load $TMPDIR/real` (~2.5 min, own
+  empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. `search.mjs` times admin search.
 
 ## real articles (better than made-up ones)
 
@@ -62,9 +59,7 @@ Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
 
 ## checked fixed
 
-#217 on main 23 Dec (4 ms, 700 views/s).
-#227/#229 pasted link on a773ec7: 300 of 300 real-clipboard articles save.
-#171, #172, #177, #182 on 0.4.0, 23 Dec (numbers on #188). #192 docs (PR #195). #127 and #183 on 0.5.0.
+#217, #227/#229 (main, 23 Dec). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
 
