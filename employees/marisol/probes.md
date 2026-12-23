@@ -97,3 +97,6 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `probe-stop-late.mjs <checkout>`: a login in flight at SIGTERM. 73 s up to 0.3.0, 1.2 s since #191.
 - `probe-types-storm.mjs <checkout a> <checkout b> [rounds] [seed]` (absolute): the same random type changes in both, every answer has to match. For any change to `changeType`.
 - `bench-rich-megabytes.mjs <absolute checkout>`: 23 marks, a megabyte each, in 9 places. 90 s.
+- `probe-clash.mjs`, `probe-clash-picture.mjs`, `probe-waiting.mjs` (Ben saves past Ana's waiting price), `fuzz-rich-kept.mjs [seed]`: the checkout's path is written in them, `work/sallimmang`.
+- `bench-rich-kind.mjs <checkout> <port> <rich_text|long_text> [n] [letters]`: API page, list, search and find with formatted bodies, one and ten at once, and what others wait.
+- `spike-box.mjs <checkout>`: the box for formatted text in Chrome, commands, undo, Korean composing.

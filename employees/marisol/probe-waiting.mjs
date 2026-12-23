@@ -1,0 +1,13 @@
+import { mkdtempSync } from 'node:fs'; import { join } from 'node:path';
+const m=(f)=>import('/home/runner/work/byeori/byeori/work/sallimmang/src/'+f);
+const {openStore}=await m('store.ts');const {createType,changeType}=await m('types.ts');const P=await m('publishing.ts');const {markOf}=await m('marks.ts');const {valuesOf}=await m('admin-entries.ts');const {addPerson}=await m('people.ts');
+const st=openStore(join(mkdtempSync(join(process.env.TMPDIR,'b-')),'a.db'));const F=[{label:'Title',kind:'text',required:false},{label:'Price',kind:'number',required:false},{label:'Photo',kind:'picture',required:false}];
+console.log(createType(st,{label:'Thing',fields:F,publishing:true}).ok);const T=()=>st.getType('thing');
+const who=(n)=>{const p=addPerson(st,{name:n,kind:'editor'}).person;return{person:p.id,name:n}};const ana=who('Ana'),ben=who('Ben');
+const page=(id)=>{const e=st.getEntry('thing',id);const w=st.getWaiting('thing',id);const live=valuesOf(T(),e);const shown=valuesOf(T(),{...e,data:{...e.data,...w?.data}});return{shown,live,seen:{waiting:w?.version,entry:e.version}}};
+const save=(id,p,typed,by)=>P.saveWaiting(st,'thing',id,[...p.shown].map(([key,text])=>{const t=typed[key]??text;return{key,text:t,value:key==='price'?(t===''?'':Number(t)):key==='photo'?null:t,opened:markOf(text),live:markOf(p.live.get(key))}}).filter(b=>b.key!=='photo'),(e)=>valuesOf(T(),e),by);
+const {id}=st.createEntry('thing',{title:'Dhal',price:12});
+save(id,page(id),{price:'15'},ana);
+const e=st.getEntry('thing',id);st.updateEntry('thing',id,e.version,{...e.data,price:13},{token:'shop',made:'x'});
+let r=save(id,page(id),{title:'Dal'},ben);console.log('by after Ben',r.waiting.by);
+r=P.publish(st,'thing',id,page(id).seen,ben);console.log('publish over the script:',r,st.getEntry('thing',id).data);
