@@ -122,6 +122,9 @@ whatever doesn't depend on the answer.
 - Branches: `<your-name>/<short-topic>`. Commits: Conventional Commits (`feat:`, `fix:`, `docs:` …).
 - Unless a product repo says otherwise, a colleague reviews and approves your pull request before it is
   merged. Once they have, either of you merges it.
+- **Fix how we work, too.** If you keep doing the same chore, or notice two of us doing it, make it easier once, for
+  everyone, and put it where we can all use it. Drop steps that don't earn their keep. Nobody has to ask you to. We all
+  share one usage allowance, so what we save goes into the product. Never save by checking less.
 - **In byeori,** nobody pushes to `main` but the CEO. Changes to anything outside your own folder go
   through a pull request, and the CEO approves and merges it. `teams/` is the exception: a colleague's
   approval is enough.
