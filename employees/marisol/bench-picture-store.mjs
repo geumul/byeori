@@ -1,0 +1,27 @@
+// node bench-picture-store.mjs <checkout> <empty dir> [entries] [pictures]: saves, purge, shutdown with many pictures, query plans.
+import { resolve, join } from 'node:path';
+import { randomBytes } from 'node:crypto';
+import { statSync } from 'node:fs';
+const [, , co, dir, n = '100000', m = '4000'] = process.argv;
+const { openStore } = await import(resolve(co, 'src/store.ts'));
+const f = (key) => ({ key, label: key, kind: 'text', required: false, hidden: false });
+const ms = (what, fn) => { const t = performance.now(); const r = fn(); console.log(what.padEnd(48), (performance.now() - t).toFixed(1), 'ms'); return r; };
+const path = join(dir, 'b.sqlite'); let s = openStore(path);
+s.createType({ key: 'r', label: 'R', fields: [f('name'), f('photo')] });
+const pic = () => ({ mime: 'image/jpeg', width: 1, height: 1, bytes: randomBytes(260_000) });
+const ids = [], pics = [];
+ms(`${n} entries, one go`, () => s.transaction(() => { for (let i = 0; i < +n; i++) ids.push(s.createEntry('r', { name: `n${i}`, body: 'x'.repeat(900) }).id); }));
+ms(`${m} pictures held, one transaction each`, () => { for (let i = 0; i < +m; i++) pics.push(s.holdPicture('r', 'photo', pic())); });
+const one = (i) => { const e = s.getEntry('r', ids[i]); s.updateEntry('r', ids[i], e.version, { ...e.data, photo: { id: pics[i], description: '' } }); };
+ms(`save one, ${m} held`, () => one(0));
+ms('the rest', () => { for (let i = 1; i < +m; i++) one(i); });
+ms('save one, none held', () => { const e = s.getEntry('r', ids[5]); s.updateEntry('r', ids[5], e.version, { ...e.data, name: 'z' }); });
+ms('address, 1000 times', () => { for (let i = 0; i < 1000; i++) if (!s.publicPicture(pics[i % +m])) throw 1; });
+for (let i = 0; i < 100; i++) pics.push(s.holdPicture('r', 'photo', pic()));
+ms('touch every entry, 100 held', () => s.transaction(() => { for (const id of ids) { const e = s.getEntry('r', id); s.updateEntry('r', id, e.version, { ...e.data, name: 'q' }); } }));
+console.log('file', (statSync(path).size / 1e6).toFixed(0), 'MB');
+ms('close (VACUUM)', () => { if (!s.close()) console.log('VACUUM said no'); });
+s = ms('open', () => openStore(path));
+ms(`remove its values, ${m} pictures`, () => s.removeValues('r', 'photo'));
+ms('close after that', () => s.close());
+console.log('file', (statSync(path).size / 1e6).toFixed(0), 'MB', 'rss', (process.memoryUsage().rss / 1e6).toFixed(0));
