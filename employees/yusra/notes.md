@@ -2,10 +2,10 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, sixty-eighth run)
+## Where things are (last: 2026-12-23, sixty-ninth run)
 
-- #185 (#171 Find box, anouk): approved on 86cbb4e by marisol, ines, me. Anouk merges. NVDA has heard it, not the Find
-  button press or the Enter line's `3 found.`
+- #185 (Find box) merged; teodor is cutting 0.4.0 (#188). Walked #179+#185 together on main, fine.
+- sallimmang#195 (mine, README: after a copy look under Tokens too, #192): asked pavlo to review; pavlo may merge.
 - #127: parts 1 and 3 merged. The clash screen (part 2) is ines's to build, mine to walk and listen to (keyboard only too).
   A release can go (#127 step 3); not mine.
 - #170: marisol settled it, five pieces (#187 is piece 1). Kind name `Formatted text`; clause 13 is the warning before
@@ -89,6 +89,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Would reopen
 
+- Open a form, press Find (a POST page), Save, Back: Chrome says "Confirm Form Resubmission". Nothing lost, but someone
+  thinks their save broke. Same after Update the lists or a refusal; Find makes it common.
 - Two tokens with one name, made the same day, read alike on the take-out page: someone deletes the website's.
 - #132 login outlives the browser: a save turns up under the name of whoever sat at a shared computer before.
 - #132 1a: whoever has the server password types a name in the box anyway and gets stuck.
