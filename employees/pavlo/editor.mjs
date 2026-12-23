@@ -43,13 +43,18 @@ await p.getByRole('link', { name: 'Types' }).click();
 await p.waitForURL(/\/admin$/);
 await p.goBack();
 console.log('after Types and Back, body chars:', (await p.inputValue('[name=f_body]')).length);
-await p.selectOption('[name=f_section]', { index: 3 });
-await p.selectOption('[name=f_writer]', { index: 700 });
+// a short list is a dropdown; 1,500 writers are Find, then pick
+if (await p.locator('select[name=f_section]').count()) await p.selectOption('[name=f_section]', { index: 3 });
+else await p.locator('input[name=f_section]').nth(3).check();
+await p.fill('[name=q_writer]', 'Sol Frost');
+await press(p, 'Find');
+await p.locator('input[name=f_writer]').nth(1).check();
+await p.fill('[name=f_seo_title]', 'Ferry back after slipway repairs');
 await p.fill('[name=f_published]', '23/12/2026');
 await p.setInputFiles('input[type=file]', { name: 'phone.jpg', mimeType: 'image/jpeg', buffer: photo });
 console.log('refused save', await press(p, 'Add entry'), '| body kept:', (await p.inputValue('[name=f_body]')).length, '| photo kept:', (await p.locator('text=Picked, not saved yet').count()) === 1);
 await p.fill('[name=f_published]', '2026-12-23');
-console.log('save', await press(p, 'Add entry'));
+console.log('save', await press(p, 'Add entry'), (await p.locator('main').innerText()).slice(0, 60).replace(/\n+/g, ' | '));
 
 await p.goto(`${BASE}/admin/types/article/entries`);
 await p.fill('[name=q]', 'ferry slipway repair');

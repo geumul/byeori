@@ -39,4 +39,16 @@ console.log('\n## both in the body, Bo reads:', res.status(), (await text(bo)).s
 await bo.screenshot({ path: 'clash.png' });
 const boxes = await bo.locator('textarea').evaluateAll((l) => l.map((e) => `${e.name} ${e.value.length} chars ${e.readOnly ? 'readonly' : ''}`));
 console.log('boxes on that page:', boxes, 'Bo typed', mine.length);
+const at = async (sel) => Math.round((await bo.locator(sel).first().boundingBox()).y);
+console.log('page height', await bo.evaluate(() => document.body.scrollHeight), 'px; alert', await at('[role=alert]'), 'body box', await at('textarea[name=f_body]'), 'theirs', await at('textarea[readonly]'), 'radios', await at('fieldset:has-text("Which Body")'));
+// Bo does what the page says: copies their line into the box, picks Yours, saves.
+const theirs = await bo.locator('textarea[readonly]').inputValue();
+await body(bo).fill(theirs.split('\n\n')[0] + '\n\n' + await body(bo).inputValue());
+const yours = bo.getByRole('group', { name: /Which Body/ }).getByRole('radio', { name: /^Yours/ });
+await yours.check();
+const checked = 'Yours';
+const [done] = await save(bo);
+await bo.goto(BASE + path);
+const now = await body(bo).inputValue();
+console.log('picked', JSON.stringify(checked), done.status(), 'saved body has the correction:', now.startsWith('Correction:'), 'and Bo\'s paragraph:', now.includes('harbour master said'), now.length, 'chars');
 await browser.close();

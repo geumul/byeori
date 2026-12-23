@@ -93,7 +93,7 @@ await load('article', count(60000), () => {
   lost.richText++; // theirs has headings, links, inline pictures. Ours is plain.
   return {
     headline: sentence().slice(0, -1), standfirst: sentence(),
-    body: Array.from({ length: 3 + Math.floor(rnd() * 8) }, paragraph).join('\n\n'),
+    body: Array.from({ length: 9 + Math.floor(rnd() * 24) }, paragraph).join('\n\n'),
     section: pick(ids.section), writer: pick(ids.person), place: rnd() < 0.5 ? pick(ids.place) : null,
     published: day(), status: rnd() < 0.05 ? 'draft' : rnd() < 0.2 ? 'archived' : 'published',
   };

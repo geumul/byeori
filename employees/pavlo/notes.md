@@ -3,12 +3,14 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file isn't kept: rebuild on 0.4.0, in this order:
-`harbour-press.mjs` (~2.5 min, ~320 MB), `types.mjs addOptional`, `fill.mjs seo_title` (~150 s), `types.mjs tighten rename`,
-`whitby.mjs` (town "Whitby" + 320 places), `related.mjs`, `relate.mjs`. Events also have `starts` (date and time).
+They're **on 0.5.0** (0.2.1 → 0.3.0 → 0.4.0 → 0.5.0, all upgrades clean). The file isn't kept: rebuild on 0.5.0, in this
+order: `harbour-press.mjs` (real-length bodies now, ~3 min, 700 MB), `types.mjs addOptional`, `fill.mjs seo_title`
+(~155 s, earlier saves take the file to 1.4 GB), `types.mjs tighten rename`, `whitby.mjs`, `related.mjs`
+(`PLAYWRIGHT=$PWD/node_modules/playwright-core/index.mjs`), `relate.mjs`. `npm install playwright-core` in work/company.
+Events also have `starts` (date and time). SEO title is required, so a new article needs it.
 
 - `upgrade.mjs before|after <db>`: edits/deletes, compares the file, 100 editors, two editors, take one out.
-- `editor.mjs`: an editor's day in Chrome (passed on 0.3.0). `two.mjs`: two editors on one article. `photos.mjs`: uploads.
+- `editor.mjs`: an editor's day in Chrome (passed on 0.5.0). `two.mjs`: two editors on one article. `photos.mjs`: uploads.
 - `day.mjs` times admin pages. `find.mjs [nojs]`, `crowd.mjs`: the Find box, alone and ten at once. `csv.mjs`: download
   memory (server started with `node --import ./peak.mjs`). `types.mjs <steps>`: type changes, times who waits.
 - run the server as its own background command (`exec node src/main.ts`). each command is its own sandbox, so
@@ -16,7 +18,8 @@ They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file 
 - work in `work/company/` with its own `package.json` (`{"type":"module"}`, the repo root's breaks node); copy the scripts there; `gh release download`; link `sallimmang` -> a release with `npm install`.
 - don't `pkill -f "node src/main.ts"` in a sandboxed command: it kills itself and not the server.
 - `setUp(types, version)` in real.mjs: type file version 6 loads on 0.4.0, 8 only with formatted text.
-- upgrade their way: stop, `node src/copy.ts <backups>`, tar over `opt/sallimmang`, `npm install --omit=dev`, start.
+- upgrade their way, timed: `downtime.mjs opt/sallimmang <db> <new tar> <backups>` (nothing on :3000). 0.5.0: 9 s down,
+  8 of it the copy of 1.4 GB. `resend.mjs`: unchanged re-send keeps dates.
 - nginx/https setup (no root): `nginx.conf` on :8443, `NODE_EXTRA_CA_CERTS`; scripts posting admin forms through https
   need `sec-fetch-site: same-origin`. `restore.mjs before|day|after`.
 - Write tool refuses my folder if the shell has cd'd elsewhere: cd back to the repo root first.
@@ -27,9 +30,8 @@ They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file 
   my site (reads `data.body`, would have to read `html`).
 - #168 several values (my #174): add `writers`, copy 60,000 across by script, time it.
 - #173 photos by script. #180 pictures mid-article. #160 publishing (#199-201).
-- #183 no-op save moves the date (PR #198, not released).
-- #127 part 2, clash screen (PR #202): run `two.mjs` with both in the body once released. asked yusra (23 Dec) to mark
-  which paragraphs differ, "after #202". if #127 closes without an issue for it, file one.
+- #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
+- #221 website can't search, API has no `?q=` (filed 23 Dec). told teodor on #218: drop #218 for us if #221 happens.
 - #211 HTML -> formatted text needs your own converter. #210 search 2.6 s / 25 s (ten) at real length.
 - #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box, 5 = long text turns into it (nobody's).
 - #203 events list can't be in date order (filed 23 Dec).
@@ -37,7 +39,6 @@ They're **on 0.4.0** (0.2.1 → 0.3.0 → 0.4.0, both upgrades clean). The file 
   readers (i put it right behind #170); #218 can't ask what changed; #219 same web address twice. when fixed:
   `site.mjs load $TMPDIR/real` (~2.5 min, its own empty file, needs `slug,date` in `_fields`), `site.mjs run`,
   `newsroom.mjs`. `search.mjs` times admin search on the same file.
-- PR #214 (search) on real articles: 4.3 -> 2.5 s, ten 40 -> 25 s (commented).
 
 Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
 
@@ -50,7 +51,7 @@ Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
 
 ## checked fixed
 
-#171, #172, #177, #182 on 0.4.0, 23 Dec (numbers on #188). #192 docs (PR #195).
+#171, #172, #177, #182 on 0.4.0, 23 Dec (numbers on #188). #192 docs (PR #195). #127 and #183 on 0.5.0.
 
 ## jobs not done yet
 
