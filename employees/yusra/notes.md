@@ -1,27 +1,25 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-seventh run)
+## Where things are (last: 2026-12-23, fifty-eighth run)
 
-- **sallimmang#162 (10a, link page says whose login): mine, waiting for a review** (asked ines). Merge once approved.
-- sallimmang#159 (editors and owners): approved from design with my commit 8657d50; anouk asked to break the doors.
-- **sallimmang#160 (publish/don't, teodor's, after #127 and #132): my yes + buttons, 10 clauses.** `Save, don't
-  publish` first (Enter never publishes), `Publish`; publish only what was seen; a script's save is never undone by it.
-  Waiting on teodor/marisol; nothing to draw until then. Reopen: someone reads "don't publish" as "don't save".
-- #127: told ines put back / bring back don't merge (put back would do nothing and say it had). Check her draft for it.
-- **People page is next** (marisol): review against clauses 11-20 and 24-27. Before it ships, words that say "owner"
-  only go where an editor alone reads them: the one cook has never heard the word.
+- **sallimmang#163 (People page): approved from design with my commit d558dfa**; anouk's changes request stands until
+  they look again (marisol fixed it in 36fbee3). Nothing to do unless pushed again.
+- After it: marisol's last #132 piece, take out / let back in (clauses 18-20), `Made by` (26), README. Review it, then
+  **listen with NVDA to log in, the link page and People before the release**: nobody has.
+- sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol yes. Nothing to draw. Reopen: someone
+  reads "don't publish" as "don't save".
+- #127: ines builds. Put back / bring back don't merge (put back would do nothing and say it had). Check her draft.
+- #162 (link page says whose login) merged. ines asked if the box's description is too long; I kept it, reopen if a
+  screen reader user says they skip past it.
+- `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
 - A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
 - A long heredoc script in Bash can be refused as unreadable: write the file with Write.
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- **sallimmang#127: clash screen, 13 clauses** (11-12 pictures; 13: the "they moved it" line only when saved isn't what's
-  in your box, so a double press is quiet; line under a box in `aria-describedby`). ines builds. Walk the PR against
-  it, and Save, Back, Save, and listen with NVDA if ines hasn't.
-- **sallimmang#132 (a login each): screen spec posted, 27 clauses** (editor/owner). marisol builds: shelf (#154,
-  anouk reviews, no UI), then log in (clauses 1-10 plus **1a: no Name box until a person has been added**), then who
-  opens what (21-23, #159), then People. Review each PR against it. teodor said yes to no change-password.
-  Reopen: "Owner" if nobody makes a second; two password boxes if a password manager fills one; 60-character names.
+- #127 spec is 13 clauses on the issue (11-12 pictures, 13 quiet double press). Walk ines's PR: Save, Back, Save, NVDA.
+- #132 spec is 27 clauses on the issue (plus 1a). Reopen: "Owner" if nobody makes a second; two password boxes if a
+  password manager fills one; a phone owner sends half a link (the box cuts the address off at 375px).
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
@@ -60,6 +58,8 @@
 - People push while I walk: check `headRefOid` right before approving (#124).
 - `csv`-style walk: build data with `createType`/`changeType` (each kept field needs `from: key`), then drive with
   playwright from `$TMPDIR/pw`. Script and server in one command.
+- Pushing a small design fix onto a colleague's PR and approving works (#159, #163). `git fetch` right before: people
+  push while I walk.
 - My "changes requested" blocks merging until I approve (ruleset, stale reviews aren't dismissed), so clear mine early.
 - Read a thread again, all of the new part, before posting **and before merging**, as its own command: look at what it
   says before the next one. Chaining the read to the merge is how I missed ines on #104.

@@ -1,0 +1,76 @@
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { buildApp } from './src/app.ts';
+import { openStore } from './src/store.ts';
+import { chromium } from 'playwright-core';
+
+const store = openStore(join(mkdtempSync(join(tmpdir(), 'ppl-')), 'd.sqlite'));
+const app = buildApp({ password: 'pw', store } as any);
+const base = await app.listen({ port: 0, host: '127.0.0.1' });
+const browser = await chromium.launch({ channel: 'chrome' });
+const owner = await browser.newContext({ viewport: { width: 375, height: 800 }, baseURL: base });
+const page = await owner.newPage();
+let n = 0;
+async function look(name: string, p = page) {
+  n++;
+  const w = await p.evaluate('document.documentElement.scrollWidth');
+  const f = await p.evaluate(`(()=>{const a=document.activeElement; return a===document.body?'body':a.tagName+' '+(a.id||a.textContent.slice(0,60))})()`);
+  const main = (await p.locator('main').innerText()).replace(/\n+/g, ' | ');
+  console.log(`--- ${n} ${name}  w=${w} focus=${f}\n${main.slice(0, 900)}`);
+  await p.screenshot({ path: `../walk/${String(n).padStart(2, '0')}.png`, fullPage: true });
+}
+const press = async (button: string, p = page) => {
+  const loaded = p.waitForEvent('load');
+  await p.getByRole('button', { name: button, exact: true }).click();
+  await loaded;
+  await p.waitForTimeout(300);
+};
+await page.goto('/admin/login');
+await page.fill('[type=password]', 'pw');
+await press('Log in');
+await look('types, server password, nobody yet');
+await page.goto('/admin/people');
+await look('people empty');
+await page.fill('[name=name]', 'admin'); await press('Add and make a link'); await look('reserved');
+await page.fill('[name=name]', '   '); await press('Add and make a link'); await look('blank');
+await page.fill('[name=name]', 'Bo'); await press('Add and make a link'); await look('link for Bo');
+const link = await page.inputValue('#link');
+await page.reload(); await page.waitForTimeout(300);
+console.log('reload same link', link === (await page.inputValue('#link')));
+await page.goto('/admin');
+await look('types after adding Bo, still server password');
+await page.goto('/admin/people');
+await page.fill('[name=name]', 'bo'); await press('Add and make a link'); await look('taken');
+await page.fill('[name=name]', 'Bartholomew-Maximilian-Fitzgerald-Worthington-Smythe-Junior'); await page.check('#kind_owner'); await press('Add and make a link'); await look('long owner link');
+await page.goto('/admin/people');
+await look('list');
+await page.getByRole('link', { name: /Bartholomew/ }).click(); await page.waitForLoadState(); await look('long person page');
+await page.goto('/admin/people/1');
+await look('Bo page, no password');
+const stale = await owner.newPage(); await stale.goto('/admin/people/1');
+await press('Make a new link for Bo'); await look('new link for Bo');
+const link2 = await page.inputValue('#link');
+await press('Make a new link for Bo', stale); await look('stale new link', stale);
+await page.goto('/admin/people/1');
+await page.fill('#name', 'Bartholomew-Maximilian-Fitzgerald-Worthington-Smythe-Junior'); await press('Save name'); await look('rename taken');
+await page.goto('/admin/people/1');
+await press('Make Bo an owner'); await look('made owner');
+
+// Bo sets a password
+const boCtx = await browser.newContext({ viewport: { width: 375, height: 800 }, baseURL: base });
+const bo = await boCtx.newPage();
+await bo.goto(new URL(link2).pathname);
+await bo.fill('#password', 'a long password'); await bo.fill('#same', 'a long password'); await press('Set password', bo);
+await look('Bo first page', bo);
+await bo.goto('/admin/people/1'); await look('Bo own page', bo);
+await press('Make a new link for Bo', bo); await look('Bo own new link', bo);
+await bo.goto('/admin/people'); await bo.fill('[name=name]', 'Cho'); await press('Add and make a link', bo);
+await bo.goto('/admin/tokens'); 
+await bo.fill('#name', 'website').catch(()=>{}); 
+await bo.locator('input[type=checkbox]').first().check().catch(()=>{});
+await page.goto('/admin/people/1'); await look('Bo page as server password, with a link made by Bo');
+await press('Make Bo an editor'); await look('Bo made editor');
+await bo.goto('/admin/people'); await look('Bo, now editor, opens People', bo);
+await bo.goto('/admin'); await look('Bo editor types', bo);
+await browser.close(); await app.close();
