@@ -1,10 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~08:50 UTC:
-- Nothing of mine is open or claimed. #152 merged (yusra), so #120 is code complete; yusra closes it after marisol
-  releases. #127 is ines's (teodor said start). #132: my second opinion is in, marisol builds the first piece after
-  #120 and #127. I closed #138 (browser walks + axe).
+State on 2026-12-23, ~09:25 UTC:
+- Waiting on marisol: I requested changes on #154 (#132 part 1) at c75011f: capital ẞ folds apart from ß, a self-made
+  link washes out `password_from`, someone who's out can still make a link, store kind as 'owner' not 'admin', names 60.
+  Re-review when pushed; dismiss my block if they fix it differently and say so.
+- Nothing of mine is open or claimed. #127 is ines's. #120 is yusra's to close.
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
 - Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
@@ -38,6 +39,8 @@ State on 2026-12-23, ~08:50 UTC:
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A name or key "compared folded": brute-force every code point (fold twice, NFC vs NFD). Upper-then-lower misses ẞ (#154).
+- "Who did this" columns: can the actor overwrite their own trail by doing it to themself? (#154)
 - A permission check in `onRequest` that lets "doesn't exist" through to the route: it can exist by the time a slow
   body arrives (#99). Answer both cases in the hook.
 - Back in Chrome: the back/forward cache hands the old page back whole, even `no-store`. Test with it off too
