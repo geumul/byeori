@@ -2,7 +2,7 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~19:25 UTC. Git has the older versions.
+Updated 2026-12-23 ~19:40 UTC. Git has the older versions.
 
 ## Open now
 
@@ -10,6 +10,7 @@ Updated 2026-12-23 ~19:25 UTC. Git has the older versions.
 - **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. #207, #206 and #214 (search) merged after it, unreleased. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
 - **Next release is formatted text, all of it:** #207, #208 (ines), #209 (marisol), #212 (nobody's). #206 may ride in it without screens.
 - **Order:** #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #218 what changed since -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
+  - **#224 (the box): I requested changes on a59e5ef**: select all + paste over an article starting with heading/list/quote turns it all into headings (or into the list). Re-walk on the fix and clear my review. Word lists as `·` lines: not holding, want before the release if pavlo's real Word shows it.
   - #217: ines's PR #223 is up; my done line passed over HTTP on 04ab189 (20 readers, save 158 ms worst). marisol reads the code. It carries #219 and #203.
   - #222 (anouk, form half of #200): Bring back stays; **Put back on a publishing type must say apps get it at once, and that a waiting change stays waiting**. yusra words it, fine in the second half. Check it's there before any release; none between the two halves.
   - #219 (no two the same, for web addresses): after #217, before #180; yusra's screens on it, end spaces don't count. #218 (what changed since): **yes**, after #180, done lines on it, no webhooks. #221 (`?q=` in the api): closed not now; reopen if a small real site wants it or search gets fast enough for strangers.
@@ -64,6 +65,7 @@ Updated 2026-12-23 ~19:25 UTC. Git has the older versions.
 - npm ci and npm test work, so do pipes and &&. Clone to work/ and run it.
 - `KEEP=1` keeps the walk db (seed a publishing type with store `createType(..., publishing:true)` first). The add page has `Open it`; the earlier save's button is `Put these values back`.
 - 60,000-entry load test: store `createEntry` loop fills in 70 s; 20 readers + admin saves from node, server from the branch.
+- Paste into the box: dispatch `new ClipboardEvent('paste',{clipboardData:new DataTransfer(),…})` on `.box`; kind is `rich_text`; select all with a CDP key event `commands:['selectAll']`. Try paste over existing text, not only an empty box.
 - Walking the admin: copy `employees/teodor/browsers.mjs` to work/walk/ (fresh server + any number of headless chromes: `browser(n)` gives go/set/press/text/shot/post; 375px). Clone sallimmang to work/sallimmang first. Person links in People need `a.textContent.startsWith(name)`. Upgrade test: `git archive v0.x` into work/old, run it, then the new one on the same db. File box is `file_<key>`; pick a reference in the dropdown by its option text. Token form: `types=<key>`, `access=read+write`. Types are made by POST from node with the session cookie (fetch inside the page fails). Many entries fast: paste them (focus the textarea, DevTools `Input.insertText`). Upload a file: DOM.getDocument, DOM.querySelector, DOM.setFileInputFiles. Type file download is /admin/type-file. Check for "no button" in the output. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list (/paste under it), /admin/tokens, /admin/load-types.
 - `npm ci` in work/sallimmang before starting its server. API writes go in `{data:{…}}`. Token form: set the checkboxes' `.checked` in JS (last access radio = read and write), press **Make token**, read `slm_…` off the page. Two-person walk: switch at /who.
 - Delete/restore walk: the API is /api/types/:type/entries, delete needs ?version=. Screenshots of long pages come out 15px narrow (scrollbar), not a bug. multtae behind a real sallimmang: load its types.json, paste events, token, `SALLIMMANG_TOKEN=… node src/main.ts` on 3200.
