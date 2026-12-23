@@ -14,7 +14,7 @@ function boxes(html) { const f = new Map(); const form = html.slice(html.indexOf
   for (const m of form.matchAll(/<textarea([^>]*)>([^]*?)<\/textarea>/g)) f.set(/name="([^"]*)"/.exec(m[1])[1], un(m[2]).replace(/^\n/, ''));
   for (const m of form.matchAll(/<select([^>]*)>([^]*?)<\/select>/g)) f.set(/name="([^"]*)"/.exec(m[1])[1], /<option value="([^"]*)"[^>]* selected/.exec(m[2])?.[1] ?? /<option value="([^"]*)"/.exec(m[2])?.[1] ?? '');
   return f; }
-const kinds = { text: 'x', long_text: 'a\nb', number: 3, date: '2027-01-01', yes_no: true, choice: 'soup', reference: ana, picture: null };
+const kinds = { text: 'x', long_text: 'a\nb', number: 3, date: '2027-01-01', date_time: '2027-01-01T09:05', yes_no: true, choice: 'soup', reference: ana, picture: null };
 let n = 0;
 for (const [kind, value] of Object.entries(kinds)) for (const back of ['lists', 'refused']) for (const saved of [true, false]) {
   const label = `Dish ${'abcdefghijklmnopqrstuvwxyzABCDEFGH'[n++]}${n}`; const made = createType(store, { label, fields: [F('Title', 'text'), F('Price', 'number'), F('Day', 'date')] }); const key = made.type.key;

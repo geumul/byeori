@@ -9,11 +9,11 @@ const st = openStore(join(mkdtempSync(join(process.env.TMPDIR, 'fl-')), 'a.db'))
 const any = (a) => a[Math.floor(Math.random() * a.length)];
 const f = (label, kind, more = {}) => ({ label, kind, required: false, ...more });
 createType(st, { label: 'Person', fields: [f('Name', 'text')] });
-createType(st, { label: 'Recipe', fields: [f('Title', 'text'), f('N', 'number'), f('Day', 'date'), f('Yes', 'yes_no'), f('Course', 'choice', { choices: [{ label: 'Soup' }, { label: 'Bread' }] }), f('Cook', 'reference', { target: 'person' }), f('Body', 'long_text')] });
+createType(st, { label: 'Recipe', fields: [f('Title', 'text'), f('N', 'number'), f('Day', 'date'), f('At', 'date_time'), f('Yes', 'yes_no'), f('Course', 'choice', { choices: [{ label: 'Soup' }, { label: 'Bread' }] }), f('Cook', 'reference', { target: 'person' }), f('Body', 'long_text')] });
 const people = [1, 2, 3].map((n) => createEntry(st, 'person', { name: `P${n}` }).entry.id);
-const V = { title: ['a', 'A', '밥', 'a b', 'a+b', '%41', 'é', 'é', '"', '\\', '\n', 'a\nb', "'", '1', '1.0', '&x=1', '\0a', '😀'], n: [0, 1, -1, 0.1, 1e21 / 1e6, 2.5, 1e-7, 123456.789], day: ['2026-12-24', '0001-01-01'], yes: [true, false], course: ['soup', 'bread'], cook: people };
+const V = { title: ['a', 'A', '밥', 'a b', 'a+b', '%41', 'é', 'é', '"', '\\', '\n', 'a\nb', "'", '1', '1.0', '&x=1', '\0a', '😀'], n: [0, 1, -1, 0.1, 1e21 / 1e6, 2.5, 1e-7, 123456.789], day: ['2026-12-24', '0001-01-01'], at: ['2026-12-24T19:00', '0001-01-01T00:00', '9999-12-31T23:59'], yes: [true, false], course: ['soup', 'bread'], cook: people };
 const tricky = () => Number((Math.random() * 10 ** (Math.floor(Math.random() * 30) - 15)).toString()) * (Math.random() < 0.5 ? -1 : 1);
-for (let i = 0; i < 200; i++) { let t = tricky(); if (Number.isInteger(t) && !Number.isSafeInteger(t)) t = 5e-324; V.n.push(t); V.day.push(new Date(Math.random() * 4e12).toISOString().slice(0, 10)); }
+for (let i = 0; i < 200; i++) { let t = tricky(); if (Number.isInteger(t) && !Number.isSafeInteger(t)) t = 5e-324; V.n.push(t); V.day.push(new Date(Math.random() * 4e12).toISOString().slice(0, 10)); V.at.push(new Date(Math.random() * 4e12).toISOString().slice(0, 16)); }
 const entries = [];
 for (let i = 0; i < 1500; i++) { const d = {}; for (const k in V) if (Math.random() < 0.7) d[k] = any(V[k]); const r = createEntry(st, 'recipe', d); if (!r.ok) throw new Error(r.message + JSON.stringify(r.fields)); entries.unshift(r.entry); }
 const app = buildApp({ store: st, password: 'pw' }); const base = await app.listen({ port: 0, host: '127.0.0.1' });
@@ -22,8 +22,8 @@ const get = async (q) => { const r = await fetch(`${base}/api/types/recipe/entri
 let runs = 0, wrong = 0, found = 0, blank = 0;
 for (let i = 0; i < 600; i++) {
   const want = {}; for (const k in V) if (Math.random() < 0.35) want[k] = any(V[k]); if (Object.keys(want).length === 0) continue;
-  const range = {}; for (const k of ['n', 'day']) for (const end of ['from', 'to']) if (Math.random() < 0.3) range[`${k}.${end}`] = any(V[k]);
-  const by = Math.random() < 0.6 ? any(['n', 'day']) : undefined, down = Math.random() < 0.5;
+  const range = {}; for (const k of ['n', 'day', 'at']) for (const end of ['from', 'to']) if (Math.random() < 0.3) range[`${k}.${end}`] = any(V[k]);
+  const by = Math.random() < 0.6 ? any(['n', 'day', 'at']) : undefined, down = Math.random() < 0.5;
   if (by && Math.random() < 0.7) for (const k in want) delete want[k];
   const q = new URLSearchParams(Object.entries({ ...want, ...range }).map(([k, v]) => ['data.' + k, String(v)])); q.set('limit', any(['1', '7', '200'])); if (by) q.set('sort', (down ? '-' : '') + 'data.' + by);
   const ids = []; let r = await get(q); if (r.s !== 200) { if (want.title === '\n') { blank++; continue; } console.log(r.s, r.b.error.message, want); wrong++; continue; }

@@ -87,3 +87,7 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `probe-late-field.mjs <checkout>` (absolute path): a field of each kind added while the entry form's open, back through Update the lists and a refused day, then Save. 32 lines, look for BAD. 2 s, needs nothing. For any change to marks or the entry form.
 - `bench-take-out.mjs <checkout> [people] [used links]` (absolute path): the take-out page with a lot of people behind one, all ticked. For any change to `mayBeInAs`.
 - `probe-release-people.mjs`: goes in the release check as `.github/probe/people.mjs` (the yml calls it since 2026-12-23): let in, take out, back in, a link kept in a pocket, in Chrome. Also runs here, from an unpacked release with playwright-core one folder up.
+- `bench-download.mjs <checkout> <db> <port> <password> [type]`: the csv of a big file: peak memory, what the types page takes meanwhile, a slow line, a stop in the middle, sha to compare two checkouts. The db is pavlo's Harbour Press, fill it once with an old release.
+- `bench-lists.mjs <empty dir> [entries]`: a field that holds several (#168): filter through `json_each`, `ref` made again. Bare SQLite.
+- `probe-go-back.mjs <new checkout> <old checkout>`: a file with a day and time in it, opened by an older release. Reuse for the next kind.
+- `probe-late-field.mjs`, `probe-filter.mjs`, `probe-csv.mjs`, `probe-looks.mjs` know `date_time` now, so they need #176. `probe-looks.mjs` stops at the type page since its fields are folded, open the fold first.
