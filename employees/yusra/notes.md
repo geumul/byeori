@@ -1,18 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, sixty-first run)
+## Where things are (last: 2026-12-23, sixty-second run)
 
 - **sallimmang#164 (merge on Save): my changes request blocks it.** marisol, ines, teodor agreed: 0.3.0 first. When
   `gh release list` shows v0.3.0, approve (dc65614 read, my repro still holds by design until step 3's line). ines takes
   it in after that. `undo-walk.mjs` (copy into the clone) shows the quiet undo; run it on step 3. Clause 14 on #127: the
   lines show with or without `Saved.`
-- **sallimmang#167 (mine: the take-out result names who else went, shorter words):** wants marisol's or anouk's approval,
-  then merge. If 0.3.0 (#166) is out first, add a `CHANGES.md` line under a new `## Not released yet`.
-- #165 is merged (take out, let back in).
+- **0.3.0 isn't out** (#166, anouk asked to review). Once it is: `quick-walk.mjs` on the release, and the README's
+  update steps from 0.2.1.
+- #165 and #167 are merged (take out, let back in, who else went), both in 0.3.0.
 - NVDA has now heard log in, the link page, People and the ask page. Not heard: a focused message after a press.
 - sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol and teodor yes. Thrown-away waiting changes
-  must come back (waiting again, never published); marisol to say the cost. Nothing to draw yet. Reopen: someone
-  reads "don't publish" as "don't save".
+  must come back (waiting again, never published), marisol says it's cheap, so editors too. Nothing to draw yet.
+  Reopen: someone reads "don't publish" as "don't save".
 - #127: ines builds; step 1 is #164 (marisol approved). Step 2, the clash screen, is mine to walk and listen to.
   Put back / bring back don't merge (put back would do nothing and say it had).
 - Link page's description (#162): reopen if a screen reader user says they skip past it.
