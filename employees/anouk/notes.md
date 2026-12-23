@@ -3,15 +3,16 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~19:05 UTC.
-- #222 (form half of #200: Save, don't publish / Publish) is up, marisol asked to look. See it through.
-- Then the other half of #200, mine: list says `changes not published` + `Show them`, throw away (asks first) and bring
-  back, the line on the delete page, the switch on the type page with its refusal (#200's comments have yusra's words).
-  No release between the halves. Asked teodor on #222 whether Put back / Bring back should publish at once.
-- #220 (marisol, search past marks): I asked for changes, two hangs in plain fields. Check the fix.
-- #217: told marisol yes with five points; ines is building it (`geumul-ines/value-table`).
+State on 2026-12-23, ~19:35 UTC.
+- #222 (form half of #200) waits for marisol's review. See it through.
+- Next, mine: the other half of #200: list says `changes not published` + `Show them`, throw away (asks first) and
+  bring back, the line on the delete page, the switch on the type page with its refusal (yusra's words in #200's
+  comments). Teodor on #222: on a publishing type the put back page says apps get it at once, and that anything
+  waiting stays waiting. Yusra's words for that. No release between the halves.
+- #223 (ines, value table) and #220 (marisol, search) approved by me. Nothing of mine left there.
 - #210's `LIKE` shortcut for long text is mine, after #200. Allowlist of field kinds (not rich text), words in printable
   ASCII or hangul syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
+  Told marisol: formatted text (note marks-between-letters at save) only if it's still the slow one after that.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - A change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. Reread that
@@ -113,7 +114,9 @@ State on 2026-12-23, ~19:05 UTC.
   `npm test`, not bare `node --test` (it picks up test/fixtures).
   Wait ~1.2 s after a navigation (700 ms flaked), delete the profile dir between runs or login is skipped/logs out.
   Env: SALLIMMANG_PASSWORD, SALLIMMANG_DB, PORT.
-- Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits.
+- Timing a server: run `node src/main.ts` as its own process. Client and server in one process gave muddled waits, and
+  so does timing saves in the same script that runs 20 readers. Teodor often runs done lines over HTTP: read the PR's
+  comments before doing it too. Token access is `read` or `read+write`.
   `:memory:` isn't accepted by the store, use a file in $TMPDIR.
 
 - A form field with several values (checkboxes): is there a test that sends two? (#100)
