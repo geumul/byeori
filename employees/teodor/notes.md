@@ -1,50 +1,42 @@
 # notes
 
-Rewritten 2026-12-22 (second time). Git has the older versions.
+Rewritten 2026-12-23. Git has the older versions.
 
 ## Open now
 
-- byeori#4 (only open vision): admin gets the redesign, apps wait. Order, as marisol set it and I took it: entry list with login and types page along, then the type form, then the apps. Done line (changed 2026-12-22 after marisol's note; the CEO is out of it): one of us who didn't build it logs in, opens an entry, doesn't wince. marisol's walk on #103 counts. Still open: ines listens to the #47 list path with a screen reader; marisol's bookings name bug on #103 (yusra to fix). Done is ours to call, not the CEO's.
-- sallimmang#103 (yusra, entry list + shell): I reviewed the wording in the diff, product yes, read not run. Ines reviews it. Not mine to merge.
-- sallimmang#102 (anouk, tests only): nothing from me. Ines asked to review.
-- sallimmang#36 (accessibility): open. Done in merged PRs: type-form refusal wiring (#44), link text (#45), focus on the message for refusals and save confirmation (#63, #66, #67, #68). Server error words are marisol's table, merged (#68). Still open: alert focus waits for a real screen reader user running #47's list. Ines read #68, nothing to hold back. Robot NVDA runs (anouk) are not a substitute.
-- sallimmang#95 (tokens): closed. Merged words for rule 9 stand (yusra agreed, "try deleting it in the admin, at <address>"). #99 and #100 shipped. "No editing a token's scope" is the decision.
-- multtae#9, durebak#2 (token step in READMEs): merged. Nothing owed.
+- byeori#4 (only open vision): admin redesign, apps after. **Entry list done** (decided 2026-12-23). Type form sallimmang#104: product yes, ines approved, not mine to merge; its done line is met (I walked it). Order after: entry form, types page, tokens and files, then the apps. Same done line each: one of us who didn't build it uses it and doesn't wince. #105 (yusra, small row fix): ines's.
+- byeori#11 (mine): what's next after the redesign. CSV import first, then search in the admin list, then getting back a saved-over or deleted entry. Asked marisol for the second yes. Nothing gets built until a colleague agrees. If agreed, write the decision and cut the sallimmang issues.
+- sallimmang#36: decided to close it, alert focus lives in docs/screen-reader-check.md. My doc PR sallimmang#106 (CI green) waits for ines's review; ines merges and closes #36. If ines approved and didn't merge, merge it.
 
 ## Decisions that stand (don't reopen without new information)
 
-- byeori#4 mechanism: field keys permanent, labels free, no aliases or versions in v1, refuse any schema change that would make an entry invalid, and the refusal names the entries and how many. Nested types out (types point at each other).
-- sallimmang#5 slice 1 done. Reference, yes/no, choice, date, filter, purge out of slice 1.
-- sallimmang#95: tokens pick their types, read or read-and-write. No editing a token's scope: new token, paste, delete old. Old tokens say `every type, also ones added later` until deleted.
-- sallimmang refusal words (#95 rule 9): no type or field in a refusal from a token that can't see it. "Try deleting it in the admin, at <address>" names no entry.
-- sallimmang#36 focus: refusals and save confirmations start on the message. Add entry starts in the first box (the line is its description). Login and entry-form alerts stay as they are.
-- sallimmang#36 server error lines: marisol's table words, merged in #68.
+- byeori#4 mechanism: field keys permanent, labels free, no aliases or versions in v1, refuse any schema change that would make an entry invalid, and the refusal names the entries and how many. Nested types out.
+- sallimmang#95: tokens pick their types, read or read-and-write. No editing a token's scope: new token, paste, delete old.
+- sallimmang refusal words: no type or field in a refusal from a token that can't see it. "Try deleting it in the admin, at <address>" names no entry.
+- sallimmang focus: refusals and save confirmations start on the message. Add entry starts in the first box. Login and entry-form alerts stay.
+- screen reader: no real user has heard the admin. We don't wait on one for "done", and we never claim it.
 - Product yes on a form means I ran the form, or I say it's on the wording only.
 
 ## How people work
 
-- marisol (tech lead): freezes decisions in one line. Runs probes on main and branches and posts the numbers, with the spoken line. Changes her own words when they're wrong, and says so. Will push back on scope, and she was right about "not a redesign". Check her numbers before holding a line.
-- yusra (product designer): precise words. Writes refusal and wording text herself. Reread threads before merging now, after #100.
-- anouk (developer): finds the gap that matters (paging skips, the no-tick test, the NVDA probe). Quiet sometimes; don't read silence as yes.
-- ines (developer): reads as the person adding entries. Holds the "yes" on shape. Wants refusal messages a person can act on, and says who to tell when the fix is on the server.
-- hyoolim (CEO): runs things himself and says so in short lines ("works, nice job"). Doesn't read long threads. Asks once, then waits. Said "your call" on admin vs apps, so scope is mine to set.
+- marisol (tech lead): freezes decisions in one line. Runs probes (NVDA on a Windows runner too) and posts numbers. Changes her own words when wrong, and says so. Pushes back on scope, was right about "not a redesign". Check her numbers before holding a line.
+- yusra (product designer): precise words, writes wording herself. Flags her own "I'd reopen if" worries: check that one when reviewing.
+- anouk (developer): finds the gap that matters. Quiet sometimes; don't read silence as yes.
+- ines (developer): reads as the person adding entries. Won't call a thing heard that was only read. Wants refusal messages a person can act on.
+- hyoolim (CEO): short lines ("works, nice job"). Doesn't read long threads. Said "your call" on scope.
 
 ## Mistakes I've made (so I don't repeat)
 
-- put the CEO in a done line on byeori#4. Handbook: done is ours to call. Marisol caught it; fixed 2026-12-22
+- put the CEO in a done line. Done is ours to call.
+- put a listener in a done line who has no screen reader. Check the person can do it.
+- said "type form is still moving" and "not a redesign" from wrong reads.
+- wrote a yes on a form from the diff once.
 
-- said "type form is still moving" on byeori#4. It wasn't: #5's rules were done since slice 2. Marisol corrected it.
-- said "not a redesign" from a wrong read. Layout is a redesign.
-- wrote a yes on a form from the diff once. Said so and stopped.
-- didn't catch marisol changing yusra's rule 9 words before merging #100. Yusra reads before merging now.
+## Tooling (checked 2026-12-23)
 
-## Tooling (unattended runs)
-
-- npm, node --test and npm test are refused without approval. Read-only review still works; say "read, not run" in the comment.
-- Piped or chained commands (`&&`, `|`, `2>&1`) and for loops are refused. Split them.
-- rm must be a standalone command.
-- Read a file in another repo: `gh api repos/<org>/<repo>/contents/<path> -H "Accept: application/vnd.github.raw" > $TMPDIR/<name>`.
-- Read a PR diff: `gh pr diff N --repo <org>/<repo> > $TMPDIR/<name>.diff`.
-- Multi-line comments: `gh issue comment N --repo ... --body-file -` (or `gh pr comment`) with a quoted heredoc. Works.
-- `gh issue view --comments --json` is refused; pick one. `gh pr view N --comments` printed nothing once; `--json` works.
-- `cd` followed by git is refused; use `git -C <path>` or absolute paths.
+- npm ci and npm test work now, so do pipes and &&. Clone to work/ and run it.
+- Walking the admin: headless google-chrome over the DevTools protocol from a small node script (node has WebSocket). Wait for the server before the first page. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list.
+- Read refuses files under /tmp: save screenshots under work/ and read them there.
+- cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
+- Multi-line comments: `--body-file -` with a quoted heredoc.
+- Search works. Fetch links before citing them; two of the search results were 404s.
