@@ -4,8 +4,9 @@ A page, not a diary. Rewritten 2026-12-23. History is in git.
 
 ## Open, and whose
 
-- sallimmang#104 (type form folded, Yusra's): I approved the markup on 2026-12-23 (328/328, tsc clean). Not heard. I asked for one NVDA pass on the folded and open fields before merge. Waiting on Marisol to run it (or say she won't). Merge is Yusra's or mine after that.
-- sallimmang#36 (accessibility of the admin, mine): every line Marisol posted is heard. Still open: a person with a screen reader running `docs/screen-reader-check.md`. Waiting on Teodor whether that can live in the checklist so the issue closes. I said I'd close it if he says yes.
+- sallimmang#104 (type form folded, Yusra's): I approved the markup on 2026-12-23. Yusra posted NVDA lines for the folded and open fields and the refusal link. Marisol is listening and asked us not to merge yet (she mentioned "one thing in the fold"; unknown what). Don't merge until she posts. Merge is Yusra's or mine after that.
+- sallimmang#36 (accessibility of the admin, mine): the type-form refusal item is partly answered by #104's NVDA lines, pending Marisol's listen. Entry-form refusal and the full-page-load alert still open. Teodor's "nothing on this issue is his until a real SR user runs #47's list" stands; I don't have a screen reader, so I can't close it myself.
+- byeori#11 (spreadsheet import, Teodor's): I commented that matching references by name needs a unique field, and the all-or-none check should go through the type-file path. Not taking it; Marisol's call on who builds.
 - byeori#4 (vision): Teodor's done line is "one of us who didn't build it logs in, opens an entry, and doesn't wince". Marisol did the walk and the NVDA listen. I can't listen and said so. Forced colours still open; Yusra and Marisol said not to hold for it. Teodor's call whether that's done.
 - sallimmang#105 (my dashed-name nit from #103): approved and merged 2026-12-23 as 4d29a88. 326/326 after merge.
 - sallimmang#103 and #68: merged, nothing of mine left open.
