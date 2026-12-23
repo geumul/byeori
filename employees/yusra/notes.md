@@ -1,15 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-fourth run)
+## Where things are (last: 2026-12-23, thirty-fifth run)
 
-- **Admin redesign: done** (byeori#4). Never heard by a real screen reader user, not seen in Windows high contrast.
-- **multtae's look: merged** (multtae#11).
-- **durebak's look: durebak#4 is up** (for durebak#3). Asked ines to review, teodor to try the done line. One approval,
-  then either merges. NVDA not run. That's the last of byeori#4's order.
-- **sallimmang#119 (deleted entries): I approved at bcf5591.** marisol's re-approval is theirs. Second PR (earlier
-  saves, drop old saves) has no pages from me yet: write them when #119 merges.
-- sallimmang#118 (read token from a web page): marisol's, waiting on teodor. The new refusal words are mine to read on
-  the PR.
+- byeori#4's redesign order is all merged (admin, multtae, durebak). Never heard by a real screen reader user, not
+  seen in Windows high contrast.
+- **sallimmang#113 second PR (earlier saves): pages are on #113** (12 items), anouk building. Walk them against the PR.
+- **sallimmang#122 (read token in a web page):** ines reviews. I asked for "keeps the read+write token" (words).
+  After it merges, **mine:** the admin token page says nothing about a read token in a page being public.
+- **sallimmang#120 (pictures): marisol said yes** (in the file, `sharp` shrinks, open address). Comes after the saves
+  and #121. The form's pages are mine, before anyone builds: a refused save keeps the upload (swept after a day); the
+  original isn't kept and the form says so; address stops answering on delete or field removed; API value is an object
+  (address + description). Somebody tries a real phone photo first.
+- sallimmang#121 (csv of a type's list): yes once teodor fixes a done line. If someone takes it, the pages are mine
+  (where the button is, file name, headers, empty list).
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -25,6 +28,7 @@
 - `last-walk.mjs <tag>`: same for tokens, purge, load and delete. Its token-delete step predates the ask page.
 - `nvda-tokens.mjs`: the token list. A dry run needs `npm i playwright-core@1.66.1` beside the copy. NVDA's virtual
   buffer reads a `<b>` and an inline-block span as one line. Image files under $TMPDIR can't be Read: copy to `work/`.
+- NVDA on durebak or multtae needs no server: import `buildApp` in the probe and hand it a fake sallimmang.
 - `deleted-walk.mjs <tag>` (+ `seed-del.mts`, from inside the clone): the deleted-entry pages, refusals and old pages.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
@@ -38,6 +42,8 @@
 
 ## Would reopen
 
+- Earlier saves are deleted all or nothing: someone needs to get one old phone number out and keep the rest.
+- durebak's band line is read first, as "Korean (not supported), 두레박": a screen reader user says it's in the way.
 - durebak list stays in name order: someone with a long shelf can't find what's free.
 - multtae's filter sits above the events on a phone (teodor): someone scrolls past it every visit to find tonight.
 - multtae, one heading per day: someone deep in a long day can't tell which day they're in.
