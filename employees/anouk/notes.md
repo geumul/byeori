@@ -3,15 +3,14 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~14:20 UTC:
-- **Mine: #171, PR #185** (find box past 200 entries). Waiting on marisol's review. Yusra said yes to the look and pushed
-  to my branch (4e4688e, I read it): `git pull` before touching it. `readSome` in `find.ts` doubles the one in marisol's
-  #184 (list search): whichever merges second ends up with one, I said I'd do it if that's #185.
+State on 2026-12-23, ~14:40 UTC:
+- **Mine: #171, PR #185** (find box past 200 entries), head f33732d. Yusra's yes is for the look and is older than my
+  last commit, which nobody has read. Waiting on marisol. `readSome` in `find.ts` doubles marisol's #184 (list search,
+  ines asked to review): whichever merges second ends up with one, mine to do if that's #185. #184 also brings
+  `cutOffAtStop`, a find could use it.
 - **Mine: PR #186** (release file checks who saved over and who deleted, `0.3.0-who.db`). Waiting on marisol's review.
-- Reviewed #176 (date and time): approved, 3 small ones (make-release.ts has no date_time, CHANGES re 0.3.0 csv 500,
-  README `Invalid Date`). If they're not in, check make-release.ts at the next release.
-- #170 (links in long text): told marisol yes to text + `html`, but not CommonMark (it can't bold `**서울(Seoul)**에서`),
-  `\*` for a literal, write(read(x)) round trip, search reads words, http/https/mailto only. Her call now.
+- **I asked for changes on #187** (marisol, formatted text part 1): `push(...many)` throws, `shift()` took 137 s on
+  1 MB. Look again when it moves. #170 is settled in the thread: own marks in the file, `html` next to `data`.
 - #127 is ines's (step 2, the clash screen, to come; #179 is step 3).
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, said on #159,
   my pick: leave it).
@@ -129,6 +128,9 @@ State on 2026-12-23, ~14:20 UTC:
 - `pkill -f <flag>` in a command that names the flag kills its own shell.
 
 ## Habit
+- After `git push`, check the PR's `headRefOid` is what I committed before writing "pushed". On #185 a commit never
+  got there, I said it had, and the clone was gone with it (2026-12-23).
+- A megabyte test made of one mark repeated misses what only the second line or a later pass does. Mix them.
 - A new prop on a stored field: `planFields` rebuilds kept fields from named props and drops it. Stamp in the store.
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
   (`gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`). Did it on #112, #115, #161.
