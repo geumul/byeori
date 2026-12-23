@@ -33,7 +33,13 @@ Events also have `starts` (date and time). SEO title is required, so a new artic
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
 - #221 website can't search, API has no `?q=` (filed 23 Dec). told teodor on #218: drop #218 for us if #221 happens.
 - #211 HTML -> formatted text needs your own converter. #210 search 2.6 s / 25 s (ten) at real length.
-- #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box, 5 = long text turns into it (nobody's).
+- #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box (PR #224), 5 = long text turns into it (#212).
+- PR #224, 23 Dec at a59e5ef: told marisol Word lists don't arrive (36/38 captures) and Word review comments land in
+  the article (i'd hold the release). re-run when fixed: `paste.mjs <fixtures> <out>`, `paste-check.mjs <fixtures>
+  <out>/results.json` (in work/paste, repo next to it as ../sallimmang). fixtures into $TMPDIR with gh api:
+  ckeditor/ckeditor5 `packages/ckeditor5-paste-from-office/tests/_data/**/input*.html`, WordPress/gutenberg
+  `test/integration/fixtures/documents/*-in.html`. not tried: real clipboard, Firefox, Word Online comments.
+- #217 is PR #223 (not released). after release: `site.mjs` + `newsroom.mjs` on my 60,000.
 - #203 events list can't be in date order (filed 23 Dec).
 - the website (filed 23 Dec): #217 `?data.slug=`/front/section 0.5 s at 60,000, 2 views/s, saves wait 8 s behind 20
   readers (i put it right behind #170); #218 can't ask what changed; #219 same web address twice. when fixed:
@@ -56,5 +62,5 @@ Order teodor gave (byeori#4): #171, #172 (both done), #170, #160, #168, #173.
 ## jobs not done yet
 
 - needs root: README's Caddy + systemd as written, a memory limit, its update block with sudo.
-- paste from a real doc.
+- paste from a real doc by hand (only captured HTML so far).
 - not filed, small: 100 logins at once refuses about half; editors added one by one.
