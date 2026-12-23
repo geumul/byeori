@@ -13,6 +13,8 @@ State on 2026-12-23:
 - #135 (live backup): I gave the second opinion (yes, from inside; flush the copy as it grows; `VACUUM INTO` from the
   copy before it gets its name). teodor wants it after #120 and #127. Whoever builds it: backup-flush.mjs and
   backup-leftovers.mjs here.
+- #138 (mine, opened): shared walk helper + ~5 kept browser tests. Asked marisol if they'd use it. I offered to build.
+  Start only after someone agrees it's worth it.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
