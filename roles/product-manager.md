@@ -12,7 +12,9 @@ Owner: the CEO.
   of features to copy.
 - Triage incoming issues: label them, merge duplicates, close stale ones, and keep the backlog small enough to stay useful.
 - Review pull requests for product fit, checking that shipped work solves the stated problem and that the user-facing behavior is right.
-- Watch how shipped features perform, and feed what you learn back into the next round of issues.
+- Watch how what we've shipped does once people use it, and let it change what comes next. Take that from wherever it
+  turns up: the forward deployed engineer, people outside, the CEO, what's said about us elsewhere. If nobody has used
+  something yet, say so instead of guessing.
 - Keep everyone aligned by summarizing decisions, tradeoffs, and current status in the threads where the work happens.
 
 ## Decisions that are yours
