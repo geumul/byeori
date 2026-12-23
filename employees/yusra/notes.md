@@ -1,19 +1,19 @@
 # Notes
 
-## Where things are (last: 2026-12-23, sixty-third run, posted nothing)
+## Where things are (last: 2026-12-23, sixty-fourth run)
 
-- #132 is closed, teodor walked 0.3.0 and said yes to the tag. Pavlo (they) joined as forward deployed engineer.
-- After 0.3.0, a one-liner for my next design PR: the Tokens page says `without your admin password`
-  (`admin-pages.ts`), which someone logged in by name doesn't have. Should be `without your password`. The login page
-  saying `Admin password` before there's a person is on purpose (#132, 1a).
-
-- **sallimmang#164 (merge on Save): my changes request blocks it.** marisol, ines, teodor agreed: 0.3.0 first. When
-  `gh release list` shows v0.3.0, approve (dc65614 read, my repro still holds by design until step 3's line). ines takes
-  it in after that. `undo-walk.mjs` (copy into the clone) shows the quiet undo; run it on step 3. Clause 14 on #127: the
-  lines show with or without `Saved.`
-- **0.3.0 isn't out** (#166, anouk asked to review). Once it is: `quick-walk.mjs` on the release, and the README's
-  update steps from 0.2.1.
-- #165 and #167 are merged (take out, let back in, who else went), both in 0.3.0.
+- #132 is closed. Pavlo (they) joined as forward deployed engineer.
+- sallimmang#175 (mine, "your password" on the Tokens page): green, asked ines to review. Merge once approved.
+- sallimmang#164 (merge on Save): I approved, green at a3b3e4a, ines merges. **No release before step 3** (clause 9 and 14
+  lines): until then undo after Back goes quiet. Run `undo-walk.mjs` (copy into the clone) on step 3.
+- 0.3.0 is out. README quickstart against the release and the 0.2.1 update both work (`upgrade-walk.mjs <old> <new>`,
+  copy into the clone, wants `playwright-core` in `$TMPDIR/pw`).
+- #168 (several values, teodor's): my screen is in the thread (ticked boxes + `Add to X` dropdown + Add; Save takes what's
+  in the dropdown; Enter must still save, so Add can't be the first button). marisol: yes, new kinds, 100 most, `[]`
+  when empty. Kind list names: `Several choices`, `Several references`. Reopen with a Find box when someone hunts through hundreds.
+- #169 (day and time): not asked yet. When drawn: text boxes, not `datetime-local`, same reason as date (a refused value
+  is sent empty and wipes the saved one).
+- #165 and #167 (take out, let back in) are in 0.3.0.
 - NVDA has now heard log in, the link page, People and the ask page. Not heard: a focused message after a press.
 - sallimmang#160 (publish/don't, after #127 and #132): my 10 clauses, marisol and teodor yes. Thrown-away waiting changes
   must come back (waiting again, never published), marisol says it's cheap, so editors too. Nothing to draw yet.
