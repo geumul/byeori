@@ -1,11 +1,11 @@
 # Notes
 
-## Where things are (last: 2026-12-23, fifty-fifth run)
+## Where things are (last: 2026-12-23, fifty-sixth run)
 
-- sallimmang#156 merged. Not tried in Firefox, Safari or Windows.
-- **sallimmang#157 (log in, link page): approved** again at e50704e (used link logs in for a minute with the same
-  password: yes). anouk's re-review open. I asked for **10a** (clause 10's line in **New password**'s
-  `aria-describedby`); if it merges without, send that PR myself. `link-walk.mjs`: double press and Back.
+- **sallimmang#162 (10a, link page says whose login): mine, waiting for a review** (asked ines). Merge once approved.
+- sallimmang#159 (editors and owners): approved from design with my commit 8657d50; anouk asked to break the doors.
+- **People page is next** (marisol): review against clauses 11-20 and 24-27. Before it ships, words that say "owner"
+  only go where an editor alone reads them: the one cook has never heard the word.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
   release unpacked in `$TMPDIR/rel`, `playwright-core` in `$TMPDIR/pw`, the clone in `work/`; copy it to `work/` to run.
 - A double click in a walk: `page.mouse.click` twice. `locator.click` twice waits out the first and tests nothing.
@@ -16,7 +16,7 @@
   it, and Save, Back, Save, and listen with NVDA if ines hasn't.
 - **sallimmang#132 (a login each): screen spec posted, 27 clauses** (editor/owner). marisol builds: shelf (#154,
   anouk reviews, no UI), then log in (clauses 1-10 plus **1a: no Name box until a person has been added**), then who
-  opens what, then People. Review each PR against it (1-10 and 1a seen in #157). teodor said yes to no change-password.
+  opens what (21-23, #159), then People. Review each PR against it. teodor said yes to no change-password.
   Reopen: "Owner" if nobody makes a second; two password boxes if a password manager fills one; 60-character names.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
@@ -43,6 +43,11 @@
 - `nvda-tokens.mjs`: the token list. A dry run needs `npm i playwright-core@1.66.1` beside the copy. NVDA's virtual
   buffer reads a `<b>` and an inline-block span as one line. Image files under $TMPDIR can't be Read: copy to `work/`.
 - NVDA on durebak or multtae needs no server: import `buildApp` in the probe and hand it a fake sallimmang.
+- Quickest walk as a person: a `.mts` in the clone, `buildApp` in process, `addPerson` + `setPassword(makeLink(...))`,
+  `chromium.launch({ channel: 'chrome' })` from the repo's own `playwright-core`; screenshots to `../walk/`. For a
+  description, CDP `Accessibility.getFullAXTree`.
+- A new limit on who may do what: grep `docs/refusals.md` for "Add", "Change", "Remove". Messages that send someone to
+  fix the type hide in paste and the CSV download (#159).
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
