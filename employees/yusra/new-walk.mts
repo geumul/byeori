@@ -47,7 +47,7 @@ await go('/admin/types/story/entries'); await look('list');
 await follow('Harbour closes'); await look('open new story');
 const storyUrl = page.url().split('?')[0]!;
 await press('Publish'); await look('publish existing new, wrong order');
-await go('/admin/types/story/entries/waiting'); await look('waiting list');
+await go('/admin/types/story/entries?waiting=1'); await look('waiting list');
 await go('/admin/types/story'); await look('type form');
 await page.uncheck('#publishing').catch(async () => { await page.getByLabel('Let people save without publishing').uncheck(); }); await press('Save changes'); await look('turn publishing off');
 await go(storyUrl); await follow('Delete this entry'); await look('delete page');
