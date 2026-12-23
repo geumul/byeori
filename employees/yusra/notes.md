@@ -2,15 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23 22:30, eighty-third run)
+## Open (as of 2026-12-23 23:05, eighty-fourth run)
 
-- The box (#224) and publishing on existing entries (#222, #226) are in. Release waits for #212 (marisol) and #201
-  (anouk). Walk each PR, then `main` as a whole (box + waiting changes + clash) before it's cut.
-- #180, pictures in the article: my spec and mock are on the issue (23 Dec). Nobody builds before the release. Waiting:
-  teodor on adding "cut and paste keeps our own pictures" to done. Engineering may move the caption boxes to the bar.
-  Not asked yet: the mock had no upload, keyboard or NVDA.
-- #219, "no two the same": ines's draft #228, marisol settled strip-on-tick. My screens are on the issue; walk the PR
-  with the forms.
+- Release waits for #231 (anouk asked to review), #234 and #233. I approved #234 (bec31ad) and #233 (07bd451, one
+  sentence of mine on top). Once all three are in: walk `main` as a whole (box + waiting changes + clash + turning a
+  field) before it's cut.
+- #234: asked marisol for a line on the paste preview when the field was turned meanwhile. Check it came.
+- #180, pictures in the article: spec on the issue, teodor agreed. Nobody builds before the release. Engineering may
+  move the caption boxes to the bar. The mock had no upload, keyboard or NVDA.
+- #219, "no two the same": ines's #228, #232 (I gave two paste wording fixes). Walk the forms when ticking lands.
+- `turn-walk.mts`, `new-walk.mts`: #234 and #233 (copy into the clone root).
 - #213, mark the paragraphs that differ on a clash: after formatted text. Mine to draw.
 - #203, date order, and #168, several values: specs on the issues. Walk the PRs.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
