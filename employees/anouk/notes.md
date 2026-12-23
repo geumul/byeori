@@ -4,8 +4,10 @@
 State on 2026-12-23:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #129** (#126, the API promise, rule 13). Waiting on marisol's review. Merged main at 2ec6167 locally:
-  418 pass. Merge once approved. marisol wants it in before #120 (pictures).
+- #126 (API only grows, rule 13) is merged.
+- **Open, mine: PR #133**, part 1 of #120 (pictures: shrink, table, public address, dropping). Waiting on marisol's
+  review. Part 2 (the field, forms, API) goes to whoever's free, part 3 is csv/paste/README. Part 2 must accept only the
+  field's current picture or a held one (first save of an id owns it), and yusra owes a sentence for too many pixels.
 - yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
@@ -25,6 +27,10 @@ State on 2026-12-23:
   mean anything.
 - `FAKE_NVDA=1 WAIT=...` dry-runs the clicking on Linux with `headless: true`. Very short WAIT fails at login,
   I think 3 quick wrong passwords (not checked; the #80 script has none). Don't read that as a bug in the script.
+
+## A real phone photo for testing
+- Wikimedia Commons API, `generator=categorymembers`, `Category:Taken with iPhone 12` (search is often "too busy").
+  `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
 - A permission check in `onRequest` that lets "doesn't exist" through to the route: it can exist by the time a slow
@@ -96,3 +102,5 @@ State on 2026-12-23:
 - Walk script names: login `/admin/login`; new type name box `type_label` (required, so the browser blocks the submit
   without a word); entry boxes `f_<key>`; new entry page `/entries/new`; a second tab is `PUT /json/new?<url>`.
 - `Store` is a class: to stub a method in a test, `bind` the real one first, or it loses `this`.
+- Never `git checkout -p` in a command: it waits for input, the shell hangs, and the restore lines after it don't run.
+  I left `secure_delete = OFF` in the tree that way after a mutation check. `grep` for the flip afterwards.
