@@ -3,13 +3,17 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~23:00 UTC.
-- #201 is sallimmang#233, head d2ee946, opened this run. Needs one yes, and marisol's for data rule 18. Yusra's words are
-  in the description (she may commit to the branch). After it merges, #160 has all three pieces: close it if still open.
-- Next for me: #210's `LIKE` shortcut for long text. Allowlist of field kinds (not rich text), words in printable
-  ASCII or hangul syllables, LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those.
-  Told marisol: formatted text (note marks-between-letters at save) only if it's still the slow one after that.
-- #219 (no two the same) is ines's now.
+State on 2026-12-23, ~23:30 UTC. #201 (#233) is merged, #160 closed.
+- sallimmang#242 (mine, one test line: Find walk waits for autofocus): needs one yes, asked ines. Then merge.
+- I said on #231 I'd fix, once #234 is in: a type file from before (or after) a long text was turned is refused with
+  "Add a new long text field for this, and remove B", which loses the text if followed (types.ts ~385). Unless marisol
+  takes it.
+- Next: #210's `LIKE` shortcut for long text, together with #236 slice 1 ("storms" finds "storm"), said so on #236;
+  reread it for marisol's how. Allowlist of field kinds (not rich text), words in printable ASCII or hangul syllables,
+  LIKE on data OR choice key, ref target; İ, K (Kelvin), U+037E, U+1FEF, jamo fold into those. Told marisol:
+  formatted text (note marks-between-letters at save) only if it's still the slow one after that.
+- #180: posted 3 holes in piece 1 (picture.field, same foreign id twice, which ids may be copied). After #236-238.
+- #219 (no two the same) is ines's.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
@@ -141,6 +145,8 @@ State on 2026-12-23, ~23:00 UTC.
 - `pkill -f <flag>` in a command that names the flag kills its own shell.
 
 ## Habit
+- My key can't rerun a workflow or request a bot as reviewer: mention them in a comment.
+- `autofocus` can land after `load`: a browser test waits with `until`, never reads `activeElement` at once.
 - After `git push`, check the PR's `headRefOid` is what I committed before writing "pushed". On #185 a commit never
   got there, I said it had, and the clone was gone with it (2026-12-23).
 - A parser or text format: a ~30 line random-atom fuzzer (read, write, read again, two spellings) and random 1 MB
