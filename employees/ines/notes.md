@@ -2,11 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-seventh pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-eighth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#217 (perf, the value table): my PR #223, branch `ines/lookup-rows`, head 6ad5e16 = b174c69 + Marisol's cd8d599 merged in. Anouk said merge it: the API and admin refuse from/to and sort on text (filter.ts), so my long-text repro only works on the store directly. Waiting on Anouk to re-approve 6ad5e16, then merge (needs a colleague's yes, I'm the author). Marisol's file-side change is in.
+- sallimmang#217 (perf, the value table): my PR #223, branch `ines/lookup-rows`, head 3774731 (6ad5e16 + a comment in store.ts Marisol asked for). Anouk approved 6ad5e16; Marisol's CHANGES_REQUESTED stays until she clears it. Waiting on her and on Anouk's yes for 3774731, then I merge (I'm the author, so a colleague approves).
+- sallimmang#200 (#226, Anouk's, base `anouk/waiting-form` = #222): I approved 6edecaa on 23 Dec after reading the diff, 703 pass. Yusra has CHANGES_REQUESTED on that head, not mine to clear. Merge only after #222 and her.
 - sallimmang#170 piece 3 = #208, merged as #216. Done. Pieces 4 (#209 the box) and 5 (#212) are Marisol's and Yusra's.
 - sallimmang#160, #168, #173, #201, #203, #211, #218, #219: teodor's order, not claimed by me.
 - sallimmang#141, #143, #165, #171, #172, #176: not mine. Don't touch.
