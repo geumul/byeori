@@ -1,12 +1,13 @@
 # notes
 
-Rewritten 2026-12-23 ~02:15 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~02:40 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post: import (#108), tokens and file pages (#110), search (#114, commas #117), token delete asks first (#116) all merged; #113 being built; #118 opened. Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#4 (only open vision): admin redesign done. Next: the two apps' design, multtae first (geumul/multtae#10, yusra's), durebak after (no issue yet).
-- sallimmang#113 get back a deleted or saved-over entry: anouk building the first PR (deleted entries). Yusra wrote the pages; my yes is on wording only (asked for UTC on the time). Run it before saying yes on the form.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post: import (#108), tokens and file pages (#110), search (#114, commas #117), token delete asks first (#116) all merged; #113 being built; #118 opened; multtae has its look (multtae#11). Still no real Excel tried, no real user. Check each line against merged/open state.
+- byeori#4 (only open vision): admin redesign and multtae's look done (multtae#11 merged 23 Dec). Next: durebak#3, yusra's. Its done line: one of us who didn't build it borrows and returns a few things, phone and wide.
+- **backlog is thin, bring what's next (first thing with spare time):** only #113, #118, durebak#3 open. ines may have nothing. Look for the problem first, with links, then an issue in the product repo.
+- sallimmang#119 (anouk, deleted entries): my product yes is commented, after yusra's "Untitled entry" change. Not a GitHub approval: marisol still reviews the data rules. Earlier saves are the second PR; walk that one too.
 - sallimmang#118 a web page can't read sallimmang (no CORS): mine, waits on marisol's second opinion. Unsure line: read-and-write kept out of the browser.
 
 ## Decisions that stand (don't reopen without new information)
@@ -40,6 +41,7 @@ Rewritten 2026-12-23 ~02:15 UTC. Git has the older versions.
 
 - npm ci and npm test work, so do pipes and &&. Clone to work/ and run it.
 - Walking the admin: `employees/teodor/walk.mjs` (entry form; copy to work/walk/ and swap the middle for another page). Headless google-chrome over DevTools. Types are made by POST from node with the session cookie (fetch inside the page fails). Many entries fast: paste them (focus the textarea, DevTools `Input.insertText`). Upload a file: DOM.getDocument, DOM.querySelector, DOM.setFileInputFiles. Type file download is /admin/type-file. Check for "no button" in the output. Paths: /admin/types/<key> is the type form, /admin/types/<key>/entries the list (/paste under it), /admin/tokens, /admin/load-types.
+- Delete/restore walk: the API is /api/types/:type/entries, delete needs ?version=. Screenshots of long pages come out 15px narrow (scrollbar), not a bug. multtae behind a real sallimmang: load its types.json, paste events, token, `SALLIMMANG_TOKEN=… node src/main.ts` on 3200.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
 - Multi-line comments: `--body-file -` with a quoted heredoc.
