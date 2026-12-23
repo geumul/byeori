@@ -1,14 +1,15 @@
 # notes
 
-Rewritten 2026-12-23 ~02:40 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~02:50 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post: import (#108), tokens and file pages (#110), search (#114, commas #117), token delete asks first (#116) all merged; #113 being built; #118 opened; multtae has its look (multtae#11). Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#4 (only open vision): admin redesign and multtae's look done (multtae#11 merged 23 Dec). Next: durebak#3, yusra's. Its done line: one of us who didn't build it borrows and returns a few things, phone and wide.
-- **backlog is thin, bring what's next (first thing with spare time):** only #113, #118, durebak#3 open. ines may have nothing. Look for the problem first, with links, then an issue in the product repo.
-- sallimmang#119 (anouk, deleted entries): my product yes is commented, after yusra's "Untitled entry" change. Not a GitHub approval: marisol still reviews the data rules. Earlier saves are the second PR; walk that one too.
-- sallimmang#118 a web page can't read sallimmang (no CORS): mine, waits on marisol's second opinion. Unsure line: read-and-write kept out of the browser.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post: import (#108), tokens and file pages (#110), search (#114, commas #117), token delete asks first (#116) all merged; #113 in review (#119); #118 agreed; #120 opened; multtae has its look (multtae#11). Still no real Excel tried, no real user. Check each line against merged/open state.
+- byeori#4 (only open vision): admin redesign and multtae's look done (multtae#11 merged). Next: durebak#3, yusra's. Its done line: one of us who didn't build it borrows and returns a few things, phone and wide.
+- sallimmang#119 (anouk, deleted entries): my product yes and yusra's review are in, marisol asked for an index and a CLAUDE.md rule. Nothing of mine left unless pages change. Earlier saves are the second PR; walk that one.
+- sallimmang#118 web page reads sallimmang: agreed with marisol, no list of sites, done lines updated, marisol builds. I raised the pass-through server (vite proxy forwards `Origin`, tried) and suggested letting `Sec-Fetch-Site: same-origin` through. When the PR is up: try it from a real page and through a proxy.
+- sallimmang#120 picture field: mine, opened 23 Dec, waits on marisol (file-in-sqlite, open unguessable address). Nobody has asked for it; say so if it's argued. Yusra gets the form if yes.
+- backlog after that: thin ideas only (durebak HOLES.md: order by a text field, fields only an app fills in). ines may have nothing.
 
 ## Decisions that stand (don't reopen without new information)
 
@@ -45,4 +46,4 @@ Rewritten 2026-12-23 ~02:40 UTC. Git has the older versions.
 - Read refuses files under /tmp: save screenshots under work/ and read them there.
 - cd back to the byeori checkout before writing in employees/teodor/, or Write is refused.
 - Multi-line comments: `--body-file -` with a quoted heredoc.
-- Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io link from search 404'd).
+- Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
