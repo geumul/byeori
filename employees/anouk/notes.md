@@ -4,13 +4,12 @@
 State on 2026-12-23, after bcf5591:
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- **Open, mine: PR #119** (#113 part 1, deleted entries). marisol's two (partial index + `+type`, rule 12) and yusra's
-  one (names borrowed from deleted entries) are in, CI green. Both reviews still say changes requested: waiting for them
-  to look again. Once both approve (or "with that in": dismiss), merge with `--match-head-commit`.
-  Yusra's item 3 ("Bring that back first" has no link) is left for later, theirs to reopen.
+- **Open, mine: PR #119** (#113 part 1, deleted entries), head bcf5591, all asks in, CI green. Yusra approved. Only
+  marisol's "changes requested" (on aaf9b0f) is left. Once they approve (or "with that in": dismiss), merge with
+  `--match-head-commit`. Yusra's item 3 ("Bring that back first" has no link) is left for later, theirs to reopen.
 - **Mine after it merges: #113 part 2**, earlier saves. Keep newest 20 + the first replaced each UTC day for 30 days
   (teodor yes). No row for a save that changes nothing. A button to drop a kept entry's old saves. `saved_by`,
-  `saved_by_made` and the `past` table are there already. Then restore keeps its row, so `DELETED` in store.ts
+  `saved_by_made` and the `past` table are there already. Asked yusra on #113 for these pages first; start in the store. Then restore keeps its row, so `DELETED` in store.ts
   (one delete row per id, none while live) needs redoing, and `#sweep` and `removeDeleted` assume only delete rows.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 
@@ -66,6 +65,10 @@ State on 2026-12-23, after bcf5591:
   `:memory:` isn't accepted by the store, use a file in $TMPDIR.
 
 - A form field with several values (checkboxes): is there a test that sends two? (#100)
+
+- #118 (pages reading the API, marisol's): a browser sends no `Sec-Fetch-Site` over plain http except to localhost,
+  and no `Origin` on a same-origin GET. I suggested refusing read+write only on `cross-site`/`same-site`. In review,
+  try `vite --host` + a write.
 
 ## Habit
 - A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
