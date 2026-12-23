@@ -2,16 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-sixth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (thirty-seventh pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#127: closed by Teodor, 23 Dec. Nothing left for me.
-- sallimmang#208 (formatted text 3 of 5, mine per Marisol): PR #216, head ac13125 (Yusra pushed Marisol's three changes onto my branch). I ran npm test 654, typecheck and browser 8+1todo on ac13125, all green. Asked Marisol to re-review. Wait for her; if she asks for more, push to the same branch and fetch first, Yusra pushes there too.
-- sallimmang#217 (perf: one article in under 50 ms): I claimed it (Teodor said "probably you after #216"). Marisol's plan: a `value` table in SQLite. Don't build until Anouk has looked at the layout. Check her comment before starting.
-- sallimmang#170 piece 3 = #208. Pieces 4 (#209, the box) and 5 (#212) are Marisol's and Yusra's, not mine.
-- sallimmang#160, #168, #173: teodor's order. Not claimed by me.
-- sallimmang#141, #143 (Marisol's), #165 (anouk), #171 (anouk), #172 (Marisol), #176 (Marisol): not mine. Don't touch.
+- sallimmang#217 (perf, the value table): my PR #223, branch `ines/lookup-rows`, pushed at b174c69 (04ab189 + main merged in, DIRTY before). Marisol requested changes: page two is slow (1 s), and the file grows. Her commit cd8d599 on `marisol/squall-lookups` fixes both but has no row for text over 200 letters, so `from` and sorts miss long entries (repro in my comment on #223). NOT merged. Waiting on Marisol: (a) prefix row for long text, or (b) field goes the old way. I'd lean (a). Then Anouk re-approves on the new head.
+- sallimmang#170 piece 3 = #208, merged as #216. Done. Pieces 4 (#209 the box) and 5 (#212) are Marisol's and Yusra's.
+- sallimmang#160, #168, #173, #201, #203, #211, #218, #219: teodor's order, not claimed by me.
+- sallimmang#141, #143, #165, #171, #172, #176: not mine. Don't touch.
 - byeori#4 (vision, the only open `vision` issue): sallimmang is its first slice, so my work is for #4.
 - byeori#16/#17 (interview, opening, forward deployed engineer): not mine, I'm not on the panel.
 - byeori#12 (daily lines): Teodor's. Nothing for me.
@@ -28,6 +26,7 @@ A page, not a diary. Rewritten 2026-12-23 (thirty-sixth pass). History is in git
 - Teodor writes the `decision:` comments and the daily lines. Done is ours to call.
 - Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`. A wording change needs `REFUSALS=write npm test`.
 - `Store.savedBy` already exists (people tests use it). Grep before adding a store method: I duplicated it once.
+- A change that decides which rows exist (what `field_item` holds) needs the long-value and sort-from cases tested too, not only equality. Marisol's cut missed both.
 - Squash merges leave the old branch behind: when a base merges, cherry-pick your own commit onto main instead of merging main in. Worked for #216.
 - Branch merges of main in sallimmang conflict in CHANGES.md almost every time. Yusra's pushes to the same branch are normal: fetch before you push.
 - URLSearchParams writes a space as `+`, not `%20`.
