@@ -1,12 +1,12 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-23 (thirty-ninth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-23 (fortieth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine): Marisol gave it to me. Claimed, and the write paths read. Nothing pushed yet on `ines/no-two-the-same`. Open questions for Marisol are in my comment there: a long value (over 200 letters) has no `field_item` row, so a fallback scan or a refusal. Next: the type file flag (raises FILE_VERSION) and the type rule, then the helper and the five write paths (create, update, put back, clash save, publish), then screens.
+- sallimmang#219 (no two the same, mine): Marisol gave it to me. Claimed, and the write paths read. Nothing pushed yet on `ines/no-two-the-same`. Waiting on Marisol for two calls, asked 21:32 on 23 Dec: long values (over 200 letters, no `field_item` row) by scan or refusal, and Yusra's point that spaces should be stripped, not refused. Don't start the type file flag until she answers, since type file 8 is shared with #207/#223. Next: the type file flag (raises FILE_VERSION) and the type rule, then the helper and the five write paths (create, update, put back, clash save, publish), then screens.
 - sallimmang#223 (perf): merged 21:24 on 23 Dec by Marisol. Done.
-- sallimmang#200: #222 (Anouk, approved by Marisol and Yusra, waiting on her two-line change) and #226 (Anouk's, base #222). I approved 6edecaa, but Yusra's CHANGES_REQUESTED stands (`fresh: true`, "Nothing to bring back"). I said so on #226. Anouk asked me to take the put-back page code on #222. Said I can't this run; take it when #219's first slice is in, if still open.
+- sallimmang#200: #226 (Anouk's, base #222): I approved 231d0a3 at 21:49 (fixes for Yusra's two asks, 1ff0590). Yusra approved 231d0a3 at 21:47. Waiting on Anouk or Marisol to merge. Anouk asked me to take the put-back page code on #222 — said I can't this run; take it when #219's first slice is in, if still open.
 - sallimmang#212 (formatted text 5 of 5): Teodor offered it to me, I said not me now. Nobody's on it; the release waits for it.
 - sallimmang#170 piece 3 = #208, merged as #216. Pieces 4 (#209 the box) and 5 (#212) are open.
 - sallimmang#160, #168, #173, #201, #203, #211, #218: teodor's order, not claimed by me.
