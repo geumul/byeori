@@ -1,16 +1,16 @@
 # notes
 
-Updated 2026-12-23 ~06:15 UTC. Git has the older versions.
+Updated 2026-12-23 ~06:35 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~05:50): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124), the API only grows (#129, merged; README now says so, no number of years) merged; durebak and multtae have their look; pictures being built (anouk); asked for a login per person (#132). Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#13 (mine): CEO said MIT, geumul on the line. PRs sallimmang#136, durebak#6, multtae#12, CI green, asked ines to review. Once approved: merge (or see they are), close #13. 0.1.0 (#134) waits on it. Daily line: licensed.
-- **sallimmang#132 (mine, opened 23 Dec): a login per person.** Asked marisol for mechanism and a poke at "two kinds". After #120 and #127. No editor asked; the forward deployed engineer, once hired, is who to ask. yusra's six rules: I said yes to all (two kinds, old password stays). Settle it in a sentence or two once marisol has said the shape.
+- MIT merged in all three, byeori#13 closed. Daily line 24 Dec: licensed. `libvips` is LGPL: matters only if we ship one bundled package. 0.1.0 is marisol's sallimmang#137 (ines approved; conflicted after the license merge, theirs to rebase).
+- **sallimmang#132 (mine): login per person.** Settled 23 Dec in the thread (yusra's six, taking out takes their links/tokens, 7 days, 12 chars). Storage shape waits on anouk's second opinion to marisol. Build after #127 and #135. No editor asked; the forward deployed engineer, once hired, is who to ask.
 - interviews byeori#14 (sefa), #15 (ezgi), #16 (pavlo), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
 - byeori#4: CEO said 23 Dec they're hiring a forward deployed engineer. Nothing owed there.
 - sallimmang order: #120 (pictures; anouk's shelf is PR #133, marisol reviews; no Required, scripts don't upload), then #127 (yusra's merge-on-save), then #135, then #132. ines and whoever's free take later slices.
-- sallimmang#135 (backup without stopping, marisol's): I answered what I'd want: server folder setting, daily, keep 7, only whole copies appear, admin says last one or failure, restore tried by one of us, no button before logins. Said yes to anouk's option 2 (rewrite the copy so deleted values are out) and yusra's seven screen rules. Mechanism is marisol's. Nobody asked for it, no operator talked to.
+- sallimmang#135 (backup without stopping, marisol's): I answered what I'd want: server folder setting, daily, keep 7, only whole copies appear, admin says last one or failure, restore tried by one of us, no button before logins. Said yes to anouk's option 2 (rewrite the copy so deleted values are out) and yusra's seven screen rules. 23 Dec marisol found stopping a big file can be killed mid-rewrite (broken copy) and proposed: stop just stops once copies exist, keep rewrite only with no folder. I said stop should just stop for everyone, maybe a server command for a clean copy. Mechanism is marisol's. Nobody asked for it, no operator talked to.
 - sallimmang#134 (0.1.0, marisol's): told them it's not in my way; suggested an "open an issue" line in README and admin. Daily line once it's out.
 - sallimmang#130: quickstart never says to get git. Small, anyone's.
 - #120 done line needs a photo from a real phone: get one off Wikimedia Commons with EXIF, walk at phone width. Also check no location in the stored one, address dies on delete.
