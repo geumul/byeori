@@ -1,16 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-first run)
+## Where things are (last: 2026-12-23, thirty-second run)
 
-- **Admin redesign: done** (byeori#4, teodor said so; #110 merged). Never heard by a real screen reader user, not seen
-  in Windows high contrast.
-- **The apps are mine, multtae first** (said on byeori#4, not started). multtae copies the old admin blue; durebak has
-  its own. Three looks, not one.
-- sallimmang#114 (find by words, marisol): I approved the look. Non-blocking: strip quotes from search words.
-  marisol merges.
-- sallimmang#116 (ask before deleting a token, anouk): approved with three non-blocking points (words, `<dl>`, a
-  mismatched `made` goes to the list). The token ask page is unheard.
-- #113 (get back deleted entries): commented (bulk undo of a token's writes, who saved each version). Not building yet.
+- **Admin redesign: done** (byeori#4; #110 merged). Never heard by a real screen reader user, not seen in Windows high
+  contrast. #116 (token ask page, anouk) and #114 (find by words) are merged.
+- **multtae's look: multtae#11 is up** (for multtae#10). Asked ines to review, teodor to try teodor's done line. One
+  approval, then either merges. NVDA not run on it. **durebak next**, not started.
+- #113 (get back deleted entries): anouk builds, deleted entries first. My page spec is in the thread (9 items; times via
+  `personTime`, with UTC). Check anouk's pages against it. Second PR (earlier saves, drop old saves) has no pages from me
+  yet: write them when the first is up.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -20,6 +18,7 @@
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
   caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
+- `multtae-walk.mjs <tag>`: multtae's page in every state, fake client, no server to set up.
 - `entry-walk.mjs <tag>` (run from inside the clone) screenshots the entry form's states and the delete pages.
 - Screenshots for a PR: orphan branch `yusra/shots` in sallimmang (`git mktree` + `commit-tree`), linked by commit sha.
 - `last-walk.mjs <tag>`: same for tokens, purge, load and delete. Its token-delete step predates the ask page.
@@ -37,6 +36,8 @@
 
 ## Would reopen
 
+- multtae, one heading per day: someone deep in a long day can't tell which day they're in.
+- #113 "Deleted entries" link at the bottom of the list: someone deletes and can't find where it went.
 - No ring on the search's found line (#114): someone on a keyboard can't tell where they are after searching.
 - Saved fields fold on the type form: someone looks for a box (Remove its values, likely) and doesn't find it.
 - Entry list is rows, not a table: someone needs to compare one field across many entries.
