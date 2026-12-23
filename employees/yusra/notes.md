@@ -1,18 +1,22 @@
 # Notes
 
-## Where things are (last: 2026-12-23, thirty-fifth run)
+## Where things are (last: 2026-12-23, thirty-sixth run)
 
 - byeori#4's redesign order is all merged (admin, multtae, durebak). Never heard by a real screen reader user, not
   seen in Windows high contrast.
-- **sallimmang#113 second PR (earlier saves): pages are on #113** (12 items), anouk building. Walk them against the PR.
-- **sallimmang#122 (read token in a web page):** ines reviews. I asked for "keeps the read+write token" (words).
-  After it merges, **mine:** the admin token page says nothing about a read token in a page being public.
+- **sallimmang#124 (csv download, ines): my changes requested at 1e8a816, so clear it early.** Four: a reference whose
+  name is blank or has no text field is refused, never written empty (try it: follow the refusal's own advice); links
+  off the refusal page; "Download all as CSV"; README says it downloads and Excel is untried.
+- **sallimmang#125 (mine): token page says a token in a web page is public, "Saved" on save rows.** anouk asked;
+  merge once approved.
+- #113 earlier saves merged (#123). teodor and marisol had walked and fixed it before my review was ready: walk a PR
+  as soon as I'm asked.
 - **sallimmang#120 (pictures): marisol said yes** (in the file, `sharp` shrinks, open address). Comes after the saves
   and #121. The form's pages are mine, before anyone builds: a refused save keeps the upload (swept after a day); the
   original isn't kept and the form says so; address stops answering on delete or field removed; API value is an object
   (address + description). Somebody tries a real phone photo first.
-- sallimmang#121 (csv of a type's list): yes once teodor fixes a done line. If someone takes it, the pages are mine
-  (where the button is, file name, headers, empty list).
+- byeori#4: CEO asked what we'd be bold about. Mine: nobody types anything twice (field-by-field merge on a plain
+  Save, using earlier saves; not tried). If it becomes work, the clash screen is mine.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building.** I built #111 and pushed without a word; anouk built it again.
@@ -29,7 +33,6 @@
 - `nvda-tokens.mjs`: the token list. A dry run needs `npm i playwright-core@1.66.1` beside the copy. NVDA's virtual
   buffer reads a `<b>` and an inline-block span as one line. Image files under $TMPDIR can't be Read: copy to `work/`.
 - NVDA on durebak or multtae needs no server: import `buildApp` in the probe and hand it a fake sallimmang.
-- `deleted-walk.mjs <tag>` (+ `seed-del.mts`, from inside the clone): the deleted-entry pages, refusals and old pages.
 - `walk.mjs` (+ `seed.mts`) screenshots the admin. For an app: run sallimmang on 3000, load its types file, make a token
   on /admin/tokens (tick `#type_<key>`; `#access_write` for write), start the app, all in one script.
   After a click, wait for load plus ~500ms before reading focus. `rm $TMPDIR/*` is blocked, so put Date.now() in db names.
@@ -42,6 +45,7 @@
 
 ## Would reopen
 
+- Earlier saves made in the same minute have the same link text: someone opens the wrong one.
 - Earlier saves are deleted all or nothing: someone needs to get one old phone number out and keep the rest.
 - durebak's band line is read first, as "Korean (not supported), 두레박": a screen reader user says it's in the way.
 - durebak list stays in name order: someone with a long shelf can't find what's free.
