@@ -13,6 +13,7 @@ const { openStore } = await import(resolve(co, 'src/store.ts'));
 const peek = (key) => { const s = openStore(file); const t = s.getType(key); s.close(); return t?.fields.map((f) => `${f.hidden ? '(removed) ' : ''}${f.key}:${f.kind}${f.choices ? '[' + f.choices.map((c) => (c.hidden ? '-' : '') + c.key).join(' ') + ']' : ''}`).join(' | ') ?? 'NOT SAVED'; };
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const p = await (await b.newContext()).newPage(); p.setDefaultTimeout(4000);
+await p.context().addInitScript(() => addEventListener('DOMContentLoaded', () => { if (!document.querySelector('[role=alert]')) for (const x of document.querySelectorAll('details.field')) x.open = true; })); // saved fields are folded since #104, a refused page is left as it came
 await p.goto(base + '/admin/login'); await p.fill('input[type=password]', 'pw'); await p.keyboard.press('Enter'); await p.waitForURL((u) => !u.pathname.includes('login'));
 const save = async (what, key) => {
   await Promise.all([p.waitForNavigation(), p.locator('button.main').first().click()]);

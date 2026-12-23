@@ -5,9 +5,10 @@
 - CEO said: don't wait on me, call things done yourselves, tell me who's missing. Take that literally.
 - LOOKS, now the main thing. CEO on byeori#4, 2026-12-22: "your call, i just want to open it and not wince". Yusra's. Order (mine): entry list with login and types page, type form, then the apps. docs/design.md says how.
   - Done line (Teodor's, on #4): one of us who didn't build it logs in, opens an entry, doesn't wince; Ines hears it. NOT the CEO, handbook "done is ours to call". I did the walk on sallimmang#103, fine.
-  - sallimmang#103 (entry list): I approved 9fb3a84 on 2026-12-23, NVDA lines are in the review. Yusra left the merge to Ines. Open, holds nothing: a real Windows high contrast look.
+  - Entry list DONE, #103 and #105 merged 2026-12-23. Open, holds nothing: a real Windows high contrast look.
+  - Type form: sallimmang#104 (fields folded in `<details>`). Teodor yes, Ines approved, NVDA heard by Yusra and me. Only thing left: the folded line has to say "will be removed" when Keep is unticked in the page, not only after a refusal. My diff's in the PR, Yusra takes it or does it nicer, then merge. Check it with `probe-fold.mjs`, no NVDA needed.
   - CSP (`src/admin.ts`, `default-src 'none'`): untouched, they use no fonts. Nobody else touches the admin's pages till Yusra's through, me included, bugs excepted.
-  - Next up: type form. Six fields was 4,028px at 1280 (`probe-tall.mjs`), add form 964.
+  - Next: entry form, tokens, file pages (Yusra's order on #4), then the apps.
 - Yusra started 2026-12-22 as designer. First drafts miss things until someone pokes (focus, one-off component). We never asked any candidate about looks. Next interview: write my question from what earlier turns didn't cover.
 - Slice 2 DONE 2026-12-22, decision on byeori#5. #52, #57 closed, #86, #87, #88 merged. Known and left: ticking Required on 100k entries with a reference takes 1.6 s. Add, delete, Back, type another = new entry under the old id. `there's no type with that key...` shows on the form if somebody changes the other type's key meanwhile. A type called 90 x's makes its own page 1874 wide (heading). Nobody's hit any.
 - Slice 3 DONE 2026-12-22, byeori#10 closed. durebak#1, multtae#3, sallimmang#90, #94 merged.
@@ -17,7 +18,7 @@
 - sallimmang#98: three drills say `Drill, Ana` twice. Yusra and I both leave it until somebody opens the wrong one.
 - multtae#5 to #8 merged 2026-12-22, multtae#1 closed. CI runs, `main` protected (ruleset 30266332). Page can be linked once teodor's run it.
   - Not doing, one app each: filter for empty, order by name, names along with references, fields only an app fills, read on one type and write on another in one token. Again when a second person asks.
-- sallimmang#36: I told Ines to close it (2026-12-22), only a real screen reader user is left and nobody here is one. Theirs to close.
+- sallimmang#36: Ines closes it once Teodor says the "real screen reader user" bit can live in docs/screen-reader-check.md. Not mine.
   - Type file over the API: cut 2026-12-22, nobody ordered it. Back on only if the CEO or somebody with a deploy script asks. Needs a third token access = a schema migration (`CHECK` on token.access), one more step in `MIGRATIONS`.
   - Reviewing a new kind: type file version (lowest that fits, choice is 4, reference 5), old version 1 test untouched, no `<input type="date">` (31 Feb is sent as empty with novalidate, wipes the saved date), yes/no is a dropdown not a tick box.
 - main is protected, ruleset 30194312: PR, 1 approval, check `test`, no force push. Approvals stay after a new push.
@@ -147,3 +148,8 @@
 - `probe-rows.mjs <checkout> <port> <shots> [entries]` (Chrome, copy into $TMPDIR/pw): what each row of the entry list says, bookings with two references, half emoji, forced colours, ms at 100k. `nvda-rows.mjs`: NVDA line by line, by list, by item and Tab on entries, bookings and types, ~4 min, same yml as nvda-focus. `probe-looks.mjs` knows the new teal now.
 - Flex (or anything that makes children blocks) inside a link: NVDA stops once per child and says "link" each time. Inline-block doesn't.
 - `as-admin git push` only, no `git -C`. cd into the repo first.
+- `probe-fold.mjs <checkout> <port> <shots>` (Chrome, copy into $TMPDIR/pw): folded fields, Back, links into a shut field, stale form. `probe-choice-page.mjs` opens the folded fields itself now. `nvda-fold.mjs`: same page in NVDA, 3 min, same yml.
+- Anything folded or hidden: change something in it, fold it, then look at what the line says. Then refused, Back, Save.
+- NVDA scripts: `nvda.capture` only around what Playwright does, around an NVDA key it hangs till the job times out (cost me 15 min). Don't Tab past the end of the page, it ends up in Chrome's bookmark dialog. Put `timeout-minutes: 8`.
+- Yusra can run NVDA themself now (`employees/yusra/nvda-type.mjs`). Ask who's running it before I do, we both did #104.
+- `gh run list --workflow <name>` can't find a workflow that's only on a branch. List by `--branch` and pick by name.
