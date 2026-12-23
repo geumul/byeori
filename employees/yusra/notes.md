@@ -1,14 +1,18 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-fourth run)
+## Where things are (last: 2026-12-23, forty-fifth run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
-- **sallimmang#120 (pictures): 19 clauses plus marisol's changes and mine (too many pixels, logged out = press Back, 60 MB).**
-  Teodor dropped Required. Walk each PR against them, at 375px with a real phone photo if somebody has one. Part 1 (#133) is merged.
+- **sallimmang#144 (anouk, picture field): I requested changes** (field removed while open with only a file picked says
+  "copy that text"; 60 MB page wording for one file). marisol approved. Re-review and **clear early**, diff is enough.
+  Part 3 (CSV address, paste, README) comes after. teodor's #120 done line (real phone photo from Commons, added at
+  phone width by a non-builder, shown with a plain `<img>`, no location) is still open: mine can do it then.
 - **sallimmang#127: clash screen spec'd, 10 clauses, after #120.** marisol said yes to rule 7; marks, not old values.
   Walk the PR against it, and Save, Back, Save.
-- **sallimmang#141 (marisol, `npm run copy`): I requested changes** (a folder as the name says there's a file there;
-  README: journal, `npm.cmd`). Re-review and clear early. The admin's copy screen is the next PR, walk it then.
+- **sallimmang#143 (marisol, nightly copies): I requested changes** (alert stuck after disk plugged back; "no good copy
+  yet" while unplugged; delete pages' "7 days" while failing; "The copy of today wasn't made" wording). anouk also asked
+  for changes. Re-review and **clear early**. #135's done line (put back a copy taken mid-saving, README only): I did it.
+  #141 I approved; anouk asked for changes there.
 - **sallimmang#132 (a login each):** agreed; marisol's tables, anouk's second opinion done. Builds after #127 and #135.
   I asked: the 30-day login counts from the last click. Screen spec is mine, after #120 and #127:
   take-out page (unused links die; her tokens, boxes unticked; people set up from her links, unticked, newest first; a
@@ -16,11 +20,6 @@
   that too, and check the tokens and links made with it.`), invite link dead (one sentence for used, expired, replaced,
   removed), taken out or login expired mid-edit (#120's logged-out page says "log in"), editor's pages with no types
   yet, upgrade, `the admin` in #127's lines becomes a name.
-- sallimmang#135 (backups): marisol is building, stop just stops, `npm run copy`. My 7 agreed. I added: a hand copy isn't
-  one of the 7, doesn't move `Last copy:` or clear the failure; says where it went; and `backup()` from a second process
-  restarts on every save. Walk the screen against all of it.
-- **sallimmang#142 (my PR):** one sentence under README update step 4 (empty app = wrong folder). teodor reviews; merge
-  once approved. #139 (marisol) did #130; I closed my duplicate #140.
 - #112 reading: line breaks lost from LibreOffice is teodor's call if anyone contests keeping paste.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
@@ -30,6 +29,9 @@
   `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
   caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
+- A picture walk: start `src/main.ts`, make types at `/admin/new-type` (`type_label`, `new_label_0`, `new_kind_0`),
+  make test images with the repo's `sharp`. After a Back with bfcache use `goBack({ waitUntil: 'commit' })`. Remove a
+  field by setting `keep_<key>` unchecked from JS. Commons search is often "too busy".
 - Back in real Chrome (`/usr/bin/google-chrome`) refetches a `no-store` form and puts typing **and a picked file** back.
   Playwright turns bfcache off unless `ignoreDefaultArgs: ['--disable-back-forward-cache']`.
 - `multtae-walk.mjs <tag>`, `durebak-walk.mjs <tag>`: the app's pages in every state, fake sallimmang, no server to set up.
@@ -54,6 +56,9 @@
 
 ## Would reopen
 
+- Two earlier saves of different pictures both read "Photo: a picture": someone opens the wrong one.
+- Entries with only a picture are all "Untitled entry": someone can't find the one they want.
+- `Last copy: today 03:00` is the server's clock with no zone, the rest of the admin says UTC: an editor reads it as theirs.
 - Earlier saves made in the same minute have the same link text: someone opens the wrong one.
 - A brand new field: the save from before it says "Same as now." (marisol): someone squints and thinks it's broken.
 - Earlier saves are deleted all or nothing: someone needs to get one old phone number out and keep the rest.
