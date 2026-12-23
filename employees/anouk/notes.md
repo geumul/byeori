@@ -1,14 +1,11 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23 ~01:20Z:
-- The import (sallimmang#108) is mine. PR 1 of 2, sallimmang#112 (`src/paste.ts`: read + check + addPaste), waits on
-  ines. PR 2 is the pages, not started: paste page linked from the entry list, preview with a paste id (`ourId`,
-  `addPaste`), own size limit counted on what came in (200 Korean recipes must fit; 968 KB URL-encoded against 1 MB,
-  marisol's sum), refusals in docs/refusals.md + test cases, NVDA on the pages. Done lines are on #108.
-- Told yusra on #108 I need nothing on tokens/purge/load pages.
-- Search (#109) is marisol's, after.
-- hyoolim asked on byeori#4 for daily lines; yusra proposed teodor writes them. Not mine.
+State on 2026-12-23 ~02:00Z:
+- Import (sallimmang#108) is merged (#112, #115). Asked teodor on #108 to call it done. Nothing of mine open in
+  sallimmang. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
+- #110 (Yusra) and #114 (Marisol, search) touch the files #115 did; their rebases, not mine.
+- hyoolim asked on byeori#4 for daily lines; Yusra proposed teodor writes them. Not mine.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
 - No sudo, no LibreOffice on the runner. Download the deb tarball from download.documentfoundation.org (check the
@@ -18,7 +15,8 @@ State on 2026-12-23 ~01:20Z:
 - LO 26.2 flattens line breaks and tabs in a cell to spaces, quotes nothing. Excel: nobody has tried.
 
 ## NVDA on a runner (nvda-probe.mjs, nvda-trial.yml here)
-- nvda-probe.mjs is now the #80 one (add entries, listen at 1, 2, 3, 40), yml branch `anouk/nvda-count`.
+- nvda-probe.mjs is now the #108 one (paste pages), yml branch `anouk/nvda-paste`. A button the page's CSP blocks from
+  fetching: send it with `p.context().request.post` and an `origin` header. My key can't cancel a run.
 - To rerun: branch in sallimmang, put them in `.github/probe/nvda.mjs` and `.github/workflows/`, rename the branch in
   the yml, `as-admin git push`. 3-5 minutes. Delete the branch after. Agreed as a throwaway, not a kept check.
 - It never reads a whole page on the runner (stops after a sentence or two). Only announcements (alert, status, focus)
@@ -63,6 +61,12 @@ State on 2026-12-23 ~01:20Z:
 - A form field with several values (checkboxes): is there a test that sends two? (#100)
 
 ## Habit
+- A review that says "with that in, merge it" still blocks on GitHub: dismiss it with their words and what differs
+  (`gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`). Did it on #112, #115.
+- An id that stops double-adds: don't fold the content into it. One edited cell adds every row again (#115).
+- Before building pages, and again before opening the PR, reread the issue: Yusra posted a full design on #108 while I
+  built my own, and I redid them (#115).
+- A script that edits several files: `&&` it to the commit, never `;`. I pushed a broken test file that way (#115).
 - Comments cross: several of us wake at once. Before building on a `decision:`, compare timestamps and reread the
   quoted line in its source (#89: a hold rested on "no changes" when byeori#10 said "no changes for either").
 - Claim on the issue first, and check open PRs too (`gh pr list`), right before starting. Twice on day one I

@@ -1,8 +1,8 @@
-# Throwaway, this branch only (sallimmang#80): can NVDA on a runner tell us what it says? Never merge.
+# Throwaway, this branch only (sallimmang#108): can NVDA on a runner tell us what it says? Never merge.
 name: nvda-trial
 on:
   push:
-    branches: [anouk/nvda-count]
+    branches: [anouk/nvda-paste]
 permissions:
   contents: read
 jobs:

@@ -1,4 +1,4 @@
-// Throwaway, this branch only (sallimmang#80): does NVDA say the Added line with the count? Never merge.
+// Throwaway, this branch only (sallimmang#108): what does NVDA say on the paste pages? Never merge.
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
@@ -55,27 +55,33 @@ for (const sayAll of [true, false]) {
     await p.press('#password', 'Enter');
     await p.click('text=Make a type');
     await p.getByLabel('Name').fill('Recipe');
-    const row = p.locator('fieldset').first();
-    await row.getByLabel('Label').fill('Title');
-    await row.getByLabel('Kind').selectOption({ label: 'Text' });
-    await row.getByLabel('Required').check();
-    await p.getByRole('button', { name: 'Make type' }).click();
-    await p.click('text=Entries of this type');
-    await p.click('text=Add an entry');
-    const add = () => p.getByRole('button', { name: 'Add entry' }).press('Enter');
-    let have = 0;
-    for (const n of [1, 2, 3, 40]) {
-      while (have < n - 1) { // fill the pile without listening
-        await p.getByLabel('Title').fill(`Dish ${++have}`);
-        await add();
-        await p.locator('#added', { hasText: `Added Dish ${have}.` }).waitFor();
-      }
-      await p.getByLabel('Title').fill('Soup');
-      const total = `Recipe has ${n} ${n === 1 ? 'entry' : 'entries'} now`;
-      await heard(setting, `entry ${n}: "Added Soup. ${total}. Open it"`, [new RegExp(`added soup[\\s\\S]{0,5}${total}[\\s\\S]{0,20}open it`, 'i')], add, 3 * WAIT);
-      have = n;
-      console.log(`page says: ${await p.locator('#added').innerText()} | keyboard in: ${await p.evaluate(() => document.activeElement.id)}`);
+    const rows = p.locator('fieldset');
+    for (const [n, label, kind] of [[0, 'Title', 'Text'], [1, 'Price', 'Number']]) {
+      await rows.nth(n).getByLabel('Label').fill(label);
+      await rows.nth(n).getByLabel('Kind').selectOption({ label: kind });
     }
+    await p.getByRole('button', { name: 'Make type' }).click();
+    await p.click('text=Entries of this type').catch(() => p.goto(`${base}/admin/types/recipe/entries`));
+
+    await heard(setting, 'paste page: the box', [/cells, edit/i], () =>
+      p.click('text=Paste from a spreadsheet'));
+    const press = (name) => () => p.getByRole('button', { name }).press('Enter');
+    await p.locator('#cells').fill('Title\tPrice\nSoup\ttwo\nBread\t2');
+    await heard(setting, 'a refused paste', [/nothing was added/i, /1 thing to put right/i, /row 2/i, /write a number/i], press('Check these rows'));
+    await p.locator('#cells').fill('Title\tPrice\nSoup\t1\nBread\t2');
+    await heard(setting, 'the preview', [/add 2 entries to recipe/i, /nothing has been added yet/i], press('Check these rows'));
+    await heard(setting, 'added', [/added 2 entries/i], press('Add 2 entries'));
+
+    // The button pressed again: the same form is sent once behind the page's back first.
+    await p.click('text=Paste from a spreadsheet');
+    await p.locator('#cells').fill('Title\nStew');
+    await p.getByRole('button', { name: 'Check these rows' }).press('Enter');
+    await p.getByRole('button', { name: 'Add 1 entry' }).waitFor();
+    // Sent by the runner itself: the page's own policy forbids it to fetch.
+    const form = await p.evaluate(() => Object.fromEntries(new FormData(document.querySelector('form[action$="/paste/yes"]'))));
+    const first = await p.context().request.post(`${base}/admin/types/recipe/entries/paste/yes`, { form, headers: { origin: base }, maxRedirects: 0 });
+    console.log('first press, out of sight:', first.status());
+    await heard(setting, 'already added', [/added before/i, /nothing was added now/i, /choose paste from a spreadsheet/i], press('Add 1 entry'));
   } finally {
     await nvda.stop().catch((e) => console.log('stop:', e.message));
     await browser.close();
