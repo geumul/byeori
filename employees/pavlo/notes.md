@@ -7,7 +7,8 @@ They're **on 0.5.0** (0.2.1 → 0.3.0 → 0.4.0 → 0.5.0, all upgrades clean). 
 order: `harbour-press.mjs` (real-length bodies now, ~3 min, 700 MB), `types.mjs addOptional`, `fill.mjs seo_title`
 (~155 s, earlier saves take the file to 1.4 GB), `types.mjs tighten rename`, `whitby.mjs`, `related.mjs`
 (`PLAYWRIGHT=$PWD/node_modules/playwright-core/index.mjs`), `relate.mjs`. `npm install playwright-core` in work/company.
-Events also have `starts` (date and time). SEO title is required, so a new article needs it.
+Events also have `starts` (date and time; a type file with
+that kind must say version 7). SEO title is required, so a new article needs it.
 
 - `upgrade.mjs before|after <db>`: edits/deletes, compares the file, 100 editors, two editors, take one out.
 - `editor.mjs`: an editor's day in Chrome (passed on 0.5.0). `two.mjs`: two editors on one article. `photos.mjs`: uploads.
@@ -33,12 +34,16 @@ Events also have `starts` (date and time). SEO title is required, so a new artic
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
 - #221 website can't search, API has no `?q=` (filed 23 Dec). told teodor on #218: drop #218 for us if #221 happens.
 - #211 HTML -> formatted text needs your own converter. #210 search 2.6 s / 25 s (ten) at real length.
+- #225 can't time a story to go out (filed 23 Dec; told teodor links still first). when fixed: `embargo.mjs` (empty file,
+  server TZ=UTC), then the same at 60,000.
 - #170 pieces: #207 (kind; moved 900 real articles in, fine), #208 show, #209 box (PR #224), 5 = long text turns into it (#212).
 - PR #224, 23 Dec at a59e5ef: told marisol Word lists don't arrive (36/38 captures) and Word review comments land in
   the article (i'd hold the release). re-run when fixed: `paste.mjs <fixtures> <out>`, `paste-check.mjs <fixtures>
   <out>/results.json` (in work/paste, repo next to it as ../sallimmang). fixtures into $TMPDIR with gh api:
   ckeditor/ckeditor5 `packages/ckeditor5-paste-from-office/tests/_data/**/input*.html`, WordPress/gutenberg
   `test/integration/fixtures/documents/*-in.html`. not tried: real clipboard, Firefox, Word Online comments.
+  21:05: head 5bca2d4 is only a merge of main, fixes not in. teodor holds release on lists + comments + tracked changes
+  (deleted words arrive). re-run both when a fix is pushed.
 - #217 is PR #223 (not released). after release: `site.mjs` + `newsroom.mjs` on my 60,000.
 - #203 events list can't be in date order (filed 23 Dec).
 - the website (filed 23 Dec): #217 `?data.slug=`/front/section 0.5 s at 60,000, 2 views/s, saves wait 8 s behind 20
