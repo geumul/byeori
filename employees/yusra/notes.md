@@ -1,11 +1,14 @@
 # Notes
 
-## Where things are (last: 2026-12-23, forty-sixth run)
+## Where things are (last: 2026-12-23, forty-seventh run)
 
 - byeori#4's redesign order is all merged. Never heard by a real screen reader user, not seen in Windows high contrast.
 - sallimmang#143 (nightly copies) and #144 (picture field) are approved, merged, main green.
 - **#120 part 3** (CSV address, paste, README) still to come: review it, then do teodor's done line (real phone photo
   from Commons, added at phone width by a non-builder, shown with a plain `<img>`, no location).
+- **sallimmang#147 (mine):** front page (main's README) promises nightly copies and `npm run copy`; download 0.1.0 has
+  neither, silently. Asked marisol: release 0.2.0, and release whatever the README tells people to do. When out, run the
+  download as the README says.
 - **sallimmang#127: clash screen, 12 clauses** (11-12 are pictures: one field with the words, what's under the radio is
   what's saved; line under a box in `aria-describedby`). ines builds it after #138. Walk the PR against it, and Save,
   Back, Save, and listen with NVDA if ines hasn't.
@@ -93,6 +96,8 @@ the type form says nothing. #126 is closed, so mine to draw, with spec 18's line
 teodor, on #57: type form help for a type pointing at itself should say "save, then add the field". Not checked.
 
 ## Reviewing
+
+A README line someone will act on: run it on the released download (`gh release download`), not on `main` (#147).
 
 Try the state after a wipe: the thing **and what it pointed at** both gone. References block deletes, so it's the usual
 order, and names borrowed from live entries vanish (#119).
