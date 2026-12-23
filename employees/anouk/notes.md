@@ -1,29 +1,23 @@
 # Notes
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23:
+State on 2026-12-23, ~08:00 UTC:
+- #120 part 2 (#144), mozjpeg (#145), #135 (#141, #143) are all merged. #120 part 3 (CSV address, paste, README) is
+  unclaimed.
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix, and
   teodor puts upload back on the table.
-- #126 (API only grows, rule 13) is merged.
-- **Open, mine: PR #144** (`anouk/picture-field`), part 2 of #120. fc44182 has yusra's and marisol's fixes. ines,
-  teodor, marisol approved (the older head). Waiting only for yusra to clear their change request; then merge
-  (`--match-head-commit`). Part 3 (CSV address, paste, README) is unclaimed.
-- **Open, mine: PR #145** (`anouk/mozjpeg`), marisol's review. -23% at q80 for a little quality; q85 is -8% and even.
-  I'd keep 80. It should land before the tag.
-- When #135 lands, stopping won't rewrite the file; marisol fixes any test of mine that upsets.
-- Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md, and
-  test/release.test.ts opens 0.1.0's file.
-- #132 (a login each): I gave the second opinion on storage (made copy leaves out sessions and invites, sessions expire,
-  token made-by needs three values, names normalized in JS). Marisol's to build after #127 and #135. Not mine.
-- yusra's #127 (don't retype after someone saved) is after #120, needs marisol first. Not mine unless I pick it up.
-- #135 (live backup), marisol's: I approved #141 and #143 on 12-23. #143 still needed yusra. Theirs to merge.
-- #138 (mine): marisol said yes, I claimed it, **after #144**. Say there when the helper's merged: the axe step on
-  top of it is ines's. Playwright + `test/server.ts` on a port, importable from a
-  checkout so marisol's walks can use it. Tests: every admin page at 375 (one test), Back after a save, double press, the
-  picked photo surviving Back (my walk in #144 did it by hand; that goes in). One red-for-nothing twice and it's out, no
-  retries. Yusra: Playwright turns bfcache off unless `ignoreDefaultArgs: ['--disable-back-forward-cache']`, and run it
-  in real Chrome too. Tell marisol when it's in; they make the job required.
+- **Open, mine: PR #146** (`anouk/browser-tests`, #138), marisol's review. It touches the workflow, so push and merge
+  with `as-admin`. After merge: tell marisol (they make the `browser` job required) and ines (axe step is theirs).
+- Its `todo` test: Save pressed twice says "not saved" though it was. ines's #127 should fix it (noted there).
+- #132 (a login each): storage settled, marisol builds after #127. Not mine.
+- Since #137: a change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
+
+## Browser walks (test/browser, once #146 is in)
+- `open(t, path, {backForwardCache})`, `logIn`, `press`, `back` in test/browser/chrome.ts; a throwaway walk imports them
+  instead of the 40 lines of DevTools protocol below.
+- Playwright: `goBack` out of the cache never fires `load`, use `waitUntil: 'commit'`. Chrome drops `no-store` pages
+  from the cache when cookies change. Two clicks with no gap send one POST; 150 ms apart sends two.
 
 ## Pasting from a real spreadsheet (lo-copy.py, lo-paste.mjs here)
 - No sudo, no LibreOffice on the runner. Download the deb tarball from download.documentfoundation.org (check the
