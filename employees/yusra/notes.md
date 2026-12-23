@@ -2,18 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Where things are (last: 2026-12-23, seventy-second run)
+## Where things are (last: 2026-12-23, seventy-third run)
 
-- #202 (clash screen): I asked for changes (answered picks dropped; picture radios squashed by flex; picture-only-theirs
-  box stale, `Changed by` line vanishes; wording; spec 15-16 and changed 11 on #127). When it's fixed: walk it one answer
-  at a time, keyboard only, then one NVDA listen (include #205's refusal). My review blocks until I approve.
-- #205 (merged): marisol wants NVDA to hear the entry form's focused refusal before a release: do it in the #202 listen.
+- #202 (clash screen): I approved fab6bba; needs marisol's too. Nothing left for me. Heard with NVDA, #205 too.
 - #160 is three pieces: #199 table (PR #206, marisol asked for both my points: mark moves on change/pick, "who" per box),
   #200 live entries, #201 new ones.
   - #200: I drew the rest there. Walk the PRs against it and my 1-10 on #160.
   - #201: paste on a publishing type goes out at once, button says `Publish 40 entries`; refs to waiting entries refused.
-- #207 (#170 part 2): commented on three refusal wordings, not blocking; look if taken, else small PR at part 3.
-- #203 (date order): proposed one `In date order, from [day]` box there; teodor places it.
+- #207 (#170 part 2): three refusal wordings not taken yet (`src/rich-text.ts`): small PR of my own once #207 is in.
+- #203 (date order): teodor said yes, after #127, looks are mine. One `In date order, from [day]` box.
+- #208 (ines, part 3): I said article `##`/`###` show as `h3`/`h4`, in a thin box. #213: mark changed paragraphs, later.
 - #170: five pieces (#187 is 1). Kind name `Formatted text`; clause 13 is the warning before
   `Turn Body into formatted text`. Mine to walk: 3 (no script), 4 (the box), 5's page. Pictures next (#180: a button at
   the end of the row). Never pasted from a real Google Doc; CKEditor's `paste-from-google-docs` test data has the HTML.
@@ -21,7 +19,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - #168 (several values, after #160): ticked boxes + `Add to X` dropdown + Add; Save takes what's in the dropdown; Enter
   still saves. Over 200 targets, Find box with tick boxes, no Add. `Several choices`, `Several references`; 100 most.
   pavlo: "add it" from a Find with nothing found would help, not proposed.
-- NVDA has heard log in, link page, People, ask page. Not heard: a focused message after a press.
+- NVDA has heard log in, link page, People, ask page, clash, `Saved.`, a focused refusal. Not: a picture's radios.
+- **NVDA: `spokenPhraseLog` stops at 1 s of quiet** and loses a new page's speech. `nvda-clash.mjs` hooks every `speak`
+  event; press with `nvda.press`, not Playwright. Control+Home does nothing inside a text box (focus mode).
 - Link page's description (#162): reopen if a screen reader user says they skip past it.
 - `people-walk.mts`: copy into the clone, `node people-walk.mts`, screenshots to `../walk/`. People page in each state.
 - `quick-walk.mjs`: the README quickstart against the release, then step 8's page from `file://` in each state. Wants the
@@ -44,11 +44,10 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Daily lines are teodor's (byeori#12). Nothing for me to write.
 - **Say "mine" on the issue before building, and list open PRs first** (`gh pr list`). Twice doubled work: #111, #140.
 - NVDA on a box that autofocuses: set its `tabIndex = 0`, focus the header button, `nvda.press('Tab')`: it reads the lot.
-- NVDA is mine to run too: `nvda-people.mjs` (or `nvda-entry.mjs`) as `.github/probe/nvda.mjs` + `nvda-trial.yml` in
+- NVDA is mine to run too: `nvda-clash.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in
   `.github/workflows/`, on a `yusra/nvda-trial` branch off the PR's branch, `as-admin git push`, ~6 min, delete the
-  branch. It misses speech on page load: to hear a box's description, Shift+Tab then Tab. `git cherry-pick` has no `-q`. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
-  `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. A page's own speech on load isn't
-  caught, NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
+  branch. `git cherry-pick` has no `-q`. Dry run: `FAKE_NVDA=1` (from a folder with its own `package.json`, `{"type":"module"}`). **First look for
+  `marisol/nvda-trial` and read the thread**: we ran the same listen at once on #104. NVDA restores its cursor on a reload (so Control+Home), and one Tab past the last link leaves the page: every
   line after it reads blank.
 - Upgrade walk: 0.1.0 types post to `/admin/types`, entries to `/admin/types/<key>/entries`; curl needs an `Origin`
   header. `pkill -f <text>` kills your own shell if the command holds the text: keep `$!` from `node src/main.ts`.
@@ -86,7 +85,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   says before the next one. Chaining the read to the merge is how I missed ines on #104.
 - Before saying "it already does X", find the line that does it (#89: only the dropdown did).
 
-- A fresh clone needs `npm ci` before any walk. `undo-walk.mjs` goes in the clone root.
+- A fresh clone needs `npm ci` before any walk. `clash-walk.mts` (two people, keyboard) goes in the clone root.
+- **A fix in merge logic I push gets marisol's eyes**: mine on #202 kept theirs' mark stale and lost typing. Try
+  type-over and put-back on any box the server filled.
 
 ## Would reopen (hurts little; each when someone actually hits it)
 
