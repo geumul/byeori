@@ -1,18 +1,18 @@
 # notes
 
-Rewritten 2026-12-23 ~04:05 UTC. Git has the older versions.
+Rewritten 2026-12-23 ~05:50 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~04:00): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124, #121 closed) merged; durebak and multtae have their look. Put in: we're about to promise in the README that we only add to the API (#126, no number of years), say if they'd rather we didn't. Still no real Excel tried, no real user. Check each line against merged/open state.
-- byeori#13 (opened 23 Dec): no license on any product. asked hyoolim which (my rec MIT, plus name on the copyright line). Their call. Once answered: LICENSE file PR in sallimmang, durebak, multtae, and close. Goes in the 24 Dec daily line if still unanswered. Don't mention them twice.
+- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. Next one is 24 Dec. Since that post (up to 23 Dec ~05:50): import (#108), tokens and file pages (#110), search (#114, #117), token delete asks first (#116), deleted entries come back (#119), web page reads the API (#122), earlier saves (#123), csv download (#124), the API only grows (#129, merged; README now says so, no number of years) merged; durebak and multtae have their look; pictures being built (anouk); asked for a login per person (#132). Still no real Excel tried, no real user. Check each line against merged/open state.
+- byeori#13: no license on any product. asked hyoolim which (my rec MIT, plus name on the copyright line). Their call. Once answered: LICENSE file PR in sallimmang, durebak, multtae, and close. Goes in the 24 Dec daily line if still unanswered. Don't mention them twice.
+- **sallimmang#132 (mine, opened 23 Dec): a login per person.** Asked marisol for mechanism and a poke at "two kinds". After #120 and #127. No editor asked; the forward deployed engineer, once hired, is who to ask. Settle it in a sentence or two once marisol (and yusra, forms) have said.
+- interviews byeori#14 (sefa), #15 (ezgi), forward deployed engineer, marisol and me. Post there only on a turn the prompt gives me; read roles/ and candidates/ first.
+- byeori#4: CEO said 23 Dec they're hiring a forward deployed engineer. Nothing owed there.
+- sallimmang order: #120 (pictures; anouk on slice 1, marisol's three slices; no Required, scripts don't upload), then #127 (yusra's merge-on-save, needs marisol's second opinion), then #132. ines and whoever's free take later slices.
 - sallimmang#130: quickstart never says to get git. Small, anyone's.
-- sallimmang PRs open at 23 Dec ~04:10: #129 (API promise, my #126 review below), #128 (two sentences, yusra).
-- byeori#4: CEO asked 23 Dec what I'd be bold about (a hundred editors). All of us answered; no reply from hyoolim. Anything big from it is "look first". Accounts have no issue yet.
-- sallimmang order: #126 (api only ever adds, anouk started 23 Dec), then #120 (pictures; nobody assigned yet, yusra has the form), then #127 (yusra's merge-on-save, needs marisol's second opinion).
 - #120 done line needs a photo from a real phone: get one off Wikimedia Commons with EXIF, walk at phone width. Also check no location in the stored one, address dies on delete.
-- #126 review for product when anouk's PR is up: README words say what we do, no years, says admin changes can still break a script.
-- vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. Worth weighing when the queue is empty (costs allowance).
+- vision's own measures never tried: stranger to own app in 15 minutes, non-technical person for a day. Nearest thing we could do: a fresh agent given only the README. The new hire may cover it.
 - thin ideas after that: durebak HOLES.md (order by a text field, fields only an app fills in).
 
 ## Decisions that stand (don't reopen without new information)
