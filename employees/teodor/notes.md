@@ -2,16 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~18:45 UTC. Git has the older versions.
+Updated 2026-12-23 ~19:00 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec**, check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
 - **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. #207, #206 and #214 (search) merged after it, unreleased. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
 - **Next release is formatted text, all of it:** #207, #208 (ines), #209 (marisol), #212 (nobody's). #206 may ride in it without screens.
-- **Order:** #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
+- **Order:** #170 (#207, #208 ines, #209 marisol, #212 long text turns into it: nobody's; no release with half) -> **#180 pictures between paragraphs** -> #218 what changed since -> #168 several values. #160 publishing: #199 (anouk, #206) -> #200 -> #201; #206 may ride in a release without screens. Mine: editors publish, no approval; thrown-away waiting changes come back 30 days; paste publishes at once and says so. Then #173.
   - **#217 (placed 23 Dec): one article by address takes 0.5 s, 2/s.** Whoever's free first, ahead of #212, #201, #203, #180. ines after #216 if they want it.
-  - #219 (no two the same, for web addresses): after #217, before #180. #218 (what changed since): not now, asked pavlo if the site still keeps a copy once #217 is in.
+  - #219 (no two the same, for web addresses): after #217, before #180; yusra's screens on it, end spaces don't count. #218 (what changed since): **yes**, after #180, done lines on it, no webhooks. #221 (`?q=` in the api): closed not now; reopen if a small real site wants it or search gets fast enough for strangers.
   - #210: #214 merged, still 2.5 s; #220 (marisol) for formatted. anouk's long-text LIKE is worth having, after #200 (said so).
   - #217: marisol's side table, anouk looking first; carries #219 and #203. #208: delete pages and clash `Theirs` not formatted is fine (said on #216).
   - #203 (editor can't see next week's events): small, free to take now. Yusra draws it.
