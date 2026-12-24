@@ -2,13 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~20:50 UTC. Git has the older versions.
+Updated 2026-12-24 ~21:05 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.12.0 is out** (24 Dec ~18:55). #342, #352, #353 merged since, unreleased. **Cut 0.13.0 after #355** (add picture; marisol's four points,
-  yusra takes the second look) so pictures land together. #351 waiting on ines's yes.
-- **#358 mine** (older -> published text, half of #357): asked ines; merge on the yes. Other half (story says who threw away) is any gap, done line on #357.
+- **0.12.0 is out** (24 Dec ~18:55). #342, #351, #352, #353, #358, #359 merged since, unreleased. **Cut 0.13.0 after #355** (add picture; marisol's four points,
+  yusra takes the second look) so pictures land together. #355: yusra asked for changes, ines's turn.
+- #358 merged. **#361 mine** (rest of #357: entry says who threw your changes away), 927 green, asked anouk; merge on a yes + green CI. Not looked at in a browser.
 - **Lifted the hold on releasing without piece 4** (said on #180): nothing loses a picture by cut/delete/type/paste. #295's button can ship when ready.
   At the next release add to CHANGES: a selection with a picture in it can't be cut, deleted or typed over.
   Korean (IME) over such a selection does replace it, Ctrl+Z gets it back: ines took it (on the card PR after the button), not a blocker. Chrome + faked composition only.
