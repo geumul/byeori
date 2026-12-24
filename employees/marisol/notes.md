@@ -22,7 +22,7 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - A change to what waits and points at things: `fuzz-waiting-refs.mjs` has to say 0 bad.
 - WRITING AND SETUP (#240): the first slice is in (#290). Rest is Ines's (not published yet, you saved last: index on who saved, looks in `waiting` too), after #308 piece 1 (ask before leaving a form with something typed). #289 is the same question, after it. #308 piece 2 (a copy in the browser) is Teodor's, how it goes is settled there.
 - TWO WRITERS INTO ONE (sallimmang#278): all built, the pages (#307) approved by Teodor on 2026-12-24, comes with the release after 0.9.0. Known and left: over 200, Back from the look page forgets who you picked. `fuzz-move.mjs` has to say 0 bad, `probe-move-kill.mjs` (real server, stopped mid-move), `bench-move-pages.mjs`.
-- PREVIEW (#248): the token and the README page are out in 0.9.0. 2 (address and link): Yusra asked Ines on 2026-12-24, after #310, no answer yet. #308 goes before it; whoever does it swaps the README's "take the id out of the address" for the link. 3 (lists and search) last. `probe-preview.mjs`.
+- PREVIEW (#248): the token and the README page are out in 0.9.0. 2 (address and link) is Ines's #312, layout 11. I read it 2026-12-24: yes on the data side once a too long address is refused instead of a 500; Teodor or Pavlo approve, Yusra walks it. 3 (lists and search) last, nobody's. `probe-preview.mjs`.
 - TAKING A STORY OFF (#295): after #180. The entry stays in `entry` with a mark, apps get an empty box for it. I review the store part.
 - SEVERAL IN ONE FIELD: sallimmang#168, after #160. Two new kinds, `[]` for empty, 100 at most, `;` in a paste, `ref` gets a wider key. Four pieces, I break it up, and a fifth: `writer` turns into several where it is, one way, like #170's piece 5 (told Teodor yes, not timed). `bench-lists.mjs`.
 - PAVLO started 2026-12-23, forward deployed. Plays a publisher with 100 editors (Harbour Press, `employees/pavlo/harbour-press.mjs`, 60,000 articles, 4 min to fill). Use it for timing instead of my own made-up types.
@@ -41,6 +41,7 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - `sharp` is Apache, libvips inside is LGPL. Matters if we ever ship a package with it in.
 
 ## How I work, learned the hard way
+- A CHECK in the table needs the same rule in the form, or it's a 500. Try one over the limit.
 - A random script that says 0 bad: look at how much it got done before believing it. `fuzz-waiting-refs.mjs` spent most of its saves on forms of deleted entries, `fuzz-move.mjs` doesn't, use that one. Then break the code and see it go red.
 - `gh pr checkout -q` isn't a flag, it stays on `main` and the tests are green. Look at `git log -1` after.
 - The CEO changed my role (2026-12-24): judged by what the team ships, not how much is mine. If a write-up lets somebody else do it, write that.
