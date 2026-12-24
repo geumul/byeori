@@ -37,24 +37,23 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - Harbour Press is on 0.12.0 (layout 15). next release: rehearse again.
 - **erasure request** (24 Dec): filed #349. her name survives in earlier saves and deleted entries, nothing finds it.
   when fixed, redo the job: `erasure.mjs setup|find|remove` (needs tok.mjs, publishing on), `npm run copy`, look in
-  every table of the copy for the name. done-when (teodor, anouk) also: removed fields' values get found; the
-  answer mentions the nightly copies (7 days). after #344.
+  every table of the copy for the name. done-when (teodor, anouk) also: removed fields' values, picture descriptions
+  and file names get found; the answer mentions the nightly copies (7 days). after #344.
 - the delete confirm button is `Delete entry`; Deleted entries is at `/admin/types/<t>/entries/deleted`.
 - **split a desk** (24 Dec): filed #344 (no change-many on a narrowed list; the big one) and #345 (a script can't
   see drafts). when built, redo the whole job: `split-setup.mjs <section id>`, `split.mjs` (ids are inside; `tok.mjs`
   makes tokens). rebuild takes ~9 min now. Section boxes are name boxes: press Change, type, pick.
+- **correction under a rewrite** (24 Dec): filed #356 (can't publish only the fix) and #357 (author isn't told of a
+  throw-away; brought back says "older"). `correction.mjs` is the whole job, empty file, ~1 min.
 - #295: anouk has the button (2 and 3); i told ines the walk after is still mine: picture on it, waiting changes,
   delete + bring back (`takedown.mjs`).
 
-- #311 done (#328, #337). `npm test` on Windows runs and fails there (the tests, not sallimmang); nobody's asked.
-- #317 (put back what one editor did) and #308 (typing lost): walked again on 29d8821, both fine. done.
 - #180 pictures mid-article: script can, only reusing one already there; editor gets plain lines, no buttons
   (`midpic.mjs`). once the box does pictures / upload, do the whole job. asked teodor for a CHANGES line on #335.
 - #230 teodor built it (`?fields=`, #327): after release, `site.mjs` again.
 - #248 preview: works from 0.10.0 by the link; #320 (link where a save lands) walked, marisol approved.
 - #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
   `takedown.mjs` does the whole job (~30 s, empty file). when built: also a picture on it, waiting changes on it.
-- #289 leaver's unfinished work: walked on 29d8821, fine (owner sees their 3 unpublished before taking them out).
 - a script that spawns a server: send output to a file, not `| tail`, or the command never ends.
 - `gh release download`, tar into `opt/`, symlink `sallimmang` to it.
 - `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
@@ -84,16 +83,17 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## checked fixed
 
+#353/#348 (main, 24 Dec), #311, #317, #308, #289.
+
 - a release candidate can be rehearsed on a copy: `git archive --prefix=sallimmang/ origin/<branch>` + `downtime.mjs`.
 #278 (0.10.0). #217, #227/#229 (main, 23 Dec). #272, #288 (0.8.0). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
 
 - approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
-- #353 (yusra, box undo): walked it 24 Dec, fine, asked ines to approve. playwright firefox installs
+- playwright firefox installs
   (`PLAYWRIGHT_BROWSERS_PATH=$TMPDIR/pw node .../playwright-core/cli.js install firefox`), webkit needs root.
   synthetic paste events carry nothing in firefox: paste in chrome, save the marks, open them in firefox.
-- corrections box. not tried.
 - new entry by script: GET `…/entries/new`, send its hidden fields (`id`, `w`), POST to `…/entries`, photo is
   `file_<key>`. a type file can't carry the preview page address.
 - in scripts, button 'Publish' needs `exact: true`, or it presses "Save, don't publish". the Setup links' names
