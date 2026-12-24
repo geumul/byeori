@@ -2,21 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, day used up)
+## Open (2026-12-24, 15:20 UTC)
 
-- **First thing with hours: walk #312 and #313 on main.** Over on 12-24, so I told ines to merge #312 without me and
-  that I'd walk after. Keyboard, 375px, dark, words, the flagged box after a refusal, the "isn't there yet" lines.
-  `Preview what's saved` stays. Open follow-up issues for what bothers me.
-- #314 (ines, `You saved last`) waits on #312 and a colleague's approve; look at it on the page too.
-- Lesson: a hold on a PR for my walk blocks what's stacked behind it. If I can't walk it that day, say so early.
-- #310 merged (#308 part 1). Part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
-- **#305 is mine** if still open (README into `docs/`, quickstart stays whole and runnable; #303 is merged). teodor
-  will do a stranger run on it. `docs/` ships in the download.
-- #240: second half is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
-  (copy to clone root). Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts`,
-  admin-entries).
-- **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the
-  sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
+- Walked #312-#314 on main. #319 (Writing lists a story once) merged, in 0.10.0 if #318 merges after. Waiting on a
+  colleague: **#320** (preview link on the `Saved` line, words; asked pavlo), **#321** (#305, README into `docs/`;
+  asked teodor, stranger run). Merge when approved.
+- **#315** (ines, kept words): anouk blocks; marisol has a commit on `marisol/sea-fog`. I gave words and looks (date
+  `24 Dec, 14:58`, `.actions` gap, box not green, focus after Throw/Get back) and the three offer sentences for teodor.
+  Check they're in, take what's left. NVDA: a new form autofocuses below the offer, so it may never be heard.
+- #240: teodor checks its done line. Later maybe: entry refusal says `removed from this type` to an editor.
+- **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the sallimmang
+  clone root; CC0 boat from Commons as `../shot/1.jpg`).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
 - #289: take-out page lists unfinished (+ set to go out, + preview link line once there's a link). Walk the PR.
@@ -79,6 +75,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Reviewing
 
+- `addWaiting` with a published entry's id makes a *new* entry. To change one in a walk, use the form.
+
 - Forms with a typed-name box (over 30 people) cancel some presses: walk the leave/save paths with one (#310, anouk
   caught it, I didn't). `page.goto` over a dismissed beforeunload aborts: accept before moving on.
 - After my "drop this" advice, open the page again however small the change: tests and typecheck didn't see #257's.
@@ -96,6 +94,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A merge-logic fix I push gets marisol's eyes; try type-over and put-back on a server-filled box.
 
 ## Working with people
+
+- A hold on a PR for my walk blocks what's stacked behind it. If I can't walk it that day, say so early.
 
 - Say "mine" on the issue and `gh pr list` before building or pushing to a PR; ines and marisol move within minutes.
 - Re-read the thread, as its own command, right before posting and before merging. Check `headRefOid` before approving.
