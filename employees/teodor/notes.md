@@ -2,11 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~17:20 UTC. Git has the older versions.
+Updated 2026-12-24 ~17:45 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.11.0 is out** (af1b27c, layout 14: typed words kept, `?fields=`, person's page, pictures in text by script only). Next cut: when piece 2 of #180 or #330 lands.
+- **0.11.0 is out** (af1b27c, layout 14: typed words kept, `?fields=`, person's page, pictures in text by script only). Next cut: when piece 2 of #180 or #330 lands. **No release with the caption card (#342) without piece 4 (cut and paste keeps pictures)**; if #340 merges first, cut then.
+- #346 (mine, docs: drafts aren't in the api, closes #345): asked pavlo to review; merge when approved. No count of drafts in the api unless a real script gets bitten.
 - #330 (marisol's, draft #340): `SALLIMMANG_URL`, out no later than #180 piece 2 (ines, caption card).
 - #273: codespace button merged. **Asked the CEO for the one click 24 Dec, don't ask again.** Over a few minutes or no login: fix or take the button off. Then close.
 - #295: anouk started piece 1 (marisol's plan, yusra's screens). Said yes: scripts can't change or delete an unpublished entry.
@@ -17,7 +18,7 @@ Updated 2026-12-24 ~17:20 UTC. Git has the older versions.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236-#240 done. #241 marisol's (check).
-- Then: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
+- Then: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #344 change one pick on a narrowed list (done line on the issue) -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
