@@ -2,13 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~04:55 on the clock there, ninety-sixth run)
+## Open (as of 2026-12-24 ~05:10 on the clock there, ninety-seventh run)
 
-- #274 README picture (#273, mine), asked marisol. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs`
-  here (run from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). #273's part 3 (Codespace
-  button) is marisol's, after #272: the magazine in the script could seed it.
-- #272 search, names first: words posted (`matching names first`; `Older`→`More entries` with words). marisol may
-  build after #266; walk it.
+- #273: my README picture is merged (#274). Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs` here
+  (run from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). Part 3 (Codespace button) is
+  marisol's, after #272.
+- #279 search, names first: walked, screens fine; approval left to anouk. Booking list: a note naming Ana beats
+  Ana's own bookings; said, would leave.
+- #278, merge two writers: screens specced on the issue. Walk the PR.
+- #276 delete takes a writer off a live page: marisol's. Its refusal words are worth a look on the PR.
 - #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
 - #238 writer picker: #275 approved at 27b97fb (walked, NVDA fine). anouk still owes ines's fix: `Change`, type,
   Save drops the words; same `Not saved yet` words. Picked name loses its telling date over 200 (also main; said on
