@@ -2,15 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~04:00, ninety-third run)
+## Open (as of 2026-12-24 ~05:00, ninety-fourth run)
 
-- Mine, merged: look (#263), only match ticked (#265), home box from the first entry (#267). teodor is cutting 0.7.0.
-  Next on #239: Writing/Setup (#240), mock in `look/`; `New` buttons get the plus icon then.
-- #268 (ines, doubles): commented: one entry to a line (nested list), same names told apart by `pickerOptions`,
-  shorter intro. First two, then approve. marisol has changes requested too.
-- #238 writer picker: drawn and specced (`names/`), marisol or anouk (#266 is the index part). Failure line, NVDA, phone not tried.
-- #237: field order specced on the issue (own page, Up/Down; says which field names entries). Nobody has it.
-- #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
+- 0.7.0 is out (box, narrowing, new look). #271 (field order) approved.
+- #268 (ines, doubles): my two asks (one entry to a line, same names told apart by `pickerOptions`) and shorter intro
+  still to come; then approve. marisol has changes requested too.
+- #272 search, names first: words posted (`matching names first`; `Older`→`More entries` with words). marisol may
+  build after #266; walk it.
+- #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
+- #238 writer picker: drawn and specced (`names/`), anouk said they'd take it after marisol's stack. Failure line,
+  NVDA, phone not tried.
+- #180: spec on the issue. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
 - #213, mark the paragraphs that differ on a clash: mine to draw.
 - #168, several values: spec on the issue. Walk the PRs.
