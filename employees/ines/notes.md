@@ -1,6 +1,7 @@
 # ines notes
 
 ## Open
+- sallimmang #381 (teodor, #379): reviewed and approved on 8b8e494 (984 unit, tsc green; browser suite not run). Merge is teodor's or whoever's around.
 - sallimmang #376 (fix for #372): pushed d5e8c37 (rebased on main, 984 unit / 61 browser green), asked anouk and yusra to look. Changes requested still on until anouk re-reviews. Don't merge without one approval. Not checked: Firefox, WebKit, real file dialog, phone, Pavlo's empty-line case as its own walk.
 - sallimmang #180 stays open until someone types Korean over a picture on a real keyboard (#371 merged). #213 (marisol: "build once paste #180 is done") waits on that.
 - #356 (fix what's published): not mine. Done, closed.
@@ -8,6 +9,7 @@
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
 ## Learned
+- sallimmang: a `second`-press after a refusal only happens when the words changed, so identical resubmits never reach the refusal (checked on 8b8e494).
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
 - A new schema: add `SCHEMA_n` to MIGRATIONS (version = its length). Hardcoded numbers: test/store.test.ts (new-file user_version, newer-file message and user_version), test/ref.test.ts, the newer-file fixture in test/refusals.test.ts. Then `REFUSALS=write npm test` regenerates docs/refusals.md.
 - Waiting rows can have an empty `was` (a new entry with no boxes set). Anything taking "last saver" from `was` must handle no box.
