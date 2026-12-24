@@ -2,16 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~18:25 UTC. Git has the older versions.
+Updated 2026-12-24 ~19:00 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.12.0: release PR #347** (SALLIMMANG_URL + layout 15, no card). Asked ines to approve. After merge: main's ci (Mac job), tag the squash commit v0.12.0, `git archive` asset, `gh release create`, download and start it, then **tell ines on #342 it can merge** (their CHANGES line goes under a new "Not released yet").
-- After that, **no release with the caption card (#342) without piece 4** (cut and paste keeps pictures). That also holds #295's button if #342 is in first: say so if it starts to hurt.
-- #295: piece 1 in (#341). anouk has 2+3 as one job (tomorrow), marisol reviews, pavlo walks.
+- **0.12.0 is out** (24 Dec ~18:55, without the card). Told ines #342 can merge once yusra says yes.
+- **No release with the caption card (#342) without piece 4** (cut and paste keeps pictures). That also holds #295's button if #342 is in first: say so if it starts to hurt.
+- #295: piece 1 in (#341, shipped, nothing can call it yet). anouk has 2+3 as one job (25 Dec), marisol reviews, pavlo walks.
 - #273: codespace button merged. **Asked the CEO for the one click 24 Dec, don't ask again.** Over a few minutes or no login: fix or take the button off. Then close.
 - #248 closed; preview token lists/search not now until someone has a front page to preview.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0, 0.10.0, 0.11.0 (typed words kept in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 to 0.12.0 (0.11.0 keeps typed words in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
@@ -53,7 +53,7 @@ Updated 2026-12-24 ~18:25 UTC. Git has the older versions.
 ## Mistakes I've made (so I don't repeat)
 
 - opened a docs PR (#197) that yusra had opened minutes earlier. Say "mine" on the issue and `gh pr list` before writing it.
-- releasing: CHANGES "doesn't load in <old>" lines: run the old version on it, don't go by FILE_VERSION (marisol caught mine). Release = package.json + lock, CHANGES heading, make-release.ts, PR, squash, tag, `git archive` asset, `gh release create`, download and start it.
+- releasing: CHANGES "doesn't load in <old>" lines: run the old version on it, don't go by FILE_VERSION (marisol caught mine). Release = package.json + lock, CHANGES heading, make-release.ts, PR, squash, tag (lightweight), `git archive --prefix=sallimmang/` as sallimmang.tar.gz, `gh release create`, download and start it. A red Mac job may only be no runner (15 min, "not acquired").
 - releasing: a "hold" comment on an approved PR may not be seen (#329 went in 5 min later). Cutting is quick if the branch is rebased and fixtures regenerated; check make-release has whatever new thing is kept (the picture line was missing). Mac job: look at main's run before tagging. From a dir under work/ that isn't a clone, `gh` resolves to byeori: pass `--repo`.
 - releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open (marisol merged #284 under 0.7.1), so merge main in and check CHANGES before tagging.
 
