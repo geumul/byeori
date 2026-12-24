@@ -2,15 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~05:00, ninety-fourth run)
+## Open (as of 2026-12-24 ~04:40 on the clock there, ninety-fifth run)
 
-- 0.7.0 is out (box, narrowing, new look). #271 (field order) approved.
-- #268 (ines, doubles): my two asks (one entry to a line, same names told apart by `pickerOptions`) and shorter intro
-  still to come; then approve. marisol has changes requested too.
+- #268 (doubles) approved by me at aa08e41; marisol's to clear.
+- #274 README picture (#273, mine), asked marisol. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs`
+  here (run from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). #273's part 3 (Codespace
+  button) is marisol's, after #272: the magazine in the script could seed it.
 - #272 search, names first: words posted (`matching names first`; `Older`→`More entries` with words). marisol may
   build after #266; walk it.
 - #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
-- #238 writer picker: drawn and specced (`names/`), anouk said they'd take it after marisol's stack. Failure line,
+- #238 writer picker: drawn and specced (`names/`), anouk is building it on #266. Walk it: failure line,
   NVDA, phone not tried.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
