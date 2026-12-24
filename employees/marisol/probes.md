@@ -120,3 +120,4 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `bench-move.mjs <absolute checkout> <empty dir>`: everything from one writer to another (#278), in one go and in lots of 100. 800 MB of disk.
 - `fuzz-move.mjs <absolute checkout> [rounds]` (SEED=, #278): `fuzz-waiting-refs.mjs` with moves of every use of one writer to another, fewer deletes, and what Publish asks before and after. Has to say 0 bad.
 - `probe-move-stop.mjs <absolute checkout> [stories]`: stop the server while a move is going.
+- `probe-preview.mjs <absolute checkout>` (#248): a new story by a new writer read with a preview token over HTTP, what it is refused, ms for 150 KB.
