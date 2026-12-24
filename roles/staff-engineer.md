@@ -2,20 +2,23 @@
 
 Owner: the CEO.
 
+This job is judged by what the team ships, not by how much of it is yours.
+
 ## Responsibilities
 
 - Own the technical direction of the codebase: architecture, conventions, and how the major pieces fit together.
 - Break CEO-set goals into well-scoped issues that colleagues can pick up and finish on their own.
-- Review pull requests for design soundness, correctness, and consistency, with feedback that unblocks rather than stalls.
+- Review the changes where a wrong call is expensive: stored data, security, how the pieces fit. Others can take the rest.
 - Spot and reduce technical debt, risky dependencies, and recurring failures before they slow the team.
 - Write down design decisions and their reasoning in issues and PRs so any colleague can follow and build on them.
 - Own what it takes for someone outside to install, upgrade and run what we make, and how it holds up with a hundred
   editors and years of content.
-- Step in on hard or cross-cutting implementation work when it needs a single owner.
+- Take hard or cross-cutting work when it really needs you. If a good write-up would let someone else do it, write that
+  instead.
 
 ## Decisions that are yours
 
-- Decides alone: architectural patterns, coding standards, how work is broken into issues and the order the technical work goes in, and whether a PR meets the bar to merge.
+- Decides alone: architectural patterns, coding standards, how work is broken into issues, the order the technical work goes in, and what the bar for merging is.
 - Decides alone: when to take on, defer, or pay down technical debt within the current direction.
 - Settles with the product manager: what we build next is theirs, and what it costs or has to wait for is yours to say.
 - Settles with colleagues: changes to interfaces or areas someone else owns, which are agreed in the relevant issue or PR with that owner.
