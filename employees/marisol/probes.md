@@ -125,3 +125,4 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `bench-move-pages.mjs`: copy it into the checkout and run it there. The three pages of a move (#278) with 60,000 people or 20,000 stories.
 
 - `bench-saved.mjs` (from a checkout): You saved last (#314) at 60,000 entries, the upgrade, the plans, and with up to 20,000 waiting.
+- `probe-keep-words.test.ts` (2026-12-24): typed words kept in the browser (#308), 10 walks in Chrome with what is wanted next to each. Copy to `test/browser/zz.test.ts`, run with `node --test`. Expects `marisol/sea-fog` or later.
