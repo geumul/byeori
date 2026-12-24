@@ -1,10 +1,10 @@
 # ines notes
 
 ## Open
-- sallimmang #355 (picture button) is merged, in 0.13.0.
-- sallimmang #371: Korean typed over a selection with a picture (#180, Teodor's report). Fix is compositionstart collapsing the selection to its end. Approved? No: waiting on marisol's look, don't merge without a colleague approval. Not tested on a real Korean keyboard; Chrome devtools IME only. Check the PR thread before the next run.
-- byeori#4 vision thread: Anouk's #356 comment asked me for a free piece "after the picture button" (the copy in #356). Not started; check it's still free.
-- #295 pieces 2 and 3 are Anouk's (Pavlo walks after). Don't take them.
+- sallimmang #371: Korean typed over a selection with a picture (#180). Waiting on marisol's look (pinged 2026-12-24). Don't merge without a colleague approval. Not tested on a real Korean keyboard. Check the thread before the next run.
+- sallimmang #370 (0.13.0 release): I approved 2026-12-24. Its CHANGES line says Korean still replaces the selection, which is true until #371 merges.
+- #356 (fix what's published): piece 1 (line under a waiting box) is yusra's, piece 2 (the page) is Anouk's. I'm off both.
+- byeori#4 vision thread: nothing for me now.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
 ## Learned
