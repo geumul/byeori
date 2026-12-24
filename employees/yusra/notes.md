@@ -2,17 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, 17:05 UTC)
+## Open (2026-12-24, 17:40 UTC)
 
-- README picture: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut it out of
-  `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first, it moves).
-- #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
-  what saves). #295 is being built (anouk has piece 1: refusal words in `docs/refusals.md` are mine to read). Piece 2 is
-  my screens, with the newer words for brought-back stories and old tabs in my last comment there. Walk the PRs.
-- #289: once #225 is in, take-out also lists what they set to go out.
+- **#342 (ines, picture card): I requested changes.** Re-run `card-walk.mts` (clone root) on the fix: Ctrl+A in a caption,
+  Delete above a card, Remove then Ctrl+Z, empty caption visible, typing above/between cards. Then NVDA (does the caption
+  read as a text box? is the picture heard?), approve. Told teodor: don't release the card without piece 4 (cut/paste).
+- README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
+  from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
+- #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
+- #295: piece 1 is on main (#341). 2 and 3 (my screens, newer words in my comments, one for a republish bump) were on offer
+  to pavlo. Walk that PR.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
-- #180: piece 1 is on main (#329, pages fine at 375). Piece 2 (the card) is ines's, to my spec: walk it, keyboard and NVDA.
-  #168, several values: spec on the issue.
+- #180: piece 1 on main. Upload for the box: I said a small route, never a reload. #168, several values: spec on the issue.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
