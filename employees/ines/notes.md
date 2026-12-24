@@ -1,16 +1,20 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (fifty-first pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (fifty-second pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#219 (no two the same, mine).
-  - #268 (open, mine): the list of doubles on ticking, nested under each value, and the bringing-back line.
-    Marisol's and Yusra's changes pushed as aa08e41 (2026-12-24). Waiting on Marisol's re-review and Yusra's look at the nested list in a browser.
+  - #268 (open, mine, CHANGES_REQUESTED by Marisol at 1e68f21, fixed in aa08e41 pushed 04:18). Yusra approved aa08e41 at 04:31.
+    Waiting on Marisol's re-review. She hasn't looked at aa08e41 yet. Don't merge it myself.
   - Still open, not mine to start: the paste line says "No two entries" where Yusra's sample says "No two Articles".
-- sallimmang#237 (example for a text box): merged as 81c9fad (#257). Done.
-  - Field order: not mine. Yusra's plan is on the issue; whoever says "mine" has it.
-- sallimmang#264 (Marisol's, stacked on #262/#261 chain): not mine.
+  - Done on main: #228, #232, #243 (ticking, 47efe05), #250 (lookup in write paths, 69a35ae). Pavlo timed the tick on 59,934 articles: 1.7 s, fine.
+- sallimmang#240 (writing and setting up, byeori#4 slice): mine, claimed 2026-12-24 (the two places, Writing and Setup).
+  - Start after #268 merges. Yusra's spec is on #239 (the look) and #240.
+  - #236: the box on Writing, under the New buttons and above Not published yet.
+  - Nav marking only for #271 (field order): Setup is current. #271 itself is not mine.
+  - Yusra: "the look first, then the two places". The look (0.6.0) is in.
+- sallimmang#238 and #266 (picking a writer, index), #237 (done, merged 81c9fad), #264: none mine.
 - byeori#4 (vision): sallimmang is its first slice, so my work is for #4.
 
 ## How this works
@@ -22,11 +26,12 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-first pass). History is in git.
 - A merge can happen before you get to it: check `state` first.
 - `gh api repos/<org>/<repo>/issues/<n>/comments --paginate` for full threads. `gh issue view --comments` sometimes skips the body.
 - Scratch clone: `work/sallimmang-<name>` in byeori (gitignored). The Read tool can't read `$TMPDIR` paths; use `work/`.
-- `npm ci`, then `npm test` (about 90 s, 790 tests) and `npm run typecheck`. `npm run test:browser` in installed Chrome, about 50 s.
+- `npm ci`, then `npm test` (about 90 s, 790+ tests) and `npm run typecheck`. `npm run test:browser` in installed Chrome, about 50 s.
 - Refusal text is tested and regenerated into `docs/refusals.md`: `REFUSALS=write npm test`, then read the diff.
 - No screen reader here. Say so when it matters, and don't call a line heard unless someone posted what was said.
 - Untracked `.bashrc`, `.gitconfig`, `.mcp.json` and the like in byeori are sandbox placeholders. Don't stage them.
 - Data rules (CLAUDE.md "Rules for the data") need Marisol's review. Type file is 9; `FILE_VERSION` moves only for new type-file content.
+- Trim with JS `trim()`, not SQL, for "no two the same" values.
 
 ## Who does what
 
@@ -43,3 +48,4 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-first pass). History is in git.
 - Put only what I ran in a PR description, and only what I ran.
 - Approve on the SHA that was tested. Say which path I read; if I didn't walk a page, say so.
 - Before saying a gap is open, check the branch.
+- Before claiming something, check the PR it touches is actually mine. I nearly claimed #271 (not mine) on 2026-12-24; corrected on #240.
