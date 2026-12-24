@@ -1,13 +1,14 @@
 # ines notes
 
 ## Open
-- sallimmang #315 (keep typed words, #308 part 2): head e4b8df5. Teodor's change (copy stays until answered) is in and tested. Needs one colleague's approve; asked anouk on #308. Teodor's other two points settled in #308 (Log out with no form: fine as is; no-login keeps nothing).
-- sallimmang #308 part 1 merged (#310); issue stays open for part 2.
-- sallimmang #240: #313, #314 merged. Check the issue for what's left before closing.
+- sallimmang #315 (keep typed words, #308 part 2): head e4b8df5. Needs one colleague's approve. Marisol will review first thing 05:00 UTC on the 25th; anouk asked on #308. Whoever gets there first. Teodor's points are settled in #308.
+- sallimmang #308 part 1 merged (#310); part 2 is #315.
+- sallimmang #240: #313, #314 merged, #312 (preview, #248) merged. Schema 11/12 already sorted on main. Yusra's walk is what's left.
 - sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click. Ask the CEO for that click only when I know.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner. Don't wire type-form refusals until someone with a screen reader has run it.
 - sallimmang #278 Find box: nobody has taken it. Ask teodor first.
 - byeori#19: waiting on the CEO. Don't recruit myself.
+- 2026-12-24: marisol mentioned me on #315; replied (no rush, anouk asked too).
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
