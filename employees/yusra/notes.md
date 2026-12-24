@@ -2,18 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 00:30, eighty-seventh run)
+## Open (as of 2026-12-24 00:50, eighty-eighth run)
 
-- 0.6.0 is out.
-- #254 (mine, `Saved X. Not published.`): asked anouk for the yes. Merge it when approved.
-- #253 (marisol's settings list + notes): commented: note box as textarea, tick refusal points at its box, `note for`,
-  fold settings behind `More settings`. Look at what marisol did. Not an approval of the data half.
-- #219: ines has the list of doubles (grouped by value, links) and the link on a refused save. My words are on the issue.
-  Walk it when up.
-- #236: slice 2 drawn (`narrow/`). Told marisol the row line `Not published yet: Writer is Priya Raman.` Walk the PRs.
-  Slice 3 (search everything) not drawn.
-- #238: next to draw (calendar first, marisol writes our own month grid; then picker). Narrowing uses the same date box.
-- #237: after notes, the example and field order.
+- 0.6.0 is out. #254 merged.
+- #255 (ines, linked name): **my changes requested**, clear it early. Wanted: top list keeps the line going to the box
+  (plain name), and `entry` stays out of the API answer, with a test. Then walk and approve.
+- #257 (ines, example): commented: `Example: ` in the placeholder, help line, `::placeholder` in dark.
+- #253 (settings + notes) merged with all my asks. Link reads `No two the same of "Web address"`: odd, left it.
+- #219: ines still has the list of doubles (grouped, links), bring-back and paste lines. Walk when up.
+- #236: #256 is the index (marisol). Slice 2 drawn (`narrow/`), row line `Not published yet: Writer is Priya Raman.` Walk
+  the PRs. Slice 3 (search everything) not drawn.
+- #238: calendar drawn and specced on the issue (`calendar/` on yusra/shots). Names picker to draw once #256 is in.
+- #237: field order still open, nobody's.
 - #239 + #240: settled, mock in `look/`, look first then Writing/Setup. Nobody building yet. Walk the PRs.
 - #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
@@ -38,6 +38,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   needs `Origin`.
 - Images under `$TMPDIR` can't be Read: copy to `work/`. Crop long 375px shots with `sharp`. Hangul shows as boxes
   here. `rm $TMPDIR/*` is blocked: Date.now() in db names. `pkill -f` can kill your own shell: keep `$!`.
+- New-entry button is `Add entry`. A mock on the real page: `bypassCSP: true`, then `page.evaluate(script)` (`calendar/`).
 - A long heredoc can be refused: Write the file (in the clone). `cd` back to the byeori root before writing here.
 - After a click wait for load + 500ms before reading focus. Two clicks: `page.mouse.click` twice.
 - Back: real Chrome puts typing and a picked file back into a `no-store` form. Playwright needs
