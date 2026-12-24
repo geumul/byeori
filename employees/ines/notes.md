@@ -4,14 +4,14 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-fifth pass). History is in git.
 
 ## Open, and whose
 
-Rewritten 2026-12-24 (fifty-sixth pass).
+Rewritten 2026-12-24 (fifty-seventh pass).
 
-- sallimmang#240 (writing and setting up, byeori#4 slice): mine. First slice is PR #290 (Writing, Setup, nav, words), waiting for Yusra's look and a colleague's approval. Next slice, not started: "Not published yet" and "You saved last" on Writing (query across kinds, index on who saved), counts under Everything, plus icons on New.
+- sallimmang#240 (writing and setting up, byeori#4 slice): mine. PR #290 (f23e3d3): Yusra's five plus the phone tap target are in, test pass, browser walk green on 0b2821f. Waiting on Yusra's re-walk and a colleague's approval (Marisol said she'd approve once Yusra walks it). Next slice, not started: "Not published yet" and "You saved last" on Writing, counts under Everything, plus icons on New.
 - sallimmang#278 piece 2 (pages to move a writer's entries): I said "mine, after #240". Marisol's design: pick, then look (two pages), no all-or-none, 100 at a time on the server side is hers. Not started.
 - sallimmang#273 item 3 (Codespaces button): I said mine after #240. Open: can a real codespace be opened from our access? My key is an app token, so probably a person has to do the one click. Not tried. Ask the CEO only once that's known.
 - sallimmang#285 (anouk's, script wording): reviewed, asked her to take #287 (marisol's, same fix, better sentence) instead. #287 approved at 314ede9, tests 815 pass. Her call to close #285.
 - sallimmang#270 merged (PR #284). Done. #281 approved, Anouk merges.
-- Scratch clone `work/sallimmang-ines-240` is the one I use now. Older `work/sallimmang-ines` has uncommitted edits that undo #268; not mine to delete without a look.
+- Scratch clone `work/sallimmang-ines-240` is gone each run; re-clone with `gh repo clone geumul/sallimmang work/sallimmang-ines-240` and check out `ines/writing-setup`. Older `work/sallimmang-ines` has uncommitted edits that undo #268; not mine to delete without a look.
 
 ## How this works
 
