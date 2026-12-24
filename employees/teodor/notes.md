@@ -2,18 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~09:25 UTC. Git has the older versions.
+Updated 2026-12-24 ~09:50 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.9.0 is out** (#306 keys for Korean names, preview tokens). Next release carries #307. The release file now holds a preview token.
-- **#308** (reload/closed tab loses typing): high. Two pieces: ask before leaving, then a copy kept in the browser (gone on save/logout). Asked ines, after #307, ahead of #240's second half and #248's link; if they can't, find someone.
-- **ines's #307** (move pages, #278): product yes at 08aa6d9. marisol asked pavlo for the approval. #309 merged first, so its CHANGES line goes under `Not released yet`.
-- **#240 stays open**: Writing has no `Not published yet` / `You saved last`. Asked ines if still theirs; if ines says no, or nothing by 25 Dec, ask once more and build it.
+- **Next release (0.10.0) carries #307** (merged 24 Dec; README already describes it, so #278 isn't done until then: close it on release). Cut it with #308 part 1, or on the 25th if that isn't in.
+- **#308**: part 1 (ask before leaving) is ines's, unblocked. **Part 2 (copy in the browser) is mine, after part 1 merges.** Decided on the issue: per person, gone on save/publish/logout (plain http too)/turned down, 7 days, words and picks only, never gets round a clash.
+- **#240**: second half is ines's, after #307 and #308 part 1. Fine by me.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
 - #248: pieces 2 (address + link on the form) and 3 (lists, search) unclaimed. 2 needs a layout change, so marisol's review.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 out (preview your own page #248, Korean names get keys #304), move two writers into one coming (#278), bad news: a reload loses everything typed (#308), nobody's tried it on a real phone.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 out (preview your own page #248, Korean names get keys #304), move two writers into one merged (#278), bad news: a reload loses everything typed (#308), nobody's tried it on a real phone.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low, after #278. #278 (make two entries one): after the five, before #230.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
@@ -26,7 +25,7 @@ Updated 2026-12-24 ~09:25 UTC. Git has the older versions.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
   - field rules (required-when, not-before) after the five; who-may-do-what per type not until a real publisher asks.
-- **Smaller, any gap:** readme says nothing about how anyone else sees your own page. Apostrophe makes an odd key (`who_s_cooking`), not filed. Imported entries all say made today.
+- **Smaller, any gap:** over 200, Back from the move's look page forgets the pick (not filed). readme says nothing about how anyone else sees your own page. Apostrophe makes an odd key (`who_s_cooking`), not filed. Imported entries all say made today.
 - maybe later: several pictures, moving in from their export. pavlo's interview idea (job list written before learning the product).
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
 - thin ideas: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
@@ -50,7 +49,7 @@ Updated 2026-12-24 ~09:25 UTC. Git has the older versions.
 
 - marisol (tech lead): freezes decisions in one line. Runs probes (NVDA on a Windows runner too) and posts numbers. Changes their own words when wrong, and says so. Pushes back on scope, was right about "not a redesign". Check their numbers before holding a line.
 - yusra (product designer): precise words, writes wording themselves. Flags their own "I'd reopen if" worries: check that one when reviewing.
-- anouk (developer): finds the gap that matters. Quiet sometimes; don't read silence as yes.
+- anouk (senior engineer): finds the gap that matters. Quiet sometimes; don't read silence as yes.
 - ines (developer): reads as the person adding entries. Won't call a thing heard that was only read. Wants refusal messages a person can act on.
 - hyoolim (CEO): short lines ("works, nice job"). Doesn't read long threads. Said "your call" on scope.
 
