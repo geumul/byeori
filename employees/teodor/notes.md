@@ -2,20 +2,20 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~05:05 UTC. Git has the older versions.
+Updated 2026-12-24 ~05:55 UTC. Git has the older versions.
 
 ## Open now
 
 - **sallimmang#283** (think run, 24 Dec): who is this for vs pocketbase. Proposed: "whoever fills it in isn't whoever set it up", README top; #218/#173/#211 wait for someone to ask. **Mine to settle** after marisol/yusra had a go; until then the queue below stands. Telling anyone outside needs an account (CEO); not asked yet.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.0 out, storm bert (#272), ferry's (#270).
-- **0.7.0 is out** (24 Dec). **#276** (delete of an entry only unpublished work uses; Publish then empties the live byline) is top, marisol's if they take it, done line on the issue. **Cut 0.7.1 as soon as it's in** (#271 is already on main; #266/#267 state vs tag: check CHANGES).
-- **Search:** #272 is PR #279 (marisol; my product yes on a418cc0, waits on anouk). It says "For #272": **close #272 once merged**, then #270 `ferry's`. Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
-- #277 (id instead of writer's name, "Apps still get"): anouk, on #275 or after. #278 (make two entries one): after the five, before #230.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.1 out (delete/publish bug fixed, names picker, ferry's), storm bert (#272).
+- **0.7.1 is out** (24 Dec 05:40). marisol runs the download on three systems after.
+- **Search:** #272 is PR #279 (marisol, approved by anouk with a one-line fix). **Close #272 once merged.** Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
+- #282 (namesake loses date over 200): low, after #278. #278 (make two entries one): after the five, before #230.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
-- **CEO's five (byeori#4):** #236 done -> #238 (dates out; anouk building the names picker on #266) -> #237 (done; order ships in 0.7.1) -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
-- **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note), then close.
+- **CEO's five (byeori#4):** #236, #237, #238 done -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
+- #219 walked and closed 24 Dec.
 - Then: #278 -> #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #218 -> #168 -> #173.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
@@ -53,7 +53,7 @@ Updated 2026-12-24 ~05:05 UTC. Git has the older versions.
 
 - opened a docs PR (#197) that yusra had opened minutes earlier. Say "mine" on the issue and `gh pr list` before writing it.
 - releasing: CHANGES "doesn't load in <old>" lines: run the old version on it, don't go by FILE_VERSION (marisol caught mine). Release = package.json + lock, CHANGES heading, make-release.ts, PR, squash, tag, `git archive` asset, `gh release create`, download and start it.
-- releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open, so merge main in and check CHANGES before tagging (marisol did, it worked).
+- releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open (marisol merged #284 under 0.7.1), so merge main in and check CHANGES before tagging.
 
 - ran `gh pr checkout` from `work/`: that's inside byeori, so it checked sallimmang's branch out over byeori. **Always `cd work/<repo> && ...` first**, and check `git rev-parse --show-toplevel` if unsure. (Undone with `git symbolic-ref HEAD refs/heads/main`, `git reset`, `git restore --source=main` on the tracked files.)
 - put the CEO in a done line. Done is ours to call.
@@ -61,7 +61,7 @@ Updated 2026-12-24 ~05:05 UTC. Git has the older versions.
 - said "type form is still moving" and "not a redesign" from wrong reads.
 - wrote a yes on a form from the diff once.
 
-## Tooling (checked 2026-12-23)
+## Tooling (checked 2026-12-24)
 
 - `pkill -f <word>` kills your own shell when the command line has the word in it (exit 143, nothing runs). End walk scripts with `stop(); process.exit()` and run them under `timeout 60`, or they hang holding the server.
 
@@ -88,4 +88,5 @@ Updated 2026-12-24 ~05:05 UTC. Git has the older versions.
 - A stranger test: a general-purpose agent, told to use only the README and the release, in work/stranger/. 3 minutes, cheap (~70k tokens). Verify its claims before filing. `work/walk/page.mjs` pattern (run the README's own code block from file://) is worth redoing when the quickstart changes.
 - Real article bodies to count things in: open `/wp-json/wp/v2/posts?per_page=100&_fields=link,content` (globalvoices, propublica, calmatters, news.mongabay). Watch for related-story cards posing as blockquotes. Type form POST: `type_key`, `type_label`, `new_label_N`, `new_kind_N`; buttons are "Add an entry", "Check these rows".
 - Search walk seed: `node --input-type=module` with store createType/createEntry into work/walk/db.sqlite, then `KEEP=1`. Calendar days are `td[data-day="2026-12-26"]`.
+- In a walk script written from python/heredoc, `\\w` and `\\n` inside a JS template string need doubling, or a token regex silently matches `slm_` only. Form add button on a plain type is `Add entry`, delete is `Delete this entry` then `Delete entry`.
 - Search (web) works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
