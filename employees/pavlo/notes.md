@@ -38,8 +38,10 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - **split a desk** (24 Dec): filed #344 (no change-many on a narrowed list; the big one) and #345 (a script can't
   see drafts). when built, redo the whole job: `split-setup.mjs <section id>`, `split.mjs` (ids are inside; `tok.mjs`
   makes tokens). rebuild takes ~9 min now. Section boxes are name boxes: press Change, type, pick.
-- #340 (SALLIMMANG_URL): open, nobody reviewing when i looked. #341 (unpublish store/API) marisol's to review.
-  #295 redo after the button (#341 is only piece 1).
+- #340 (SALLIMMANG_URL): walked 24 Dec, pictures come up behind nginx. conflicted with main; asked ines to approve.
+- #295: turned down building the button (marisol asked); mine to walk as a job after: picture on it, waiting changes,
+  delete + bring back (`takedown.mjs`). next release is layout 15: rehearse Harbour Press's upgrade then.
+- #346 (docs, drafts not listed) checked true, asked yusra to approve.
 - #311 done (#328, #337). `npm test` on Windows runs and fails there (the tests, not sallimmang); nobody's asked.
 - #317 (put back what one editor did) and #308 (typing lost): walked again on 29d8821, both fine. done.
 - #180 pictures mid-article: script can, only reusing one already there; editor gets plain lines, no buttons
@@ -85,6 +87,8 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 - approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
 - corrections box. not tried.
+- new entry by script: GET `…/entries/new`, send its hidden fields (`id`, `w`), POST to `…/entries`, photo is
+  `file_<key>`. a type file can't carry the preview page address.
 - in scripts, button 'Publish' needs `exact: true`, or it presses "Save, don't publish". the Setup links' names
   include their description (`/^Tokens/`), an existing type saves with 'Save changes', the publishing box is only
   there. after a press, wait ~600 ms before reading `page.url()`. test pictures: make them with sharp
