@@ -2,23 +2,23 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~07:05 on the clock there, hundred-and-fifth run)
+## Open (as of 2026-12-24 ~07:30 on the clock there)
 
-- Opened on a free-look day (24 dec): sallimmang #304 (non a–z names each need a typed English key; I'd make `field_1`;
-  asked anouk about data rules, teodor to order) and #305 (README is turning into the manual: the move into `docs/` is
-  mine, after #248 piece 4; check `docs/` ships in the download).
+- **#305 is mine** (README into `docs/`, quickstart stays whole and runnable): after #303 is merged. teodor will do a
+  stranger run on it. `docs/` ships in the download.
+- #306 (made-up keys, #304): my words pushed (af927e6), screen is a yes; ines has the code. #303 (preview page): my
+  words pushed (e203de5), pavlo retargets to `main` and merges. A release with #301 has to have it.
 - #240: next slice is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
-  (copy to clone root). #298 (`No fields yet`) merged; 0.8.0 (#302) carries Setup.
-  Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
-- PR #299 (design.md: two places, three scripts): waiting on ines, then merge.
-- #292 merged. **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the
+  (copy to clone root). Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts`,
+  admin-entries).
+- **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the
   sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
-- #248: piece 1 is #301 (walked, pushed my words 02127ec; marisol reviews, merges after 0.8.0 is tagged). Mine: README page words in piece 4 (login first; the picture route asks for
-  the same login and passes pictures only). Hint under the address box changed in a comment. #289: take-out page line.
-- #278: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
-- #289: take-out page lists unfinished, after #240. Walk the PR.
+- #248: piece 1 merged. Piece 2 (address + link on the form) is nobody's; walk it, and #303's README paragraph about
+  the id gets swapped for the link.
+- #278: move is on main, ines has the pages. Walk them; the end line says how many moved.
+- #289: take-out page lists unfinished (+ set to go out, + preview link line once there's a link). Walk the PR.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
 - Small, bundle with the next CSS change: the line under a waiting box (`Apps still get …`) touches the input; `-note`
@@ -85,6 +85,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - `doesNotMatch` on a whole tag goes quiet after a restyle: use `element()` from `test/markup.ts`.
 - `list-style: none` needs `role="list"`. No flex on a link with several text bits (NVDA splits it).
 - A new limit on who may do what: grep `docs/refusals.md`. Reading a whole type on every page: time it.
+- A password or token placeholder in a README command has to be one the program refuses (#303).
 - A merge-logic fix I push gets marisol's eyes; try type-over and put-back on a server-filled box.
 
 ## Working with people
