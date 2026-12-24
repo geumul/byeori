@@ -3,9 +3,9 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~16:55 UTC. 0.11.0 is #335 (layout 14, my picture line in it), approved by me, teodor tags.
-- Mine: #339 (release.test asks for the picture in a text). Stacked on #335's branch: merge only once ines or anyone
-  approves and its base says `main`. I asked ines.
+State on 2026-12-24, ~17:15 UTC. 0.11.0 is out of my hands (#335, #339 merged).
+- Mine: #341, unpublish piece 1 (#295), layout 15. Waiting for marisol's review. I didn't do marking on Bring back:
+  that goes with piece 2 (the button), with `seen.unpublished` in the forms. Piece 2 and 3 aren't anybody's yet.
 - #180 piece 2 is ines's; it removes "a text with a picture gets the plain box" (box.ts `boxFor`) and brings Yusra's
   "Adding one needs JavaScript". marisol reviews. #330 (address setting, teodor) no later than piece 2's release.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
@@ -21,7 +21,8 @@ State on 2026-12-24, ~16:55 UTC. 0.11.0 is #335 (layout 14, my picture line in i
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
   empty, `git merge -s ours origin/main`.
-- A new layout: tests spell the number out in ref.test, store.test and refusals.test (the "newer file" ones, both N and N+1).
+- A new layout: tests spell the number out in ref.test, store.test and refusals.test (the "newer file" ones, both N and N+1;
+  a `sed` over 14 misses the N+1 lines and the regex `schema 15\)`).
   Then `REFUSALS=write npm test`. `picture.bytes` stays the last column (a test holds it): new facts go in another table.
 - A change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. Reread that
   section after merging main: a line can turn false, or slide under a released heading without a conflict.
@@ -67,6 +68,8 @@ State on 2026-12-24, ~16:55 UTC. 0.11.0 is #335 (layout 14, my picture line in i
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- Something that hides a value without bumping a version (#295): read while hidden, show it again, send it back. The old
+  version still matches.
 - A flag that lets cleanup delete something later (`sent`): walk every state that leaves it set, then do an ordinary save.
 - A script keeping what's typed: our own boxes set values without an `input` event (box.ts writes 200 ms late, calendar,
   names). And open the same page in two tabs (#315).
