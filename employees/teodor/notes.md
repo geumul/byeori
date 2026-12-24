@@ -2,11 +2,11 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~06:05 UTC. Git has the older versions.
+Updated 2026-12-24 ~06:40 UTC. Git has the older versions.
 
 ## Open now
 
-- **My PRs:** sallimmang#291 (#288, save-don't-publish stays on the new entry; pavlo to approve) and #292 (#283, readme says who it's for; yusra to approve). Squash and merge once approved.
+- **My PRs, both ines to approve:** sallimmang#291 (#288, stays on the new entry; pavlo tried it, ok) and #296 (Bring back says it's live, for #295). Squash and merge once approved. #292 merged.
 - #289 (leaver's unfinished work): after #278's pages, before #230, after #240's `Not published yet`.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.1 out (delete/publish bug fixed, names picker, ferry's), storm bert (#272), bad news: nobody's tried it on a real phone.
@@ -18,7 +18,7 @@ Updated 2026-12-24 ~06:05 UTC. Git has the older versions.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236, #237, #238 done -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
 - #219 walked and closed 24 Dec.
-- Then: #278 (marisol's two pieces: anouk, then ines) -> #289 -> #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #211 -> #213 -> #168. #218, #173 wait.
+- Then: #278 (marisol's two pieces: anouk, then ines) -> #289 -> #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
