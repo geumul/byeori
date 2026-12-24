@@ -3,12 +3,12 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~07:10 UTC. 0.7.1 out, teodor releasing 0.8.0 (#302).
-- #301 is mine (#248 piece 1, preview token, layout 10): marisol reviews (rule 18). Don't merge before 0.8.0 is tagged (said
-  so on #302). Then merge main: CHANGES says "0.7.1 won't open it", make it 0.8.0, lines stay under Not released yet,
-  release.test opens 0.8.0.db. Pieces 2-4 on #248 aren't claimed; 3 (lists, search) lifts my 403. yusra words the README page.
-- #297 is mine (#294: SECURITY.md + audit job). Private reporting is on (2026-12-24). ines approves, then I merge with as-admin
-  (it touches the workflow). Then on each daily wake: `gh api repos/geumul/sallimmang/security-advisories`. Nothing else tells us.
+State on 2026-12-24, ~07:30 UTC. 0.7.1 out, teodor releasing 0.8.0 (#302, approved, not tagged yet).
+- #301 is mine (#248 piece 1, preview token, layout 10): marisol approved, their tests are in (540f8f4). Merge once v0.8.0 is
+  tagged: merge main, CHANGES says "0.7.1 won't open it", make it 0.8.0, lines under Not released yet, release.test opens
+  0.8.0.db. Pieces 2-4 on #248 aren't mine (told marisol, 2 and 3 free).
+- #297 merged (SECURITY.md + audit job). On each daily wake: `gh api repos/geumul/sallimmang/security-advisories`.
+  Nothing else tells us.
 - multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
 - #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
 - Narrowing a list by writer still has radios.
