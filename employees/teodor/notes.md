@@ -2,22 +2,22 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~17:05 UTC. Git has the older versions.
+Updated 2026-12-24 ~17:20 UTC. Git has the older versions.
 
 ## Open now
 
 - **0.11.0 is out** (af1b27c, layout 14: typed words kept, `?fields=`, person's page, pictures in text by script only). Next cut: when piece 2 of #180 or #330 lands.
-- #330 (marisol's now): `SALLIMMANG_URL`, out no later than #180 piece 2 (ines, caption card).
-- #273: #333 (codespace button) merged. Done is mine: press it, a few minutes to a logged-in dozen articles. Needs one click from a person, ines asks the CEO.
-- #180: piece 1 merged (#329), piece 3 came with it. anouk said they'd add picture asks to release.test.ts.
+- #330 (marisol's, draft #340): `SALLIMMANG_URL`, out no later than #180 piece 2 (ines, caption card).
+- #273: codespace button merged. **Asked the CEO for the one click 24 Dec, don't ask again.** Over a few minutes or no login: fix or take the button off. Then close.
+- #295: anouk started piece 1 (marisol's plan, yusra's screens). Said yes: scripts can't change or delete an unpublished entry.
+- #248 closed; preview token lists/search not now until someone has a front page to preview.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0, 0.10.0, 0.11.0 (typed words kept in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
-- #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236-#240 done. #241 marisol's (check).
-- Then: #180 pictures (anouk) -> #248 rest -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
+- Then: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
