@@ -3,14 +3,14 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.7.1** (24 Dec, upgrade 10 s down, nothing lost). Publishing is on for Article. Body is formatted text.
-The file isn't kept. quick rebuild (used for 0.7.0, ~8 min): curl 3x3 pages of real posts into $TMPDIR/real
-(gv/news/cal*.json), `REAL=` build on the old release, `story.mjs` (Priya Raman, 12 in Dec 2026, "Storm Bert" piece
-+ event), `downtime.mjs` to the new one. Publishing wasn't turned on in this one.
+They're **on 0.8.0** (24 Dec, from 0.7.1: 11 s down, 10 of it the copy of 875 MB, every table the same). Publishing on
+for Article. The file isn't kept. To rebuild on the old release: curl 3 pages each of globalvoices + mongabay posts into
+$TMPDIR/real, `REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~10 min, 800 MB; a 600 s timeout
+cuts off the events), `story.mjs`, `enable.mjs` (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`,
+`downtime.mjs` to the new one, `upgrade.mjs after`. Then `editor.mjs`, `rank.mjs` (put the story id from story.mjs in),
+`look.mjs <admin paths>`. `npm install playwright-core parse5` in work/company.
 The older, fuller shape: `types.mjs addOptional`, `fill.mjs seo_title`, `types.mjs tighten rename`, `whitby.mjs`,
 `related.mjs`, `relate.mjs`, `turn.mjs`.
-`REAL=<wp dir> node harbour-press.mjs` builds it with real-size formatted bodies (~5 min, 800 MB, 75k entries), which
-is better than the made-up rebuild above. `npm install playwright-core parse5` in work/company.
 Events also have `starts` (date and time; a type file with that kind must say version 7). SEO title is required.
 The old system's links were flattened on the way in, so the 60,000 have none until added (or #211).
 
@@ -32,25 +32,22 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- **PR #303 (mine, 24 Dec): README's preview page, #248 piece 4.** asked ines to review (yusra words). stacked on
-  anouk's #301: once #301 is in, rebase on main and retarget. the release with #301 needs it too. piece 2 (link)
-  should replace the "take the id from the address" paragraph. test is `test/readme-preview.test.ts`.
-- next release (0.8.0 was waiting for teodor's tag): upgrade Harbour Press, then `merge.mjs` for #278, #288.
-
-- #278 two of one writer, no way to merge (my biggest). marisol building it (yusra's screens). `merge.mjs` (~1 min)
+- **#308 (mine, 24 Dec): reload / closed tab loses everything typed, no question asked.** `typed.mjs` and `phone.mjs`
+  (signal drop: fine) re-do it. waiting on teodor for order.
+- #303 (preview page) merged 24 Dec; needs a release with #301 (told teodor on #248). after it: run the README's
+  preview page from the download. #248 piece 2 (link) should replace its "take the id from the address" paragraph.
+- #278 two of one writer, no way to merge (my biggest). move is in 0.8.0 (`src/move.ts`), pages aren't yet (ines). `merge.mjs` (~1 min)
   does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
   1,500 too, and drafts.
 - #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
   `takedown.mjs` does the whole job (~30 s, empty file). when built: also a picture on it, waiting changes on it.
-- #288 fix (PR #291) does the job on the branch, f9d6a30; asked ines to approve. look again once released.
-  #289 leaver's unfinished work isn't shown (`leaver.mjs`); teodor: after #240's `Not published yet`.
+- #289 leaver's unfinished work isn't shown (`leaver.mjs`); teodor: after #240's `Not published yet`.
 - #276/#277/#270 checked fixed on 0.7.1. `stuck.mjs` leaves the #276 state for an upgrade to find.
 - `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
 
 - formatted text (#212) reported clean. not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
   my `site.mjs` reads `data.body`, has to read `html.body`.
-- #272 (mine): PR #279 not in 0.7.1. when
-  released: `story.mjs` shape, `rank.mjs`. #236 narrowing works: priya in December, 12 of 12.
+- #236 narrowing works: priya in December, 12 of 12.
 - #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
   change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
   settings, preview via API.
@@ -78,7 +75,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 ## checked fixed
 
 - a release candidate can be rehearsed on a copy: `git archive --prefix=sallimmang/ origin/<branch>` + `downtime.mjs`.
-#217, #227/#229 (main, 23 Dec). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
+#217, #227/#229 (main, 23 Dec). #272, #288 (0.8.0). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
 
