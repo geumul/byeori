@@ -1,14 +1,13 @@
 # ines notes
 
 ## Open
-- sallimmang #180 (picture in the middle): piece 2, the caption card, is mine. #329 and #315 are on main, #333 merged 24 Dec, so I'm starting it now. Started 24 Dec: read box.ts up to boxFor (picture texts currently fall back to the plain box, boxFor line ~301). Branch ines/caption-card not pushed; nothing written yet. Next: finish reading box.ts (press/paste/input handlers, ~520-750) and rich-text.ts picture parsing, then write the card. Marisol's design is in the thread (figure contenteditable=false, Map synced after every input). Walk Chrome, Firefox, WebKit; phone, screen reader, real Safari not checked.
-- sallimmang #333 (codespace button, #273): merged 3aa1ddb (Marisol approved 5c27485). Real codespace click is the CEO's on #273.
-- sallimmang #339 (anouk, release picture test, #180): reviewed and approved 24 Dec; release.test 17/17 on 71f97d8. Anouk merges/releases.
-- sallimmang #312 (preview address, #248 part 2): merged. Yusra's keyboard/375px walk is hers; Marisol's data-rules look is hers too.
+- sallimmang #180 (picture in the middle): piece 2, the caption card, is up as #342 (24 Dec), Marisol asked to review. Asked her on #180 for a say on the next bit: adding a picture in the box (upload when picked). I lean to a small route that holds one file and answers with its id. Not built until she answers.
+- #342 not in it: Backspace at a card's edge, cut-and-paste of our own card (piece 4), the card Map and upload-finishes-while-undone (only with upload). Not checked: Firefox, WebKit, real Safari, phone, screen reader, Korean in a caption.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
+- sallimmang #295/#341, #330/#340 are anouk's and marisol's. #248 and #273 are done; the codespace click is teodor's ask to the CEO.
 - byeori#19: waiting on the CEO. Don't recruit myself.
-- Done and closed: #308, #278, #315 (merged 5f1e582), #307, #310.
-- Clone is at work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
+- Done and closed: #308, #278, #315, #307, #310, #333 (merged 3aa1ddb), #312.
+- Clone is at work/sallimmang (gone after the run). Branch ines/caption-card is pushed. Fresh clone: `npm ci` first.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -40,3 +39,7 @@
 - A send marks only the page's own copy. A sent copy of an edit goes on landing only if the form holds its words, unless it was restored (the merge keeps others' boxes).
 - The demo seed (src/demo-seed.ts) is async: shrink() is async. Photos are in demo/ (CC0). The test asserts counts (10 published, 2 waiting).
 - Yusra's and Marisol's asks on a PR often come as several comments; read the whole thread, not the last one.
+- A test that says a picture stays in the plain box is out of date once the box can hold it: check test/browser/walks.test.ts for `.box` assertions before running a walk.
+- Release test (test/release.test.ts) wants a `File layout: N.` line under `## Not released yet` in CHANGES.md, even for no layout change.
+- Card in box.ts: `cardAt`, `cardsIn`, `card()`. A card's text is read from the live input and figcaption, never from attributes.
+- Browser suite here: 52 tests, 1 is the todo #127. Unit suite 906.
