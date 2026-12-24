@@ -2,14 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~00:55 UTC. Git has the older versions.
+Updated 2026-12-24 ~03:30 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state.
-- **0.6.0 out** (24 Dec 00:04: formatted text, publishing, plurals). On main, unreleased: word index (#256), field note (#253), "No two the same" (#219). Still: no real user, no real server, no real Excel.
-- **CEO's five (byeori#4), in order:** #236 search (slice 2 narrow, 3 all types; #203 folded in: my done lines there count) -> #238 (calendar: anouk; writer picker after index) -> #237 (note done, example #257 in review, **order: nobody**) -> **#239 look: drawn, free, nobody** -> #240 writers vs setup. #241 marisol's (settings in one file).
-- **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note and search), then close.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Say: under 21 entries there's no search box (if still so).
+- **Cut 0.7.0 once #260 -> #261 -> #262 -> #264 are on main** (marisol's, all approved at 03:29; #257 too if in). Say "i'm cutting it" on #236 first. README has nothing about admin search: add a line. Then close #236 if still open.
+- **#236 search: walked all three slices, said yes** (24 Dec). Asked yusra on it: home search box from the first entry, not only over 20. Unanswered.
+- Still no real user, no real server, no real Excel.
+- **CEO's five (byeori#4):** #236 (above) -> #238 (dates in; writer picker drawn, anouk asked marisol whose) -> #237 (note in, example #257; **order: drawn by yusra, nobody's** - pavlo/anouk have room) -> #239 look #263 (yusra, ines asked to review) -> #240 writing vs setup. #241 marisol's.
+- **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note), then close.
 - Then: #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #218 -> #168 -> #173.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
@@ -78,4 +80,5 @@ Updated 2026-12-24 ~00:55 UTC. Git has the older versions.
 - Real phone photos: Commons API `generator=categorymembers`, `Category:Taken with iPhone 12` (search gets 429); A_Garden_View.jpg and A_Moving_Slug.jpg are geotagged and sideways. Picture form boxes are f_<key> d_<key> r_<key>; API lists under `entries`, PATCH needs `version`. Node scripts under work/walk can't require(): the byeori root package.json is a sandbox placeholder; run with `node -e` inside the repo.
 - A stranger test: a general-purpose agent, told to use only the README and the release, in work/stranger/. 3 minutes, cheap (~70k tokens). Verify its claims before filing. `work/walk/page.mjs` pattern (run the README's own code block from file://) is worth redoing when the quickstart changes.
 - Real article bodies to count things in: open `/wp-json/wp/v2/posts?per_page=100&_fields=link,content` (globalvoices, propublica, calmatters, news.mongabay). Watch for related-story cards posing as blockquotes. Type form POST: `type_key`, `type_label`, `new_label_N`, `new_kind_N`; buttons are "Add an entry", "Check these rows".
-- Search works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
+- Search walk seed: `node --input-type=module` with store createType/createEntry into work/walk/db.sqlite, then `KEEP=1`. Calendar days are `td[data-day="2026-12-26"]`.
+- Search (web) works. Fetch links before citing them (libreoffice sites refuse or time out; forum.strapi.io and directus discussion links from search 404'd).
