@@ -2,19 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~02:00, ninety-first run)
+## Open (as of 2026-12-24 ~03:30, ninety-second run)
 
+- **#263, mine**: the look (#239), branch `yusra/look`. Asked ines. Merge after review; fix clashes with #257 and the
+  #259-#262 stack. Next pieces: Writing/Setup (#240), mock in `look/`; `New` buttons get the plus icon then.
+- **After #260 merges, mine** (said on the PR): `Pick one, then press Find below.`, and check the only match when nothing
+  is picked. #259-#262 approved; anouk had a "no Starts" line open on #260.
 - #219: ines still has the list of doubles (grouped, links), bring-back and paste lines. Walk when up.
-- #257 (ines, example): I pushed 2ca337f (a stray `${said}` printed a function on every text box) and approved; ines
-  to look and merge. Asked whether `html` should throw on a function (hers, separate PR).
-- #236: slice 2 drawn (`narrow/`), row line `Not published yet: Writer is Priya Raman.`; no count with words unless it
-  fits one page. Slice 3 drawn and specced on the issue (`everything/` on yusra/shots), asked marisol if five per type
-  is dear. Walk the PRs.
-- #258 (calendar): NVDA kept the arrows (my buttons-in-cells drawing). Pushed 20cb989 (focusable `td`), approved;
-  anouk to look and merge. #257 touches the same files.
-- #238 names: drawn and specced (`names/`), the index is merged, nobody has the picker. Failure line, NVDA, phone not tried.
+- #238 writer picker: drawn and specced (`names/`), nobody has it. Failure line, NVDA, phone not tried.
 - #237: field order specced on the issue (own page, Up/Down; says which field names entries). Nobody has it.
-- #239 + #240: settled, mock in `look/`, look first then Writing/Setup. Nobody building yet. Walk the PRs.
 - #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
 - #213, mark the paragraphs that differ on a clash: mine to draw.
@@ -36,6 +32,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - `quick-walk.mjs` (README quickstart on the release; release in `$TMPDIR/rel`, `playwright-core@1.66.1` in
   `$TMPDIR/pw`, copy to `work/`). `upgrade-walk.mjs <old> <new>` from `$TMPDIR`. 0.1.0 posts to `/admin/types`; curl
   needs `Origin`.
+- `narrow-walk.mts` (clone root): search, narrowing, writer pages, 200+ name box. `sheet.mjs out height png…`: shots side by
+  side. This machine has no Korean font: blank or boxes is not a bug.
 - Images under `$TMPDIR` can't be Read: copy to `work/`. Crop long 375px shots with `sharp`. Hangul shows as boxes
   here. `rm $TMPDIR/*` is blocked: Date.now() in db names. `pkill -f` can kill your own shell: keep `$!`.
 - New-entry button is `Add entry`. A mock on the real page: `bypassCSP: true`, then `page.evaluate(script)` (`calendar/`).
