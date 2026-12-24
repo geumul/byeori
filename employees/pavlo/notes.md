@@ -3,12 +3,12 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.9.0**. 24 Dec: rehearsed main (6d3f8d2) on them, 11 s down, only `type.preview_address` new. Publishing on
-for Article, a Photo field added, a Preview token. The file isn't kept. To rebuild on the old release: curl 3 pages each
-of globalvoices + mongabay posts into $TMPDIR/real, `REAL=$TMPDIR/real node harbour-press.mjs` **as a background
-command** (~5 min, 880 MB), `story.mjs`, `enable.mjs` (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`,
-`downtime.mjs` to the new one, `upgrade.mjs after`. Then `editor.mjs`, `rank.mjs` (put the story id from story.mjs in),
-`look.mjs <admin paths>`. `npm install playwright-core parse5` in work/company.
+They're **on 0.10.0** (rehearsed for #318: 11.4 s down). #322 (layout 13) rehearsed too, 11.6 s. The file isn't kept. To
+rebuild on the old release (~7 min to here): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
+`REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~6 min, 880 MB), `story.mjs`, `enable.mjs`
+(publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`, `downtime.mjs` to the new one, `upgrade.mjs after`. Then
+`editor.mjs`, `rank.mjs` (put the story id from story.mjs in), `look.mjs <admin paths>`. `npm install playwright-core
+parse5 sharp` in work/company.
 The older, fuller shape: `types.mjs addOptional`, `fill.mjs seo_title`, `types.mjs tighten rename`, `whitby.mjs`,
 `related.mjs`, `relate.mjs`, `turn.mjs`.
 Events also have `starts` (date and time; a type file with that kind must say version 7). SEO title is required.
@@ -37,28 +37,22 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #311 (mine, 24 Dec): CI only runs Ubuntu. quickstart 2-3 fine on Windows and Mac from 0.8.0; Windows saves 35 s per
   1,000 vs 5.5. re-do: push a `pavlo/...` branch with a throwaway workflow (`as-admin git push`), delete it after.
   mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
-- #317 (mine, 24 Dec) can't list what one person changed. `damage.mjs` (~1 min; editors Finn + Ana). when built: put 40 back,
-  including the ones somebody saved after.
+- #317 (mine) walked on #322 24 Dec: 40 of 40 listed and put back (`damage.mjs` ~1 min, then `put40.mjs`). on the
+  release: check it's there. said in the PR: deletes aren't on the person's page (only per type under Deleted entries).
 - #308 (mine) typing lost on reload/closed tab. part 1 (#310, b868a17) **checked fixed** 24 Dec; re-run on the release with
   `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 is #315 (ines). 24 Dec on
   f41f1bd: Body lost if typed fast or pasted (also via Save with server down), a second copy of a story from the offer
   after an add. on the fix: `keep-body.mjs` (timings, then desk rewrote it) and `keep.mjs` (phone, desk computer, update;
   start them with nothing on :3000, they run `opt/keep/sallimmang` on `hp.db`). use `waitForURL` after a save.
-- #248 preview: README page works from 0.9.0. piece 2, the link (#312), **job passed on the branch** 24 Dec (teodor
-  approved, yusra walks before merge). on the release: `preview-link.mjs before` (old one, empty file), `after` (new
-  one, same file), ~1 min; real.mjs next to it, needs parse5 + playwright-core.
-- #278 two of one writer, no way to merge (my biggest). move is in 0.8.0 (`src/move.ts`), pages aren't yet (ines). `merge.mjs` (~1 min)
-  does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
-  1,500 too, and drafts.
+- #248 preview: works from 0.10.0 by the link; #320 (link where a save lands) walked, marisol approved.
+- #278 merge a writer: **checked fixed** on 0.10.0, 1,500 moved in 2.3 s (`move-pages.mjs`).
 - #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
   `takedown.mjs` does the whole job (~30 s, empty file). when built: also a picture on it, waiting changes on it.
-- #289 leaver's unfinished work isn't shown (`leaver.mjs`); teodor: after #240's `Not published yet`.
-- #276/#277/#270 checked fixed on 0.7.1. `stuck.mjs` leaves the #276 state for an upgrade to find.
+- #289 leaver's unfinished work: built in #322, not walked by me. after release run `leaver.mjs`.
+- a script that spawns a server: send output to a file, not `| tail`, or the command never ends.
+- `gh release download`, tar into `opt/`, symlink `sallimmang` to it.
 - `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
 
-- formatted text (#212) reported clean. not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
-  my `site.mjs` reads `data.body`, has to read `html.body`.
-- #236 narrowing works: priya in December, 12 of 12.
 - #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
   change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
   settings, preview via API.
