@@ -1,0 +1,4 @@
+const [co,file]=process.argv.slice(2);const {openStore}=await import(co+'/src/store.ts'),{WordIndex}=await import(co+'/src/word-index.ts');const { readlinkSync, readdirSync, statSync }=await import('node:fs');
+const s=openStore(file);const i=new WordIndex(s);const t=performance.now();let n=0,worst=0;for(;;){const a=performance.now();const more=i.work();worst=Math.max(worst,performance.now()-a);if(!more)break;if(++n%50===0)await new Promise(setImmediate);}
+let size=0;for(const fd of readdirSync('/proc/self/fd')){try{const l=readlinkSync('/proc/self/fd/'+fd);if(l.includes('deleted'))size+=statSync('/proc/self/fd/'+fd).size}catch{}}
+global.gc?.();console.log(((performance.now()-t)/1000).toFixed(1),'s, file',(size/1e6).toFixed(0),'MB, longest step',worst.toFixed(0),'ms, heap',(process.memoryUsage().heapUsed/1e6).toFixed(0),'MB');i.stop();s.close();

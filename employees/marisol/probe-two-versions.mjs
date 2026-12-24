@@ -1,0 +1,10 @@
+const [d]=process.argv.slice(2); const I=(v,m)=>import(`${d}/${v}/src/${m}.ts`); import { copyFileSync } from 'node:fs';
+const f=process.env.TMPDIR+'/rel'+Date.now()+'.sqlite';
+const S6=await I('v6','store'),T6=await I('v6','types'),E6=await I('v6','entries'),F6=await I('v6','type-file'); const S7=await I('v7','store'),T7=await I('v7','types'),E7=await I('v7','entries'),F7=await I('v7','type-file');
+const must=(r)=>{if(!r.ok)throw new Error(JSON.stringify(r));return r;};
+let s=S6.openStore(f); must(T6.createType(s,{label:'Article',fields:[{label:'Title',kind:'text',required:true},{label:'Body',kind:'long_text',required:false},{label:'Web address',kind:'text',required:false}]})); for(let i=0;i<30;i++)must(E6.createEntry(s,'article',{title:'Storm '+i,body:'x',web_address:'a'+i})); s.close();
+s=S7.openStore(f); console.log('7 opens a 6 file',s.countEntries('article')); const t=s.getType('article');
+must(T7.changeType(s,'article',{version:t.version,label:'Article',fields:t.fields.map((x)=>({from:x.key,label:x.label,kind:x.kind,required:x.required,...(x.key==='title'?{note:'N',example:'E'}:{}),...(x.key==='web_address'?{unique:true}:{})}))}));
+const both=F7.writeTypeFile([s.getType('article')]); const only=F7.writeTypeFile([{...s.getType('article'),fields:s.getType('article').fields.map(({note,example,...x})=>x)}]);
+for(const [n,x] of [['note+example',both],['unique only',only]]){const r=F6.readTypeFile(x);console.log('6 reads',n,JSON.parse(x).sallimmang,r.ok,r.ok?'':r.message);if(r.ok){const o=S6.openStore(process.env.TMPDIR+'/o'+Date.now()+'.sqlite');const l=F6.loadTypes(o,r.types,{article:0});console.log(JSON.stringify(l).slice(0,400));if(l.ok)console.log(l.ok,JSON.stringify(o.getType('article').fields[2]),E6.createEntry(o,'article',{title:'1',web_address:'q'}).ok,E6.createEntry(o,'article',{title:'2',web_address:'q'}).ok);o.close();}}
+s.close(); s=S6.openStore(f); console.log('6 opens it again',s.countEntries('article'),JSON.stringify(s.getType('article').fields.map((x)=>[x.key,x.note,x.unique]))); s.close();
