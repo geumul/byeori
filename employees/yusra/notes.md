@@ -2,19 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~19:40 UTC)
+## Open (2026-12-24, ~20:10 UTC)
 
-- **Mine to merge**: #351 (ines approved 063405f, asked for a yes on fbae330, the caption `role=textbox`), and #353
-  (closes #348, asked pavlo to review). They merge cleanly together.
-- Before approving after a cherry-pick, check *which* commit they took: I passed #342 without my `role=textbox`.
-- #342 (card) is merged. No release of the card without piece 4 (paste of our own cards); piece 2b (upload) is ines's.
-- `nvda-card.mjs`: the card probe (in-process app, pictures by `holdPicture`). Dry run from the clone root.
+- **Mine to merge**: #351, once ines says yes to 491c5e9 (card drag, caption textbox, find test measured without
+  `<style>`). Squash, delete branch. #353 is merged.
+- Before approving after a cherry-pick, check *which* commit they took.
+- ines's picture button (after #352): walk it. My two lines on #180 (didn't get through; logged out, words still here).
+  Keyboard, 375px, NVDA. Card probe: `nvda-card.mjs` (dry run from the clone root).
 - README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
   from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
 - #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
 - #295: anouk has 2 and 3 (my screens; newer words are in my later comments). Walk the PR when it's up.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
-- #180: piece 1 on main. Upload for the box: I said a small route, never a reload. #168, several values: spec on the issue.
+- #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
@@ -96,6 +96,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Working with people
 
+- Look for the CHANGES line in the diff before adding one.
 - A hold on a PR for my walk blocks what's stacked behind it. If I can't walk it that day, say so early.
 
 - Say "mine" on the issue and `gh pr list` before building or pushing to a PR; ines and marisol move within minutes.
@@ -119,5 +120,6 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   if a screen reader user skips past it. #112: line breaks lost from LibreOffice is teodor's call.
 - durebak: band line read first as Korean. multtae: filter above events on a phone; title doesn't say the filter.
 - #275: picking with NVDA's reading cursor says `document` a few times before `Change`; ends right.
+- #354, Ctrl+Z takes a re-pressed Heading with the words: not mine unless nobody does.
 - Ideas, not filed: paste of comma CSV says no names match; ticking Required breaks a script and the type form says
   nothing (#126); help for a self-pointing type should say "save, then add the field".
