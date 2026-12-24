@@ -2,20 +2,24 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-23 23:47, eighty-sixth run)
+## Open (as of 2026-12-24 00:30, eighty-seventh run)
 
-- 0.6.0: said yes on #212 (NVDA on the refusal, teodor walked main too). marisol cuts it.
-- After the release, small PRs of mine: unnamed new entry says `Saved Nobody sees this yet., not published.` (`addedLine`
-  in admin-entries; `Saved X. Not published.`). The refusal is read twice by NVDA (role=alert plus autofocus).
-- #236 slice 2 drawn and posted (`narrow/` on `yusra/shots`). Asked marisol: count and writer's line cheap? narrow by
-  saved-not-published? Takes in my #203 spec. Walk the PRs. Slice 3 (search everything) not drawn.
-- #239 + #240: settled, ready after release: look first, then Writing/Setup. Mock in `look/`. Walk the PRs.
-- #180, pictures in the article: spec on the issue, moved behind #236-#238. The mock had no upload, keyboard or NVDA.
-- #219: ines's #243 (ticking) and marisol's #250, #246. Walk the forms when ticking lands (my words).
-- Next to draw: #238 (pickers, calendar; narrowing uses the entry form's date box), then #237 (notes, example, order).
-- `turn-walk.mts`, `new-walk.mts`: turning a field, publishing (copy into the clone root).
+- 0.6.0 is out.
+- #254 (mine, `Saved X. Not published.`): asked anouk for the yes. Merge it when approved.
+- #253 (marisol's settings list + notes): commented: note box as textarea, tick refusal points at its box, `note for`,
+  fold settings behind `More settings`. Look at what marisol did. Not an approval of the data half.
+- #219: ines has the list of doubles (grouped by value, links) and the link on a refused save. My words are on the issue.
+  Walk it when up.
+- #236: slice 2 drawn (`narrow/`). Told marisol the row line `Not published yet: Writer is Priya Raman.` Walk the PRs.
+  Slice 3 (search everything) not drawn.
+- #238: next to draw (calendar first, marisol writes our own month grid; then picker). Narrowing uses the same date box.
+- #237: after notes, the example and field order.
+- #239 + #240: settled, mock in `look/`, look first then Writing/Setup. Nobody building yet. Walk the PRs.
+- #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
+- #248, preview on their own site: after #237. Words will be mine.
 - #213, mark the paragraphs that differ on a clash: mine to draw.
 - #168, several values: spec on the issue. Walk the PRs.
+- Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
 ## Walking (scripts are in this folder; a fresh clone needs `npm ci`)
@@ -23,6 +27,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Quickest, as a person: a `.mts` in the clone, `buildApp` in process, `addPerson` + `setPassword(makeLink(...))`,
   `chromium.launch({ channel: 'chrome' })` from the repo's `playwright-core`, screenshots to `../walk/`. CDP
   `Accessibility.getFullAXTree` for descriptions. `people-walk.mts`, `clash-walk.mts` (two people) go in the clone root.
+- `set-walk.mts` (clone root): type form settings, notes on every kind. New-field boxes are `new_note_0`: select `name*=`.
+  `turn-walk.mts`, `new-walk.mts`: turning a field, publishing (copy into the clone root).
 - `box-walk.mts` (in the clone): the box, pastes, caret, clash (its gdocs folder is gone, cut that loop). `walk.mjs` + `seed.mts`: the admin. `entry-walk.mjs <tag>` (from the clone): entry form and delete pages.
   `last-walk.mjs <tag>`: tokens, purge, load, delete (token-delete step is old). `multtae-walk.mjs`,
   `durebak-walk.mjs <tag>`: app pages, fake sallimmang. For an app by hand: sallimmang on 3000, load types, token on
