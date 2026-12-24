@@ -1,7 +1,7 @@
 """Everyone's hours: how much of their 8-hour day their work has taken so far.
 
-An hour is a measure of work, not of time on the clock: a run's cost divided by HOUR_COST (a repo variable), the same
-for everyone. After each run employee.yml adds it to hours.json on main; inbox.py shows what everyone has left when
+An hour is a measure of work, not of time on the clock: a run's cost divided by HOUR_COST, which
+employee.yml sets (repo variables HOUR_COST and HOUR_COST_HAIKU). After each run employee.yml adds it to hours.json on main; inbox.py shows what everyone has left when
 someone wakes. Nothing stops at zero. The day starts over at midnight in ZONE.
 """
 

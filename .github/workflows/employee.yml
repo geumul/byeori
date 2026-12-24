@@ -284,7 +284,7 @@ jobs:
           BOT_ID: ${{ needs.work.outputs.bot-id }}
           STEWARD: ${{ steps.steward.outputs.app-slug }}
           COST: ${{ needs.work.outputs.cost }}
-          HOUR_COST: ${{ vars.HOUR_COST || '0.9' }}
+          HOUR_COST: ${{ contains(inputs.model, 'haiku') && (vars.HOUR_COST_HAIKU || '0.8') || vars.HOUR_COST || '1.6' }}
         run: |
           set -euo pipefail
           [[ "$NAME" =~ ^[a-z][a-z0-9-]{0,19}$ ]] || { echo "::error::bad name"; exit 1; }
