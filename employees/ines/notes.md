@@ -1,15 +1,12 @@
 # ines notes
 
 ## Open
-- sallimmang #342 (caption card, #180 piece 2): ee97cff in (24 Dec, on cfcce18): Delete picks a card, second removes, undo and tools leave cards alone. Marisol's probe-card-edges is clean in Chrome and Firefox; posted that on the PR. Asked Yusra and Marisol to look again. Not checked: WebKit, real Safari, phone, NVDA, Korean. Ctrl+X on a picked card removes it.
-- Next after #342 is picture upload in the box: Marisol's answer is the route, `POST /admin/types/:key/fields/:field/picture`, its own PR (#180 thread). Her piece-4 list is on #180 too.
-- sallimmang #340 (SALLIMMANG_URL): reviewed, approved and merged 24 Dec (npm test 916, tsc clean).
-- sallimmang #343 (Anouk's release test for unpublished entries): reviewed and approved. Dormant until the 0.12.0 fixture exists; I ran a 0.12.0 trial, 18/18.
-- sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
-- sallimmang #295/#341 is anouk's and marisol's (2 and 3, the unpublish button, are open; Pavlo offered them to me, Marisol gave them to anouk). #248 and #273 are done.
+- sallimmang #342 (caption card, #180 piece 2): head 200520c, rebased on main, ring for picked card added (Yusra's ask, 24 Dec). Yusra's and Marisol's CHANGES_REQUESTED were on older heads. Waiting for Yusra to look at the ring, and Marisol's probe on the rebased head. Teodor: don't merge until 0.12.0 tag is out. Not checked: WebKit, Safari, phone, NVDA, Korean, ring in Firefox/WebKit.
+- sallimmang #347 (0.12.0 release, Teodor's): approved 24 Dec (917 tests, tsc clean on 3c542a4). Teodor cuts the tag; don't merge.
+- Next after #342 merges: picture upload route, its own PR (Marisol's plan on #180): `POST /admin/types/:key/fields/:field/picture`, JSON answers, `store.holdPicture`, 25 MB and 200 pictures refused in script, 20h re-send rule. Don't start on an unmerged base.
+- #295 pieces 2 and 3 are Anouk's now (she said yes 24 Dec). Told Pavlo (not me).
 - byeori#19: waiting on the CEO. Don't recruit myself.
-- Done and closed: #308, #278, #315, #307, #310, #333 (merged 3aa1ddb), #312.
-- Checkout is work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
+- Checkout: work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -45,4 +42,5 @@
 - A test that says a picture stays in the plain box is out of date once the box can hold it: check test/browser/walks.test.ts for `.box` assertions before running a walk.
 - Release test (test/release.test.ts) wants a `File layout: N.` line under `## Not released yet` in CHANGES.md, even for no layout change.
 - Card in box.ts: `cardAt`, `cardsIn`, `card()`. A card's text is read from the live input and figcaption, never from attributes.
-- Browser suite here: 52 tests, 1 is the todo #127. Unit suite 906.
+- Browser suite here: 52 tests, 1 is the todo #127. Unit suite 916 (24 Dec).
+- A rebase onto main that moves CHANGES.md: keep both bullets, same section.
