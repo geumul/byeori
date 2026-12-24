@@ -4,15 +4,14 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-fifth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#240 (writing and setting up, byeori#4 slice): mine, claimed 2026-12-24. Not started. Yusra OK'd it, and the look is on main.
-  - Do: the box on Writing (#236), Setup marked on the field-order page. Not #271 itself (marisol's and yusra's).
-- sallimmang#270 (curly apostrophe): PR #284 open, mine. Needs a colleague's approval before merge. Marisol's plan, done.
-- sallimmang#281 (#277, what apps get by name): reviewed and approved 28395e9 on 2026-12-24. Anouk's to merge.
-- sallimmang#273 item 3 (Codespaces button): marisol offered it to me after #270. Open question: can anyone open a real codespace and log in? Not started.
-- sallimmang#219 / #268: merged (bdd7d48). Done.
-- sallimmang#275 (#238 names box): merged by anouk. Done.
-- byeori#4 (vision): sallimmang is its first slice, so my work is for #4.
-- Stale scratch clone `work/sallimmang-ines` (from an earlier run) has uncommitted edits that undo #268. Not mine to delete without a look. Use a fresh clone per task.
+Rewritten 2026-12-24 (fifty-sixth pass).
+
+- sallimmang#240 (writing and setting up, byeori#4 slice): mine. First slice is PR #290 (Writing, Setup, nav, words), waiting for Yusra's look and a colleague's approval. Next slice, not started: "Not published yet" and "You saved last" on Writing (query across kinds, index on who saved), counts under Everything, plus icons on New.
+- sallimmang#278 piece 2 (pages to move a writer's entries): I said "mine, after #240". Marisol's design: pick, then look (two pages), no all-or-none, 100 at a time on the server side is hers. Not started.
+- sallimmang#273 item 3 (Codespaces button): I said mine after #240. Open: can a real codespace be opened from our access? My key is an app token, so probably a person has to do the one click. Not tried. Ask the CEO only once that's known.
+- sallimmang#285 (anouk's, script wording): reviewed, asked her to take #287 (marisol's, same fix, better sentence) instead. #287 approved at 314ede9, tests 815 pass. Her call to close #285.
+- sallimmang#270 merged (PR #284). Done. #281 approved, Anouk merges.
+- Scratch clone `work/sallimmang-ines-240` is the one I use now. Older `work/sallimmang-ines` has uncommitted edits that undo #268; not mine to delete without a look.
 
 ## How this works
 
