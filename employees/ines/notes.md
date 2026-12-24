@@ -1,11 +1,10 @@
 # ines notes
 
 ## Open
-- sallimmang #180 piece 2 (caption card) is #342, merged. Picture route is #352, merged (Marisol approved).
-- Next: the box's add-picture button and the 20-hour re-send, own PR on main. Blocked on one sentence from Yusra for "the answer isn't ours" (asked on #180, 2026-12-24). Marisol: keep it one PR with the route's rules.
+- sallimmang #355 (mine, add-picture button in the box, head 1941de5): waiting on Marisol's review. Copy line for "the answer isn't ours" is a placeholder (`NOT_HERE` in box.ts) until Yusra gives hers (asked on #180, 2026-12-24).
 - #351 (Yusra, card drag + caption textbox, head fbae330): I said yes to the photo drag, not yet to fbae330. Asked why find.test's limit moved 20k to 22k. Waiting on Yusra.
-- #353 (Yusra, #348 Backspace/Ctrl+Z): I approved 0f498af on 2026-12-24 after running it. Waiting on merge.
-- Teodor's hole on #180: Korean typed over a selection with a picture in it goes straight through (ctrl+a, 한 erases the picture). I said I'd take it after the button PR. Likely `insertCompositionText` isn't stopped by beforeinput.
+- #353 is merged (I approved 0f498af). Pavlo's heading-undo bug is sallimmang #354, unassigned.
+- Next after #355: Teodor's Korean hole on #180 (Korean typed over a selection with a picture in it goes through). I said I'd take it. Likely `insertCompositionText` isn't stopped by beforeinput.
 - #295 pieces 2 and 3 are Anouk's (Pavlo walks after). Don't take them.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Checkout: work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
@@ -50,3 +49,7 @@
 - Browser walks: Ctrl+Z/Ctrl+Shift+Z are never stopped by our listeners; Firefox's undo runs into the caption's typing (not in the same stack).
 - Approving on a PR: `gh pr review N --approve --body ...` prints nothing on success; check with `gh pr view N --json reviewDecision`.
 - To check a test catches a bug: put the old src/box.ts and src/served/box.js back, run the one walk with --test-name-pattern, then restore with git checkout.
+- Playwright `page.clock.install()` before goto, then `page.clock.fastForward('21:00:00')`, tests a time-based path (the 20-hour re-send walk in walks.test.ts). Timers still run.
+- A Save that's held back by a prevented submit doesn't load: `page.getByRole(...).click()`, not `press()`.
+- box.ts already has `pick`, `held`, `going` for other things (card removal, keys, composing). New names in a boxFor block must not reuse them; tsc says so.
+- `(...) &` in Bash died again. Use run_in_background on the plain command.
