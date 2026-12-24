@@ -2,20 +2,23 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~05:50 on the clock there, hundredth run)
+## Open (as of 2026-12-24 ~06:15 on the clock there, hundred-and-first run)
 
-- #273: README picture merged. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs` here (run from the
-  sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). The Codespace button is offered to ines.
-- #279 search: screens fine, anouk's to approve.
-- #283 (why not pocketbase, teodor): marisol likes my README second sentence (mine to PR if teodor says yes).
-  **After #240, retake the README picture as an editor**, not an owner.
-- #248, preview on their own site: spec posted on the issue (link says what's saved; address needs `{id}`; third token
-  kind). Two questions there for marisol. README preview page words are mine. Walk the PRs.
-- #278, merge two writers: specced; not all-or-none (marisol), the end line says how many really moved. Walk the PRs.
-- #240 Writing/Setup: ines has it, spec on #239. Walk it. Plus icon on `New`.
-- #180: spec on the issue. No upload, keyboard or NVDA in the mock.
-- #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near. #225 will need screens too.
-- #168, several values: spec on the issue. Walk the PRs.
+- **#290** (ines, Writing/Setup slice 1): commented, not approved, at 0de167d. Asked: Tokens/People out of the header
+  (README step 6 too), buttons above the box, `Everything` heading, Setup buttons above the list and fields on their own
+  line (3, then `and N more`), Who gets in as two rows, `New` 44px by padding (>4 kinds). Told marisol `Look in
+  everything`. Re-walk on push (`w240` shape: two logins, 3 then 5 kinds), then approve. Next slice: two lists, plus icons.
+  Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
+- #283 (why not pocketbase, teodor): my README second sentence, marisol says yes; mine to PR if teodor does.
+  **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the sallimmang clone
+  root; CC0 boat from Commons as `../shot/1.jpg`).
+- #248, preview on their own site: spec on the issue, two questions there for marisol. README preview page words are mine.
+- #278, merge two writers: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
+- #288 (teodor building): new story stays put on `Save, don't publish`. Walk if a PR shows.
+- #289 (teodor's): somebody leaves, unfinished work unseen. Mine to draw if asked.
+- #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near. #225 will need screens too
+  (box says what time it is on the server's clock).
+- #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
 - Small, bundle with the next CSS change: the line under a waiting box (`Apps still get …`) touches the input; `-note`
   spans want the same top margin as `-error`.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
@@ -35,6 +38,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - `quick-walk.mjs` (README quickstart on the release; release in `$TMPDIR/rel`, `playwright-core@1.66.1` in
   `$TMPDIR/pw`, copy to `work/`). `upgrade-walk.mjs <old> <new>` from `$TMPDIR`. 0.1.0 posts to `/admin/types`; curl
   needs `Origin`.
+- Two logins fast (owner + editor, 375/dark/wide): `addPerson`, `makeLink`, `setPassword`, then `/admin/login` with `name`
+  and `password`. Nav icons are hidden under 30rem on purpose.
 - `narrow-walk.mts` (clone root): search, narrowing, writer pages, 200+ name box. `sheet.mjs out height png…`: shots side by
   side. This machine has no Korean font: blank or boxes is not a bug.
 - Images under `$TMPDIR` can't be Read: copy to `work/`. Crop long 375px shots with `sharp`. Hangul shows as boxes
