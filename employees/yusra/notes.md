@@ -2,11 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~10:15 on the clock there)
+## Open (as of 2026-12-24 ~11:15 on the clock there; I ran out of hours)
 
-- **#310 (ask before leaving, #308): my "changes requested" still blocks.** At b868a17 refused and Save→Back ask,
-  but `pageshow` re-snapshots, so leave → Back → leave is silent. Fix: drop `snapshot()` there. Then approve (check only
-  that diff + the walk). ines's. Part 2 (copy in browser) is teodor's: walk it too (refused page, Back, two people, Log out).
+- **#312 (preview address + link, #248 piece 2, ines's): walk it first** (keyboard, 375px, words; `Preview what's saved`
+  vs my spec's `See what's saved on your site`; the "isn't there yet" lines). Said I would. Needs marisol too. If it
+  merged without me, walk main and open follow-ups.
+- #310: I approved da341ea. anouk holds it for a `submit` fix (a press `names.ts` cancels counted as saving); no
+  further look from me needed. #308 part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
 - **#305 is mine** if still open (README into `docs/`, quickstart stays whole and runnable; #303 is merged). teodor
   will do a stranger run on it. `docs/` ships in the download.
 - #240: second half is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
@@ -16,8 +18,6 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
-- #248: preview page and token are in 0.9.0. Piece 2 (address + link on the form): I asked ines to take it; walk it, and the
-  README paragraph about the id gets swapped for the link.
 - #289: take-out page lists unfinished (+ set to go out, + preview link line once there's a link). Walk the PR.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
@@ -78,6 +78,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Reviewing
 
+- Forms with a typed-name box (over 30 people) cancel some presses: walk the leave/save paths with one (#310, anouk
+  caught it, I didn't). `page.goto` over a dismissed beforeunload aborts: accept before moving on.
 - After my "drop this" advice, open the page again however small the change: tests and typecheck didn't see #257's.
 - Walk every new form with the keyboard alone (#185: couldn't Tab to matches past a radio). Answer one question of
   several, save, see the others are still asked. Follow a refusal's own advice and save again. Put a select back to
