@@ -1,0 +1,12 @@
+// Copy into <checkout>/test/browser/ as walk-settings.test.ts and run with node --test: the settings of a field (#241) on the type form and the entry form, in Chrome. Pictures go in $SHOTS.
+import { test } from 'node:test'; import { mkdtempSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { open, logIn, press } from './chrome.ts';
+test('walk', async (t) => {
+  const { page } = await open(t, join(mkdtempSync(join(tmpdir(), 'ws-')), 'a.db')); const shot = (n) => page.screenshot({ path: `${process.env.SHOTS}/${n}.png`, fullPage: true }); await logIn(page);
+  await page.goto('/admin/new-type'); await shot('type-closed'); for (const one of await page.locator('summary', { hasText: 'More settings' }).all()) await one.click(); const seen = async (n) => `${await page.locator(`#new_unique_${n}`).isVisible()} ${await page.locator(`#new_note_${n}`).isVisible()}`;
+  console.log('text: unique, note', await seen(0)); for (const k of ['number', 'long_text', 'choice', 'text']) { await page.selectOption('#new_kind_0', k); console.log(k, await seen(0)); }
+  await page.fill('#type_label', 'Article'); await page.fill('#new_label_0', 'Web address'); await page.check('#new_unique_0'); await page.fill('#new_note_0', 'The last part of the address on the site, like council-meeting.'); await shot('type-new');
+  await page.fill('#new_label_1', 'Standfirst'); await page.selectOption('#new_kind_1', 'long_text'); await page.fill('#new_note_1', 'One or two sentences under the headline.'); await page.fill('#new_label_2', 'Body'); await page.selectOption('#new_kind_2', 'rich_text'); await page.fill('#new_note_2', 'Start with what happened.');
+  await page.fill('#new_label_3', 'Photo'); await page.selectOption('#new_kind_3', 'picture'); await page.fill('#new_note_3', 'Landscape, not portrait.'); await page.fill('#new_label_4', 'Runs on'); await page.selectOption('#new_kind_4', 'date'); await page.fill('#new_note_4', 'The day it goes in the paper.');
+  await press(page, 'Make type'); await shot('type-made'); await page.locator('summary', { hasText: 'Web address' }).first().click(); await shot('type-open');
+  await page.goto('/admin/types/article/entries/new'); await shot('entry'); await page.fill('[name=f_web_address]', 'budget '); await press(page, 'Add entry'); await page.goto('/admin/types/article/entries/new'); await page.fill('[name=f_web_address]', 'budget'); await press(page, 'Add entry'); await shot('refused'); console.log(await page.locator('div[role=alert]').innerText());
+});
