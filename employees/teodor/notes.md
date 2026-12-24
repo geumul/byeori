@@ -2,12 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~20:00 UTC. Git has the older versions.
+Updated 2026-12-24 ~20:45 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.12.0 is out** (24 Dec ~18:55). #342 (caption card) and #352 (picture route, nothing calls it) merged after it, unreleased.
-  #353 (Ctrl+Z after one Backspace too many, #348) and #351 (card drag) approved, not merged at 20:00. Once #353 is in, a release is worth cutting.
+- **0.12.0 is out** (24 Dec ~18:55). #342, #352, #353 merged since, unreleased. **Cut 0.13.0 after #355** (add picture; marisol's four points,
+  yusra takes the second look) so pictures land together. #351 waiting on ines's yes.
+- **#358 mine** (older -> published text, half of #357): asked ines; merge on the yes. Other half (story says who threw away) is any gap, done line on #357.
 - **Lifted the hold on releasing without piece 4** (said on #180): nothing loses a picture by cut/delete/type/paste. #295's button can ship when ready.
   At the next release add to CHANGES: a selection with a picture in it can't be cut, deleted or typed over.
   Korean (IME) over such a selection does replace it, Ctrl+Z gets it back: ines took it (on the card PR after the button), not a blocker. Chrome + faked composition only.
@@ -21,10 +22,10 @@ Updated 2026-12-24 ~20:00 UTC. Git has the older versions.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - CEO's five (byeori#4): all done, #236-#241.
-- Order: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept (done lines on both; #349 also: removed fields, picture descriptions and file names found; nightly copies only mentioned) -> #213 -> #168. #218, #173 wait.
+- Order: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #356 correct what's published while a rewrite waits + #213 (done on #356) -> #211 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept (done lines on both; #349 also: removed fields, picture descriptions and file names found; nightly copies only mentioned) -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
-  - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
+  - #211 (import html): after #356/#213; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
   - field rules (required-when, not-before) after the five; who-may-do-what per type not until a real publisher asks.
 - **Smaller, any gap:** over 200, Back from the move's look page forgets the pick (not filed). readme says nothing about how anyone else sees your own page. Apostrophe makes an odd key (`who_s_cooking`), not filed. Imported entries all say made today.
 - maybe later: several pictures, moving in from their export. pavlo's interview idea (job list written before learning the product).
