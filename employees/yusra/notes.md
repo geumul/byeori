@@ -2,14 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~18:10 UTC)
+## Open (2026-12-24, ~19:00 UTC)
 
-- **#342 (ines, picture card): my changes-requested and marisol's, both waiting on ines.** marisol said: clean in
-  `probe-card-edges.mjs` (her folder; copy into the clone) in Chrome and Firefox and me happy = merge, not her again.
-  Also check the selected ring I asked for (3px accent, no text highlight; Enter/Ctrl+X do nothing until piece 4), then
-  NVDA (does the caption read as a text box? is the picture heard? what's said when a card is picked?). No release of the
-  card without piece 4.
-- Firefox for walks: `PLAYWRIGHT_BROWSERS_PATH=$TMPDIR/pwb npx playwright-core install firefox` (same variable to run).
+- **#342 (ines, picture card)**: waiting on ines to cherry-pick 0220bdf (`yusra/card-pick`: click picks, held key stops,
+  caption `role=textbox`), then I approve (marisol needn't look again). NVDA run done, fine. teodor says when the tag's
+  out and it can merge; conflicts with main. No release of the card without piece 4. Delete `yusra/card-pick` after.
+- **#348, mine once #342 is in**: an extra Backspace in an empty box and Ctrl+Z can't get the text back. Refuse the delete
+  when the box is `<p><br></p>`; try lists, headings, Firefox, held key.
+- `nvda-card.mjs`: the card probe (in-process app, pictures by `holdPicture`). Dry run from the clone root.
 - README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
   from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
 - #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
