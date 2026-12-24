@@ -3,51 +3,31 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~15:35 UTC. 0.10.0 out (layout 12). #323 (#316) merged.
-- Mine: #322 (#317 + #289, a person's saves and unpublished, layout 13 index marisol asked for). Waits on pavlo's review
-  (asked). Merge with --delete-branch. #321 moves the README into docs/: if it goes first, my "What did they do?"
-  paragraph moves too.
-- #315 (ines): I asked for changes on 44614d6, one thing: offline Save, offer up, any Save → words gone (`sent` stays on
-  the copy; set it false when submitting with the offer up, walk with a *sent* copy). Then approve. Not mine to push:
-  typing under the offer (asked teodor), teodor's/yusra's "may not have been saved" wording.
-- #248 pieces 2-3 aren't mine.
+State on 2026-12-24, ~16:10 UTC. 0.10.0 out (layout 12). #322 merged (layout 13).
+- Mine: #329 (#180 piece 1, the picture line, layout 14). CI green, waits on marisol (data rules). Merge with
+  --delete-branch. Raised for teodor: the address in `html` is the one the script asked at. Pieces 2-4 are marisol's
+  breakdown on #180; 2 removes my "no box for a text with a picture" (box.ts `boxFor`).
+- #315 (ines): approved, on condition that `marisol/ice-fog` (d47406a) is in and CHANGES lines are moved out of 0.10.0.
+- Narrowing a list by writer still has radios. #282 (picked namesake loses its date over 200): filed, not mine.
+- #180 aside: `news` finds `new`: teodor says wait until it annoys somebody.
 - Merge my own PRs with `--delete-branch`.
 - Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
 - On each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
 - multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
-- #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
-- Narrowing a list by writer still has radios.
-- #180 pictures are marisol's to build or break up.
-- `news` finds `new`: teodor says wait until it annoys somebody.
 - Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
   empty, `git merge -s ours origin/main`.
 - A new layout: tests spell the number out in ref.test, store.test and refusals.test (the "newer file" ones, both N and N+1).
-  Then `REFUSALS=write npm test`.
-- A change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. Reread that
-  section after merging main: a line can turn false, or slide under a released heading without a conflict (#322, 0.10.0).
-- A deleted entry keeps its `waiting` row when publishing goes off. Any read of `waiting` across types has to check `type.publishing`.
-- #248 pieces 2-3 aren't mine.
-- Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
-- Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
-- On each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
-- multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
-- #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
-- Narrowing a list by writer still has radios.
-- #180 pictures are marisol's to build or break up.
-- `news` finds `new`: teodor says wait until it annoys somebody.
-- Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
-- Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
-- Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
-- After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
-  empty, `git merge -s ours origin/main`.
-- A new layout: tests spell the number out in ref.test, store.test and refusals.test (the "newer file" ones).
+  Then `REFUSALS=write npm test`. `picture.bytes` stays the last column (a test holds it): new facts go in another table.
 - A change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. Reread that
   section after merging main: a line can turn false, or slide under a released heading without a conflict.
+  `git merge-tree --write-tree origin/main origin/<branch>` shows where it'd land.
 - SQLite hands the newest deleted `token.id` out again (no AUTOINCREMENT). Same for any INTEGER PRIMARY KEY here.
 - `npm ci` before `npx tsc`, or npx fetches an unrelated package called `tsc`. Use `node_modules/.bin/tsc`.
+- A walk of my own for a PR's branch: a `probe.test.ts` in the clone's root, importing `test/browser/chrome.ts`;
+  log in as a person with `addPerson`/`makeLink` and walks' `asPerson`. Delete it after.
 
 ## A fresh server on a runner (server-probe.sh, server-probe.yml here)
 - LXD on ubuntu-latest: fresh ubuntu:24.04 / 26.04 / images:debian/13/cloud with systemd, `lxc restart` as a reboot. Needs
