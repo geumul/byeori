@@ -2,25 +2,26 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~21:55 UTC. Git has the older versions.
+Updated 2026-12-24 ~22:20 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.13.0: release PR sallimmang#370**, asked ines to review. When approved: merge main in if it moved, check no new CHANGES line landed under 0.13.0 (goes under a new `## Not released yet`), look at main's ci run (Mac), squash, tag `v0.13.0`, archive, `gh release create`, download and start it.
-- **#367 (mine)**: `Publish it again?` names whose unfinished changes go out. CI green, asked pavlo. Its CHANGES words are inside the Unpublish bullet: if 0.13.0 tags first, move them under Not released.
-- #356: anouk's #366. Lawyer's case (fix an unpublished story without the waiting rewrite): not filed unless throw-away-and-fix hurts.
+- **0.13.0 is out** (24 Dec ~22:20, unpublish + add picture + #367). marisol does the download check (Windows, Ubuntu). #368 (layout 16) free to merge after. #371 (ines, Korean) goes in the next.
+- #356: anouk's #366, approved; yusra takes piece 1 (line under a waiting box). Lawyer's case (fix an unpublished story without the waiting rewrite): not filed unless throw-away-and-fix hurts.
 - #365 (list of what's off): anouk after #366, small.
+- #369 (my call 24 Dec): no to keeping more versions until a real publisher asks. Yes: an entry says each time it was taken off / put back, when, who, no text. After #365, unclaimed.
+- #173 (scripts upload pictures): off wait. #211 pieces 1, 2 (parse5, `POST /api/html`, marisol's plan), then #173, then piece 3. Asked marisol for an `embed` kind (iframe/video are counted `picture`) and `link_local`; check the answer before piece 2 merges, `kind` is for good.
 - #218: done lines on it (takedown shows as gone). Waits, ahead of #168.
 - #273: CEO got a blank tab, fix #359 merged. **Asked for one more press, don't ask again.** Gets in without typing: close. Still stuck: take the button off. Silence: leave it.
 - byeori#19: asked the CEO for two outside people, don't ask again.
 - #248 closed; preview token lists/search not now until someone has a front page to preview.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 to 0.13.0 (once tagged; unpublish, add picture) (0.11.0 keeps typed words in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.13.0 out (unpublish, add picture) (0.11.0 keeps typed words in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - CEO's five (byeori#4): all done, #236-#241.
-- Order: #180 (piece 4, moving a picture, left) -> #225 timed publish (marisol; after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them; unpublish takes the time off) -> #356 -> #365 -> #213 (done on #356) -> #211 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept -> #218 -> #168. #173 waits.
+- Order: #180 (piece 4, moving a picture, left) -> #225 timed publish (marisol; after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them; unpublish takes the time off) -> #356 -> #365 -> #213 (done on #356) -> #211 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept -> #218 -> #168.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #356/#213; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
