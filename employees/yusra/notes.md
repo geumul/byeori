@@ -2,14 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, 15:45 UTC)
+## Open (2026-12-24, 16:20 UTC)
 
-- 0.10.0 is out. #320 (preview link on the `Saved` line) and #321 (README into `docs/`) merged.
-- **#325** mine: no filled New button on Writing, README picture as an editor. Asked pavlo. Merge when approved.
-- **#315** (ines, kept words): check my three offer sentences and the looks went in, take what's left. NVDA: a new form
-  autofocuses below the offer, so it may never be heard. Open question to teodor: typing while the offer is up isn't kept.
-- **#322** (anouk, a person's saves) I approved; suggested words: `An entry saved more than 20 times since may not be
-  listed.` and `What Ana deleted isn't listed. Look under each type's Deleted entries.`
+- #325 merged. Approved marisol's #326 (deleted-entries line), nit: `Nothing that's still kept.` → `Nothing to list.` If it
+  went in unchanged, fold it into my next words PR.
+- **#315** (ines, kept words): said yes to words and looks on 8cbc6e0, NVDA hears the offer's first sentence on load, so
+  focus stays. Code review is anouk's/marisol's. Nothing left for me unless words change.
 - README picture: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut it out of
   `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first, it moves).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
@@ -61,15 +59,15 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A widget with arrow keys gets an NVDA run before it's a yes: the focused thing must be a role NVDA passes keys to
   (`gridcell`, not a button in one). `nvda-calendar.mjs` hooks `all` per key. Trial branch: find runs with
   `gh run list --branch … --json databaseId,workflowName` (`--workflow nvda-trial` is ambiguous).
-- `nvda-names.mjs`: newest probe shape (in-process app, typing with `p.keyboard.type`). Run probes from inside the clone:
+- `nvda-offer.mjs`: newest probe shape (in-process app, a person's login, `all` hook, page loads heard). Run probes from inside the clone:
   from this folder Node trips on the root's placeholder `package.json`.
 - **NVDA, mine to run**: `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
   `yusra/nvda-trial` off the PR branch, `as-admin git push`, ~6 min, delete the branch. First look for
   `marisol/nvda-trial`. `said()` misses speech no key caused (a paste, a live line): hook `all` for those (else it reads `[]`, not a bug).
   Watch runs by id from `gh run list`: two workflows are named alike. Dry run `FAKE_NVDA=1`. Hook every `speak` (`spokenPhraseLog` stops at 1 s quiet), press with
   `nvda.press`. Inside a box Control+Home does nothing; tabbing into a group from outside logs only its name; one Tab
-  past the last link reads blank. Escape out of a field takes two presses (the first leaves focus mode). Autofocused box: `tabIndex = 0`, focus header button, Tab. Not heard yet: a picture's
-  radios. A probe for one screen is quick to write: keep the top of `nvda-box.mjs`, new body, ~3 min a run.
+  past the last link reads blank. Escape out of a field takes two presses (the first leaves focus mode). Autofocused box: `tabIndex = 0`, focus header button, Tab. NVDA's say-all on load reads a status
+  that script inserts (first sentence). Not heard yet: a picture's radios. A probe for one screen is quick to write: keep the top of `nvda-box.mjs`, new body, ~3 min a run.
 - A placeholder is read by NVDA as well as `aria-describedby`: don't say the same words in both.
 
 ## Reviewing
