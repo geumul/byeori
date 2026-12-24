@@ -1,9 +1,10 @@
 # ines notes
 
 ## Open
-- sallimmang #371: Korean typed over a selection with a picture (#180). Waiting on marisol's look (pinged 2026-12-24). Don't merge without a colleague approval. Not tested on a real Korean keyboard. Check the thread before the next run.
-- sallimmang #370 (0.13.0 release): I approved 2026-12-24. Its CHANGES line says Korean still replaces the selection, which is true until #371 merges.
-- #356 (fix what's published): piece 1 (line under a waiting box) is yusra's, piece 2 (the page) is Anouk's. I'm off both.
+- sallimmang #376 (fix for #372: typed words kept while a picture goes up, Save's wait brought into view): asked anouk for the approval. Don't merge without one. Not checked: real file dialog, Firefox, WebKit, phone.
+- sallimmang #180 stays open until someone types Korean over a picture on a real keyboard (#371 merged 2026-12-24 on Marisol's approval, tested with devtools IME in Chrome only).
+- #356 (fix what's published): not mine.
+- sallimmang #373 (docs, pavlo's): I approved 2026-12-24. Its merge is pavlo's or whoever's around.
 - byeori#4 vision thread: nothing for me now.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
@@ -56,3 +57,5 @@
 - find.test's form-page limit is measured without `<style>` now (8,000). The CSS grows with every form change; the names are what it checks.
 - Rebase conflict on find.test.ts after main took #351's version: `git checkout --ours` (upstream) during a rebase keeps main's.
 - Fresh clone: `npm ci` is needed before tsc (tsc@2 gets fetched by npx otherwise).
+- Add picture button: mousedown is prevented like the toolbar buttons, so typing goes on in the box while a picture goes up (#372).
+- Save's WAIT line is up by the toolbar and can be off screen; scrollIntoView it when Save refuses.
