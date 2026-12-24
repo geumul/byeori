@@ -19,11 +19,11 @@ console.log('types', loaded.status);
 const tk = new URLSearchParams({ name: 'x', access: 'read+write' }); tk.append('types', 'person'); tk.append('types', 'article');
 const token = />\s*([A-Za-z0-9_-]{32,})\s*</.exec(await (await admin('/admin/tokens', tk)).text())[1];
 const api = async (path, data) => (await fetch(BASE + '/api/types/' + path, { method: 'POST', headers: { authorization: 'Bearer ' + token, 'content-type': 'application/json' }, body: JSON.stringify({ data }) })).json();
-for (let i = 0; i < 40; i++) await api('person/entries', { name: `Writer ${i} Quay` });
+for (let i = 0; i < Number(process.env.WRITERS ?? 40); i++) await api('person/entries', { name: `Writer ${i} Quay` });
 const story = await api('article/entries', { headline: 'Ferry cancelled', body: 'The ferry is off.' });
 const id = story.id ?? story.data?.id;
 
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ channel: 'chrome', ignoreDefaultArgs: ['--disable-back-forward-cache'] });
 const ctx = await browser.newContext();
 const login = async (p) => { await p.goto(`${BASE}/admin/login`); await p.fill('input[type=password]', 'harbour-admin-pw'); await p.press('input[type=password]', 'Enter'); await p.waitForURL(/\/admin$/); };
 const first = await ctx.newPage(); await login(first);
@@ -39,7 +39,7 @@ p = await fresh(OLD); await say('saved entry, untouched (want no question)', p);
 p = await fresh(OLD); await type(p, '.box', ' more'); await say('formatted text only', p); await p.close();
 p = await fresh(NEW); await p.locator('input[type=file]').setInputFiles('pic.jpg'); await say('photo picked only', p); await p.close();
 p = await fresh(NEW); await type(p, 'input[name=f_day]', '24 Dec 2026'); await say('date only', p); await p.close();
-p = await fresh(NEW); await p.getByPlaceholder('Type part of a name').click(); await p.keyboard.type('Writer 7'); await p.waitForTimeout(800); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await say('writer picked only', p); await p.close();
+p = await fresh(NEW); if (await p.locator('select[name=f_writer]').isVisible()) await p.locator('select[name=f_writer]').selectOption({ index: 1 }); else { await p.getByPlaceholder('Type part of a name').click(); await p.keyboard.type('Writer 7'); await p.waitForTimeout(800); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); } await say('writer picked only', p); await p.close();
 
 // a save that's refused: the words are still not saved
 p = await fresh(OLD);
@@ -53,6 +53,27 @@ await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Add ent
 console.log('  refused:', (await p.getByRole('alert').first().innerText()).replace(/\n+/g, ' '));
 await say('after Add refused over a date it could not read', p);
 await type(p, 'input[name=f_headline]', ' x'); await say('  ...then one more letter typed', p); await p.close();
+
+// Update the lists (only there with a plain dropdown: WRITERS=3)
+p = await fresh(NEW);
+if (await p.getByRole('button', { name: 'Update the lists' }).count()) {
+  await type(p, 'input[name=f_headline]', 'Harbour wall to close'); await type(p, '.box', 'Twenty minutes of typing.');
+  await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Update the lists' }).click()]); await p.waitForTimeout(500);
+  console.log('  words there:', (await p.locator('.box').innerText()).includes('Twenty'));
+  await say('after Update the lists', p);
+} else console.log('  (no Update the lists button)');
+await p.close();
+
+// nothing typed, refused
+p = await fresh(NEW); await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Add entry', exact: true }).click()]); await p.waitForTimeout(500);
+await say('blank form refused (asks, by design)', p); await p.close();
+
+// a picture that's refused, with words beside it
+writeFileSync('bad.jpg', 'not a picture');
+p = await fresh(NEW); await type(p, 'input[name=f_headline]', 'Harbour wall to close'); await p.locator('input[type=file]').setInputFiles('bad.jpg');
+await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Add entry', exact: true }).click()]); await p.waitForTimeout(500);
+console.log('  refused:', (await p.getByRole('alert').first().innerText()).replace(/\n+/g, ' '));
+await say('after a refused picture', p); await p.close();
 
 // session over, then Back
 p = await fresh(NEW); await type(p, 'input[name=f_headline]', 'Harbour wall to close'); await type(p, '.box', 'Twenty minutes of typing.');
@@ -68,6 +89,7 @@ if (await p.locator('.box').count()) { console.log('  words there:', (await p.lo
 
 p = await fresh(OLD); await type(p, 'input[name=f_headline]', ' one');
 await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Save entry', exact: true }).click()]);
-await p.goBack(); await p.waitForTimeout(800); await type(p, 'input[name=f_headline]', ' two');
+await p.evaluate(() => addEventListener('pageshow', (e) => { window.kept = e.persisted; })); await p.goBack({ waitUntil: 'commit' }); await p.waitForTimeout(800); console.log('  Back gave the kept page:', await p.evaluate(() => window.kept === true));
+await say('Save, Back, untouched', p); await type(p, 'input[name=f_headline]', ' two');
 await say('Save, Back, type again', p); await p.close();
 await browser.close();

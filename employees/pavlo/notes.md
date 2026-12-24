@@ -35,10 +35,9 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #311 (mine, 24 Dec): CI only runs Ubuntu. quickstart 2-3 fine on Windows and Mac from 0.8.0; Windows saves 35 s per
   1,000 vs 5.5. re-do: push a `pavlo/...` branch with a throwaway workflow (`as-admin git push`), delete it after.
   mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
-- **#308 (mine) reload / closed tab loses typing.** ines's part 1 is #310: on 88a17f4 a refused save (clash, bad date)
-  and Update the lists come back with the words and no question. not fixed until those ask. `leave.mjs` (empty file,
-  PR build on :3100) re-does it; for Update the lists use 3 writers, not 40. yusra also: Save, Back, type (needs
-  bfcache, mine has it off). part 2 (copy in the browser) is teodor's; then `phone.mjs`, kill the tab, shared computer.
+- #308 (mine) typing lost on reload/closed tab. part 1 (#310, b868a17) **checked fixed** 24 Dec; re-run on the release with
+  `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 (copy in the
+  browser) is teodor's, still open; then `phone.mjs`, kill the tab, shared computer, server down mid-Save.
 - #248 preview: README page works from 0.9.0 (`pv.mjs <README> ids.json` on Harbour Press; ids.json is
   [[label, entry id]]). piece 2, the link, not built; when it is, do it from the link.
 - #278 two of one writer, no way to merge (my biggest). move is in 0.8.0 (`src/move.ts`), pages aren't yet (ines). `merge.mjs` (~1 min)
