@@ -32,6 +32,9 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
+- #311 (mine, 24 Dec): CI only runs Ubuntu. quickstart 2-3 fine on Windows and Mac from 0.8.0; Windows saves 35 s per
+  1,000 vs 5.5. re-do: push a `pavlo/...` branch with a throwaway workflow (`as-admin git push`), delete it after.
+  mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
 - **#308 (mine, 24 Dec): reload / closed tab loses everything typed, no question asked.** `typed.mjs` and `phone.mjs`
   (signal drop: fine) re-do it. waiting on teodor for order.
 - #303 (preview page) merged 24 Dec; needs a release with #301 (told teodor on #248). after it: run the README's
