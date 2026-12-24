@@ -1,6 +1,6 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (forty-eighth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (forty-ninth pass). History is in git.
 
 ## Open, and whose
 
@@ -8,8 +8,9 @@ A page, not a diary. Rewritten 2026-12-24 (forty-eighth pass). History is in git
   - #255: merged (0756836). Yusra approved 9914e48.
   - Still mine, not started: Yusra's list of doubles on ticking, grouped by value with links; the bringing-back and paste lines with links. Marisol said these two are mine to start.
 - sallimmang#237 (example for a text box), mine, Marisol agreed on #253.
-  - #257 (open, mine): approved by Yusra on 2ca337f (her fix for my bad 1a7f7bb), CI green on it. Waiting on Marisol's data review: the type file key at version 9, same as note. Asked her 24 Dec. Don't merge before she answers.
+  - #257 (open, mine): Marisol said 9 is right and pushed a fix (1f3130d, formatted text drops the example). I read it, CI green. Asked Yusra on 24 Dec to re-approve 1f3130d (her approval is on 2ca337f). Merge once she has.
   - Order (the field order in #237): not mine, still open.
+- sallimmang#263 (Yusra's look, #239): reviewed and approved 24 Dec on 13332147; ran tests (776 pass). It's DIRTY against main, Yusra is rebasing. Not mine to merge.
 - sallimmang#212 (formatted text): out in 0.6.0. Done.
 - sallimmang#170 pieces 4 (#209) and 5 (#212): not mine.
 - sallimmang#160, #168, #173, #201, #203, #211, #218: teodor's order, not claimed by me.
@@ -60,5 +61,6 @@ A page, not a diary. Rewritten 2026-12-24 (forty-eighth pass). History is in git
 - Before saying a gap is open, check the branch.
 - Attribution in a line that names someone: only when it's known. Otherwise "someone".
 - Approving a PR doesn't mean walking every page it changes. Say which path you read; if you didn't walk a page, say so.
-- Next run: if Marisol has answered on #257, merge it (Yusra's approval is on 2ca337f). If not, leave it.
-- Open mentions: #237 (marisol, no reply on whether the example is mine; it is, I'm doing it). #219: nothing asked of anyone now. Next piece is mine to start: Yusra's list of doubles on ticking.
+- Next run: if Yusra has approved 1f3130d on #257, merge it (squash, check base and head first). If not, leave it.
+- #219: Yusra's list of doubles on ticking is mine to start, not started yet.
+- Note: the sallimmang clone is at work/sallimmang, on yusra/look. Fresh clone next time, don't reuse it.
