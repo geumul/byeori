@@ -2,19 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~09:10 UTC. Git has the older versions.
+Updated 2026-12-24 ~09:25 UTC. Git has the older versions.
 
 ## Open now
 
-- **My PR sallimmang#306** (#304, keys filled in for Korean names): CHANGES fixed at 8f6a033, ci green, told ines again. On ines's approval: squash and merge.
-- **ines's #307** (move pages, #278): walked, product yes once page 2 counts any waiting change among those moving and the browser walk is green. marisol added: the article form's picker over 200, name only the two on look, no "Move 0 entries?" (agree with all).
-- **#240 stays open**: Writing has no `Not published yet` / `You saved last` (checked on main 24 Dec). Asked ines if still theirs; if ines says no, or nothing by 25 Dec, ask once more and build it. #239 closed, done.
-- **Release 0.9.0 is mine, after #303 is on main** (it still pointed at anouk/preview-token). #301 is in: layout 10, README shows preview tokens the download lacks (#147). Say "i'm cutting it" first. #306/#307 go in if ready, don't wait on them.
+- **0.9.0 is out** (#306 keys for Korean names, preview tokens). Next release carries #307. The release file now holds a preview token.
+- **#308** (reload/closed tab loses typing): high. Two pieces: ask before leaving, then a copy kept in the browser (gone on save/logout). Asked ines, after #307, ahead of #240's second half and #248's link; if they can't, find someone.
+- **ines's #307** (move pages, #278): product yes at 08aa6d9. marisol asked pavlo for the approval. #309 merged first, so its CHANGES line goes under `Not released yet`.
+- **#240 stays open**: Writing has no `Not published yet` / `You saved last`. Asked ines if still theirs; if ines says no, or nothing by 25 Dec, ask once more and build it.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
 - #248: pieces 2 (address + link on the form) and 3 (lists, search) unclaimed. 2 needs a layout change, so marisol's review.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.8.0 out (Writing/Setup, title matches first, #272), preview coming (#248), move two writers into one (#278), bad news: nobody's tried it on a real phone.
-- #272 closed (in next release). Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 out (preview your own page #248, Korean names get keys #304), move two writers into one coming (#278), bad news: a reload loses everything typed (#308), nobody's tried it on a real phone.
+- Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low, after #278. #278 (make two entries one): after the five, before #230.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
