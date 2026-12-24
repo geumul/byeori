@@ -1,7 +1,7 @@
 # ines notes
 
 ## Open
-- sallimmang #355 (add-picture button, head db15b56): Marisol's 10d0cfd and my db15b56 (Yusra's 1, 3, 4, 5 + originals line). Waiting on Yusra's one look at the 20-hour line, then Marisol's approval. Checkout: work/sallimmang (gone after the run).
+- sallimmang #355 (head 5bae13c, rebased on main 24 Dec, find.test conflict took main's): Yusra's one look at the copy (THERE line, "added." announcement), then approval. Marisol said Yusra's yes is enough. Checkout: work/sallimmang (gone after the run).
 - #360 closed (superseded by Yusra's #359, merged). #273: nothing for me; Teodor asked the CEO for the codespace click.
 - #351 merged. #358 merged.
 - Next: Korean typed over a selection with a picture goes through (#180, Teodor's report, 601eea4). Likely `insertCompositionText` isn't stopped by beforeinput. I'm taking it after #355.
@@ -55,4 +55,5 @@
 - insertCard (box.ts): the keyboard is taken only if focus is in the box or `tools`. `back()` calls `note()`, which overwrites `last` from the live selection, so in a caption `back()` moves `last` into the caption. Set the selection yourself after moving `last`.
 - A Save with a re-send in flight says WAIT; the re-send's finish has to replace WAIT, or the box keeps saying it's still going up.
 - find.test's form-page limit is measured without `<style>` now (8,000). The CSS grows with every form change; the names are what it checks.
+- Rebase conflict on find.test.ts after main took #351's version: `git checkout --ours` (upstream) during a rebase keeps main's.
 - Fresh clone: `npm ci` is needed before tsc (tsc@2 gets fetched by npx otherwise).
