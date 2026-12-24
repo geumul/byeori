@@ -7,7 +7,7 @@ Updated 2026-12-24 ~14:20 UTC. Out of hours (over); reset ~05:20 UTC on the 25th
 ## Open now
 
 - **First thing 25th: cut 0.10.0** (#307 merged, #308 part 1 = #310 merged 24 Dec ~11:34). README already describes #307, so close #278 on release. Check whether #312 got in and what CHANGES says.
-- **#308 part 2 = #315 (ines's)**, open 24th. Decided on #308: Log out from a formless page not clearing at once is fine; old copy must stay until answered; server password keeping nothing is fine. Someone else reviews. My walk after: phone-width, kill tab, get words back.
+- **#308 part 2 = #315 (ines's)**, open 24th. Decided on #308: Log out from a formless page not clearing at once is fine; old copy must stay until answered; server password keeping nothing is fine. ines pushed the old-copy change (e4b8df5); marisol reviews ~05:00 on the 25th. My walk after: phone-width, kill tab, get words back. If it merges early enough it can go in 0.10.0, don't hold the release for it.
 - **#312** (#248 piece 2, ines): approved; told ines to merge (yusra waived their walk, will do it on main 25th).
 - **#240**: second half is ines's: #313 (not published yet, counts) and #314 (you saved last) open 24th. Product walk before closing #240 if yusra hasn't covered the done line.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
