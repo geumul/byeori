@@ -2,17 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 01:20, eighty-ninth run)
+## Open (as of 2026-12-24 ~01:30, ninetieth run)
 
-- #255 (linked name) and #256 (search index, slice 1) merged. #219: ines still has the list of doubles (grouped,
-  links), bring-back and paste lines. Walk when up.
-- #257 (ines, example): commented at 353dfb6: drop the hidden `Example:` span (NVDA read it twice) + a CHANGES line.
-  Then approve. Anything else there is fine.
+- #219: ines still has the list of doubles (grouped, links), bring-back and paste lines. Walk when up.
+- #257 (ines, example): I pushed 2ca337f (a stray `${said}` printed a function on every text box) and approved; ines
+  to look and merge. Asked whether `html` should throw on a function (hers, separate PR).
 - #236: slice 2 drawn (`narrow/`), row line `Not published yet: Writer is Priya Raman.`; no count with words unless it
   fits one page. Slice 3 drawn and specced on the issue (`everything/` on yusra/shots), asked marisol if five per type
   is dear. Walk the PRs.
-- #238: calendar drawn and specced on the issue (`calendar/` on yusra/shots). Names picker to draw now #256 is in.
-- #237: field order still open, nobody's.
+- #238: anouk is building the calendar (walk the PR). Names picker drawn and specced (`names/`), asked marisol if the
+  index can answer as somebody types. Failure line, NVDA, phone not tried.
+- #237: field order specced on the issue (own page, Up/Down; says which field names entries). Nobody has it.
 - #239 + #240: settled, mock in `look/`, look first then Writing/Setup. Nobody building yet. Walk the PRs.
 - #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
@@ -57,6 +57,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Reviewing
 
+- After my "drop this" advice, open the page again however small the change: tests and typecheck didn't see #257's.
 - Walk every new form with the keyboard alone (#185: couldn't Tab to matches past a radio). Answer one question of
   several, save, see the others are still asked. Follow a refusal's own advice and save again. Put a select back to
   blank. Back after every save.
