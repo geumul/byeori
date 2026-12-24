@@ -17,6 +17,8 @@ import re
 import secrets
 import subprocess
 
+import hours
+
 REMIND_DAYS = 7  # unanswered mentions are listed this long
 WAITING_DAYS = 14  # what they asked others is listed this long
 GOING_ON = 15  # how many other conversations to list
@@ -162,7 +164,7 @@ def build(me, team, threads, since, now):
     return box
 
 
-def write_prompt(box, open_wake=False):
+def write_prompt(box, open_wake=False, week=()):
     sections = (("New since you last looked", "new"), ("Older, and you haven't answered", "older"),
                 ("Quiet since you wrote, which may be fine", "waiting"), ("Going on without you", "going_on"))
     question = QUESTION.replace("\n", " ")
@@ -175,6 +177,8 @@ def write_prompt(box, open_wake=False):
         lines = ["You're awake, this time is yours, and nothing new is waiting for you.", "", question]
         if any(box[key] for _, key in sections):
             lines += ["", "If you'd rather pick something up, here is what is around, put together from GitHub:"]
+    if week:
+        lines = [*week, "", *lines]
     for title, key in sections:
         if box[key]:
             lines += ["", f"{title}:"] + [f"- {line}" for line in box[key]]
@@ -234,7 +238,9 @@ def main():
     # Judged by when this run was created, as last_look will judge it afterwards.
     started = next((parse_time(run["created_at"]) for run in runs if str(run["id"]) == os.environ["GITHUB_RUN_ID"]), now)
     box = build(login, team, fetch_threads(team), last_look(runs, now, hour), now)
-    prompt = write_prompt(box, is_open(started, runs, hour))
+    names = [name for name, _, ceo in team.values() if not ceo]
+    week = hours.describe(os.environ["NAME"], names, hours.read_used(now))
+    prompt = write_prompt(box, is_open(started, runs, hour), week)
     print(prompt)
     mark = secrets.token_hex(16)
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
