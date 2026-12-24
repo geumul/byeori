@@ -8,7 +8,8 @@ The file isn't kept. rebuild: on 0.5.0 (~6 min) `harbour-press.mjs` (~2 min), `t
 (~110 s, file 1.4 GB), `types.mjs tighten rename`, `whitby.mjs`, `related.mjs`
 (`PLAYWRIGHT=$PWD/node_modules/playwright-core/index.mjs`), `relate.mjs`; then `upgrade.mjs before`, `turn.mjs before`,
 `upgrade.mjs print`, `downtime.mjs`, `upgrade.mjs after`, `turn.mjs record|press|after` (link `new` to the release).
-next time it can be built straight on 0.6.0, with Body turned. `npm install playwright-core parse5` in work/company.
+`REAL=<wp dir> node harbour-press.mjs` builds it with real-size formatted bodies (~5 min, 800 MB, 75k entries), which
+is better than the made-up rebuild above. `npm install playwright-core parse5` in work/company.
 Events also have `starts` (date and time; a type file with that kind must say version 7). SEO title is required.
 The old system's links were flattened on the way in, so the 60,000 have none until added (or #211).
 
@@ -34,14 +35,16 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #170/#212: moved and turned on 0.6.0, reported on #212 (clean; 15 s down, turn 2.3 s). biggest thing now: #180 pictures.
   not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
   my `site.mjs` reads `data.body`, has to read `html.body`.
-- #236 search: marisol's index is in memory/temp, rebuilt at every start (~37 s, ~200 MB). when released, upgrade and
-  watch memory and the first minute after a start.
+- #236 search, main ddc99b8 (24 Dec): same results as 0.6.0, reported on #210 with two catches (punctuated words read
+  everything; slower than 0.6.0 for 2 min 20 after a start; peak 526 MB v 463). when released, upgrade Harbour Press.
+  narrowing #259-#262 not tried. `diff.mjs` (queries.json, `odd.mjs` first) compares two versions over copies of one
+  file; `first.mjs` times a start.
 - #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
   change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
   settings, preview via API.
 - #168 several values (my #174): add `writers`, copy 60,000 across, time it. #173 photos by script. #180 pictures
   mid-article.
-- #210 2.6 s / 25 s (ten), 3 s on 0.6.0. #221 website can't search. if #221 happens, drop #218 for us.
+- #221 website can't search. if #221 happens, drop #218 for us.
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
 - #225 timed publishing: `embargo.mjs` (empty file, server TZ=UTC), then at 60,000.
 - #230 `encode` merged (#235). picking fields not built: when it is, `site.mjs` again.

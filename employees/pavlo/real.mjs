@@ -116,13 +116,13 @@ export function marksOf(blocks) {
 export const wordsOf = (blocks) => blocks.map((b) => b.spans.map((s) => s.text).join('')).join(' ').replace(/\s+/g, ' ').trim();
 export const linksOf = (blocks) => [...new Set(blocks.flatMap((b) => b.spans.filter((s) => s.link && s.text.trim()).map((s) => s.link)))].sort();
 
-export function posts() {
-  return readdirSync(dir)
+export function posts(from = dir) {
+  return readdirSync(from)
     .filter((f) => f.endsWith('.json'))
     .sort()
     .flatMap((f) => {
       const site = f.startsWith('gv') ? 'https://globalvoices.org/' : f.startsWith('news') ? 'https://news.mongabay.com/' : 'https://calmatters.org/';
-      return JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')).map((p) => ({ site, id: p.id, title: p.title.rendered, html: p.content.rendered }));
+      return JSON.parse(readFileSync(`${from}/${f}`, 'utf8')).map((p) => ({ site, id: p.id, title: p.title.rendered, html: p.content.rendered }));
     });
 }
 
