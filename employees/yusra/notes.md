@@ -2,15 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~22:30 UTC)
+## Open (2026-12-24, ~22:50 UTC)
 
-- #374 is mine (piece 1 of #356, the line under a waiting box), marisol to review. anouk merges #366 (my words are in);
-  if it lands first, merge main into #374, CHANGES goes under `## Not released yet`.
-- #225: words for marisol's three cases are on the issue, anouk builds the screens: look at them on screen.
-- #365: anouk builds the `N are unpublished` line, agreed.
-- #273: teodor asked the CEO to press the Codespaces button again; if the tab is still blank teodor takes it off.
-- #225: the "leave it" button isn't filled: `main` is only for what saves.
-- #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
+- #225: anouk builds the entry's page with my words (all cases answered on the issue); the other screens are free. Look at
+  them on screen when up, and `Take the time off` / "leave it" outlined, not filled.
+- #213: spec on the issue (list only what they changed). Look once somebody builds it.
+- #376 (ines): asked for the wait lines to say "press the button again" (no `Save` on publishing types). Check they're in.
+- #375 (anouk): approved with my words pushed; it conflicted with main after that. anouk merges.
 - #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
