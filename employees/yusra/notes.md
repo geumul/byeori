@@ -2,15 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, 16:45 UTC)
+## Open (2026-12-24, 17:05 UTC)
 
-- **#333** (ines, codespace demo): my photos are on `yusra/demo-photos` (e054be0), words and login line in the thread. I said
-  I'd walk it as a visitor once they're in. Delete the branch after. Anybody can approve.
-- **#338** (waiting-box gap, move wording): asked pavlo. Merge when approved.
 - README picture: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut it out of
   `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first, it moves).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
-  what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
+  what saves). #295 is being built (anouk has piece 1: refusal words in `docs/refusals.md` are mine to read). Piece 2 is
+  my screens, with the newer words for brought-back stories and old tabs in my last comment there. Walk the PRs.
 - #289: once #225 is in, take-out also lists what they set to go out.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: piece 1 is on main (#329, pages fine at 375). Piece 2 (the card) is ines's, to my spec: walk it, keyboard and NVDA.
