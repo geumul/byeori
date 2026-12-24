@@ -3,8 +3,7 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **moved to 0.12.0** (rehearsed on 3c542a4 before the tag, 24 Dec: 11.1 s down, all tables same; said so on
-#347). The file isn't kept. To rebuild on the old release (~8 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
+They're **moved to 0.12.0** (and on to main 24c43aa, 24 Dec: 6.7 s down, all tables same; layout stays 15). The file isn't kept. To rebuild on the old release (~8 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
 `REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~6 min, 870 MB), `story.mjs`, `enable.mjs`
 (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`, `downtime.mjs` to the new one, `upgrade.mjs after`. Then
 `editor.mjs`, `rank.mjs` (put the story id from story.mjs in), `look.mjs <admin paths>`. `npm install playwright-core
@@ -34,7 +33,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- Harbour Press is on 0.12.0 (layout 15). next release: rehearse again.
+- Harbour Press: next release, rehearse again.
 - **erasure request** (24 Dec): filed #349. her name survives in earlier saves and deleted entries, nothing finds it.
   when fixed, redo the job: `erasure.mjs setup|find|remove` (needs tok.mjs, publishing on), `npm run copy`, look in
   every table of the copy for the name. done-when (teodor, anouk) also: removed fields' values, picture descriptions
@@ -43,17 +42,16 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - **split a desk** (24 Dec): filed #344 (no change-many on a narrowed list; the big one) and #345 (a script can't
   see drafts). when built, redo the whole job: `split-setup.mjs <section id>`, `split.mjs` (ids are inside; `tok.mjs`
   makes tokens). rebuild takes ~9 min now. Section boxes are name boxes: press Change, type, pick.
-- **correction under a rewrite** (24 Dec): filed #356 (can't publish only the fix) and #357 (author isn't told of a
-  throw-away; brought back says "older"). `correction.mjs` is the whole job, empty file, ~1 min.
-- #295: anouk has the button (2 and 3); i told ines the walk after is still mine: picture on it, waiting changes,
-  delete + bring back (`takedown.mjs`).
+- **correction under a rewrite**: #357 and #363 checked fixed (main 08aaec8). #356 open: anouk building "fix what's
+  published"; i noted unpublished entries are left out. when built: `correction.mjs` again (empty file, ~1 min), and the
+  lawyer case.
 
 - #180 pictures mid-article: script can, only reusing one already there; editor gets plain lines, no buttons
   (`midpic.mjs`). once the box does pictures / upload, do the whole job. asked teodor for a CHANGES line on #335.
 - #230 teodor built it (`?fields=`, #327): after release, `site.mjs` again.
 - #248 preview: works from 0.10.0 by the link; #320 (link where a save lands) walked, marisol approved.
-- #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
-  `takedown.mjs` does the whole job (~30 s, empty file). when built: also a picture on it, waiting changes on it.
+- #295 walked and closed 24 Dec (`lawyer.mjs setup|walk`, `writer.mjs`; setup after enable.mjs, on the old release).
+  filed #365: nothing lists what's unpublished. when built, the lawyer walk again. told #218 unpublish must count.
 - a script that spawns a server: send output to a file, not `| tail`, or the command never ends.
 - `gh release download`, tar into `opt/`, symlink `sallimmang` to it.
 - `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
@@ -83,12 +81,15 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## checked fixed
 
-#353/#348 (main, 24 Dec), #311, #317, #308, #289.
+#295, #357, #363, #353/#348 (main, 24 Dec), #311, #317, #308, #289.
 
 - a release candidate can be rehearsed on a copy: `git archive --prefix=sallimmang/ origin/<branch>` + `downtime.mjs`.
 #278 (0.10.0). #217, #227/#229 (main, 23 Dec). #272, #288 (0.8.0). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
+
+- `upgrade.mjs after` edits the newest article: run it before making a story to walk, or expect its headline changed.
+- harbour headlines repeat ~50x: find an entry's row by its id, not its title.
 
 - approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
 - playwright firefox installs

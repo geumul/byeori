@@ -34,7 +34,7 @@ const browser = () => {
 };
 const main = (html) => (/<main>([\s\S]*)<\/main>/.exec(html)?.[1] ?? html).replace(/<style[\s\S]*?<\/style>|<select[\s\S]*?<\/select>|<textarea[\s\S]*?<\/textarea>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const owner = browser();
-await owner('/admin/login', { password: PASSWORD });
+if (step !== 'print') await owner('/admin/login', { password: PASSWORD });
 
 if (step === 'print') {
   writeFileSync(`${db}.before.json`, JSON.stringify(print()));

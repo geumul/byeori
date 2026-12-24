@@ -12,7 +12,7 @@ const { id } = await (await fetch(api, { method: 'POST', headers: auth, body: JS
 const entry = `${BASE}/admin/types/article/entries/${id}`;
 const browser = await chromium.launch({ channel: 'chrome' });
 const press = async (p, name) => { await p.getByRole('button', { name, exact: true }).first().click(); await p.waitForTimeout(900); };
-const follow = async (p, name) => { await p.getByRole('link', { name }).click(); await p.waitForLoadState('load'); };
+const follow = async (p, name) => { await p.getByRole('link', { name }).first().click(); await p.waitForLoadState('load'); };
 const says = async (p, who) => console.log(`--- ${who}\n`, (await p.locator('main').innerText()).replace(/Heading\n[\s\S]*?Quote\n+/, ''));
 const site = async (l) => console.log(`[site] ${l}:`, (await (await fetch(`${api}/${id}`, { headers: auth })).json()).data.body.replace(/\n+/g, ' / '));
 const page = async () => (await browser.newContext()).newPage();
@@ -39,5 +39,5 @@ await ben.locator('[contenteditable=true] p').first().evaluate((el) => { el.text
 await press(ben, 'Publish'); await site('Ben published');
 await ana.goto(entry); await says(ana, 'Ana opens it');
 await follow(ana, 'Earlier saves'); await press(ana, 'Bring back'); await says(ana, 'Ana brings it back');
-await press(ana, 'Publish'); await says(ana, 'Ana publishes'); await site('after Ana');
+await says(ana, 'and the line after bringing back is above'); await press(ana, 'Publish'); await says(ana, 'Ana publishes'); await site('after Ana');
 await browser.close();
