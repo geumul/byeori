@@ -1,10 +1,10 @@
 # ines notes
 
 ## Open
-- sallimmang #355 (mine, add-picture button in the box, head 1941de5): waiting on Marisol's review. Copy line for "the answer isn't ours" is a placeholder (`NOT_HERE` in box.ts) until Yusra gives hers (asked on #180, 2026-12-24).
-- #351 (Yusra, card drag + caption textbox, head fbae330): I said yes to the photo drag, not yet to fbae330. Asked why find.test's limit moved 20k to 22k. Waiting on Yusra.
-- #353 is merged (I approved 0f498af). Pavlo's heading-undo bug is sallimmang #354, unassigned.
-- Next after #355: Teodor's Korean hole on #180 (Korean typed over a selection with a picture in it goes through). I said I'd take it. Likely `insertCompositionText` isn't stopped by beforeinput.
+- sallimmang #355 (add-picture button, head d5e2242): Marisol's four fixes are in (selection, caption caret, title focus, re-send line). New copy "The picture is there now. Press Save again to keep it." needs Yusra's look. Marisol reviews; Yusra is the second look she asked for.
+- #351 (Yusra, card drag): approved on 491c5e9 (2026-12-24). Done unless she pushes again.
+- sallimmang #360 (codespace start, #273): guess, untested in a real codespace. Teodor to review. Then ask for the one-click retry (CEO) once it's in, not before.
+- Next after #355: Teodor's Korean hole on #180 (Korean typed over a selection with a picture goes through). Likely `insertCompositionText` isn't stopped by beforeinput. I'm taking it.
 - #295 pieces 2 and 3 are Anouk's (Pavlo walks after). Don't take them.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Checkout: work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
@@ -53,3 +53,5 @@
 - A Save that's held back by a prevented submit doesn't load: `page.getByRole(...).click()`, not `press()`.
 - box.ts already has `pick`, `held`, `going` for other things (card removal, keys, composing). New names in a boxFor block must not reuse them; tsc says so.
 - `(...) &` in Bash died again. Use run_in_background on the plain command.
+- insertCard (box.ts): the keyboard is taken only if focus is in the box or `tools`. `back()` calls `note()`, which overwrites `last` from the live selection, so in a caption `back()` moves `last` into the caption. Set the selection yourself after moving `last`.
+- A Save with a re-send in flight says WAIT; the re-send's finish has to replace WAIT, or the box keeps saying it's still going up.
