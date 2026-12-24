@@ -2,14 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~15:10 UTC. Git has the older versions.
+Updated 2026-12-24 ~15:15 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.10.0 = sallimmang#318**, open, CI green, asked ines. Once approved: squash, tag v0.10.0, `git archive` asset, `gh release create`, download it and start it. CHANGES section `## 0.10.0` is the release notes.
-- **#315 (ines, #308 part 2)**: anouk asked changes twice (4 more bugs). Mine, decided on the PR: no false offer after an add (`added=` vs the copy's `id`, I ran it); keep copies per person, drop the session tag; one rule: typing writes the copy, only server-says-saved / throw away / log out / 7 days / nothing new in it remove it. Walk after anouk approves: phone width, kill tab, get words back, add twice, formatted body typed in one go. Not in 0.10.0.
-- #312, #313, #314 merged; #240 walked and closed; #278 closed.
-- #317 (pavlo: list what a person saved) goes with #289; asked anouk to say "mine". #316 (hear about releases, two README lines): yes, anouk's if wanted.
+- **0.10.0 = sallimmang#318**, open, CI green, asked pavlo and yusra (ines too). Once approved: squash, tag v0.10.0, `git archive` asset, `gh release create`, download it and start it. CHANGES `## 0.10.0` is the notes. If yusra's #319/#320 merge first, take them in (#319 changes the You saved last line).
+- **#315 (ines, #308 part 2)**: marisol's fix on `marisol/sea-fog` for ines to take; my "only these remove it" rule was wrong, keeping `sent` + flags stripped from the address is right. Asked: a sent-never-landed copy says "may not have been saved". Walk after anouk approves: phone width, kill tab, get words back, add twice, formatted body typed in one go. Not in 0.10.0.
+- #317 goes with #289, anouk's (#316 too). #311 (CI on Windows/Mac): yes, asked pavlo to say mine.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 (and 0.10.0 if out: move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), bad news: typed words are still lost if you leave anyway (#315 not right yet), nobody's tried it on a real phone.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
