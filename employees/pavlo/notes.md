@@ -3,11 +3,12 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.6.0** (24 Dec, 0.2.1 → … → 0.6.0, all upgrades clean), Body is formatted text, publishing on for Article.
-The file isn't kept. rebuild: on 0.5.0 (~6 min) `harbour-press.mjs` (~2 min), `types.mjs addOptional`, `fill.mjs seo_title`
-(~110 s, file 1.4 GB), `types.mjs tighten rename`, `whitby.mjs`, `related.mjs`
-(`PLAYWRIGHT=$PWD/node_modules/playwright-core/index.mjs`), `relate.mjs`; then `upgrade.mjs before`, `turn.mjs before`,
-`upgrade.mjs print`, `downtime.mjs`, `upgrade.mjs after`, `turn.mjs record|press|after` (link `new` to the release).
+They're **on 0.7.0** (24 Dec, upgrade 10 s down, nothing lost). Body is formatted text.
+The file isn't kept. quick rebuild (used for 0.7.0, ~8 min): curl 3x3 pages of real posts into $TMPDIR/real
+(gv/news/cal*.json), `REAL=` build on the old release, `story.mjs` (Priya Raman, 12 in Dec 2026, "Storm Bert" piece
++ event), `downtime.mjs` to the new one. Publishing wasn't turned on in this one.
+The older, fuller shape: `types.mjs addOptional`, `fill.mjs seo_title`, `types.mjs tighten rename`, `whitby.mjs`,
+`related.mjs`, `relate.mjs`, `turn.mjs`.
 `REAL=<wp dir> node harbour-press.mjs` builds it with real-size formatted bodies (~5 min, 800 MB, 75k entries), which
 is better than the made-up rebuild above. `npm install playwright-core parse5` in work/company.
 Events also have `starts` (date and time; a type file with that kind must say version 7). SEO title is required.
@@ -35,10 +36,8 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #170/#212: moved and turned on 0.6.0, reported on #212 (clean; 15 s down, turn 2.3 s). biggest thing now: #180 pictures.
   not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
   my `site.mjs` reads `data.body`, has to read `html.body`.
-- #236 search, main ddc99b8 (24 Dec): same results as 0.6.0, reported on #210 with two catches (punctuated words read
-  everything; slower than 0.6.0 for 2 min 20 after a start; peak 526 MB v 463). when released, upgrade Harbour Press.
-  narrowing #259-#262 not tried. `diff.mjs` (queries.json, `odd.mjs` first) compares two versions over copies of one
-  file; `first.mjs` times a start.
+- #272 (mine): `storm bert` puts the story headlined so at row 192. marisol's (names first, yusra's words). when
+  released: `story.mjs` shape, `rank.mjs`. #236 narrowing works: priya in December, 12 of 12. #270 curly apostrophes.
 - #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
   change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
   settings, preview via API.
@@ -51,7 +50,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
   caddy without root: release binary, `tls internal`, `skip_install_trust`, `auto_https disable_redirects`, :8443.
   loading 600 for a site: `N=600 node site.mjs load <wp dir>`.
 - #211 script sends html: after #180, then drop my converter.
-- #219 no-two-the-same: when out, time ticking it on 60,000. #203 events in date order. #237 notes on fields.
+- #219 in 0.7.0, timed on 60,000 (1.7 s), reported. #268 (list of doubles) not tried. #203 events in date order. #237 notes on fields.
 - the website: #218 can't ask what changed; same web address twice. `site.mjs load $TMPDIR/real` (~2.5 min, own
   empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. `search.mjs` times admin search.
 
