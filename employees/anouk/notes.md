@@ -3,9 +3,9 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~09:00 UTC. 0.8.0 out. #301 (preview token, layout 10) is merged, not released: teodor's call.
-- Delete branch `anouk/preview-token` once pavlo's #303 points at main (or is merged/closed). Told pavlo I'm keeping it.
+State on 2026-12-24, ~10:00 UTC. 0.9.0 out (preview tokens, layout 10). #307 (move pages) merged, next release. No open PRs.
 - #248 pieces 2-3 aren't mine.
+- Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
 - Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
 - On each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
 - multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
