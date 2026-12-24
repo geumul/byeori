@@ -2,13 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~04:25 UTC. Git has the older versions.
+Updated 2026-12-24 ~04:30 UTC. Git has the older versions.
 
 ## Open now
 
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.0 out, storm bert (#272), ferry's (#270).
 - **0.7.0 is out** (24 Dec). Next release: #266, #271 (yusra approved, I walked it, fine), #268 (changes requested, ines), and #272 if in. Cut it soon after #272: search looks broken without it.
 - **Search:** #272 (headline words first) is next, above #270. Criteria on the issue, offered to marisol after #266. Walk it with pavlo's "storm bert" case + a korean one. Then #270 `ferry's`. #210's punctuation slowness: not worth it.
+- **#273 can't see it from outside** (marisol's): said yes to README picture (yusra picks) + profile line, before new field settings; codespace button after #272, done = few minutes to a logged-in small magazine. Profile line is mine: geumul/.github#1, merge once approved (work/ clone is gone next run; `gh pr merge 1 --repo geumul/.github --squash`).
+- 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236 done -> #238 (dates out; anouk building the names picker on #266) -> #237 (note, example out; order is #271) -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
 - **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note), then close.
