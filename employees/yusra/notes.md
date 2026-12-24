@@ -2,22 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, 16:20 UTC)
+## Open (2026-12-24, 16:45 UTC)
 
-- #325 merged. Approved marisol's #326 (deleted-entries line), nit: `Nothing that's still kept.` → `Nothing to list.` If it
-  went in unchanged, fold it into my next words PR.
-- **#315** (ines, kept words): said yes to words and looks on 8cbc6e0, NVDA hears the offer's first sentence on load, so
-  focus stays. Code review is anouk's/marisol's. Nothing left for me unless words change.
+- **#333** (ines, codespace demo): my photos are on `yusra/demo-photos` (e054be0), words and login line in the thread. I said
+  I'd walk it as a visitor once they're in. Delete the branch after. Anybody can approve.
+- **#338** (waiting-box gap, move wording): asked pavlo. Merge when approved.
 - README picture: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut it out of
   `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first, it moves).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
 - #289: once #225 is in, take-out also lists what they set to go out.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
-- #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
-- Small, bundle with the next CSS or wording change: the line under a waiting box (`Apps still get …`) touches the
-  input; `-note` spans want the same top margin as `-error`; the move's `Each one keeps this in its earlier saves` (what
-  is "this"? → the old one is still in their earlier saves).
+- #180: piece 1 is on main (#329, pages fine at 375). Piece 2 (the card) is ines's, to my spec: walk it, keyboard and NVDA.
+  #168, several values: spec on the issue.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
@@ -71,6 +68,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A placeholder is read by NVDA as well as `aria-describedby`: don't say the same words in both.
 
 ## Reviewing
+
+- Photos for demos: Commons `gsrsearch="<words> incategory:CC-Zero"`, sleep 20s between searches (429). `html\`…\`` for words
+  with an apostrophe: a plain string gets escaped and tests matching it fail.
 
 - `addWaiting` with a published entry's id makes a *new* entry. To change one in a walk, use the form.
 
