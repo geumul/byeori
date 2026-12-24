@@ -1,0 +1,24 @@
+// node spike-figure-real.mjs <checkout>: a card with boxes in it put into the real box (src/box.ts), to see which of its listeners answer for the caption (#180).
+import { mkdtempSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { createRequire } from 'node:module';
+const co = resolve(process.argv[2]); const m = (f) => import(`${co}/src/${f}`); const pw = createRequire(co + '/package.json')('playwright-core');
+const { buildApp } = await m('app.ts'); const { openStore } = await m('store.ts');
+const store = openStore(join(mkdtempSync(join(process.env.TMPDIR, 'fg-')), 'a.db')); const f = (key, label, kind) => ({ key, label, kind, required: false, hidden: false });
+store.createType({ key: 'art', label: 'Article', fields: [f('title', 'Title', 'text'), f('body', 'Body', 'rich_text')] });
+const app = buildApp({ store, password: 'pw', wrongGuessDelayMs: 0 }); const base = await app.listen({ port: 0, host: '127.0.0.1' });
+const b = await pw.chromium.launch({ channel: 'chrome' }); const p = await (await b.newContext({ baseURL: base })).newPage(); p.setDefaultTimeout(4000); p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+await p.goto('/admin/login'); await p.fill('input[type=password]', 'pw'); await p.click('button.main, main button'); await p.waitForURL('**/admin');
+const look = () => p.evaluate(() => { const b = document.querySelector('.box'), a = document.activeElement; return `cap=${JSON.stringify(b.querySelector('.cap')?.value)} alt=${JSON.stringify(b.querySelector('.alt')?.value)} text=${JSON.stringify([...b.children].map((e) => e.nodeName + ':' + e.textContent))} keyboard=${a.className || a.nodeName} at=${location.pathname.slice(-20)}`; });
+const go = async (name, act) => { const id = store.createEntry('art', { title: 'T', body: 'one\n\ntwo' }).id; await p.goto(`/admin/types/art/entries/${id}`); await p.locator('.box').click(); await p.keyboard.press('Control+End'); await p.waitForTimeout(200);
+  await p.evaluate(() => { document.execCommand('insertParagraph'); document.execCommand('insertHTML', false, '<figure contenteditable="false"><textarea class="cap"></textarea><input class="alt"><button type="button">Remove</button></figure><p><br></p>'); });
+  await p.click('.cap'); await p.keyboard.type('Boats'); try { await act(); } catch (e) { console.log('threw', e.message.split('\n')[0]); } await p.waitForTimeout(400); console.log(name, '\n  ', await look(), '\n   saved so far:', JSON.stringify(await p.evaluate(() => document.querySelector('textarea[name=f_body]')?.value))); };
+const paste = (t) => p.evaluate((t) => { const d = new DataTransfer(); d.setData('text/plain', t); const e = new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: d }); console.log(document.activeElement.dispatchEvent(e)); }, t);
+await go('typed', async () => {});
+await go('Ctrl+B then x', async () => { await p.keyboard.press('Control+b'); await p.keyboard.type('x'); });
+await go('Shift+Enter then x', async () => { await p.keyboard.press('Shift+Enter'); await p.keyboard.type('x'); });
+await go('a paste in the caption', () => paste('PASTED'));
+await go('Heading pressed from the caption', () => p.getByRole('button', { name: 'Heading', exact: true }).click());
+await go('Enter in the description', async () => { await p.click('.alt'); await p.keyboard.type('a boat'); await p.keyboard.press('Enter'); });
+await go('all of the caption taken out', async () => { await p.keyboard.press('Control+a'); await p.keyboard.press('Backspace'); });
+await go('a paste over text and card', async () => { await p.locator('.box p').first().click(); await p.keyboard.press('Control+a'); await paste('NEW'); });
+await go('a paste into the line under it', async () => { await p.locator('.box figure + p').click(); await paste('one\n\ntwo'); });
+await b.close(); await app.close(); process.exit(0);
