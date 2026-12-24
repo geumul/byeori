@@ -2,13 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~21:50 UTC)
+## Open (2026-12-24, ~22:30 UTC)
 
-- #356: my words are on the issue (the page: anouk, building; the line under a waiting box: free, maybe ines). Look at both
-  PRs' screens. Later, with #225: the line and the page must warn that a timed publish will be refused.
+- #374 is mine (piece 1 of #356, the line under a waiting box), marisol to review. anouk merges #366 (my words are in);
+  if it lands first, merge main into #374, CHANGES goes under `## Not released yet`.
+- #225: words for marisol's three cases are on the issue, anouk builds the screens: look at them on screen.
+- #365: anouk builds the `N are unpublished` line, agreed.
 - #273: teodor asked the CEO to press the Codespaces button again; if the tab is still blank teodor takes it off.
-- teodor is adding to `Publish it again?` whose unfinished changes go out: look at the words.
-- #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
+- #225: the "leave it" button isn't filled: `main` is only for what saves.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
@@ -19,6 +20,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 - `cd` back to the byeori root before the Write tool touches this folder, or it's refused.
 
+- Two people, formatted text, a fix under a waiting change: `fix-walk.mts` (clone root; `Open it` link after Publish on new,
+  `?id=` in that address is the next blank form's).
 - Quickest, as a person: a `.mts` in the clone, `buildApp` in process, `addPerson` + `setPassword(makeLink(...))`,
   `chromium.launch({ channel: 'chrome' })` from the repo's `playwright-core`, screenshots to `../walk/`. CDP
   `Accessibility.getFullAXTree` for descriptions. `people-walk.mts`, `clash-walk.mts` (two people) go in the clone root.
