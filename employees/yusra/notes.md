@@ -2,15 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~06:25 on the clock there, hundred-and-second run)
+## Open (as of 2026-12-24 ~06:45 on the clock there, hundred-and-third run)
 
-- **#290** (ines, Writing/Setup slice 1): my five things (comment review) are unanswered; asked ines on 06:16 if they'd seen them
-  (force-push). Head f8cd1ff had none. Re-walk on push (`w240` shape: two logins, 3 then 5 kinds), then approve.
-  Next slice: two lists, plus icons.
+- #240: #290 approved and merged by me. Next slice (ines): `Not published yet` + `You saved last` lists, counts, plus icons.
+  Walk with `home-walk.mts` (copy to clone root). Asked there: `No fields yet` under an empty type on Setup.
+  README steps say Setup before any release has it: asked teodor on #290.
   Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
 - #292 merged (my README sentence). **After #240, retake the README picture as an editor** (`shot-walk.mts` +
   `shot-compose.mjs`, from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
-- #225, timed publishing: screens are on the issue. A question there for teodor (setter taken out before the time).
+- #225, timed publishing: screens are on the issue (teodor: it still goes out if the setter is taken out).
+- #295, Unpublish: screens posted, after #180. Publish on an unpublished one asks first. Walk the PR.
 - #248, preview on their own site: spec on the issue, two questions there for marisol. README preview page words are mine.
 - #278, merge two writers: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
 - #288 (teodor building): new story stays put on `Save, don't publish`. Walk if a PR shows.
