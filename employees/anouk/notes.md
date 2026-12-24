@@ -3,13 +3,10 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~03:30 UTC. 0.6.0 is out. Calendar (#258) is merged.
-- marisol's search stack: #259 approved (CHANGES.md conflicts with main, keep both lines). #260: I asked for one fix, the
-  "N entries have no Starts" line is wrong with publishing on (`undated` in admin.ts). Say approve once it's in. #261,
-  #262 approved.
+State on 2026-12-24, ~03:35 UTC. 0.6.0 is out, #258 and #259 are merged. I'm senior engineer now (byeori#18).
+- marisol merges #260 (approved), then #261, #262, #264 (marisol's From/To calendar). #261/#262 approved, retarget to main.
+- teodor cuts 0.7.0 once the stack's in: a release review is likely mine (see "A release PR" below).
 - #238 names picker: asked marisol if it's theirs. If not, mine once the stack is in; yusra's drawing is on the issue.
-  A calendar on From/To is marisol's.
-- #257 (ines) waited on marisol's data review of the file version. It merged clean with #258.
 - #256 (word index) merged, #210's `LIKE` is dropped. Slice 2/3 and #180 pictures are marisol's to build or break up.
 - `news` finds `new`: teodor says wait until it annoys somebody.
 - Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
