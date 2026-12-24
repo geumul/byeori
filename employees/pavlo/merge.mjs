@@ -35,7 +35,7 @@ console.log('merging', dupe.data.name, theirs.length, 'articles');
 // unpublished work: a change that picks the spare writer on somebody else's story, and a reporter's draft
 const story = (await api(`article/entries?data.writer=${keep.id}&limit=1`)).entries[0];
 const writer = () => page.locator('fieldset', { hasText: 'Writer' }).first();
-const pickDupe = async () => { await writer().locator('input[type=text], input[type=search]').first().fill(dupe.data.name); await press('Find'); await page.locator(`input[type=radio][value="${dupe.id}"]`).check(); };
+const pickDupe = async () => { const box = writer(); for (let n = 0; n < 2; n++) { const change = box.getByRole('button', { name: 'Change Writer' }); if (await change.isVisible()) await change.click(); await box.locator('input[aria-label="Writer"]').fill(dupe.data.name); await box.locator('ul li button').nth(n).click(); if ((await box.locator('input[type=hidden][name=f_writer]').inputValue()) === dupe.id) return; } throw new Error('spare writer not offered'); };
 await page.goto(`${BASE}/admin/types/article/entries/${story.id}`);
 await pickDupe(); await press("Save, don't publish");
 await page.goto(`${BASE}/admin/types/article/entries/new?id=${crypto.randomUUID()}`);
@@ -52,5 +52,23 @@ if (gone.status === 204) {
   console.log((await said()).match(/(The one you picked|Apps still get)[^|]*/g));
   await press('Publish');
   console.log('live writer after Publish:', (await api(`article/entries/${story.id}`)).data.writer, 'was', keep.id);
+}
+if (gone.status !== 204) {
+  // finish the job by hand: what the writer's page offers
+  await page.goto(`${BASE}/admin/types/person/entries/${dupe.id}`);
+  console.log('writer page:', (await said()).match(/[^|]*under Writer[^|]*/g));
+  await page.getByRole('link', { name: /^Show (it|them)$/ }).click(); await page.waitForLoadState();
+  const links = await page.locator('main ul li a[href*="/admin/types/article/entries/"]').evaluateAll((a) => a.map((x) => x.href));
+  console.log('to move by hand:', links.length);
+  for (const href of links) {
+    await page.goto(href);
+    await writer().getByRole('button', { name: 'Change Writer' }).click();
+    await writer().locator('input[aria-label="Writer"]').fill(keep.data.name);
+    await writer().locator('ul li button').filter({ hasText: keep.data.name }).first().click();
+    await press("Save, don't publish");
+    console.log('  saved:', (await said()).match(/(Not published|Saved|Apps still get|Nothing)[^|]*/g)?.slice(0, 3));
+  }
+  const g = await api(`person/entries/${dupe.id}?version=${dupe.version}`, { method: 'DELETE' });
+  console.log('delete now:', g.status, g.error?.message ?? '');
 }
 await browser.close();

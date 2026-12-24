@@ -4,7 +4,7 @@
 import { createRequire } from 'node:module';
 const BASE = process.env.BASE ?? 'http://127.0.0.1:3000';
 const PASSWORD = process.env.PASSWORD ?? 'harbour-admin-pw';
-const require = createRequire(`${process.env.SALLIMMANG}/package.json`);
+const require = createRequire(new URL('./sallimmang/package.json', import.meta.url));
 const { chromium } = require('playwright-core');
 const sharp = require('sharp');
 
@@ -37,38 +37,36 @@ await p.locator('input[type=password]').nth(1).press('Enter');
 await p.waitForURL((u) => !u.pathname.includes('/link/'));
 
 await p.goto(`${BASE}/admin/types/article/entries/new?id=${crypto.randomUUID()}`);
-await p.fill('[name=f_headline]', 'Ferry back on Monday after slipway repairs');
-await p.fill('[name=f_body]', 'First paragraph typed by hand.\n\nSecond paragraph.');
+const box = p.locator('.box').first();
+const main = async () => (await p.locator('main').innerText()).replace(/\n+/g, ' | ');
+await p.fill('[name=f_headline]', 'Ferry’s back on Monday after slipway repairs');
+await box.click(); await p.keyboard.type('First paragraph typed by hand.'); await p.keyboard.press('Enter'); await p.keyboard.type('Second paragraph.');
 await p.getByRole('link', { name: 'Types' }).click();
 await p.waitForURL(/\/admin$/);
-await p.goBack();
-console.log('after Types and Back, body chars:', (await p.inputValue('[name=f_body]')).length);
-// a short list is a dropdown; 1,500 writers are Find, then pick
-if (await p.locator('select[name=f_section]').count()) await p.selectOption('[name=f_section]', { index: 3 });
-else await p.locator('input[name=f_section]').nth(3).check();
-await p.fill('[name=q_writer]', 'Sol Frost');
-await press(p, 'Find');
-await p.locator('input[name=f_writer]').nth(1).check();
-await p.fill('[name=f_seo_title]', 'Ferry back after slipway repairs');
-await p.fill('[name=f_published]', '23/12/2026');
+await p.goBack(); await p.waitForLoadState('networkidle');
+console.log('after Types and Back, body:', JSON.stringify(await box.innerText()), '| headline:', await p.inputValue('[name=f_headline]'));
+await p.getByRole('textbox', { name: 'Section' }).or(p.getByRole('combobox', { name: 'Section' })).first().fill('desk 7');
+await p.locator('ul li button').filter({ hasText: 'desk 7' }).first().click();
+const w = p.locator('fieldset', { hasText: 'Writer' }).first();
+await w.locator('input[aria-label="Writer"]').fill('Sol Fro');
+await w.locator('ul li button').first().waitFor();
+console.log('offered for "Sol Fro":', await w.locator('ul li button').count(), await w.locator('.said').innerText());
+await w.locator('ul li button').first().click();
+await p.getByLabel('First published').first().fill('2026-12-24');
 await p.setInputFiles('input[type=file]', { name: 'phone.jpg', mimeType: 'image/jpeg', buffer: photo });
-console.log('refused save', await press(p, 'Add entry'), '| body kept:', (await p.inputValue('[name=f_body]')).length, '| photo kept:', (await p.locator('text=Picked, not saved yet').count()) === 1);
-await p.fill('[name=f_published]', '2026-12-23');
-console.log('save', await press(p, 'Add entry'), (await p.locator('main').innerText()).slice(0, 60).replace(/\n+/g, ' | '));
-
-await p.goto(`${BASE}/admin/types/article/entries`);
-await p.fill('[name=q]', 'ferry slipway repair');
-const s = Date.now();
-await p.press('[name=q]', 'Enter');
-await p.waitForLoadState('load');
-console.log('find it', `${Date.now() - s} ms`, /.*of \d+ entr.*/.exec(await p.locator('main').innerText())?.[0]);
+console.log('save unpublished', await press(p, "Save, don't publish"), (await main()).slice(0, 160));
+console.log('publish', await press(p, /^Publish$/), (await main()).slice(0, 160));
+for (const q of ["ferry's slipway", 'ferry’s slipway', 'slipway repair']) {
+  await p.goto(`${BASE}/admin/types/article/entries`);
+  await p.fill('[name=q]', q);
+  const s = Date.now();
+  await p.press('[name=q]', 'Enter');
+  await p.waitForLoadState('load');
+  console.log('find', q, `${Date.now() - s} ms`, (await main()).match(/Entries with[^|]*|[^|]*Ferry[^|]*|Nothing[^|]*/g)?.slice(0, 2));
+}
 await p.locator('main li a').first().click();
 await p.waitForLoadState('load');
-await p.fill('[name=f_headline]', 'Ferry back on Tuesday after slipway repairs');
-console.log('fix it', await press(p, /save/i));
-
-await p.goto(`${BASE}/admin/types/article/entries?q=2016-02-24`);
-await p.locator('main li a').first().click();
-await p.waitForLoadState('load');
-console.log('an old article', await p.$eval('[name=f_body]', (e) => ({ box: e.clientHeight, text: e.scrollHeight, chars: e.value.length })));
+await p.fill('[name=f_headline]', 'Ferry’s back on Tuesday after slipway repairs');
+console.log('fix it', await press(p, /^Publish$/), (await main()).slice(0, 160));
+await p.screenshot({ path: 'day.png' });
 await browser.close();

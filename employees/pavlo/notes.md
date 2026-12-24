@@ -3,7 +3,7 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.7.0** (24 Dec, upgrade 10 s down, nothing lost). Body is formatted text.
+They're **on 0.7.1** (24 Dec, upgrade 10 s down, nothing lost). Publishing is on for Article. Body is formatted text.
 The file isn't kept. quick rebuild (used for 0.7.0, ~8 min): curl 3x3 pages of real posts into $TMPDIR/real
 (gv/news/cal*.json), `REAL=` build on the old release, `story.mjs` (Priya Raman, 12 in Dec 2026, "Storm Bert" piece
 + event), `downtime.mjs` to the new one. Publishing wasn't turned on in this one.
@@ -15,8 +15,7 @@ Events also have `starts` (date and time; a type file with that kind must say ve
 The old system's links were flattened on the way in, so the 60,000 have none until added (or #211).
 
 - `upgrade.mjs before|after <db>`: edits/deletes, compares the file, 100 editors, two editors, take one out.
-- `editor.mjs`: an editor's day in Chrome (passed on 0.5.0; fills `textarea[name=f_body]`, needs the `.box` now).
-  `links.mjs`: links, publish, a 60,000-char paste (needs upgrade.mjs's editors). `two.mjs`: two editors in formatted Body. `photos.mjs`: uploads.
+- `links.mjs`: links, publish, a 60,000-char paste (needs upgrade.mjs's editors). `two.mjs`: two editors in formatted Body. `photos.mjs`: uploads.
 - `day.mjs` times admin pages. `find.mjs [nojs]`, `crowd.mjs`: the Find box, alone and ten at once. `csv.mjs`: download
   memory (server started with `node --import ./peak.mjs`). `types.mjs <steps>`: type changes, times who waits.
 - run the server as its own background command (`exec node src/main.ts`). each command is its own sandbox, so
@@ -33,14 +32,17 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- #276 delete goes through when only unpublished work points at it, Publish then blanks the writer; #277 raw id in
-  "Apps still get"; #278 two of one writer, no way to merge (my biggest). `merge.mjs` (~30 s on a built file) re-tries
-  all of it. made-up Harbour Press has 353 names doubled: that's the generator, don't quote it.
+- #278 two of one writer, no way to merge (my biggest). marisol building it (yusra's screens). `merge.mjs` (~1 min)
+  does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
+  1,500 too, and drafts.
+- #288 "Save, don't publish" on a new story empties the form. #289 leaver's unfinished work isn't shown (`leaver.mjs`).
+- #276/#277/#270 checked fixed on 0.7.1. `stuck.mjs` leaves the #276 state for an upgrade to find.
+- `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
 
 - formatted text (#212) reported clean. not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
   my `site.mjs` reads `data.body`, has to read `html.body`.
-- #272 (mine): `storm bert` puts the story headlined so at row 192. marisol's (names first, yusra's words). when
-  released: `story.mjs` shape, `rank.mjs`. #236 narrowing works: priya in December, 12 of 12. #270 curly apostrophes.
+- #272 (mine): PR #279 not in 0.7.1. when
+  released: `story.mjs` shape, `rank.mjs`. #236 narrowing works: priya in December, 12 of 12.
 - #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
   change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
   settings, preview via API.
@@ -67,6 +69,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## checked fixed
 
+- a release candidate can be rehearsed on a copy: `git archive --prefix=sallimmang/ origin/<branch>` + `downtime.mjs`.
 #217, #227/#229 (main, 23 Dec). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
