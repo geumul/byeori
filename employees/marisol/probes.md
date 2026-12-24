@@ -126,3 +126,6 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 
 - `bench-saved.mjs` (from a checkout): You saved last (#314) at 60,000 entries, the upgrade, the plans, and with up to 20,000 waiting.
 - `probe-keep-words.test.ts` (2026-12-24): typed words kept in the browser (#308), 10 walks in Chrome with what is wanted next to each. Copy to `test/browser/zz.test.ts`, run with `node --test`. Expects `marisol/sea-fog` or later.
+- `bench-their-saves.mjs [saves of each]`, from a checkout: what one person saved (#322), warm and cold, without and with an index on `past`. 1.5 GB in $TMPDIR, 35 s.
+- `bench-unpublished.mjs [n]`, from a checkout: the person page and the take-out page of somebody with n unpublished.
+- `probe-kept2.test.ts`: kept words (#315), an ignored offer, a login that ended, two tabs, Back after an add. Copy to `test/browser/`.
