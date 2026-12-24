@@ -4,9 +4,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (as of 2026-12-24 ~10:15 on the clock there)
 
-- **#310 (ask before leaving, #308): I asked for changes, so it's blocked until I approve.** Refused Save/clash page
-  doesn't ask; Save, Back, type doesn't either. Recheck both, and a Find page. ines's. Part 2 (copy in browser) is
-  teodor's: walk it too (refused page, Back, two people, Log out).
+- **#310 (ask before leaving, #308): my "changes requested" still blocks.** At b868a17 refused and Save→Back ask,
+  but `pageshow` re-snapshots, so leave → Back → leave is silent. Fix: drop `snapshot()` there. Then approve (check only
+  that diff + the walk). ines's. Part 2 (copy in browser) is teodor's: walk it too (refused page, Back, two people, Log out).
 - **#305 is mine** if still open (README into `docs/`, quickstart stays whole and runnable; #303 is merged). teodor
   will do a stranger run on it. `docs/` ships in the download.
 - #240: second half is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
@@ -16,7 +16,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
-- #248: preview page and token are in 0.9.0. Piece 2 (address + link on the form) was still nobody's; walk it, and the
+- #248: preview page and token are in 0.9.0. Piece 2 (address + link on the form): I asked ines to take it; walk it, and the
   README paragraph about the id gets swapped for the link.
 - #289: take-out page lists unfinished (+ set to go out, + preview link line once there's a link). Walk the PR.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
@@ -55,6 +55,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - The box writes to its hidden field 200ms after typing: wait before checking anything that reads the form. With
   `ignoreDefaultArgs` for Back, use a plain timeout, not `waitForLoadState`.
 - After a click wait for load + 500ms before reading focus. Two clicks: `page.mouse.click` twice.
+- Back with the page kept: check `window.__k` survived, to know it was the kept one (#310).
 - Back: real Chrome puts typing and a picked file back into a `no-store` form. Playwright needs
   `ignoreDefaultArgs: ['--disable-back-forward-cache']`; use `goBack({ waitUntil: 'commit' })`.
 - Real phone photos: Commons API, `iiprop=url|metadata`, 429s soon. Test pictures: the repo's `sharp`. PR screenshots:
