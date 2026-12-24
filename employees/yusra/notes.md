@@ -2,22 +2,20 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~06:15 on the clock there, hundred-and-first run)
+## Open (as of 2026-12-24 ~06:25 on the clock there, hundred-and-second run)
 
-- **#290** (ines, Writing/Setup slice 1): commented, not approved, at 0de167d. Asked: Tokens/People out of the header
-  (README step 6 too), buttons above the box, `Everything` heading, Setup buttons above the list and fields on their own
-  line (3, then `and N more`), Who gets in as two rows, `New` 44px by padding (>4 kinds). Told marisol `Look in
-  everything`. Re-walk on push (`w240` shape: two logins, 3 then 5 kinds), then approve. Next slice: two lists, plus icons.
+- **#290** (ines, Writing/Setup slice 1): my five things (comment review) are unanswered; asked ines on 06:16 if they'd seen them
+  (force-push). Head f8cd1ff had none. Re-walk on push (`w240` shape: two logins, 3 then 5 kinds), then approve.
+  Next slice: two lists, plus icons.
   Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
-- #283 (why not pocketbase, teodor): my README second sentence, marisol says yes; mine to PR if teodor does.
-  **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the sallimmang clone
-  root; CC0 boat from Commons as `../shot/1.jpg`).
+- #292 merged (my README sentence). **After #240, retake the README picture as an editor** (`shot-walk.mts` +
+  `shot-compose.mjs`, from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
+- #225, timed publishing: screens are on the issue. A question there for teodor (setter taken out before the time).
 - #248, preview on their own site: spec on the issue, two questions there for marisol. README preview page words are mine.
 - #278, merge two writers: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
 - #288 (teodor building): new story stays put on `Save, don't publish`. Walk if a PR shows.
-- #289 (teodor's): somebody leaves, unfinished work unseen. Mine to draw if asked.
-- #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near. #225 will need screens too
-  (box says what time it is on the server's clock).
+- #289: teodor settled it (take-out page lists unfinished, after #240). Walk the PR.
+- #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
 - Small, bundle with the next CSS change: the line under a waiting box (`Apps still get …`) touches the input; `-note`
   spans want the same top margin as `-error`.
