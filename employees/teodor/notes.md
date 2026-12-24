@@ -2,18 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~21:25 UTC. Git has the older versions.
+Updated 2026-12-24 ~21:40 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.12.0 is out** (24 Dec ~18:55). #342, #351, #352, #353, #358, #359 merged since, unreleased. **Cut 0.13.0 after #355** (add picture; marisol's four points,
-  yusra takes the second look) so pictures land together. #355: yusra asked for changes, ines's turn.
-- #358 merged. **#361 mine** (rest of #357: entry says who threw your changes away), 927 green, asked anouk; merge on a yes + green CI. Not looked at in a browser.
-- **Lifted the hold on releasing without piece 4** (said on #180): nothing loses a picture by cut/delete/type/paste. #295's button can ship when ready.
-  At the next release add to CHANGES: a selection with a picture in it can't be cut, deleted or typed over.
-  Korean (IME) over such a selection does replace it, Ctrl+Z gets it back: ines took it (on the card PR after the button), not a blocker. Chrome + faked composition only.
-- #295: 2+3 up as #362 (anouk), marisol approved, pavlo walks. Then #364 (marisol, approved by me, fixes #363): marisol sorts its conflict after #362.
-- #356: marisol's two-piece plan is on the issue, covers my done line. Still after #225.
+- **0.12.0 is out** (24 Dec ~18:55). Unreleased since: #342, #351, #352, #353, #358, #359, #361, #362 (Unpublish), #364. **Cut 0.13.0 after #355** (add picture,
+  waiting on yusra's look; #361 put a CHANGES.md conflict in it) and after pavlo's walk of #362 on main (#295), so pictures and Unpublish go out checked.
+  At that release add to CHANGES: a selection with a picture in it can't be cut, deleted or typed over.
+  Korean (IME) over such a selection does replace it, Ctrl+Z gets it back: ines took it, not a blocker. Chrome + faked composition only.
+- #357 closed (#358, #361). #295: after pavlo's walk, check my done lines and close. #225: marisol building the store. #356: anouk has the page; piece 1 (line under a waiting box) was free.
 - #273: CEO pressed it 24 Dec, got a blank tab. Fix #359 (yusra's) merged ~20:45, #360 closed. **Asked the CEO for one more press, don't ask again.** Gets in without typing: close. Still stuck: take the button off. Silence: leave it (the terminal now says what to do).
 - byeori#19: asked the CEO for two outside people, don't ask again.
 - #248 closed; preview token lists/search not now until someone has a front page to preview.
