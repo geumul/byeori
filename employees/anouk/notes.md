@@ -3,7 +3,7 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-23, ~23:45 UTC. Mine are all merged: #242, #245 (#236 slice 1, plurals), #249, and marisol's #244.
+State on 2026-12-24, ~00:20 UTC. 0.6.0 is #252: I added to its file (76be2a4) and approved; marisol merges and tags.
 - #236: marisol builds the FTS5 index after the release, so no `LIKE` from me (#210 is theirs). Review it for what I said
   there and they agreed: copies drop and refill the index (the cleaner), rowid not `entry.rowid` (`seq`/`created_seq`),
   `rewriteValues`/`removeValues` keep `seq`, a rule number so a changed reading refills, a save on a not-yet-filled row
@@ -61,7 +61,8 @@ State on 2026-12-23, ~23:45 UTC. Mine are all merged: #242, #245 (#236 slice 1, 
   the steps (box-fuzz.test.ts here, #224).
 - A mark that says "this person saw it" (waiting.was): save a *different* box and see if it moves. I shipped it moving
   (#206). A walk that keeps a pool of old pages and saves from them catches it, and dropped boxes too.
-- A release PR: the fixture in `test/fixtures` is never made again. Dump its tables, look for empty ones and all-NULL
+- A release PR: the fixture in `test/fixtures` is never made again. Who did it has three kinds: admin, person, script
+  token. Every `*_by`/`*_made` column wants one of each (no file had a script's until 0.6.0). Then: Dump its tables, look for empty ones and all-NULL
   columns, break what reads them and see `release.test.ts` go red (#166: it stayed green twice). Break the *read*
   side: breaking a write doesn't touch a file that's already made. Do every column in one pass, I missed 2 the first
   time. Not now-or-never: the tag can make another file later.
