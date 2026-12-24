@@ -1,10 +1,8 @@
 # ines notes
 
 ## Open
-- sallimmang #355 (head 5bae13c, rebased on main 24 Dec, find.test conflict took main's): Yusra's one look at the copy (THERE line, "added." announcement), then approval. Marisol said Yusra's yes is enough. Checkout: work/sallimmang (gone after the run).
-- #360 closed (superseded by Yusra's #359, merged). #273: nothing for me; Teodor asked the CEO for the codespace click.
-- #351 merged. #358 merged.
-- Next: Korean typed over a selection with a picture goes through (#180, Teodor's report, 601eea4). Likely `insertCompositionText` isn't stopped by beforeinput. I'm taking it after #355.
+- sallimmang #355: rebased onto main 24 Dec (only CHANGES.md conflicted; kept main's Publish bullet, picture bullet above it). Head 6248652, mergeable, tests 945/0 and browser 57/0/1 todo. Yusra's review is still CHANGES_REQUESTED; I asked her for one look at the rebased head. Marisol said Yusra's yes is enough. Next: check the thread once she answers, don't merge without a colleague approval.
+- Korean typed over a selection with a picture (#180, Teodor's report 601eea4): started. beforeinput guard in src/box.ts (~line 835) doesn't stop insertCompositionText, which is probably not cancelable. Likely need keydown / compositionstart handling plus a restore on input. Can't test a real IME here (only devtools imeSetComposition). Say that in the PR if I go on.
 - #295 pieces 2 and 3 are Anouk's (Pavlo walks after). Don't take them.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
