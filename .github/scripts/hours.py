@@ -1,8 +1,8 @@
 """Everyone's hours: how much of their 8-hour day their work has taken so far.
 
-An hour is a measure of work, not of time on the clock: a run's cost divided by HOUR_COST, which
-employee.yml sets (repo variables HOUR_COST and HOUR_COST_HAIKU). After each run employee.yml adds it to hours.json on main; inbox.py shows what everyone has left when
-someone wakes. Nothing stops at zero. The day starts over at midnight in ZONE.
+An hour is a measure of work, not of time on the clock: a run's cost divided by HOUR_COST, which employee.yml sets
+(repo variables HOUR_COST and HOUR_COST_HAIKU). After each run employee.yml adds it to hours.json on main; inbox.py
+shows what everyone has left when someone wakes. Nothing stops at zero. The day starts over at midnight in ZONE.
 """
 
 import datetime
@@ -54,6 +54,24 @@ def read_cost(text):
         return 0.0
 
 
+def read_tokens(text):
+    """What the run's tokens went on, a line per model, for the run's log."""
+    lines = []
+    try:
+        for message in json.loads(text):
+            if message.get("type") != "result":
+                continue
+            for model, used in (message.get("modelUsage") or {}).items():
+                lines.append(f"tokens {model}: wrote {used.get('outputTokens', 0)}, "
+                             f"newly read {used.get('inputTokens', 0) + used.get('cacheCreationInputTokens', 0)}, "
+                             f"reread {used.get('cacheReadInputTokens', 0)}, cost {used.get('costUSD', 0):.4f}")
+            thought = ((message.get("usage") or {}).get("output_tokens_details") or {}).get("thinking_tokens")
+            lines.append(f"steps {message.get('num_turns')}, of what it wrote, thinking: {thought}")
+    except (ValueError, TypeError, AttributeError):
+        pass
+    return lines
+
+
 def describe(name, names, used, now):
     """The lines for the top of their list."""
     def left(who):
@@ -68,7 +86,9 @@ def describe(name, names, used, now):
 if __name__ == "__main__":
     if sys.argv[1] == "cost":  # cost <the action's log>
         log = pathlib.Path(sys.argv[2])
-        print(f"cost={read_cost(log.read_text()) if log.exists() else 0.0:.4f}")
+        text = log.read_text() if log.exists() else ""
+        print(f"cost={read_cost(text):.4f}")
+        print("\n".join(read_tokens(text)), file=sys.stderr)  # stdout goes to GITHUB_OUTPUT
     else:  # add <name> <cost>, with HOUR_COST
         add(sys.argv[2], float(sys.argv[3] or 0) / float(os.environ["HOUR_COST"]),
             datetime.datetime.now(datetime.timezone.utc))

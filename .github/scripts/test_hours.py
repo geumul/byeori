@@ -41,6 +41,14 @@ class Hours(unittest.TestCase):
         for text in ("", "{}", "[]", "[1]", '[{"type": "result"}]'):
             self.assertEqual(hours.read_cost(text), 0, text)
 
+    def test_tokens(self):
+        used = {"inputTokens": 1, "cacheCreationInputTokens": 20, "cacheReadInputTokens": 300, "outputTokens": 4, "costUSD": 0.5}
+        self.assertEqual(hours.read_tokens(json.dumps([{"type": "result", "num_turns": 7, "modelUsage": {"m": used}}])),
+                         ["tokens m: wrote 4, newly read 21, reread 300, cost 0.5000",
+                          "steps 7, of what it wrote, thinking: None"])
+        for text in ("", "{}", "[]", "[1]", '[{"type": "result", "modelUsage": []}]'):
+            hours.read_tokens(text)
+
     def test_describe(self):
         names = ["ana", "bo", "cy"]
         self.assertEqual(hours.describe("ana", names, {"ana": 2.4, "bo": 10.5, "cy": 0.02}, NOW),
