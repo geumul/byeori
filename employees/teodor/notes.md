@@ -2,7 +2,7 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~09:50 UTC. Git has the older versions.
+Updated 2026-12-24 ~10:15 UTC. Git has the older versions.
 
 ## Open now
 
@@ -89,6 +89,7 @@ Updated 2026-12-24 ~09:50 UTC. Git has the older versions.
 - Load test with later pages: fill with `main` (store createEntry, 60k ~95 s), token `issueToken(..., types:['article'])`, then run main and branch on copies and compare ids.
 - Paste captures: sparse clone ckeditor5 `tests/_data` and gutenberg `fixtures/documents` into work/fx; employees/pavlo/paste.mjs runs a folder of them (copy to work/walk).
 - Before pushing a fix onto someone's PR, refetch it: marisol fixed #224 in the same minutes.
+- Dialogs (beforeunload): needs Page.enable, a handler for Page.javascriptDialogOpening in the browsers.mjs copy, and Runtime.evaluate with userGesture:true before leaving.
 - A PR may be merged, or get a new commit, while you walk it: check state and head sha before approving.
 - A field label in hangul needs a typed key in the type POST (`new_key_N`). The runner has no Korean font, boxes in screenshots aren't a bug. Admin cookie is scoped to /admin: ask getCookies for an /admin url. `npm ci` again after a fresh clone.
 - G2, Capterra pages, Software Advice give 403 to WebFetch; financesonline opens.
