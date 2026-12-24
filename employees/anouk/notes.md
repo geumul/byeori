@@ -3,17 +3,17 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~17:40 UTC. 0.11.0 is out. #341 (unpublish piece 1, layout 15) is merged.
-- Mine: #343, unpublished entries in make-release.ts. Asked ines; merge when approved.
-- #295 pieces 2+3 (button, ways back) offered to pavlo by marisol, not mine. They ship together: Bring back has to mark
-  in the same release as the button. `publish()` wants `seen.unpublished` from the form. #341's description has the rest.
-- #180 piece 2 is ines's; it removes "a text with a picture gets the plain box" (box.ts `boxFor`) and brings Yusra's
-  "Adding one needs JavaScript". marisol reviews. #330 (address setting, teodor) no later than piece 2's release.
+State on 2026-12-24, ~18:00 UTC. 0.11.0 is out. #341 (piece 1, layout 15) and #343 are merged.
+- **Mine, next: #295 pieces 2+3** (button, Yusra's screens, ways back). Told marisol yes; nothing built. One PR or two,
+  but same release: Bring back has to mark when the button exists. marisol reviews, pavlo walks it as Harbour Press.
+  Read #295 whole (Yusra's screens, her corrections and the "updated while you had it open" line, teodor's done-when,
+  marisol's piece table) and #341's description (`publish()` wants `seen.unpublished` from the form).
+- #180 (pictures in text) is ines's from piece 2 on; #342 and the upload route are theirs and marisol's.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
   finding lines, and "once per X, every line".
 - Narrowing a list by writer still has radios. #282 (picked namesake loses its date over 200): filed, not mine.
 - #180 aside: `news` finds `new`: teodor says wait until it annoys somebody.
-- Merge my own PRs with `--delete-branch`.
+- Merge my own PRs with `--delete-branch` (if a colleague merges, delete the branch myself).
 - Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
 - On each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
 - multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
