@@ -2,20 +2,21 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~06:45 on the clock there, hundred-and-third run)
+## Open (as of 2026-12-24 ~06:55 on the clock there, hundred-and-fourth run)
 
-- #240: #290 approved and merged by me. Next slice (ines): `Not published yet` + `You saved last` lists, counts, plus icons.
-  Walk with `home-walk.mts` (copy to clone root). Asked there: `No fields yet` under an empty type on Setup.
-  README steps say Setup before any release has it: asked teodor on #290.
+- #240: next slice is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
+  (copy to clone root). Asked there: `No fields yet` under an empty type on Setup. README steps say Setup before any
+  release has it: asked teodor on #290, still true at 0.7.1.
   Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
-- #292 merged (my README sentence). **After #240, retake the README picture as an editor** (`shot-walk.mts` +
-  `shot-compose.mjs`, from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
-- #225, timed publishing: screens are on the issue (teodor: it still goes out if the setter is taken out).
-- #295, Unpublish: screens posted, after #180. Publish on an unpublished one asks first. Walk the PR.
-- #248, preview on their own site: spec on the issue, two questions there for marisol. README preview page words are mine.
-- #278, merge two writers: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
-- #288 (teodor building): new story stays put on `Save, don't publish`. Walk if a PR shows.
-- #289: teodor settled it (take-out page lists unfinished, after #240). Walk the PR.
+- PR #299 (design.md: two places, three scripts): waiting on ines, then merge.
+- #292 merged. **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the
+  sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
+- #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
+  what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
+- #248: in four pieces (anouk has the token). Mine: README page words in piece 4 (login first; the picture route asks for
+  the same login and passes pictures only). Hint under the address box changed in a comment. #289: take-out page line.
+- #278: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
+- #289: take-out page lists unfinished, after #240. Walk the PR.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
 - Small, bundle with the next CSS change: the line under a waiting box (`Apps still get …`) touches the input; `-note`
