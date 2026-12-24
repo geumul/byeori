@@ -3,8 +3,8 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **moved to 0.11.0** (rehearsed on #335's head 29d8821, 24 Dec: 11.9 s down, all tables same). The file isn't
-kept. To rebuild on the old release (~8 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
+They're **moved to 0.12.0** (rehearsed on 3c542a4 before the tag, 24 Dec: 11.1 s down, all tables same; said so on
+#347). The file isn't kept. To rebuild on the old release (~8 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
 `REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~6 min, 870 MB), `story.mjs`, `enable.mjs`
 (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`, `downtime.mjs` to the new one, `upgrade.mjs after`. Then
 `editor.mjs`, `rank.mjs` (put the story id from story.mjs in), `look.mjs <admin paths>`. `npm install playwright-core
@@ -34,14 +34,17 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- Harbour Press is on 0.11.0 (same code as the 29d8821 rehearsal). next release: rehearse again.
+- Harbour Press is on 0.12.0 (layout 15). next release: rehearse again.
+- **erasure request** (24 Dec): filed #349. her name survives in earlier saves and deleted entries, nothing finds it.
+  when fixed, redo the job: `erasure.mjs setup|find|remove` (needs tok.mjs, publishing on), `npm run copy`, look in
+  every table of the copy for the name.
+- the delete confirm button is `Delete entry`; Deleted entries is at `/admin/types/<t>/entries/deleted`.
 - **split a desk** (24 Dec): filed #344 (no change-many on a narrowed list; the big one) and #345 (a script can't
   see drafts). when built, redo the whole job: `split-setup.mjs <section id>`, `split.mjs` (ids are inside; `tok.mjs`
   makes tokens). rebuild takes ~9 min now. Section boxes are name boxes: press Change, type, pick.
-- #340 (SALLIMMANG_URL): walked 24 Dec, pictures come up behind nginx. conflicted with main; asked ines to approve.
 - #295: turned down building the button (marisol asked); mine to walk as a job after: picture on it, waiting changes,
-  delete + bring back (`takedown.mjs`). next release is layout 15: rehearse Harbour Press's upgrade then.
-- #346 (docs, drafts not listed) checked true, asked yusra to approve.
+  delete + bring back (`takedown.mjs`). Anouk has 2 and 3.
+
 - #311 done (#328, #337). `npm test` on Windows runs and fails there (the tests, not sallimmang); nobody's asked.
 - #317 (put back what one editor did) and #308 (typing lost): walked again on 29d8821, both fine. done.
 - #180 pictures mid-article: script can, only reusing one already there; editor gets plain lines, no buttons
