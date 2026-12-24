@@ -88,6 +88,7 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - Does a pasted README block survive `sudo` asking for a password? Yes, with bracketed paste (bash 5.1 on), tried in a pty on 2026-12-23. Without it only the first line or two run.
 - `probe-late-field.mjs <checkout>` (absolute path): a field of each kind added while the entry form's open, back through Update the lists and a refused day, then Save. 32 lines, look for BAD. 2 s, needs nothing. For any change to marks or the entry form.
 - `bench-take-out.mjs <checkout> [people] [used links]` (absolute path): the take-out page with a lot of people behind one, all ticked. For any change to `mayBeInAs`.
+- `probe-release-real.yml`: Ines's version of `probe-release.yml` for what's really released, `OLD` then latest, no Mac job. Worked on 0.8.0. Same four mjs next to it.
 - `probe-release-people.mjs`: goes in the release check as `.github/probe/people.mjs` (the yml calls it since 2026-12-23): let in, take out, back in, a link kept in a pocket, in Chrome. Also runs here, from an unpacked release with playwright-core one folder up.
 - `bench-download.mjs <checkout> <db> <port> <password> [type]`: the csv of a big file: peak memory, what the types page takes meanwhile, a slow line, a stop in the middle, sha to compare two checkouts. The db is pavlo's Harbour Press, fill it once with an old release.
 - `bench-lists.mjs <empty dir> [entries]`: a field that holds several (#168): filter through `json_each`, `ref` made again. Bare SQLite.

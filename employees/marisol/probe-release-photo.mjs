@@ -7,7 +7,7 @@ const { chromium } = createRequire(join(process.cwd(), '..', 'x.js'))('playwrigh
 try {
   const p = await c.newPage(); p.setDefaultTimeout(15000);
   await p.goto(b + '/admin'); await p.fill('#password', 'pick-one'); await p.click('button');
-  await p.click('text=Make a type'); await p.getByLabel('Name').fill('Tool'); const f = p.locator('fieldset');
+  await (async () => { const s = p.getByRole('link', { name: 'Setup', exact: true }); if (await s.count()) await s.first().click(); })(); await p.click('text=Make a type'); await p.getByLabel('Name').fill('Tool'); const f = p.locator('fieldset');
   await f.nth(0).getByLabel('Label').fill('Name'); await f.nth(0).getByLabel('Kind').selectOption({ label: 'Text' });
   await f.nth(1).getByLabel('Label').fill('Photo'); await f.nth(1).getByLabel('Kind').selectOption({ label: 'Picture' });
   await p.getByRole('button', { name: 'Make type' }).click(); await p.goto(b + '/admin/types/tool/entries/new');

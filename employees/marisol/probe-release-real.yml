@@ -1,0 +1,69 @@
+# Throwaway, branch ines/release-0.8-check only: README quickstart with v0.7.1 (OLD), then the update steps with the real
+# latest release (what people download), then a picture, people, npm run copy. Never merge; delete the branch after.
+name: release-check
+on:
+  push:
+    branches: [ines/release-0.8-check]
+permissions:
+  contents: read
+env:
+  OLD: https://github.com/geumul/sallimmang/releases/download/v0.7.1/sallimmang.tar.gz
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, path: repo }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $SH = 'powershell'
+          $r = "$pwd\repo"; $w = "$env:RUNNER_TEMP\walk"; mkdir $w | Out-Null; cd $w
+          node $r\.github\probe\step2.mjs $r\README.md 1 | Set-Content "$w\step2.ps1"; Get-Content "$w\step2.ps1"
+          npm.cmd install --prefix $w --no-save playwright-core@1 | Out-Null
+          (Get-Content "$w\step2.ps1") -replace 'https://\S+', $env:OLD | Set-Content "$w\old.ps1"
+          Copy-Item "$w\step2.ps1" "$w\new.ps1"
+          function Step2($which) { cd $w; & $SH -ExecutionPolicy Bypass -File "$w\$which.ps1"; cd "$w\sallimmang" }
+          function Boot($n) {
+            Start-Process $SH -ArgumentList '-Command', "`$env:SALLIMMANG_PASSWORD='pick-one'; npm start" -RedirectStandardOutput "$w\out$n.txt" -RedirectStandardError "$w\err$n.txt" | Out-Null
+            foreach ($i in 1..60) { Start-Sleep -Milliseconds 500; if ((Get-Content "$w\out$n.txt" -Raw) -match 'Server listening at') { break } }
+            Get-Content "$w\out$n.txt" -TotalCount 6; Get-Content "$w\err$n.txt"
+          }
+          Step2 old; Boot 1
+          node $r\.github\probe\walk.mjs $r\README.md $w; if ($LASTEXITCODE) { "WALK FAILED"; exit 1 }
+          "--- update over it"
+          Stop-Process -Name node -Force; Start-Sleep 2; Copy-Item sallimmang.sqlite "$w\copy.sqlite"
+          Set-Content src\main.ts "throw new Error('old one')"
+          mkdir "$w\copies" | Out-Null; $env:SALLIMMANG_COPY_TO = "$w\copies"
+          Step2 new; Get-ChildItem -Name; Boot 2; Start-Sleep 5; Get-ChildItem "$w\copies" -Name
+          node "$w\recipes.mjs"; $e = $LASTEXITCODE
+          node $r\.github\probe\photo.mjs; if ($LASTEXITCODE) { $e = 1 }
+          node $r\.github\probe\people.mjs; if ($LASTEXITCODE) { $e = 1 }
+          npm.cmd run copy; if ($LASTEXITCODE) { $e = 1 }
+          Stop-Process -Name node -Force; exit $e
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, path: repo }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - shell: bash
+        run: |
+          r=$PWD/repo; w=$RUNNER_TEMP/walk; mkdir $w; cd $w
+          node $r/.github/probe/step2.mjs $r/README.md 0 > step2.sh; cat step2.sh
+          npm install --prefix $w --no-save playwright-core@1 > /dev/null
+          sed -E "s#https://[^ ]+#$OLD#" step2.sh > old.sh; cp step2.sh new.sh
+          boot() { SALLIMMANG_PASSWORD=pick-one npm start > $w/out$1.txt 2>&1 & for i in $(seq 60); do grep -q 'Server listening at' $w/out$1.txt && break; sleep .5; done; head -6 $w/out$1.txt; }
+          set -e
+          bash -e old.sh; cd sallimmang; boot 1
+          node $r/.github/probe/walk.mjs $r/README.md $w
+          echo '--- update over it'
+          pkill -INT -f 'node src.main.ts'; sleep 3; cp sallimmang.sqlite $w/copy.sqlite; echo "throw new Error('old one')" > src/main.ts
+          mkdir $w/copies; export SALLIMMANG_COPY_TO=$w/copies
+          cd ..; bash -e new.sh; cd sallimmang; ls; boot 2; sleep 5; ls $w/copies
+          node $w/recipes.mjs; node $r/.github/probe/photo.mjs; node $r/.github/probe/people.mjs; npm run copy; pkill -INT -f 'node src.main.ts' || true
