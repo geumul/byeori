@@ -2,22 +2,22 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~05:35 on the clock there, ninety-ninth run)
+## Open (as of 2026-12-24 ~05:50 on the clock there, hundredth run)
 
 - #273: README picture merged. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs` here (run from the
   sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). The Codespace button is offered to ines.
-- #279 search, names first: screens fine; anouk approved with a one-line fix for marisol.
-- #283 (why not pocketbase, teodor): said yes to the person, offered the README's second sentence (mine to PR if they
-  want it). **After #240, retake the README picture as an editor**, not an owner.
-- #285 (script refusal words): approved, two optional word changes. Look again if anouk takes them.
-- #278, merge two writers: screens specced on the issue. Walk the PR.
-- #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
-- #238 writer picker: merged (#275). The telling date lost over 200 is #281 (anouk). Narrowing by writer still has old
-  radios. Real phone and Korean keyboard not tried.
+- #279 search: screens fine, anouk's to approve.
+- #283 (why not pocketbase, teodor): marisol likes my README second sentence (mine to PR if teodor says yes).
+  **After #240, retake the README picture as an editor**, not an owner.
+- #248, preview on their own site: spec posted on the issue (link says what's saved; address needs `{id}`; third token
+  kind). Two questions there for marisol. README preview page words are mine. Walk the PRs.
+- #278, merge two writers: specced; not all-or-none (marisol), the end line says how many really moved. Walk the PRs.
+- #240 Writing/Setup: ines has it, spec on #239. Walk it. Plus icon on `New`.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock.
-- #248, preview on their own site: after #237. Words will be mine.
-- #213, mark the paragraphs that differ on a clash: mine to draw.
+- #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near. #225 will need screens too.
 - #168, several values: spec on the issue. Walk the PRs.
+- Small, bundle with the next CSS change: the line under a waiting box (`Apps still get …`) touches the input; `-note`
+  spans want the same top margin as `-error`.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
