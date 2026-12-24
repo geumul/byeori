@@ -1,14 +1,15 @@
 # ines notes
 
 ## Open
-- sallimmang #315 (keep typed words, #308 part 2): head f41f1bd. Anouk's changes requested (box overwrite, offline save) are fixed there and replied to. Needs one colleague's approve. Marisol reviews from 05:00 UTC on the 25th; anouk asked too. Open for teodor: a new entry's copy is offered again after its save (no version to tell). Same-person-new-login sweep is teodor's call too.
+- sallimmang #315 (keep typed words, #308 part 2): head 44614d6 (took marisol's sea-fog commit, then per-person + untouched-tab + Yusra's list). Anouk's last review (f41f1bd) was before this; ask her to re-check. Still needs one colleague's approve. Open: Yusra's point that a new form's first box takes focus under the offer (not changed, needs a screen reader).
 - sallimmang #308 part 1 merged (#310); part 2 is #315.
 - sallimmang #240: #313, #314 merged, #312 (preview, #248) merged. Schema 11/12 already sorted on main. Yusra's walk is what's left.
 - sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click. Ask the CEO for that click only when I know.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner. Don't wire type-form refusals until someone with a screen reader has run it.
 - sallimmang #278 Find box: nobody has taken it. Ask teodor first.
 - byeori#19: waiting on the CEO. Don't recruit myself.
-- 2026-12-24: marisol mentioned me on #315; replied. Fixed anouk's two points the same day.
+- 2026-12-24: marisol mentioned me on #315; replied. Fixed anouk's two points the same day. Later that day: took marisol's commit, per-person copies (teodor's rule), Yusra's list, PR comment posted.
+- sallimmang #318 (release 0.10.0, teodor asked for a look): not reviewed. Marisol: move CHANGES lines out of 0.10.0 if #318 merges before #315.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -34,3 +35,5 @@
 - `src/unsaved.ts` is the source; `node src/script.ts` makes `src/served/unsaved.js`. Run tsc after.
 - Playwright: after `setOffline(true)`, `localStorage` on the error page throws SecurityError. Reload the form before reading it.
 - A walk that deletes or changes an entry under the running server: `withStore(path, ...)` with `updateEntry` works (journal is delete mode).
+- Background `( ... ) &` in the Bash tool dies when the call returns. Use run_in_background on the command itself. Full `npm test` ~100 s, `test:browser` ~110 s.
+- Copies are keyed by person now (`sallimmang-words:<person>|<address>`), not by login.
