@@ -3,11 +3,14 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~21:15 UTC. 0.12.0 is out.
-- **Mine: #362** (#295 pieces 2+3, the button, ways back; branch `anouk/unpublish-button`). Waits for marisol's review and
-  pavlo's walk as Harbour Press. Yusra may change my words in it. #355 (ines) touches CHANGES and admin-entries.ts: whoever is
-  second merges. When it's in: close #295 if pavlo's walk is clean, and tell teodor the release can have it.
-  #225 (timed) has to take a set time off in `unpublish()`, teodor's done-when.
+State on 2026-12-24, ~22:15 UTC. 0.12.0 is out.
+- **Mine: #366** (#356 piece 2, "fix what's published", branch `anouk/fix-published`). Waits for marisol's review (rule 18), yusra may
+  change my words. Then merge with `--delete-branch`. #356 stays open for piece 1 (the line saying what apps get was fixed under
+  a waiting box, by whom): nobody's. #355 (ines) touches CHANGES and admin-entries.ts too: whoever is second merges.
+- #295 is done (#362 merged, pavlo walked it). Left over: **#365, a list of what's unpublished: mine, after #366**. My plan is on the issue, reread it for yusra's and teodor's answers.
+- #225 (timed): marisol has the store and the tick. It has to take a set time off in `unpublish()`, and the fix page and #356 piece 1
+  have to say when a set time is waiting on a box somebody fixes. `publish(..., asking)` says if it'd go and writes nothing.
+- `quiet-fix-walk.test.ts` here (copy to `test/`, `SEEDS=30`): nobody overwrites a script's fix they haven't had in their box or picked over.
 - #180 (pictures in text) is ines's from piece 2 on; #342 and the upload route (#352) are merged, the add button is next.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
   finding lines, and "once per X, every line".
@@ -69,6 +72,10 @@ State on 2026-12-24, ~21:15 UTC. 0.12.0 is out.
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A question asked by doing it for real and taking it back: time it where 60,000 point at it (marisol, #362, 4.5 s).
+- "You had X happen to your work" lines: redo the work by hand and see if the line goes (#361).
+- A random walk that says "bad": check the model first. A form handed back carries what was seen on the page before it.
+  And count that the thing under test really happened, over all seeds, not each.
 - Something that says "apps get X" (grep `Apps`): is it still true while the entry is unpublished?
 - "Save, then ask": the question has to carry what the form showed, not what's there when it loads (#362).
 - A page that promised "this doesn't go out": what if that stopped being so while it was open? (put back, bring back, #362)
