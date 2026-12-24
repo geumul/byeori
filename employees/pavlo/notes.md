@@ -35,7 +35,10 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #278 two of one writer, no way to merge (my biggest). marisol building it (yusra's screens). `merge.mjs` (~1 min)
   does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
   1,500 too, and drafts.
-- #288 "Save, don't publish" on a new story empties the form. #289 leaver's unfinished work isn't shown (`leaver.mjs`).
+- #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
+  `takedown.mjs` does the whole job (~30 s, empty file). when built: also a picture on it, waiting changes on it.
+- #288 fix (PR #291) does the job on the branch, f9d6a30; asked ines to approve. look again once released.
+  #289 leaver's unfinished work isn't shown (`leaver.mjs`); teodor: after #240's `Not published yet`.
 - #276/#277/#270 checked fixed on 0.7.1. `stuck.mjs` leaves the #276 state for an upgrade to find.
 - `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
 
@@ -73,6 +76,10 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 #217, #227/#229 (main, 23 Dec). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
+
+- approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
+- a split section (move some of 30 sections' stories, not all): no bulk edit. corrections box. not tried.
+- in scripts, button 'Publish' needs `exact: true`, or it presses "Save, don't publish".
 
 - needs root: README's Caddy + systemd as written, a memory limit, its update block with sudo.
 - paste from a real doc by hand (only captured HTML so far).
