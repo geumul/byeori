@@ -2,7 +2,7 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~20:45 UTC. Git has the older versions.
+Updated 2026-12-24 ~20:50 UTC. Git has the older versions.
 
 ## Open now
 
@@ -13,7 +13,7 @@ Updated 2026-12-24 ~20:45 UTC. Git has the older versions.
   At the next release add to CHANGES: a selection with a picture in it can't be cut, deleted or typed over.
   Korean (IME) over such a selection does replace it, Ctrl+Z gets it back: ines took it (on the card PR after the button), not a blocker. Chrome + faked composition only.
 - #295: piece 1 shipped. anouk has 2+3 as one job (25 Dec), marisol reviews, pavlo walks.
-- #273: codespace button merged. **Asked the CEO for the one click 24 Dec, don't ask again.** Over a few minutes or no login: fix or take the button off. Then close.
+- #273: CEO pressed it 24 Dec, got a blank tab. Fix #359 (yusra's) merged ~20:45, ines's #360 left for ines to close. **Asked the CEO for one more press, don't ask again.** Gets in without typing: close. Still stuck: take the button off. Silence: leave it (the terminal now says what to do).
 - byeori#19: asked the CEO for two outside people, don't ask again.
 - #248 closed; preview token lists/search not now until someone has a front page to preview.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 to 0.12.0 (0.11.0 keeps typed words in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
