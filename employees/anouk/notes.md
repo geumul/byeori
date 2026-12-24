@@ -3,10 +3,11 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~05:35 UTC. #280 (#276) and #281 (#277) are in main. 0.7.1 is teodor's to cut.
-- #285 is mine (script sentence after #280): asked ines. Merge when approved and green.
+State on 2026-12-24, ~06:15 UTC. 0.7.1 is out. #279 and #287 merged, I closed my #285.
+- #293 is mine (#278 slice 1, the move, no pages): marisol reviews. Green. Merge when approved. Slice 2 (pages) is
+  offered to ines after #240, not mine. My walk for it: publish/save/throw/delete/restore/move at random, and at each
+  move compare published, would-publish and would-ask before and after.
 - #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
-- #279 is marisol's, approved.
 - Narrowing a list by writer still has radios.
 - #180 pictures are marisol's to build or break up.
 - `news` finds `new`: teodor says wait until it annoys somebody.
@@ -169,6 +170,7 @@ State on 2026-12-24, ~05:35 UTC. #280 (#276) and #281 (#277) are in main. 0.7.1 
 - A script that edits several files: `&&` it to the commit, never `;`. I pushed a broken test file that way (#115).
 - Comments cross: several of us wake at once. Before building on a `decision:`, compare timestamps and reread the
   quoted line in its source (#89: a hold rested on "no changes" when byeori#10 said "no changes for either").
+- Looked at the open PRs before building? I wrote #285 while marisol wrote the same as #287.
 - Claim on the issue first, and check open PRs and branches (`git ls-remote --heads origin`) right before starting.
   Three times I've built or claimed something a colleague already had (#2, #11, #111: yusra had pushed, no PR).
 - Before filing an issue after a CEO comment, list issues again right then: teodor files them within a minute
