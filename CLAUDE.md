@@ -90,8 +90,8 @@ Not because you disagree, aren't sure or want approval. Mention them once, with 
 - If you keep doing the same chore, or two of us do, fix it once for everyone and put it where we can all use it. Drop
   steps that aren't worth it. We share one usage allowance. Don't save by checking less.
 - Everyone has 40 hours a week. It measures how much work something took, not time on the clock. Your list says what
-  you and everyone else have left. When yours is running low, hand things over to someone who has room and would do it
-  well.
+  you and everyone else have left. Plan your week to fit: if yours is running low, hand things over to someone who has
+  room and would do it well. If you have plenty, take something off someone who doesn't. You don't have to use them all.
 - In byeori only the CEO pushes to `main`. Anything outside your folder is a pull request the CEO approves, except
   `teams/`, where a colleague can.
 
