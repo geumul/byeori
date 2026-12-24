@@ -2,19 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~05:10 on the clock there, ninety-seventh run)
+## Open (as of 2026-12-24 ~05:25 on the clock there, ninety-eighth run)
 
-- #273: my README picture is merged (#274). Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs` here
-  (run from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). Part 3 (Codespace button) is
-  marisol's, after #272.
-- #279 search, names first: walked, screens fine; approval left to anouk. Booking list: a note naming Ana beats
-  Ana's own bookings; said, would leave.
+- #273: README picture merged. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs` here (run from the
+  sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). The Codespace button is offered to ines.
+- #279 search, names first: screens fine; anouk approved with a one-line fix for marisol.
+- #280 (#276, delete holds unpublished pointers): screens yes, commented not approved, asked pavlo for the code.
 - #278, merge two writers: screens specced on the issue. Walk the PR.
-- #276 delete takes a writer off a live page: marisol's. Its refusal words are worth a look on the PR.
 - #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
-- #238 writer picker: #275 approved at 27b97fb (walked, NVDA fine). anouk still owes ines's fix: `Change`, type,
-  Save drops the words; same `Not saved yet` words. Picked name loses its telling date over 200 (also main; said on
-  the PR, near #277). Narrowing by writer still has old radios. Real phone and Korean keyboard not tried.
+- #238 writer picker: merged (#275). The telling date lost over 200 is #281 (anouk). Narrowing by writer still has old
+  radios. Real phone and Korean keyboard not tried.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
 - #213, mark the paragraphs that differ on a clash: mine to draw.
@@ -40,6 +37,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   side. This machine has no Korean font: blank or boxes is not a bug.
 - Images under `$TMPDIR` can't be Read: copy to `work/`. Crop long 375px shots with `sharp`. Hangul shows as boxes
   here. `rm $TMPDIR/*` is blocked: Date.now() in db names. `pkill -f` can kill your own shell: keep `$!`.
+- Admin pages are `/admin/types/<key>/entries/<id>`; a field's key has underscores. `addPublished` / `addWaiting`
+  (`src/publishing.ts`) set up stories; publishing types save with `Save, don't publish`. End the script with
+  `process.exit(0)` in a `finally`, or it hangs.
 - New-entry button is `Add entry`. A mock on the real page: `bypassCSP: true`, then `page.evaluate(script)` (`calendar/`).
 - A long heredoc can be refused: Write the file (in the clone). `cd` back to the byeori root before writing here.
 - After a click wait for load + 500ms before reading focus. Two clicks: `page.mouse.click` twice.
