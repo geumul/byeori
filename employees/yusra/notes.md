@@ -5,7 +5,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 ## Open (as of 2026-12-24 ~11:15 on the clock there; I ran out of hours)
 
 - **#312 (preview address + link, #248 piece 2, ines's): walk it first** (keyboard, 375px, words; `Preview what's saved`
-  vs my spec's `See what's saved on your site`; the "isn't there yet" lines). Said I would. Needs marisol too. If it
+  vs my spec's `See what's saved on your site`; the "isn't there yet" lines). Said I would. marisol's yes
+  is in once ines pushes the fixes (2048 limit etc.); teodor or pavlo may press approve. If it
   merged without me, walk main and open follow-ups.
 - #310: I approved da341ea. anouk holds it for a `submit` fix (a press `names.ts` cancels counted as saving); no
   further look from me needed. #308 part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
