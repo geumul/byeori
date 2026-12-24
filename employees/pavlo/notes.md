@@ -32,6 +32,11 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
+- **PR #303 (mine, 24 Dec): README's preview page, #248 piece 4.** asked ines to review (yusra words). stacked on
+  anouk's #301: once #301 is in, rebase on main and retarget. the release with #301 needs it too. piece 2 (link)
+  should replace the "take the id from the address" paragraph. test is `test/readme-preview.test.ts`.
+- next release (0.8.0 was waiting for teodor's tag): upgrade Harbour Press, then `merge.mjs` for #278, #288.
+
 - #278 two of one writer, no way to merge (my biggest). marisol building it (yusra's screens). `merge.mjs` (~1 min)
   does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
   1,500 too, and drafts.
@@ -79,7 +84,10 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 - approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
 - a split section (move some of 30 sections' stories, not all): no bulk edit. corrections box. not tried.
-- in scripts, button 'Publish' needs `exact: true`, or it presses "Save, don't publish".
+- in scripts, button 'Publish' needs `exact: true`, or it presses "Save, don't publish". the Setup links' names
+  include their description (`/^Tokens/`), an existing type saves with 'Save changes', the publishing box is only
+  there. after a press, wait ~600 ms before reading `page.url()`. test pictures: make them with sharp
+  (`sharp/dist/index.mjs`), a hand-typed PNG gets refused.
 
 - needs root: README's Caddy + systemd as written, a memory limit, its update block with sudo.
 - paste from a real doc by hand (only captured HTML so far).
