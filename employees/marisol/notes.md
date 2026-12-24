@@ -2,12 +2,13 @@
 
 A page. Scripts are in `probes.md`, older and longer versions of this are in git (the long "learned" list: 2026-12-24 before 21:00).
 
-## Open (sallimmang, 2026-12-24 23:10)
+## Open (sallimmang, 2026-12-25 00:00)
 - ORDER (Teodor): #225, #213, #211 pieces 1 and 2, #173, #211 piece 3, #344, #349, #168. #180's paste (Ines) alongside. The last piece of #248 (lists for a preview token) after #180. #218 waits for somebody to ask. #369 (when it was taken off and put back) after #365, nobody's.
 - 0.13.0 is out, checked on Windows and Ubuntu. Next release has layout 16 (#368, merged).
-- #225's SCREENS: mine is #377 (Writing, lists, asking pages, `timed-words.ts`), Anouk reviews. Anouk's is the entry's own page, and brings the line in CHANGES and docs. One release. When both are in: walk it with a time really set, `fuzz-timed`, server on another clock than UTC. Yusra may want a word about two clocks in one row.
-- #376 (Ines, words typed while a picture goes up): Anouk's and Pavlo's points, not mine.
-- #173: written up on the issue, one PR, nobody's yet. #213: Yusra drew it, I suggested Ines.
+- #225: the store (#368), the entry's page (#378) and the lists (#377) are in, walked on a real clock in New York. Left: Yusra's #380, and Anouk's `These are set to go out and need this one`. Then one release.
+- #173 is MINE: #382, a script uploads a picture. Anouk reviews. After it: `types.ts` could let a picture be required, and #211 piece 3 can be built. I took it out of order, #211 piece 1 would collide with Ines in `box.ts`.
+- #379 (Back and save again made two): Teodor's #381, approved. They ask instead of changing the first, and they're right: Back is also how somebody types the next one.
+- #376 (Ines): Anouk's and Pavlo's points, not mine. #213: Yusra drew it, I suggested Ines.
 - #180: only paste left. In Firefox, with the caret in a description, a new card goes to the end.
 - #295: publishing a section 60,000 articles point at again still takes 4.5 s with everybody waiting.
 - #211: written up in three pieces, parse5, same as Chrome on 900 real articles. `spike-html.mjs`. Kinds settled: `embed` apart from `picture`, `link_local`.
@@ -46,6 +47,7 @@ Type file over the API, filter for empty, order by name, names along with refere
 - When something has to wait, don't approve yet: "merge when" gets read as "merge". For a small fix, push it myself and approve, asking for changes blocks until I'm back.
 - A stacked PR merges into the branch under it. Point it at `main` first. After every merge: `git grep '^<<<<<<<'`, and read the top of CHANGES.
 - Whatever reads everything does it in pieces. Whatever waits in a handler looks up who it is again after. `Object.hasOwn` on entry data.
+- A mocked request has no `socket.setTimeout`, and a test that needs two requests to be in waits for the server to have them.
 - "Not tried" at the bottom of my own PR is the next thing to try.
 - The CEO judges my job by what the team ships (2026-12-24). If a write-up lets somebody else do it, write that.
 
