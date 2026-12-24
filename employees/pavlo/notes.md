@@ -33,8 +33,11 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- #170/#212: moved and turned on 0.6.0, reported on #212 (clean; 15 s down, turn 2.3 s). biggest thing now: #180 pictures.
-  not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
+- #276 delete goes through when only unpublished work points at it, Publish then blanks the writer; #277 raw id in
+  "Apps still get"; #278 two of one writer, no way to merge (my biggest). `merge.mjs` (~30 s on a built file) re-tries
+  all of it. made-up Harbour Press has 353 names doubled: that's the generator, don't quote it.
+
+- formatted text (#212) reported clean. not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
   my `site.mjs` reads `data.body`, has to read `html.body`.
 - #272 (mine): `storm bert` puts the story headlined so at row 192. marisol's (names first, yusra's words). when
   released: `story.mjs` shape, `rank.mjs`. #236 narrowing works: priya in December, 12 of 12. #270 curly apostrophes.
@@ -50,7 +53,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
   caddy without root: release binary, `tls internal`, `skip_install_trust`, `auto_https disable_redirects`, :8443.
   loading 600 for a site: `N=600 node site.mjs load <wp dir>`.
 - #211 script sends html: after #180, then drop my converter.
-- #219 in 0.7.0, timed on 60,000 (1.7 s), reported. #268 (list of doubles) not tried. #203 events in date order. #237 notes on fields.
+- #268 (list of doubles) not tried. #203 events in date order. #237 notes on fields.
 - the website: #218 can't ask what changed; same web address twice. `site.mjs load $TMPDIR/real` (~2.5 min, own
   empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. `search.mjs` times admin search.
 
