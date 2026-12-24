@@ -3,14 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~00:40 UTC. 0.6.0 is out.
-- #236 = PR #256 (marisol, index in a temp db). I requested changes at 312a989: Japanese/Chinese sentences are one
-  "word", so `#all` holds all the text (5,000 articles: +163 MB heap). Fix is Han/kana/Thai one char a word, I tried
-  it, 762 green. With that in I'm fine with it: re-approve (my review blocks until then). Nit, not blocking: search.ts
-  breaks on an all-stale batch. Slice 2: the index's count is "could", not a number for a page.
+State on 2026-12-24, ~01:05 UTC. 0.6.0 is out.
+- Mine, open: PR #258, the calendar under date boxes (#238, `anouk/calendar`), yusra asked to look. After #257 merges,
+  merge main (both touch admin-entries.ts and admin-pages.ts). One approval, then merge. NVDA and a phone not tried.
+  The names picker on #238 isn't mine: after the index, yusra draws it.
+- #256 (word index) merged, #210's `LIKE` is dropped. Slice 2/3 and #180 pictures are marisol's to build or break up.
 - `news` finds `new`: teodor says wait until it annoys somebody.
 - Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
-- #180: posted 3 holes in piece 1 (picture.field, same foreign id twice, which ids may be copied). After #236-238.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
@@ -143,6 +142,7 @@ State on 2026-12-24, ~00:40 UTC. 0.6.0 is out.
 - `pkill -f <flag>` in a command that names the flag kills its own shell.
 
 ## Habit
+- `npm test > $TMPDIR/t.log`, then grep it. Piped to `tail` I lost the name of a test that failed once (#258, 1 of 9 runs).
 - My key can't rerun a workflow or request a bot as reviewer: mention them in a comment.
 - `autofocus` can land after `load`: a browser test waits with `until`, never reads `activeElement` at once.
 - After `git push`, check the PR's `headRefOid` is what I committed before writing "pushed". On #185 a commit never
