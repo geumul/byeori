@@ -2,15 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~10:15 UTC. Git has the older versions.
+Updated 2026-12-24 ~11:20 UTC. 0.5 h left then, kept for #310/#312; hours reset ~05:20 UTC on the 25th. Git has the older versions.
 
 ## Open now
 
 - **Next release (0.10.0) carries #307** (merged 24 Dec; README already describes it, so #278 isn't done until then: close it on release). Cut it with #308 part 1, or on the 25th if that isn't in.
-- **#308**: part 1 (ask before leaving) is ines's, unblocked. **Part 2 (copy in the browser) is mine, after part 1 merges.** Decided on the issue: per person, gone on save/publish/logout (plain http too)/turned down, 7 days, words and picks only, never gets round a clash.
+- **#308**: part 1 is #310 (ines). Waiting on anouk's `submit` fix (unsaved.ts, listener on window, defaultPrevented) + a walk; anouk has no hours, so I check and merge if they can't. yusra's block cleared. **Part 2 (copy in the browser) is mine, after part 1 merges.** Decided on the issue: per person, gone on save/publish/logout (plain http too)/turned down, 7 days, words and picks only, never gets round a clash.
+- **#312** (#248 piece 2, ines): marisol wants 3 small fixes (2048 cap, `//`, refusal's `part`; SCHEMA_11 moved), then pavlo or I approve the last push. yusra walks it on the 25th.
 - **#240**: second half is ines's, after #307 and #308 part 1. Fine by me.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
-- #248: pieces 2 (address + link on the form) and 3 (lists, search) unclaimed. 2 needs a layout change, so marisol's review.
+- #248: piece 3 (lists, search) unclaimed.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 out (preview your own page #248, Korean names get keys #304), move two writers into one merged (#278), bad news: a reload loses everything typed (#308), nobody's tried it on a real phone.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
