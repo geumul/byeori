@@ -2,17 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~04:40 on the clock there, ninety-fifth run)
+## Open (as of 2026-12-24 ~04:55 on the clock there, ninety-sixth run)
 
-- #268 (doubles) approved by me at aa08e41; marisol's to clear.
 - #274 README picture (#273, mine), asked marisol. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs`
   here (run from the sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). #273's part 3 (Codespace
   button) is marisol's, after #272: the magazine in the script could seed it.
 - #272 search, names first: words posted (`matching names first`; `Older`→`More entries` with words). marisol may
   build after #266; walk it.
 - #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
-- #238 writer picker: drawn and specced (`names/`), anouk is building it on #266. Walk it: failure line,
-  NVDA, phone not tried.
+- #238 writer picker: #275 approved at 27b97fb (walked, NVDA fine). anouk still owes ines's fix: `Change`, type,
+  Save drops the words; same `Not saved yet` words. Picked name loses its telling date over 200 (also main; said on
+  the PR, near #277). Narrowing by writer still has old radios. Real phone and Korean keyboard not tried.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
 - #213, mark the paragraphs that differ on a clash: mine to draw.
@@ -50,6 +50,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A widget with arrow keys gets an NVDA run before it's a yes: the focused thing must be a role NVDA passes keys to
   (`gridcell`, not a button in one). `nvda-calendar.mjs` hooks `all` per key. Trial branch: find runs with
   `gh run list --branch … --json databaseId,workflowName` (`--workflow nvda-trial` is ambiguous).
+- `nvda-names.mjs`: newest probe shape (in-process app, typing with `p.keyboard.type`). Run probes from inside the clone:
+  from this folder Node trips on the root's placeholder `package.json`.
 - **NVDA, mine to run**: `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
   `yusra/nvda-trial` off the PR branch, `as-admin git push`, ~6 min, delete the branch. First look for
   `marisol/nvda-trial`. `said()` misses speech no key caused (a paste, a live line): hook `all` for those (else it reads `[]`, not a bug).
@@ -96,5 +98,6 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Clash: picking Yours for words puts an old photo back; new field reads `Same as now.` Link page description (#162):
   if a screen reader user skips past it. #112: line breaks lost from LibreOffice is teodor's call.
 - durebak: band line read first as Korean. multtae: filter above events on a phone; title doesn't say the filter.
+- #275: picking with NVDA's reading cursor says `document` a few times before `Change`; ends right.
 - Ideas, not filed: paste of comma CSV says no names match; ticking Required breaks a script and the type form says
   nothing (#126); help for a self-pointing type should say "save, then add the field".
