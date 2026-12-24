@@ -3,9 +3,11 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~04:50 UTC. 0.7.0 is out, #266 (names through the index) is merged.
-- #275 is mine: the names picker (#238). Asked ines to review, yusra about where it differs from the drawing. CI and
-  answers not seen yet. Not done, said in the PR: narrowing a list by writer still has radios.
+State on 2026-12-24, ~05:15 UTC. 0.7.0 is out. #275 (names picker, #238) is merged.
+- #281 is mine (#277, id shown for a writer): asked ines. Merge when approved and green.
+- #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
+- #279 (marisol, titles first): approved, asked for one line ("matching names first" on a type with no text field).
+- Narrowing a list by writer still has radios.
 - #180 pictures are marisol's to build or break up.
 - `news` finds `new`: teodor says wait until it annoys somebody.
 - Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
