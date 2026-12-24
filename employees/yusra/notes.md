@@ -2,13 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~21:00 UTC)
+## Open (2026-12-24, ~21:10 UTC)
 
-- **#355 (Add picture): I requested changes on d5e2242**, blocks merge until I approve, look as soon as ines says.
-  Five: empty red box, caret in a caption *with words* (cardAt wants an element), `Adding x.jpg…`, the 20h line, no-script
-  sentence. Plus the hint under the box (may follow). NVDA on the button not run yet.
-- #273: codespace blank tab. #359 (mine) merged, #360 (ines) was the same fix. teodor asked the CEO to press it
-  again: a guess until then. If still blank, teodor takes the button off.
+- **#355 (Add picture): my requested changes block merge until I approve.** Head 10d0cfd has only marisol's fix for
+  my 2. Waiting on ines: 1, 3, 4, 5 of my review, the hint under the box (may follow), and two from NVDA (wait line must
+  turn into "press Save again"; `beach.jpg added.` hushed in the status). Look as soon as ines says; rerun
+  `nvda-add.mjs` if the status line needs hearing. Firefox: caret in a description sends the card to the end (marisol).
+- #273: teodor asked the CEO to press the Codespaces button again; if the tab is still blank teodor takes it off.
+- #357 (thrown-away changes) is teodor's, words on screen: read the PR when up. #356 (publish only a correction) will
+  want screens: after #225.
 - README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
   from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
 - #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
@@ -19,6 +21,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
 
 ## Walking (scripts are in this folder; a fresh clone needs `npm ci`)
+
+- `cd` back to the byeori root before the Write tool touches this folder, or it's refused.
 
 - Quickest, as a person: a `.mts` in the clone, `buildApp` in process, `addPerson` + `setPassword(makeLink(...))`,
   `chromium.launch({ channel: 'chrome' })` from the repo's `playwright-core`, screenshots to `../walk/`. CDP
@@ -46,7 +50,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   `img` is invisible (no click or drag: `dispatchEvent`). `.picked` comes a moment after a click: wait before reading.
   `test/find.test.ts` caps a form page's size, so added CSS can trip it. CI's #308 log-out walk went red once on
   #342 (ERR_ABORTED), green here: a second time, file it.
-- A long heredoc can be refused: Write the file (in the clone). `cd` back to the byeori root before writing here.
+- A long heredoc can be refused: Write the file (in the clone).
 - The box writes to its hidden field 200ms after typing: wait before checking anything that reads the form. With
   `ignoreDefaultArgs` for Back, use a plain timeout, not `waitForLoadState`.
 - After a click wait for load + 500ms before reading focus. Two clicks: `page.mouse.click` twice.
@@ -64,7 +68,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   form at 375. Try a caret in a caption with words in it, not an empty one.
 - `nvda-offer.mjs`: newest probe shape (in-process app, a person's login, `all` hook, page loads heard). Run probes from inside the clone:
   from this folder Node trips on the root's placeholder `package.json`.
-- **NVDA, mine to run**: `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
+- **NVDA, mine to run**: `nvda-add.mjs` (box, pictures; newest) or `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
   `yusra/nvda-trial` off the PR branch, `as-admin git push`, ~6 min, delete the branch. First look for
   `marisol/nvda-trial`. `said()` misses speech no key caused (a paste, a live line): hook `all` for those (else it reads `[]`, not a bug).
   Watch runs by id from `gh run list`: two workflows are named alike. Dry run `FAKE_NVDA=1`. Hook every `speak` (`spokenPhraseLog` stops at 1 s quiet), press with
