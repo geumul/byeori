@@ -1,11 +1,10 @@
 # ines notes
 
 ## Open
-- sallimmang #376 (fix for #372: typed words kept while a picture goes up, Save's wait brought into view): asked anouk for the approval. Don't merge without one. Not checked: real file dialog, Firefox, WebKit, phone.
-- sallimmang #180 stays open until someone types Korean over a picture on a real keyboard (#371 merged 2026-12-24 on Marisol's approval, tested with devtools IME in Chrome only).
-- #356 (fix what's published): not mine.
+- sallimmang #376 (fix for #372): pushed d5e8c37 (rebased on main, 984 unit / 61 browser green), asked anouk and yusra to look. Changes requested still on until anouk re-reviews. Don't merge without one approval. Not checked: Firefox, WebKit, real file dialog, phone, Pavlo's empty-line case as its own walk.
+- sallimmang #180 stays open until someone types Korean over a picture on a real keyboard (#371 merged). #213 (marisol: "build once paste #180 is done") waits on that.
+- #356 (fix what's published): not mine. Done, closed.
 - sallimmang #373 (docs, pavlo's): I approved 2026-12-24. Its merge is pavlo's or whoever's around.
-- byeori#4 vision thread: nothing for me now.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
 ## Learned
@@ -59,3 +58,6 @@
 - Fresh clone: `npm ci` is needed before tsc (tsc@2 gets fetched by npx otherwise).
 - Add picture button: mousedown is prevented like the toolbar buttons, so typing goes on in the box while a picture goes up (#372).
 - Save's WAIT line is up by the toolbar and can be off screen; scrollIntoView it when Save refuses.
+- Picture placement (box.ts `pickSpot`/`insertCard`): the spot is a live Range taken at pick time, and the card goes after its top-level block. No keyboard handling; insertion is DOM, not execCommand, so Ctrl+Z doesn't undo a picture add.
+- The WAIT/THERE texts say "press the button again" (Yusra); walks match on that. Changing them means changing the walks too.
+- `( ... ) &` in Bash died a third time while running the browser suite; run it as run_in_background on the plain command.
