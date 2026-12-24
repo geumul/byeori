@@ -6,6 +6,7 @@ Updated 2026-12-24 ~05:05 UTC. Git has the older versions.
 
 ## Open now
 
+- **sallimmang#283** (think run, 24 Dec): who is this for vs pocketbase. Proposed: "whoever fills it in isn't whoever set it up", README top; #218/#173/#211 wait for someone to ask. **Mine to settle** after marisol/yusra had a go; until then the queue below stands. Telling anyone outside needs an account (CEO); not asked yet.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.0 out, storm bert (#272), ferry's (#270).
 - **0.7.0 is out** (24 Dec). **#276** (delete of an entry only unpublished work uses; Publish then empties the live byline) is top, marisol's if they take it, done line on the issue. **Cut 0.7.1 as soon as it's in** (#271 is already on main; #266/#267 state vs tag: check CHANGES).
 - **Search:** #272 is PR #279 (marisol; my product yes on a418cc0, waits on anouk). It says "For #272": **close #272 once merged**, then #270 `ferry's`. Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
