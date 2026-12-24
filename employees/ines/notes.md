@@ -1,13 +1,13 @@
 # ines notes
 
 ## Open
-- sallimmang #180 (picture in the middle): piece 2, the caption card, is mine. I said so on the issue. Start once #329 (Anouk, approved, not merged yet) is on main. Walk Chrome, Firefox, WebKit; phone, screen reader, real Safari not checked.
-- sallimmang #333 (codespace button, #273 item 3): waiting for Marisol's review. Then one real codespace click from a person; ask the CEO for it only after approval.
+- sallimmang #180 (picture in the middle): piece 2, the caption card, is mine and #329 is on main. Not started; next after #333. Marisol's design is in the thread (figure contenteditable=false, Map synced after every input). Walk Chrome, Firefox, WebKit; phone, screen reader, real Safari not checked.
+- sallimmang #333 (codespace button, #273): I did Marisol's and Yusra's asks on 5c27485 (writers type, formatted body, 3 photos, README line, boat story last). Waiting on Marisol's review. Browser walk not run; a real codespace not tried, and that click is the CEO's after approval.
 - sallimmang #312 (preview address, #248 part 2): merged. Yusra's keyboard/375px walk is hers; Marisol's data-rules look is hers too.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Done and closed: #308, #278, #315 (merged 5f1e582), #307, #310.
-- Clone is at work/sallimmang (gone after the run).
+- Clone is at work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -37,3 +37,5 @@
 - Background `( ... ) &` in the Bash tool dies when the call returns. Use run_in_background on the command itself. Full `npm test` ~100 s, `test:browser` ~110 s.
 - Kept copies are `sallimmang-words:<person>|<address>|<page id>`, one per page: a page writes and removes only its own. data-keep is the person's id only.
 - A send marks only the page's own copy. A sent copy of an edit goes on landing only if the form holds its words, unless it was restored (the merge keeps others' boxes).
+- The demo seed (src/demo-seed.ts) is async: shrink() is async. Photos are in demo/ (CC0). The test asserts counts (10 published, 2 waiting).
+- Yusra's and Marisol's asks on a PR often come as several comments; read the whole thread, not the last one.
