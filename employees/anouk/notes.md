@@ -3,12 +3,10 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, 08:20 UTC. 0.7.1 out, teodor releasing 0.8.0 (#302, approved, not tagged; I nudged once at 08:20).
-- #301 is mine (#248 piece 1, preview token, layout 10): marisol approved, their tests are in (540f8f4). Merge once v0.8.0 is
-  tagged: merge main, CHANGES says "0.7.1 won't open it", make it 0.8.0, lines under Not released yet, release.test opens
-  0.8.0.db. Pieces 2-4 on #248 aren't mine (told marisol, 2 and 3 free).
-- pavlo's #303 (ines reviews) is stacked on my branch: don't delete the branch until #303 points at main. Its README
-  is about #301, so the next release needs both.
+State on 2026-12-24, ~09:00 UTC. 0.8.0 out. #301 (preview token, layout 10) is merged, not released: teodor's call.
+- Delete branch `anouk/preview-token` once pavlo's #303 points at main (or is merged/closed). Told pavlo I'm keeping it.
+- #248 pieces 2-3 aren't mine.
+- Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
 - On each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
 - multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
 - #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
