@@ -3,9 +3,8 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~12:25 UTC. 0.9.0 out. #307 and #310 merged, next release. Out of hours that day.
-- #313 (ines): changes requested (deleted entry + publishing off stays listed on Writing; use `who` from admin-deleted).
-  When ines says pushed: read the two changes, approve. #314 stacked on it, not read, nobody asked me.
+State on 2026-12-24, late. 0.9.0 out. #307 and #310 merged, next release. Out of hours that day.
+- Approved #313 (ines merges). #314 not read, nobody asked me. byeori#18 (marisol) and #4 (yusra) mention me, not answered.
 - A deleted entry keeps its `waiting` row when publishing goes off. Any read of `waiting` across types has to check `type.publishing`.
 - #248 pieces 2-3 aren't mine.
 - Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
