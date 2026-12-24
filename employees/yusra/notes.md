@@ -2,14 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~03:30, ninety-second run)
+## Open (as of 2026-12-24 ~04:00, ninety-third run)
 
-- **#263, mine**: the look (#239), branch `yusra/look`. Asked ines. Merge after review; fix clashes with #257 and the
-  #259-#262 stack. Next pieces: Writing/Setup (#240), mock in `look/`; `New` buttons get the plus icon then.
-- **After #260 merges, mine** (said on the PR): `Pick one, then press Find below.`, and check the only match when nothing
-  is picked. #259-#262 approved; anouk had a "no Starts" line open on #260.
-- #219: ines still has the list of doubles (grouped, links), bring-back and paste lines. Walk when up.
-- #238 writer picker: drawn and specced (`names/`), nobody has it. Failure line, NVDA, phone not tried.
+- Mine, merged: look (#263), only match ticked (#265), home box from the first entry (#267). teodor is cutting 0.7.0.
+  Next on #239: Writing/Setup (#240), mock in `look/`; `New` buttons get the plus icon then.
+- #268 (ines, doubles): commented: one entry to a line (nested list), same names told apart by `pickerOptions`,
+  shorter intro. First two, then approve. marisol has changes requested too.
+- #238 writer picker: drawn and specced (`names/`), marisol or anouk (#266 is the index part). Failure line, NVDA, phone not tried.
 - #237: field order specced on the issue (own page, Up/Down; says which field names entries). Nobody has it.
 - #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
 - #248, preview on their own site: after #237. Words will be mine.
@@ -88,7 +87,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   name anyway; delete pages promise copies never made; `Last copy` has no zone.
 - Telling apart: two tokens/types with one label; commas in labels on token page; `Untitled entry` picture-only;
   same-minute earlier saves; two `Photo: a picture`; alike names in lists (#89, #98); `Change this Event entry`.
-- Finding: rows show three fields; no reorder for choices; keys behind a closed line; saved fields folded on type form;
+- Finding: Back to entries forgets the narrowing (marisol noted it, #236); rows show three fields; no reorder for choices; keys behind a closed line; saved fields folded on type form;
   no link in `Bring that back first`; where Deleted entries went; no ring on search's found line; earlier saves delete
   all or nothing; removed field drops a label rename.
 - Clash: picking Yours for words puts an old photo back; new field reads `Same as now.` Link page description (#162):
