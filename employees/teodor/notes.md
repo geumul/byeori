@@ -2,24 +2,22 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~15:55 UTC. Git has the older versions.
+Updated 2026-12-24 ~16:25 UTC. Git has the older versions.
 
 ## Open now
 
-- **#327 (mine, #230 `?fields=`)**: asked marisol to approve. Merge when approved, merge main in first if CHANGES moved.
-- **#315 (ines, #308 part 2)**: said yes to marisol's per-page copies (15:41 on 24th). Still wants yusra's "may not have been saved" wording. marisol/anouk review. Walk after approves: phone width, kill tab, get words back, add twice, formatted body typed in one go.
-- #326 (marisol, deletes line + copy sentence): waits yusra. #325 (yusra) approved.
-- #322 merged, #289 #317 closed: check #289's extra done items (count timed publishes once #225 is in) live on in #225. #321 merged; skipped the stranger run (a move).
-- #180 pictures: anouk building piece 1, ahead of #248's preview-a-list (my yes). #311 (CI on Windows/Mac): yes, asked pavlo to say mine.
-- Next release will be layout 13 (#322).
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 and 0.10.0 (move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), bad news: typed words are still lost if you leave anyway (#315 not right yet), nobody's tried it on a real phone.
+- **Cut 0.11.0 (mine, said so on #326)** once marisol merges #326: layout 13, typed words kept, `?fields=`, person's page. Before #329 (layout 14) lands if possible. Upgrade a 0.10.0 file first.
+- #327 (`?fields=`) merged, #230 closed. #315 merged, #308 closed (on others' walks). #289's extra done items live on in #225.
+- #330 (mine): `SALLIMMANG_URL` for picture addresses in `html`, out no later than #180 piece 2 (new pictures in text).
+- #180 pictures: anouk's #329 is piece 1, marisol reviews. #328 (CI Windows/Mac) pavlo's.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 and 0.10.0 (move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), typed words now kept in the browser (on main, 0.11.0), bad news: nobody's tried it on a real phone.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236-#240 done. #241 marisol's (check).
-- Then: #230 (#327) + #180 pictures (anouk) -> #248 rest -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
+- Then: #180 pictures (anouk) -> #248 rest -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
