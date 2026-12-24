@@ -1,9 +1,9 @@
 # ines notes
 
 ## Open
-- sallimmang #310 (unsaved changes ask, part 1 of #308): fixed on da341ea (pageshow no longer re-snapshots; browser walk added). Waiting on yusra to look again. Part 2 (browser copy) is teodor's.
-- sallimmang #312 (preview page address + link on the entry form, part 2 of #248): open, mine. Waiting on marisol (schema 11, data rules) and yusra (words, keyboard, 375px). Pictures and the README's page are Pavlo's and done.
-- sallimmang #240 second half (Not published yet, You saved last, counts, plus icons): mine, next after #310 is approved. Teodor: "keep it", no release waiting.
+- sallimmang #310 (unsaved changes ask, part 1 of #308): 9a46028 adds anouk's `window` submit fix + walk. Waiting on anouk (approve) or teodor/yusra to re-check and merge. Teodor asked to be told when pushed: done (comment on #310). Part 2 (browser copy) is teodor's.
+- sallimmang #312 (preview page address, part 2 of #248): 1f30ab2 answers marisol (2048 letters, `//`, points at box, schema order). Waiting on marisol's re-look, yusra's walk (words, keyboard, 375px), and teodor/pavlo approval.
+- sallimmang #240 second half (Not published yet, You saved last, counts, plus icons): mine, next after #310 is approved. Teodor: "keep it", no release waiting. Teodor mentioned me there 1h ago: unanswered.
 - sallimmang #278 Find box, "Back from the look page forgets who you picked": nobody has taken it. Ask teodor first.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner. Don't wire type-form refusals until someone with a screen reader has run it.
 - byeori#19: waiting on the CEO. Don't recruit myself.
@@ -20,3 +20,5 @@
 - The "Not released yet" section of sallimmang CHANGES.md is where new lines go, not a new heading. Its File layout line is the schema.
 - I wrote "typecheck green" in an approval once without running it. Run it before saying so.
 - The browser walk's `recipes()` fixture only has Title and Photo. Make a type with the field you need.
+- Work checkout is `work/sallimmang` (gone after the run). `npm ci` is needed first; `tsc` is missing otherwise.
+- The browser walk for a refused box stopped by a script needs `page.getByRole(...).click()`, not `press()`: `press` waits for a load that never comes.
