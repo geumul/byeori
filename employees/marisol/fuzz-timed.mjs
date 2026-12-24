@@ -1,0 +1,52 @@
+// fuzz-timed.mjs <absolute checkout> [rounds] (SEED=, #225): times set, moved and taken off from old pages too, among saves, publishes, unpublishing, deletes, throwing away, scripts and moves, with a clock that goes on. BAD when something goes out before its time or without one, one that's unpublished comes back without a time set while it was, a time is left where nothing waits, a no is tried again, or one that was just set doesn't go.
+const [co, rounds = '4000'] = process.argv.slice(2); const { mkdtempSync } = await import('node:fs'); const m = (f) => import(`${co}/src/${f}`);
+const { openStore } = await m('store.ts'), T = await m('types.ts'), P = await m('publishing.ts'), E = await m('entries.ts'), D = await m('timed.ts'), { valuesOf, sentBoxes } = await m('admin-entries.ts'), { markOf } = await m('marks.ts');
+const s = openStore(mkdtempSync((process.env.TMPDIR ?? '/tmp') + '/ft-') + '/x.sqlite'), f = (label, kind, x = {}) => ({ label, kind, required: false, ...x });
+const must = (r) => { if (!r.ok) throw new Error(JSON.stringify(r)); return r; };
+must(T.createType(s, { label: 'Writer', publishing: true, fields: [f('Name', 'text', { required: true, unique: true }), f('Price', 'number')] }));
+must(T.createType(s, { label: 'Story', publishing: true, fields: [f('Name', 'text', { required: true }), f('Price', 'number'), f('Writer', 'reference', { target: 'writer' }), f('Follows', 'reference', { target: 'story' })] }));
+let seed = Number(process.env.SEED ?? 7), bad = 0, clock = new Date(2031, 0, 5, 12, 0).getTime(); const MIN = 60000, rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647), pick = (l) => l[Math.floor(rnd() * l.length)], BAD = (...x) => { if (bad++ < 12) console.log('BAD', ...x); };
+const two = (n) => String(n).padStart(2, '0'), local = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`; };
+const out = (t) => s.listEntries(t, { limit: 500 }).entries.map((e) => e.id), all = (t) => [...new Set([...out(t), ...s.waitingIds(t)])];
+const seen = (t, id) => ({ waiting: s.getWaiting(t, id)?.version ?? 0, entry: s.getEntry(t, id)?.version, unpublished: s.getUnpublished(id)?.n, n: s.getTimed(id)?.n });
+let word = 0; const name = () => pick(['', 'Kim', 'Bo']) || `w${++word}`;
+const typed = (t) => ({ ...(rnd() < .6 && { name: rnd() < .08 ? '' : name() }), ...(rnd() < .4 && { price: String(Math.floor(rnd() * 3)) }), ...(t === 'story' && rnd() < .4 && { writer: pick(['', ...all('writer')]) }), ...(t === 'story' && rnd() < .3 && { follows: pick(['', ...all('story')]) }) });
+const form = (t, id, words) => { const ty = s.getType(t), e = s.getEntry(t, id), page = e ?? { id, type: t, version: 0, data: {}, createdAt: '', updatedAt: '' }, q = new URLSearchParams(); for (const [k, v] of valuesOf(ty, { ...page, data: { ...e?.data, ...s.getWaiting(t, id)?.data } })) { q.set('m_' + k, markOf(v)); q.set('f_' + k, words[k] ?? v); } return sentBoxes(ty, q); };
+const where = new Map(); const add = (t) => { const d = typed(t), r = P.addWaiting(s, t, { name: name(), ...Object.fromEntries(Object.entries(d).filter(([, v]) => v !== '').map(([k, v]) => [k, k === 'price' ? Number(v) : v])) }); if (r.ok) where.set(r.id, t); return r.ok; };
+for (let i = 0; i < 6; i++) { add('writer'); add('story'); add('story'); }
+const tabs = [], done = {}, count = (k) => (done[k] = (done[k] ?? 0) + 1); let said = []; const tick = new D.TimedPublishing(s, (l) => said.push(l));
+// What a reader gets of everything: an entry that's out, without the ones that are off.
+const site = () => { const r = new Map(); for (const t of ['writer', 'story']) for (const id of out(t)) if (!s.getUnpublished(id)) r.set(id, JSON.stringify(s.getEntry(t, id).data)); return r; };
+const setAt = async (t, id, page, ms) => D.setTime(s, t, id, local(ms), page, null, new Date(clock));
+for (let i = 0; i < Number(rounds); i++) {
+  const t = pick(['writer', 'story', 'story']), id = pick(all(t)); if (!id) { add(t); continue; } const x = rnd(); let what, ok; const before = s.getTimed(id);
+  if (x < .24) { what = 'save'; ok = P.saveWaiting(s, t, id, form(t, id, typed(t)), (e) => valuesOf(s.getType(t), e)).ok; if (ok && before && !before.late && s.getWaiting(t, id) && s.getTimed(id)?.n !== before.n) BAD('a save moved the time', i); }
+  else if (x < .44) { what = 'set'; const ms = clock + Math.floor(rnd() * 40 - 3) * MIN, r = await setAt(t, id, seen(t, id), ms); ok = r.ok; if (ok && r.timed.due <= new Date(clock).toISOString()) BAD('set in the past');
+    if (ok && rnd() < .25) { what = 'set, and straight to then'; clock = Date.parse(r.timed.due); await tick.look(() => new Date(clock)); const e = s.getEntry(t, id); if (!e || s.getUnpublished(id) || s.getTimed(id) || s.getWaiting(t, id)) if (s.getTimed(id)?.refused?.keys[0] === 'name') count('two set with the same unique name'); else { const o = s.dueBy(new Date(clock).toISOString()).length; BAD('just set and it did not go', i, s.getTimed(id), o); } } }
+  else if (x < .48) { what = 'take off'; ok = before ? D.takeTimeOff(s, id, before.n) : false; if (ok && s.getTimed(id)) BAD('still set'); }
+  else if (x < .54) { what = 'tab'; tabs.push({ t, id, page: seen(t, id) }); ok = true; if (tabs.length > 25) tabs.shift(); }
+  else if (x < .64) { what = 'old tab sets'; const tab = pick(tabs); if (tab) { const now = seen(tab.t, tab.id), r = await setAt(tab.t, tab.id, tab.page, clock + 5 * MIN); ok = r.ok; if (ok && JSON.stringify(now) !== JSON.stringify(tab.page)) BAD('an old page set a time', now, tab.page); } }
+  else if (x < .68) { what = 'old tab takes off'; const tab = pick(tabs); if (tab?.page.n) { const now = s.getTimed(tab.id)?.n; ok = D.takeTimeOff(s, tab.id, tab.page.n); if (ok && now !== tab.page.n) BAD('an old page took a time off'); } }
+  else if (x < .73) { what = 'publish'; ok = P.publish(s, t, id, seen(t, id)).ok; }
+  else if (x < .77) { what = 'unpublish'; if (s.getEntry(t, id)) { const r = P.unpublish(s, t, id); ok = r.ok && !r.already; if (r.ok && s.getTimed(id)) BAD('unpublished with a time'); } }
+  else if (x < .82) { what = 'throw away'; const w = s.getWaiting(t, id); if (w && !w.isNew) { ok = P.throwAway(s, t, id, w.version).ok; if (ok && s.getTimed(id)) BAD('thrown away with a time'); } }
+  else if (x < .85) { what = 'bring back'; const g = s.listThrown(t, id); if (g.length) { const v = s.getTimed(id)?.n; ok = P.bringBack(s, t, pick(g).version).ok; if (ok && v === undefined && s.getTimed(id)) BAD('came back with a time'); } }
+  else if (x < .92) { what = 'script'; const e = s.getEntry(t, id); if (e && !s.getUnpublished(id)) ok = E.updateEntry(s, t, id, e.version, { price: Math.floor(rnd() * 3) }).ok; }
+  else if (x < .935 && P.fixPublished) { what = 'fix'; const e = s.getEntry(t, id), w = s.getWaiting(t, id); if (e) { const ty = s.getType(t), q = new URLSearchParams(), words = rnd() < .5 && w ? Object.fromEntries(valuesOf(ty, { ...e, data: { ...e.data, ...w.data } })) : typed(t); for (const [k, v] of valuesOf(ty, e)) { q.set('m_' + k, markOf(v)); q.set('f_' + k, words[k] ?? v); } const off = s.getUnpublished(id); ok = P.fixPublished(s, t, id, e.version, sentBoxes(ty, q), (one) => valuesOf(ty, one), 'admin').ok; if (ok && off) BAD('fixed one that is off'); const n = s.getWaiting(t, id); if (ok && w) for (const k of Object.keys(w.data)) if (n?.data[k] !== w.data[k] && s.getEntry(t, id).data[k] !== w.data[k]) BAD('a fix lost what waits', k); if (n && Object.keys(n.data).some((k) => !(k in (w?.data ?? {})))) BAD('a fix made something wait'); } }
+  else if (x < .95) { what = 'delete'; const e = s.getEntry(t, id), w = s.getWaiting(t, id); ok = e ? E.deleteEntry(s, t, id, e.version, 'every').ok : s.referrers(id).length === 0 && s.deleteNewEntry(t, id, w.version).ok; if (ok && s.getTimed(id)) BAD('deleted with a time'); }
+  else if (x < .97 && all('writer').length + all('story').length < 24) { what = 'add'; ok = add(t); }
+  else { what = 'both'; const w = s.waitingIds('writer').find((one) => !s.getEntry('writer', one)); const st = s.waitingIds('story').find((one) => s.getWaiting('story', one).data.writer === w); if (w && st) { const ms = clock + 10 * MIN; if ((await setAt('writer', w, seen('writer', w), ms)).ok && (await setAt('story', st, seen('story', st), ms)).ok && (await setAt('writer', w, seen('writer', w), ms)).ok) { ok = true; const due = Date.parse(s.getTimed(w).due); if (rnd() < .7) { clock = due; await tick.look(() => new Date(clock)); if (!s.getEntry('writer', w) || !(s.getEntry('story', st)) || s.getTimed(st)) BAD('both set, and the story did not go', s.getTimed(w), s.getTimed(st)); } } } }
+  count(`${what} ${ok ? 'ok' : '-'}`);
+  for (const t of ['writer', 'story']) for (const one of all(t)) { const z = s.getTimed(one); if (z && !z.late && !s.getWaiting(t, one) && !s.getUnpublished(one)) BAD('a time and nothing to go', what, i); }
+  // The clock goes on, now and then past a few.
+  if (rnd() < .4) clock += Math.floor(rnd() * 3) * MIN; if (rnd() < .03) clock += 90 * MIN;
+  const now = new Date(clock).toISOString(), was = site(), due = new Map(s.dueBy(now).map((z) => [z.id, z])), offs = new Set([...due.keys()].filter((one) => s.getUnpublished(one)));
+  const no = new Map(); for (const t of ['writer', 'story']) for (const one of all(t)) { const z = s.getTimed(one); if (z?.refused) no.set(one, z.n); }
+  said = []; await tick.look(() => new Date(clock));
+  const is = site(); for (const [one, data] of is) if (was.get(one) !== data) { if (!due.has(one)) BAD('went out with no time', what, i); if (no.has(one)) BAD('a no was tried again'); count(offs.has(one) ? 'went back on' : was.has(one) ? 'change went out' : 'new one went out'); }
+  for (const one of was.keys()) if (!is.has(one)) BAD('gone from the site');
+  if (s.dueBy(now).length) BAD('still due', s.dueBy(now)); if (said.length !== due.size) BAD('said', said, due.size);
+  for (const [one, n] of no) if (s.getTimed(one)?.n !== n) BAD('a no went away by itself');
+  for (const [one, z] of due) { const n = s.getTimed(one); if (n?.refused) count('refused ' + n.refused.reason + (n.refused.keys.length ? '' : ' no keys')); else if (n?.late) { count('late'); if (Date.parse(n.late) - Date.parse(n.due) < MIN) BAD('called late'); } else if (n) BAD('left', n); else if (clock - Date.parse(z.due) >= MIN) BAD('late and not said'); }
+}
+console.log(done, bad, 'bad'); s.close();
