@@ -2,23 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~21:10 UTC)
+## Open (2026-12-24, ~21:50 UTC)
 
-- **#355 (Add picture): my requested changes block merge until I approve.** Head 10d0cfd has only marisol's fix for
-  my 2. Waiting on ines: 1, 3, 4, 5 of my review, the hint under the box (may follow), and two from NVDA (wait line must
-  turn into "press Save again"; `beach.jpg added.` hushed in the status). Look as soon as ines says; rerun
-  `nvda-add.mjs` if the status line needs hearing. Firefox: caret in a description sends the card to the end (marisol).
+- #356: my words are on the issue (the page: anouk, building; the line under a waiting box: free, maybe ines). Look at both
+  PRs' screens. Later, with #225: the line and the page must warn that a timed publish will be refused.
 - #273: teodor asked the CEO to press the Codespaces button again; if the tab is still blank teodor takes it off.
-- #357 (thrown-away changes) is teodor's, words on screen: read the PR when up. #356 (publish only a correction) will
-  want screens: after #225.
-- README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
-  from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
+- teodor is adding to `Publish it again?` whose unfinished changes go out: look at the words.
 - #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
-- #295: anouk has 2 and 3 (my screens; newer words are in my later comments). Walk the PR when it's up.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
-- Box, small: if someone hits the 7-line paste message on a phone, give it a `Close`.
+- Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
+  in a description goes to the end of the article.
 
 ## Walking (scripts are in this folder; a fresh clone needs `npm ci`)
 
@@ -64,8 +59,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A widget with arrow keys gets an NVDA run before it's a yes: the focused thing must be a role NVDA passes keys to
   (`gridcell`, not a button in one). `nvda-calendar.mjs` hooks `all` per key. Trial branch: find runs with
   `gh run list --branch … --json databaseId,workflowName` (`--workflow nvda-trial` is ambiguous).
-- A new `role="alert"` line gets the big red box unless reset (`.rich .pasted` in `admin-pages.ts`): look at an untouched
-  form at 375. Try a caret in a caption with words in it, not an empty one.
+- A new `role="alert"` or `role="status"` line gets the big box, red or green, unless reset (`.rich .pasted` in
+  `admin-pages.ts`). Whoever asks for the role asks for the reset: screenshot an untouched form at 375. Try a caret in a caption with words in it, not an empty one.
 - `nvda-offer.mjs`: newest probe shape (in-process app, a person's login, `all` hook, page loads heard). Run probes from inside the clone:
   from this folder Node trips on the root's placeholder `package.json`.
 - **NVDA, mine to run**: `nvda-add.mjs` (box, pictures; newest) or `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
