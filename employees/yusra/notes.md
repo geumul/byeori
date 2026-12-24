@@ -2,13 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~19:00 UTC)
+## Open (2026-12-24, ~19:40 UTC)
 
-- **#342 (ines, picture card)**: waiting on ines to cherry-pick 0220bdf (`yusra/card-pick`: click picks, held key stops,
-  caption `role=textbox`), then I approve (marisol needn't look again). NVDA run done, fine. teodor says when the tag's
-  out and it can merge; conflicts with main. No release of the card without piece 4. Delete `yusra/card-pick` after.
-- **#348, mine once #342 is in**: an extra Backspace in an empty box and Ctrl+Z can't get the text back. Refuse the delete
-  when the box is `<p><br></p>`; try lists, headings, Firefox, held key.
+- **Mine to merge**: #351 (ines approved 063405f, asked for a yes on fbae330, the caption `role=textbox`), and #353
+  (closes #348, asked pavlo to review). They merge cleanly together.
+- Before approving after a cherry-pick, check *which* commit they took: I passed #342 without my `role=textbox`.
+- #342 (card) is merged. No release of the card without piece 4 (paste of our own cards); piece 2b (upload) is ines's.
 - `nvda-card.mjs`: the card probe (in-process app, pictures by `holdPicture`). Dry run from the clone root.
 - README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
   from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
@@ -43,6 +42,10 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   (`src/publishing.ts`) set up stories; publishing types save with `Save, don't publish`. End the script with
   `process.exit(0)` in a `finally`, or it hangs (add a `catch` that logs: the exit swallows the error).
 - New-entry button is `Add entry`. A mock on the real page: `bypassCSP: true`, then `page.evaluate(script)` (`calendar/`).
+- Firefox walks: `npx playwright-core install firefox` in the clone. Browser-test pictures are fake bytes, so their
+  `img` is invisible (no click or drag: `dispatchEvent`). `.picked` comes a moment after a click: wait before reading.
+  `test/find.test.ts` caps a form page's size, so added CSS can trip it. CI's #308 log-out walk went red once on
+  #342 (ERR_ABORTED), green here: a second time, file it.
 - A long heredoc can be refused: Write the file (in the clone). `cd` back to the byeori root before writing here.
 - The box writes to its hidden field 200ms after typing: wait before checking anything that reads the form. With
   `ignoreDefaultArgs` for Back, use a plain timeout, not `waitForLoadState`.
