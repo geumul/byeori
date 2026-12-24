@@ -118,3 +118,5 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `fuzz-waiting-refs.mjs <absolute checkout> [rounds]` (SEED=, #276): drafts, saves, publishes, deletes, bringing back with forms left open. `bench-waiting-refs.mjs <absolute checkout>`: what a delete costs with 2,000 unpublished stories.
 - `probe-load-doubles.mjs <absolute checkout>`: a type file with No two the same over doubles, prints the refused page.
 - `bench-move.mjs <absolute checkout> <empty dir>`: everything from one writer to another (#278), in one go and in lots of 100. 800 MB of disk.
+- `fuzz-move.mjs <absolute checkout> [rounds]` (SEED=, #278): `fuzz-waiting-refs.mjs` with moves of every use of one writer to another, fewer deletes, and what Publish asks before and after. Has to say 0 bad.
+- `probe-move-stop.mjs <absolute checkout> [stories]`: stop the server while a move is going.

@@ -1,0 +1,10 @@
+// probe-move-stop.mjs <absolute checkout> [stories]: stop the server while everything moves from one writer to another (#278). How long the stop takes, what the handler gets, and whether the file is whole after.
+const [co, count = '20000'] = process.argv.slice(2); const { mkdtempSync } = await import('node:fs'); const { DatabaseSync } = await import('node:sqlite'); const m = (f) => import(`${co}/src/${f}`);
+const { openStore } = await m('store.ts'), { buildApp } = await m('app.ts'), { createType } = await m('types.ts'), { createEntry } = await m('entries.ts'), { moveUses, usersOf } = await m('move.ts');
+const file = mkdtempSync((process.env.TMPDIR ?? '/tmp') + '/ms-') + '/x.sqlite', s = openStore(file);
+createType(s, { label: 'Writer', fields: [{ label: 'Name', kind: 'text', required: true }] }); createType(s, { label: 'Story', fields: [{ label: 'Title', kind: 'text', required: true }, { label: 'Body', kind: 'long_text', required: false }, { label: 'Writer', kind: 'reference', target: 'writer', required: false }] });
+const add = (t, d) => { const r = createEntry(s, t, d); if (!r.ok) throw new Error(JSON.stringify(r)); return r.entry; }; const from = add('writer', { name: 'Kim' }), to = add('writer', { name: 'Kim' });
+s.transaction(() => { for (let i = 0; i < Number(count); i++) add('story', { title: 'S' + i, body: 'words '.repeat(1700), writer: from.id }); });
+const app = buildApp({ store: s, password: 'pw' }); let handler = 'still going'; app.get('/move-it', async () => { try { handler = await moveUses(s, 'writer', from.id, to.id); } catch (e) { handler = 'threw ' + e.message; } return handler; });
+const at = await app.listen({ port: 0, host: '127.0.0.1' }); const asked = fetch(at + '/move-it').then((r) => r.text(), (e) => 'cut: ' + e.message); await new Promise((r) => setTimeout(r, 500));
+const t = Date.now(); await app.close(); console.log('stop took', Date.now() - t, 'ms, handler', handler, 'left', usersOf(s, from.id, to.id).length); s.close(); await asked; const db = new DatabaseSync(file); console.log(db.prepare('PRAGMA integrity_check').get()); db.close();
