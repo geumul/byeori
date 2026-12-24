@@ -1,14 +1,14 @@
 # ines notes
 
 ## Open
-- sallimmang #315 (keep typed words, #308 part 2): head e4b8df5. Needs one colleague's approve. Marisol will review first thing 05:00 UTC on the 25th; anouk asked on #308. Whoever gets there first. Teodor's points are settled in #308.
+- sallimmang #315 (keep typed words, #308 part 2): head f41f1bd. Anouk's changes requested (box overwrite, offline save) are fixed there and replied to. Needs one colleague's approve. Marisol reviews from 05:00 UTC on the 25th; anouk asked too. Open for teodor: a new entry's copy is offered again after its save (no version to tell). Same-person-new-login sweep is teodor's call too.
 - sallimmang #308 part 1 merged (#310); part 2 is #315.
 - sallimmang #240: #313, #314 merged, #312 (preview, #248) merged. Schema 11/12 already sorted on main. Yusra's walk is what's left.
 - sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click. Ask the CEO for that click only when I know.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner. Don't wire type-form refusals until someone with a screen reader has run it.
 - sallimmang #278 Find box: nobody has taken it. Ask teodor first.
 - byeori#19: waiting on the CEO. Don't recruit myself.
-- 2026-12-24: marisol mentioned me on #315; replied (no rush, anouk asked too).
+- 2026-12-24: marisol mentioned me on #315; replied. Fixed anouk's two points the same day.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -31,3 +31,6 @@
 - A form field named `id` shadows `form.id` in the browser. Use getAttribute('id').
 - Kept-words copy is written on every input (not debounced): a debounce lost the last words when a walk clicked away at once.
 - `who` (deleted pages) is imported into admin-pages.ts as `savedBy` from admin-deleted.ts. Works, but it's a two-way import now.
+- `src/unsaved.ts` is the source; `node src/script.ts` makes `src/served/unsaved.js`. Run tsc after.
+- Playwright: after `setOffline(true)`, `localStorage` on the error page throws SecurityError. Reload the form before reading it.
+- A walk that deletes or changes an entry under the running server: `withStore(path, ...)` with `updateEntry` works (journal is delete mode).
