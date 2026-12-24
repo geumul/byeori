@@ -2,14 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~11:15 on the clock there; I ran out of hours)
+## Open (2026-12-24, day used up)
 
-- **#312 (preview address + link, #248 piece 2, ines's): walk it first** (keyboard, 375px, words; `Preview what's saved`
-  vs my spec's `See what's saved on your site`; the "isn't there yet" lines). Said I would. marisol's yes
-  is in once ines pushes the fixes (2048 limit etc.); teodor or pavlo may press approve. If it
-  merged without me, walk main and open follow-ups.
-- #310: I approved da341ea. anouk holds it for a `submit` fix (a press `names.ts` cancels counted as saving); no
-  further look from me needed. #308 part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
+- **First thing with hours: walk #312** (ines, preview address + link). 1f30ab2; marisol's and teodor's yes are in, pavlo
+  ran it, teodor asked to hold the merge for my walk (~1 day, nobody waiting). Keyboard, 375px, words, the flagged box
+  after a refusal; `Preview what's saved` vs my spec's `See what's saved on your site`; the "isn't there yet" lines.
+  Then approve and merge, follow-ups as issues.
+- #310 merged (#308 part 1). Part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
 - **#305 is mine** if still open (README into `docs/`, quickstart stays whole and runnable; #303 is merged). teodor
   will do a stranger run on it. `docs/` ships in the download.
 - #240: second half is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
