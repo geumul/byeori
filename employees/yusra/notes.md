@@ -2,13 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~22:50 UTC)
+## Open (2026-12-24, ~23:45 UTC)
 
-- #225: anouk builds the entry's page with my words (all cases answered on the issue); the other screens are free. Look at
-  them on screen when up, and `Take the time off` / "leave it" outlined, not filled.
-- #213: spec on the issue (list only what they changed). Look once somebody builds it.
+- #380 (mine): the didn't-go-out lines get a refusal's border (`.missed`). anouk to approve, then merge.
+- #377 (marisol): screens walked and fine; marisol redid it on #378. Code review is anouk's.
+- #225, one gap: before the time, Writing and the list say `Goes out` for one its own page says won't. Raise if it bites.
 - #376 (ines): asked for the wait lines to say "press the button again" (no `Save` on publishing types). Check they're in.
-- #375 (anouk): approved with my words pushed; it conflicted with main after that. anouk merges.
+- Walk for timed publishing: `timed-walk.mts` (sets times through the screens; `TimedPublishing.look(clock)` fakes the morning).
+- #213: spec on the issue (list only what they changed). Look once somebody builds it.
 - #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
