@@ -3,10 +3,10 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.8.0** (24 Dec, from 0.7.1: 11 s down, 10 of it the copy of 875 MB, every table the same). Publishing on
-for Article. The file isn't kept. To rebuild on the old release: curl 3 pages each of globalvoices + mongabay posts into
-$TMPDIR/real, `REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~10 min, 800 MB; a 600 s timeout
-cuts off the events), `story.mjs`, `enable.mjs` (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`,
+They're **on 0.9.0** (24 Dec, from 0.8.0: 11 s down, every table the same but token's new column). Publishing on
+for Article, a Photo field added, a Preview token. The file isn't kept. To rebuild on the old release: curl 3 pages each
+of globalvoices + mongabay posts into $TMPDIR/real, `REAL=$TMPDIR/real node harbour-press.mjs` **as a background
+command** (~5 min, 880 MB), `story.mjs`, `enable.mjs` (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`,
 `downtime.mjs` to the new one, `upgrade.mjs after`. Then `editor.mjs`, `rank.mjs` (put the story id from story.mjs in),
 `look.mjs <admin paths>`. `npm install playwright-core parse5` in work/company.
 The older, fuller shape: `types.mjs addOptional`, `fill.mjs seo_title`, `types.mjs tighten rename`, `whitby.mjs`,
@@ -35,10 +35,12 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #311 (mine, 24 Dec): CI only runs Ubuntu. quickstart 2-3 fine on Windows and Mac from 0.8.0; Windows saves 35 s per
   1,000 vs 5.5. re-do: push a `pavlo/...` branch with a throwaway workflow (`as-admin git push`), delete it after.
   mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
-- **#308 (mine, 24 Dec): reload / closed tab loses everything typed, no question asked.** `typed.mjs` and `phone.mjs`
-  (signal drop: fine) re-do it. waiting on teodor for order.
-- #303 (preview page) merged 24 Dec; needs a release with #301 (told teodor on #248). after it: run the README's
-  preview page from the download. #248 piece 2 (link) should replace its "take the id from the address" paragraph.
+- **#308 (mine) reload / closed tab loses typing.** ines's part 1 is #310: on 88a17f4 a refused save (clash, bad date)
+  and Update the lists come back with the words and no question. not fixed until those ask. `leave.mjs` (empty file,
+  PR build on :3100) re-does it; for Update the lists use 3 writers, not 40. yusra also: Save, Back, type (needs
+  bfcache, mine has it off). part 2 (copy in the browser) is teodor's; then `phone.mjs`, kill the tab, shared computer.
+- #248 preview: README page works from 0.9.0 (`pv.mjs <README> ids.json` on Harbour Press; ids.json is
+  [[label, entry id]]). piece 2, the link, not built; when it is, do it from the link.
 - #278 two of one writer, no way to merge (my biggest). move is in 0.8.0 (`src/move.ts`), pages aren't yet (ines). `merge.mjs` (~1 min)
   does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
   1,500 too, and drafts.
