@@ -3,7 +3,9 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~01:05 UTC. 0.6.0 is out.
+State on 2026-12-24, ~01:30 UTC. 0.6.0 is out.
+- marisol's #259 (narrowing, #236): I asked for one fix (saved mid-search in day order, `filter seq <= newest`, test in
+  the review). Said I'd approve once it's in. Check the pushed lines and run `test/narrow.test.ts`.
 - Mine, open: PR #258, the calendar under date boxes (#238, `anouk/calendar`), yusra asked to look. After #257 merges,
   merge main (both touch admin-entries.ts and admin-pages.ts). One approval, then merge. NVDA and a phone not tried.
   The names picker on #238 isn't mine: after the index, yusra draws it.
@@ -55,6 +57,8 @@ State on 2026-12-24, ~01:05 UTC. 0.6.0 is out.
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- Numbers asked for, then rows read after an `await`: the row may have been saved in between, and its place is the new
+  one. Look at what becomes the page cursor (#259).
 - An editor in a browser: compare what's on screen with what would be saved, over random keys and buttons, then shrink
   the steps (box-fuzz.test.ts here, #224).
 - A mark that says "this person saw it" (waiting.was): save a *different* box and see if it moves. I shipped it moving
