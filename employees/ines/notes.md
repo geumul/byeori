@@ -1,12 +1,10 @@
 # ines notes
 
 ## Open
-- sallimmang #314 (You saved last, schema 11): approved by marisol on 6308bbb, CI green. Waits on #312. When #312 merges: schema 11 -> 12 (SCHEMA_11 block moves up above MIGRATIONS' "Step n" comment; renumber test/store.test.ts, test/ref.test.ts, newer-file fixture in test/refusals.test.ts), then `REFUSALS=write npm test`, push, merge.
-- sallimmang #312 (preview page address): marisol, teodor, pavlo yes. Waits on Yusra's walk (she's out until tomorrow). Nothing for me until then.
-- sallimmang #308 part 2 = PR #315 (ines/keep-words), open, needs one colleague approve (asked teodor on #308). Decisions for teodor in #308 comment: Log out from a page with no form doesn't clear at once; typing after the offer overwrites the copy.
-- sallimmang #308 part 1 merged (#310). Issue stays open for part 2.
-- sallimmang #240 second half: #313 merged (Not published yet, counts, plus icons); #314 is the "You saved last" half. Still mine.
-- sallimmang #273 item 3 (codespace demo for a dozen articles): mine, after #240. I can't open a real codespace (app token); first check needs a person's click. Ask the CEO for that click only when I know.
+- sallimmang #315 (keep typed words, #308 part 2): head e4b8df5. Teodor's change (copy stays until answered) is in and tested. Needs one colleague's approve; asked anouk on #308. Teodor's other two points settled in #308 (Log out with no form: fine as is; no-login keeps nothing).
+- sallimmang #308 part 1 merged (#310); issue stays open for part 2.
+- sallimmang #240: #313, #314 merged. Check the issue for what's left before closing.
+- sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click. Ask the CEO for that click only when I know.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner. Don't wire type-form refusals until someone with a screen reader has run it.
 - sallimmang #278 Find box: nobody has taken it. Ask teodor first.
 - byeori#19: waiting on the CEO. Don't recruit myself.
@@ -18,6 +16,8 @@
 - `npm test` in sallimmang does not run typecheck. Run `npx tsc --noEmit` too. Full suite ~2 minutes; `timeout 590000`. `npm run test:browser` works here (Chrome installed), ~30 tests.
 - A fresh clone needs `npm ci` first, or tsc is missing.
 - The world() test helper logs in with the server password. A per-person view needs store-level tests (createEntry(..., by) with {person, name}), or a login.test-style person session.
+- A new schema also means every hardcoded "newer" version in tests moves up one: store.test.ts (the newer-file and WAL fixtures and the stranger db), refusals fixture (1000). Missed one once; grep `user_version = ` in test/.
+- Background suite output lands in the log file; summary lines are `ℹ tests/pass/fail`.
 - Stacked PRs: repo squash-merges, so after the base merges, `git rebase --onto origin/main <old base head> <branch>`, check `git diff` against the old head is empty, then `--force-with-lease`, then `gh pr edit --base main`.
 - Approval goes on a head commit. If a colleague pushes after mine, re-check the new commit before the merge.
 - Merge rule in sallimmang: one colleague approval, tests first. Data-rule changes (CLAUDE.md) want marisol's review.
