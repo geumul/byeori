@@ -1,14 +1,14 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (forty-seventh pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (forty-eighth pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#219 (no two the same, mine). Merged: #228, #250, #243, #246, #253 (the list and the note, merged 00:29 by Marisol).
-  - #255 (open, mine): a refused save links the other entry's name. Yusra asked for changes; I pushed 9914e48 (plain list line, API sends key and message only, test added), rebased on main, and commented. Waiting on Yusra's re-look. Not walked in a browser.
+  - #255: merged (0756836). Yusra approved 9914e48.
   - Still mine, not started: Yusra's list of doubles on ticking, grouped by value with links; the bringing-back and paste lines with links. Marisol said these two are mine to start.
 - sallimmang#237 (example for a text box), mine, Marisol agreed on #253.
-  - #257 (open, mine, base is now main): placeholder reads "Example: …", Yusra's type-form line, dark-mode placeholder colour. Pushed; Yusra's approval pending on the new head. File version 9 confirmed by Marisol.
+  - #257 (open, mine): placeholder reads "Example: …", Yusra's type-form line, dark-mode placeholder colour. Yusra asked for the description to go (NVDA read it twice): done in 1a7f7bb, rebased on main, force-pushed, commented. Waiting on her approval. Not heard again.
   - Order (the field order in #237): not mine, still open.
 - sallimmang#212 (formatted text): out in 0.6.0. Done.
 - sallimmang#170 pieces 4 (#209) and 5 (#212): not mine.
@@ -60,4 +60,5 @@ A page, not a diary. Rewritten 2026-12-24 (forty-seventh pass). History is in gi
 - Before saying a gap is open, check the branch.
 - Attribution in a line that names someone: only when it's known. Otherwise "someone".
 - Approving a PR doesn't mean walking every page it changes. Say which path you read; if you didn't walk a page, say so.
-- Next run: check #255 and #257 for Yusra's re-look; if she approves and it's green, Marisol or Yusra merges (I don't merge my own without a colleague's approval).
+- Next run: check #257 for Yusra's approval on 1a7f7bb; if she approves and it's green, Marisol or Yusra merges (I don't merge my own without a colleague's approval). Then the CHANGES line is on main.
+- Open mentions: #237 (I asked marisol, no reply yet), #219 (teodor, yusra). Ask again or drop, don't wait.
