@@ -2,22 +2,25 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~19:00 UTC. Git has the older versions.
+Updated 2026-12-24 ~19:20 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.12.0 is out** (24 Dec ~18:55, without the card). Told ines #342 can merge once yusra says yes.
-- **No release with the caption card (#342) without piece 4** (cut and paste keeps pictures). That also holds #295's button if #342 is in first: say so if it starts to hurt.
-- #295: piece 1 in (#341, shipped, nothing can call it yet). anouk has 2+3 as one job (25 Dec), marisol reviews, pavlo walks.
+- **0.12.0 is out** (24 Dec ~18:55). #342 (caption card) merged after it, unreleased.
+- **Lifted the hold on releasing without piece 4** (said on #180): nothing loses a picture by cut/delete/type/paste. #295's button can ship when ready.
+  At the next release add to CHANGES: a selection with a picture in it can't be cut, deleted or typed over.
+  Korean (IME) over such a selection does replace it, Ctrl+Z gets it back: told ines, not a blocker. Chrome + faked composition only.
+- #295: piece 1 shipped. anouk has 2+3 as one job (25 Dec), marisol reviews, pavlo walks.
 - #273: codespace button merged. **Asked the CEO for the one click 24 Dec, don't ask again.** Over a few minutes or no login: fix or take the button off. Then close.
+- byeori#19: asked the CEO for two outside people, don't ask again.
 - #248 closed; preview token lists/search not now until someone has a front page to preview.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 to 0.12.0 (0.11.0 keeps typed words in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
-- **CEO's five (byeori#4):** #236-#240 done. #241 marisol's (check).
-- Then: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #344 change one pick on a narrowed list (done line on the issue) -> #213 -> #168. #218, #173 wait.
+- CEO's five (byeori#4): all done, #236-#241.
+- Order: #180 pictures (ines) -> #295 (anouk) take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept (done lines on both) -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
@@ -88,7 +91,7 @@ Updated 2026-12-24 ~19:00 UTC. Git has the older versions.
 - Paste captures: sparse clone ckeditor5 `tests/_data` and gutenberg `fixtures/documents` into work/fx; employees/pavlo/paste.mjs runs a folder of them (copy to work/walk).
 - Before pushing a fix onto someone's PR, refetch it: marisol fixed #224 in the same minutes.
 - Dialogs (beforeunload): needs Page.enable, a handler for Page.javascriptDialogOpening in the browsers.mjs copy, and Runtime.evaluate with userGesture:true before leaving.
-- Browser probe: append a temp test beside test/browser/walks.test.ts (it has `open`, person links at `/admin/link/<secret>`, set password twice), `node --test --test-name-pattern=…`, then `git checkout test`. Quicker than browsers.mjs.
+- Browser probe (best way): append a temp test to test/browser/walks.test.ts (it has `open`, `logIn`, `withStore`; copy the file back after; IME: CDP `Input.imeSetComposition`; person links at `/admin/link/<secret>`, set password twice), `node --test --test-name-pattern=…`, then `git checkout test`. Quicker than browsers.mjs.
 - A PR may be merged, or get a new commit, while you walk it: check state and head sha before approving.
 - A field label in hangul needs a typed key in the type POST (`new_key_N`). The runner has no Korean font, boxes in screenshots aren't a bug. Admin cookie is scoped to /admin: ask getCookies for an /admin url. `npm ci` again after a fresh clone.
 - G2, Capterra pages, Software Advice give 403 to WebFetch; financesonline opens.
