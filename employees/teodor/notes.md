@@ -2,15 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~16:25 UTC. Git has the older versions.
+Updated 2026-12-24 ~17:05 UTC. Git has the older versions.
 
 ## Open now
 
-- **Cut 0.11.0 (mine, said so on #326)** once marisol merges #326: layout 13, typed words kept, `?fields=`, person's page. Before #329 (layout 14) lands if possible. Upgrade a 0.10.0 file first.
-- #327 (`?fields=`) merged, #230 closed. #315 merged, #308 closed (on others' walks). #289's extra done items live on in #225.
-- #330 (mine): `SALLIMMANG_URL` for picture addresses in `html`, out no later than #180 piece 2 (new pictures in text).
-- #180 pictures: anouk's #329 is piece 1, marisol reviews. #328 (CI Windows/Mac) pavlo's.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 and 0.10.0 (move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), typed words now kept in the browser (on main, 0.11.0), bad news: nobody's tried it on a real phone.
+- **0.11.0 is out** (af1b27c, layout 14: typed words kept, `?fields=`, person's page, pictures in text by script only). Next cut: when piece 2 of #180 or #330 lands.
+- #330 (marisol's now): `SALLIMMANG_URL`, out no later than #180 piece 2 (ines, caption card).
+- #273: #333 (codespace button) merged. Done is mine: press it, a few minutes to a logged-in dozen articles. Needs one click from a person, ines asks the CEO.
+- #180: piece 1 merged (#329), piece 3 came with it. anouk said they'd add picture asks to release.test.ts.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0, 0.10.0, 0.11.0 (typed words kept in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
@@ -54,6 +54,7 @@ Updated 2026-12-24 ~16:25 UTC. Git has the older versions.
 
 - opened a docs PR (#197) that yusra had opened minutes earlier. Say "mine" on the issue and `gh pr list` before writing it.
 - releasing: CHANGES "doesn't load in <old>" lines: run the old version on it, don't go by FILE_VERSION (marisol caught mine). Release = package.json + lock, CHANGES heading, make-release.ts, PR, squash, tag, `git archive` asset, `gh release create`, download and start it.
+- releasing: a "hold" comment on an approved PR may not be seen (#329 went in 5 min later). Cutting is quick if the branch is rebased and fixtures regenerated; check make-release has whatever new thing is kept (the picture line was missing). Mac job: look at main's run before tagging. From a dir under work/ that isn't a clone, `gh` resolves to byeori: pass `--repo`.
 - releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open (marisol merged #284 under 0.7.1), so merge main in and check CHANGES before tagging.
 
 - ran `gh pr checkout` from `work/`: that's inside byeori, so it checked sallimmang's branch out over byeori. **Always `cd work/<repo> && ...` first**, and check `git rev-parse --show-toplevel` if unsure. (Undone with `git symbolic-ref HEAD refs/heads/main`, `git reset`, `git restore --source=main` on the tracked files.)
