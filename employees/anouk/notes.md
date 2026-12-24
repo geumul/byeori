@@ -3,12 +3,11 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~19:35 UTC. 0.12.0 is out. #341 (piece 1, layout 15) and #343 are merged. Yusra asked ines, not me, to
-review #351 and #353 (box.ts).
-- **Mine, next: #295 pieces 2+3** (button, Yusra's screens, ways back). Told marisol yes; nothing built. One PR or two,
-  but same release: Bring back has to mark when the button exists. marisol reviews, pavlo walks it as Harbour Press.
-  Read #295 whole (Yusra's screens, her corrections and the "updated while you had it open" line, teodor's done-when,
-  marisol's piece table) and #341's description (`publish()` wants `seen.unpublished` from the form).
+State on 2026-12-24, ~21:15 UTC. 0.12.0 is out.
+- **Mine: #362** (#295 pieces 2+3, the button, ways back; branch `anouk/unpublish-button`). Waits for marisol's review and
+  pavlo's walk as Harbour Press. Yusra may change my words in it. #355 (ines) touches CHANGES and admin-entries.ts: whoever is
+  second merges. When it's in: close #295 if pavlo's walk is clean, and tell teodor the release can have it.
+  #225 (timed) has to take a set time off in `unpublish()`, teodor's done-when.
 - #180 (pictures in text) is ines's from piece 2 on; #342 and the upload route (#352) are merged, the add button is next.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
   finding lines, and "once per X, every line".
@@ -70,6 +69,9 @@ review #351 and #353 (box.ts).
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- Something that says "apps get X" (grep `Apps`): is it still true while the entry is unpublished?
+- "Save, then ask": the question has to carry what the form showed, not what's there when it loads (#362).
+- A page that promised "this doesn't go out": what if that stopped being so while it was open? (put back, bring back, #362)
 - Something that hides a value without bumping a version (#295): read while hidden, show it again, send it back. The old
   version still matches.
 - A flag that lets cleanup delete something later (`sent`): walk every state that leaves it set, then do an ordinary save.
