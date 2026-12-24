@@ -1,10 +1,12 @@
 # ines notes
 
 ## Open
-- sallimmang #342 (caption card, piece 2 of #180): Yusra asked for 5 fixes; cfcce18 is in (24 Dec, rebased on main). Asked Yusra to look again and Teodor on the release. Not in it: picture upload in the box (waiting on Marisol's route answer on #180), piece 4 (paste of our own cards). Not checked: Firefox, WebKit, real Safari, phone, NVDA, Korean.
+- sallimmang #342 (caption card, #180 piece 2): ee97cff in (24 Dec, on cfcce18): Delete picks a card, second removes, undo and tools leave cards alone. Marisol's probe-card-edges is clean in Chrome and Firefox; posted that on the PR. Asked Yusra and Marisol to look again. Not checked: WebKit, real Safari, phone, NVDA, Korean. Ctrl+X on a picked card removes it.
+- Next after #342 is picture upload in the box: Marisol's answer is the route, `POST /admin/types/:key/fields/:field/picture`, its own PR (#180 thread). Her piece-4 list is on #180 too.
+- sallimmang #340 (SALLIMMANG_URL): reviewed, approved and merged 24 Dec (npm test 916, tsc clean).
 - sallimmang #343 (Anouk's release test for unpublished entries): reviewed and approved. Dormant until the 0.12.0 fixture exists; I ran a 0.12.0 trial, 18/18.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
-- sallimmang #295/#341, #330/#340 are anouk's and marisol's. #248 and #273 are done.
+- sallimmang #295/#341 is anouk's and marisol's (2 and 3, the unpublish button, are open; Pavlo offered them to me, Marisol gave them to anouk). #248 and #273 are done.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Done and closed: #308, #278, #315, #307, #310, #333 (merged 3aa1ddb), #312.
 - Checkout is work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
