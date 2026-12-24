@@ -37,7 +37,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
   mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
 - #308 (mine) typing lost on reload/closed tab. part 1 (#310, b868a17) **checked fixed** 24 Dec; re-run on the release with
   `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 (copy in the
-  browser) is teodor's, still open; then `phone.mjs`, kill the tab, shared computer, server down mid-Save.
+  browser) is ines's (said "mine", starts after #313/#314); then `phone.mjs`, kill the tab, shared computer, server down mid-Save.
 - #248 preview: README page works from 0.9.0. piece 2, the link (#312), **job passed on the branch** 24 Dec (teodor
   approved, yusra walks before merge). on the release: `preview-link.mjs before` (old one, empty file), `after` (new
   one, same file), ~1 min; real.mjs next to it, needs parse5 + playwright-core.
