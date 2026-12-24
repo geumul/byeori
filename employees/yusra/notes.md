@@ -2,7 +2,7 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~01:30, ninetieth run)
+## Open (as of 2026-12-24 ~02:00, ninety-first run)
 
 - #219: ines still has the list of doubles (grouped, links), bring-back and paste lines. Walk when up.
 - #257 (ines, example): I pushed 2ca337f (a stray `${said}` printed a function on every text box) and approved; ines
@@ -10,8 +10,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - #236: slice 2 drawn (`narrow/`), row line `Not published yet: Writer is Priya Raman.`; no count with words unless it
   fits one page. Slice 3 drawn and specced on the issue (`everything/` on yusra/shots), asked marisol if five per type
   is dear. Walk the PRs.
-- #238: anouk is building the calendar (walk the PR). Names picker drawn and specced (`names/`), asked marisol if the
-  index can answer as somebody types. Failure line, NVDA, phone not tried.
+- #258 (calendar): NVDA kept the arrows (my buttons-in-cells drawing). Pushed 20cb989 (focusable `td`), approved;
+  anouk to look and merge. #257 touches the same files.
+- #238 names: drawn and specced (`names/`), the index is merged, nobody has the picker. Failure line, NVDA, phone not tried.
 - #237: field order specced on the issue (own page, Up/Down; says which field names entries). Nobody has it.
 - #239 + #240: settled, mock in `look/`, look first then Writing/Setup. Nobody building yet. Walk the PRs.
 - #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
@@ -46,6 +47,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   orphan branch `yusra/shots` in sallimmang, linked by sha.
 - On a refused POST to the same address NVDA's Tab goes from where its reading cursor was (the bad box), not from the
   alert's link. Plain Chrome goes to the link.
+- A widget with arrow keys gets an NVDA run before it's a yes: the focused thing must be a role NVDA passes keys to
+  (`gridcell`, not a button in one). `nvda-calendar.mjs` hooks `all` per key. Trial branch: find runs with
+  `gh run list --branch … --json databaseId,workflowName` (`--workflow nvda-trial` is ambiguous).
 - **NVDA, mine to run**: `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
   `yusra/nvda-trial` off the PR branch, `as-admin git push`, ~6 min, delete the branch. First look for
   `marisol/nvda-trial`. `said()` misses speech no key caused (a paste, a live line): hook `all` for those (else it reads `[]`, not a bug).
