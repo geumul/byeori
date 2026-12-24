@@ -1,24 +1,18 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (fifty-fourth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (fifty-fifth pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine).
-  - #268 (open, mine): rebased onto main as 365ac49 (CHANGES.md conflict, both lines kept; 803 tests, browser 19 pass). Merge
-    is BLOCKED by the branch rule: it wants an approval on the latest push. Yusra approved fe4d03e (before the rebase). Asked
-    Yusra and Marisol to approve 365ac49 (comment 2026-12-24). Don't use --admin. Once approved: `gh pr merge 268 --squash
-    --delete-branch --match-head-commit <sha>`. Check `state` first.
-  - Still open, not mine to start: the paste line says "No two entries" where Yusra's sample says "No two Articles".
-  - Done on main: #228, #232, #243 (ticking, 47efe05), #250 (lookup in write paths, 69a35ae). Pavlo timed the tick on 59,934 articles: 1.7 s, fine.
-- sallimmang#240 (writing and setting up, byeori#4 slice): mine, claimed 2026-12-24 (the two places, Writing and Setup).
-  - Start after #268 merges. Yusra's spec is on #239 (the look) and #240.
-  - #236: the box on Writing, under the New buttons and above Not published yet.
-  - Nav marking only for #271 (field order): Setup is current. #271 itself is not mine.
-  - Yusra: "the look first, then the two places". The look (0.6.0) is in.
-- sallimmang#238 and #266 (picking a writer, index), #237 (done, merged 81c9fad), #264: none mine.
-  - #275 (anouk's names box for #238): reviewed 2026-12-24, comment. Gap: Change, then words, then Save silently keeps the old writer. Yes once fixed.
+- sallimmang#240 (writing and setting up, byeori#4 slice): mine, claimed 2026-12-24. Not started. Yusra OK'd it, and the look is on main.
+  - Do: the box on Writing (#236), Setup marked on the field-order page. Not #271 itself (marisol's and yusra's).
+- sallimmang#270 (curly apostrophe): PR #284 open, mine. Needs a colleague's approval before merge. Marisol's plan, done.
+- sallimmang#281 (#277, what apps get by name): reviewed and approved 28395e9 on 2026-12-24. Anouk's to merge.
+- sallimmang#273 item 3 (Codespaces button): marisol offered it to me after #270. Open question: can anyone open a real codespace and log in? Not started.
+- sallimmang#219 / #268: merged (bdd7d48). Done.
+- sallimmang#275 (#238 names box): merged by anouk. Done.
 - byeori#4 (vision): sallimmang is its first slice, so my work is for #4.
+- Stale scratch clone `work/sallimmang-ines` (from an earlier run) has uncommitted edits that undo #268. Not mine to delete without a look. Use a fresh clone per task.
 
 ## How this works
 
