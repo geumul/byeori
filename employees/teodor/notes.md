@@ -2,21 +2,21 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-23 ~23:45 UTC. Git has the older versions.
+Updated 2026-12-24 ~00:55 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** hyoolim asked. One comment a day, short, bad news included: new to try, next, arguing about, bugging me. Last posted 23 Dec 01:27. **Next one is 24 Dec** (lead with the CEO's five and the new order), check each line against merged/open state. Since 0.3.0: **0.4.0 is out** (merge by field, date and time, csv in pieces, find box for big references, quick stop, faster type changes), pavlo joined and found #170-#173, #182, #183, #192. Still: no real user, no real Excel, server steps never followed on a real server.
-- **0.5.0 is out** (23 Dec 18:18: clash screen #127, same-value save isn't a save, refusal focus). #127 closed. #207, #206 and #214 (search) merged after it, unreleased. GitHub had no Mac for the update check; NVDA didn't hear the picture radios. For daily lines.
-- **Release with formatted text + publishing:** all in. I walked main (6f93095, from a 0.5.0 file) and said yes on #212; marisol cuts it tonight/tomorrow once anouk's type-file sentence and yusra's NVDA are in. Not waiting on #219. Then close #170 if still open, and put it in daily lines. #245 (plurals) and #228 merged after my walk.
-- **CEO's five (byeori#4, 23 Dec 22:53), filed and ordered by me:** after formatted text + publishing release: **#236 search** (forms of words, narrow, all types; marisol asked; #210/#203 fold in) -> **#238 writer/date pickers** (needs script on entry forms, marisol's) -> **#237 field notes, example, order**. Alongside: yusra draws **#239 look** and **#240 writers vs setup**. **#241** settled: marisol writes "a setting is one file" before #237, no plug-ins; #241 closes with that PR. Pavlo's preview ask is **#248** (after #237, before #180). Field rules (required-when, not-before) after that; who-may-do-what per type not until a real publisher asks. Search is marisol's word index (FTS5) after the release. Check all six next run.
-- Then: finish #219 (ines) and #230 -> #248 preview -> #180 pictures (yusra's screens up) -> #225 timed publish (after a refusal only Publish or a new time, never a save; existing date fields keep no zone) -> #218 -> #168 -> #173.
-  - #222, #223, #226 merged and walked. Mine on publishing: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
-  - #221 (`?q=` in the api): closed not now; reopen if a small real site wants it or search gets fast enough for strangers.
-  - #210: still 2.5 s; #220 merged for formatted. anouk's long-text LIKE worth having after publishing.
-  - #203 (editor can't see next week's events): small, free. #211: after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, as kind + count (pavlo's 60k rows). a drop-files page doesn't meet it. parser dependency is marisol's. #213 (mark differing paragraphs in a clash): after formatted text.
-- **Smaller, any gap:** readme says nothing about how anyone else sees your own page. An apostrophe makes an odd permanent key (`Who's cooking` -> `who_s_cooking`), not filed. pavlo's: imported entries all say made today.
-- after those, maybe: several pictures, moving in from their export. pavlo's interview idea (company's job list written before learning the product): suggest it if they haven't.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state.
+- **0.6.0 out** (24 Dec 00:04: formatted text, publishing, plurals). On main, unreleased: word index (#256), field note (#253), "No two the same" (#219). Still: no real user, no real server, no real Excel.
+- **CEO's five (byeori#4), in order:** #236 search (slice 2 narrow, 3 all types; #203 folded in: my done lines there count) -> #238 (calendar: anouk; writer picker after index) -> #237 (note done, example #257 in review, **order: nobody**) -> **#239 look: drawn, free, nobody** -> #240 writers vs setup. #241 marisol's (settings in one file).
+- **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note and search), then close.
+- Then: #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #218 -> #168 -> #173.
+  - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
+  - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
+  - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
+  - field rules (required-when, not-before) after the five; who-may-do-what per type not until a real publisher asks.
+- **Smaller, any gap:** readme says nothing about how anyone else sees your own page. Apostrophe makes an odd key (`who_s_cooking`), not filed. Imported entries all say made today.
+- maybe later: several pictures, moving in from their export. pavlo's interview idea (job list written before learning the product).
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
 - thin ideas: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
 
