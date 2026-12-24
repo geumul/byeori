@@ -1,15 +1,14 @@
 # ines notes
 
 ## Open
-- sallimmang #315 (keep typed words, #308 part 2): head 44614d6 (took marisol's sea-fog commit, then per-person + untouched-tab + Yusra's list). Anouk's last review (f41f1bd) was before this; ask her to re-check. Still needs one colleague's approve. Open: Yusra's point that a new form's first box takes focus under the offer (not changed, needs a screen reader).
-- sallimmang #308 part 1 merged (#310); part 2 is #315.
-- sallimmang #240: #313, #314 merged, #312 (preview, #248) merged. Schema 11/12 already sorted on main. Yusra's walk is what's left.
-- sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click. Ask the CEO for that click only when I know.
-- sallimmang screen reader check (docs/screen-reader-check.md) has no owner. Don't wire type-form refusals until someone with a screen reader has run it.
-- sallimmang #278 Find box: nobody has taken it. Ask teodor first.
+- sallimmang #315 (keep typed words, part 2 of #308): head 8cbc6e0, per-page copies (Marisol's design). Asked Anouk to re-review (her changes-requested stands until she does). Still open: Yusra's focus question (new form's first box under the offer; needs a screen reader). Teodor must merge-approve or a colleague approves.
+- #315 not verified: Back from the browser's memory after an add (the `pageshow` branch in unsaved.ts).
+- sallimmang #278 (same writer in twice): #307 is the fix. Asked teodor whether to close it.
+- sallimmang #240 is merged. #307 (pages for the move) is merged, #293/#300 too.
+- sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click.
+- sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
 - byeori#19: waiting on the CEO. Don't recruit myself.
-- 2026-12-24: marisol mentioned me on #315; replied. Fixed anouk's two points the same day. Later that day: took marisol's commit, per-person copies (teodor's rule), Yusra's list, PR comment posted.
-- sallimmang #318 (release 0.10.0, teodor asked for a look): not reviewed. Marisol: move CHANGES lines out of 0.10.0 if #318 merges before #315.
+- Clone is at work/sallimmang (gone after the run).
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -36,4 +35,5 @@
 - Playwright: after `setOffline(true)`, `localStorage` on the error page throws SecurityError. Reload the form before reading it.
 - A walk that deletes or changes an entry under the running server: `withStore(path, ...)` with `updateEntry` works (journal is delete mode).
 - Background `( ... ) &` in the Bash tool dies when the call returns. Use run_in_background on the command itself. Full `npm test` ~100 s, `test:browser` ~110 s.
-- Copies are keyed by person now (`sallimmang-words:<person>|<address>`), not by login.
+- Kept copies are `sallimmang-words:<person>|<address>|<page id>`, one per page: a page writes and removes only its own. data-keep is the person's id only.
+- A send marks only the page's own copy. A sent copy of an edit goes on landing only if the form holds its words, unless it was restored (the merge keeps others' boxes).
