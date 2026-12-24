@@ -3,8 +3,11 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, late. 0.9.0 out. #307, #310, #313 merged, next release. Out of hours that day.
-- #314 not read, told ines not to wait. byeori#18 and #4 mentions: read, nothing to answer.
+State on 2026-12-24, after the daily wake. 0.9.0 out, #308 part 1 and #313/#314 merged, not released.
+- #315 (ines, kept words): I requested changes on e4b8df5. Get them back reverted others' saves; Save offline lost the words.
+  Mine to re-review: walk other box, same box, offline, and a choice field added since the copy.
+- #316 (nobody hears a fix is out): filed, anyone's.
+- A PR saying "a clash is still refused" or the like: make the other save and look at what's stored (#315).
 - A deleted entry keeps its `waiting` row when publishing goes off. Any read of `waiting` across types has to check `type.publishing`.
 - #248 pieces 2-3 aren't mine.
 - Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
