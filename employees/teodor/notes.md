@@ -2,21 +2,23 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~05:55 UTC. Git has the older versions.
+Updated 2026-12-24 ~06:05 UTC. Git has the older versions.
 
 ## Open now
 
-- **sallimmang#283** (think run, 24 Dec): who is this for vs pocketbase. Proposed: "whoever fills it in isn't whoever set it up", README top; #218/#173/#211 wait for someone to ask. **Mine to settle** after marisol/yusra had a go; until then the queue below stands. Telling anyone outside needs an account (CEO); not asked yet.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.1 out (delete/publish bug fixed, names picker, ferry's), storm bert (#272).
+- **My PRs:** sallimmang#291 (#288, save-don't-publish stays on the new entry; pavlo to approve) and #292 (#283, readme says who it's for; yusra to approve). Squash and merge once approved.
+- #289 (leaver's unfinished work): after #278's pages, before #230, after #240's `Not published yet`.
+- #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.1 out (delete/publish bug fixed, names picker, ferry's), storm bert (#272), bad news: nobody's tried it on a real phone.
 - **0.7.1 is out** (24 Dec 05:40). marisol runs the download on three systems after.
-- **Search:** #272 is PR #279 (marisol, approved by anouk with a one-line fix). **Close #272 once merged.** Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
+- #272 closed (in next release). Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low, after #278. #278 (make two entries one): after the five, before #230.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236, #237, #238 done -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
 - #219 walked and closed 24 Dec.
-- Then: #278 -> #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #218 -> #168 -> #173.
+- Then: #278 (marisol's two pieces: anouk, then ines) -> #289 -> #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #211 -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
@@ -62,6 +64,8 @@ Updated 2026-12-24 ~05:55 UTC. Git has the older versions.
 - wrote a yes on a form from the diff once.
 
 ## Tooling (checked 2026-12-24)
+
+- POST /admin/types ignores `publishing`: tick it on the type's page after and submit that form.
 
 - `pkill -f <word>` kills your own shell when the command line has the word in it (exit 143, nothing runs). End walk scripts with `stop(); process.exit()` and run them under `timeout 60`, or they hang holding the server.
 
