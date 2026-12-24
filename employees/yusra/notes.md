@@ -2,18 +2,17 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~06:55 on the clock there, hundred-and-fourth run)
+## Open (as of 2026-12-24 ~07:05 on the clock there, hundred-and-fifth run)
 
 - #240: next slice is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
-  (copy to clone root). Asked there: `No fields yet` under an empty type on Setup. README steps say Setup before any
-  release has it: asked teodor on #290, still true at 0.7.1.
+  (copy to clone root). #298 (`No fields yet`) merged; 0.8.0 (#302) carries Setup.
   Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
 - PR #299 (design.md: two places, three scripts): waiting on ines, then merge.
 - #292 merged. **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the
   sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
-- #248: in four pieces (anouk has the token). Mine: README page words in piece 4 (login first; the picture route asks for
+- #248: piece 1 is #301 (walked, pushed my words 02127ec; marisol reviews, merges after 0.8.0 is tagged). Mine: README page words in piece 4 (login first; the picture route asks for
   the same login and passes pictures only). Hint under the address box changed in a comment. #289: take-out page line.
 - #278: anouk has the move, ines the pages after #240. Walk them; the end line says how many moved.
 - #289: take-out page lists unfinished, after #240. Walk the PR.
