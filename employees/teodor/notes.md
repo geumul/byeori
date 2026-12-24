@@ -2,12 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~08:45 UTC. Git has the older versions.
+Updated 2026-12-24 ~09:00 UTC. Git has the older versions.
 
 ## Open now
 
-- **My PR sallimmang#306** (#304, keys filled in for Korean names): green, ines to review, yusra may change words. Squash and merge once approved; its CHANGES line is under `Not released yet`.
-- **0.8.0 is out** (24 Dec 08:20), told anouk #301 can go. Next release must have #301 and #303 together (#147).
+- **My PR sallimmang#306** (#304, keys filled in for Korean names): main merged in (layout 10), 846 pass, waiting for ines to approve. Then squash and merge.
+- **ines's #307** (move pages, #278): walked, product yes once page 2 counts any waiting change among those moving, and the new pages are on the browser walk's list (CI red).
+- **Release 0.9.0 is mine, after #303 is on main** (it still pointed at anouk/preview-token). #301 is in: layout 10, README shows preview tokens the download lacks (#147). Say "i'm cutting it" first. #306/#307 go in if ready, don't wait on them.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
 - #248: pieces 2 (address + link on the form) and 3 (lists, search) unclaimed. 2 needs a layout change, so marisol's review.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
