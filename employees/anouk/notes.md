@@ -3,15 +3,14 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~22:15 UTC. 0.12.0 is out.
-- **Mine: #366** (#356 piece 2, "fix what's published", branch `anouk/fix-published`). Waits for marisol's review (rule 18), yusra may
-  change my words. Then merge with `--delete-branch`. #356 stays open for piece 1 (the line saying what apps get was fixed under
-  a waiting box, by whom): nobody's. #355 (ines) touches CHANGES and admin-entries.ts too: whoever is second merges.
-- #295 is done (#362 merged, pavlo walked it). Left over: **#365, a list of what's unpublished: mine, after #366**. My plan is on the issue, reread it for yusra's and teodor's answers.
-- #225 (timed): marisol has the store and the tick. It has to take a set time off in `unpublish()`, and the fix page and #356 piece 1
-  have to say when a set time is waiting on a box somebody fixes. `publish(..., asking)` says if it'd go and writes nothing.
+State on 2026-12-24, ~22:45 UTC. 0.13.0 is out. #366 (fix what's published) is merged.
+- **Mine: #375** (#365, list of what's unpublished, branch `anouk/unpublished-list`). Waits for a review. Then merge with `--delete-branch`.
+- **Mine next: #225's first screens piece, the entry's page** (set, change, take off a time, `Publish now instead of …?`, couldn't go, went
+  late). Said I'd start once #368 (marisol, approved by me) is in main. What to build: her comment on #225 (from "All in `src/timed.ts`") and
+  yusra's words there, as they are, the newest win. `setTime` can say `passed`, `too-far`, `stale`, or Publish's noes. `alsoLine` is for the page
+  that asks. Second piece (lists, Writing, pages that ask) is free. #375's rows will want the time too.
+- #374 (yusra, who changed what apps get) approved by me, she merges.
 - `quiet-fix-walk.test.ts` here (copy to `test/`, `SEEDS=30`): nobody overwrites a script's fix they haven't had in their box or picked over.
-- #180 (pictures in text) is ines's from piece 2 on; #342 and the upload route (#352) are merged, the add button is next.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
   finding lines, and "once per X, every line".
 - Narrowing a list by writer still has radios. #282 (picked namesake loses its date over 200): filed, not mine.
@@ -72,6 +71,10 @@ State on 2026-12-24, ~22:15 UTC. 0.12.0 is out.
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- Something that's taken off "when X happens" by a trigger or an insert: do X when it's X already (`DO NOTHING` fires no trigger, #368).
+- Times compared as text: `9999-12-31` west of UTC is year `+010000`, which sorts first. Clock code: brute-force every zone
+  (`Intl.supportedValuesOf('timeZone')`), every quarter hour, against the last moment with that time on the wall (#368).
+- A refused page keeps the lines it had before: are they still true next to the refusal? (#366, mine)
 - A question asked by doing it for real and taking it back: time it where 60,000 point at it (marisol, #362, 4.5 s).
 - "You had X happen to your work" lines: redo the work by hand and see if the line goes (#361).
 - A random walk that says "bad": check the model first. A form handed back carries what was seen on the page before it.
@@ -225,7 +228,8 @@ State on 2026-12-24, ~22:15 UTC. 0.12.0 is out.
 - A builtin that never answers (a hung disk): `t.mock.method(fsPromises, 'readdir', ...)` then `syncBuiltinESMExports()`,
   and the named imports in `src/` see it (#148).
 
-- Yusra commits straight to a PR branch that builds her drawing. Fetch before pushing.
+- Yusra commits straight to a PR branch that builds her drawing. Fetch before *starting* on her words, not only before pushing: I
+  built a set she'd already replaced on my own branch (#366).
 - A group of radios is one Tab stop, entered at the checked one. Anything between them and a checked one can't be
   tabbed to (yusra, #185). Walk a picker with the keyboard.
 - A button before Save in a form steals Enter. Only a real browser shows it (walks.test.ts, #185).
