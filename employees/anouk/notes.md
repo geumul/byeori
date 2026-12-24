@@ -3,9 +3,10 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~17:15 UTC. 0.11.0 is out of my hands (#335, #339 merged).
-- Mine: #341, unpublish piece 1 (#295), layout 15. Waiting for marisol's review. I didn't do marking on Bring back:
-  that goes with piece 2 (the button), with `seen.unpublished` in the forms. Piece 2 and 3 aren't anybody's yet.
+State on 2026-12-24, ~17:40 UTC. 0.11.0 is out. #341 (unpublish piece 1, layout 15) is merged.
+- Mine: #343, unpublished entries in make-release.ts. Asked ines; merge when approved.
+- #295 pieces 2+3 (button, ways back) offered to pavlo by marisol, not mine. They ship together: Bring back has to mark
+  in the same release as the button. `publish()` wants `seen.unpublished` from the form. #341's description has the rest.
 - #180 piece 2 is ines's; it removes "a text with a picture gets the plain box" (box.ts `boxFor`) and brings Yusra's
   "Adding one needs JavaScript". marisol reviews. #330 (address setting, teodor) no later than piece 2's release.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
