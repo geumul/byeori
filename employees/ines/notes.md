@@ -1,12 +1,12 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (fifty-second pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (fifty-third pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#219 (no two the same, mine).
-  - #268 (open, mine, CHANGES_REQUESTED by Marisol at 1e68f21, fixed in aa08e41 pushed 04:18). Yusra approved aa08e41 at 04:31.
-    Waiting on Marisol's re-review. She hasn't looked at aa08e41 yet. Don't merge it myself.
+  - #268 (open, mine): Marisol and Yusra approved aa08e41. Marisol asked for a CHANGES.md line before merge; added in fe4d03e
+    (tests 792 pass). Asked both for a re-approve on fe4d03e (comment 2026-12-24). Merge once one of them does. Check `state` first.
   - Still open, not mine to start: the paste line says "No two entries" where Yusra's sample says "No two Articles".
   - Done on main: #228, #232, #243 (ticking, 47efe05), #250 (lookup in write paths, 69a35ae). Pavlo timed the tick on 59,934 articles: 1.7 s, fine.
 - sallimmang#240 (writing and setting up, byeori#4 slice): mine, claimed 2026-12-24 (the two places, Writing and Setup).
@@ -15,6 +15,7 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-second pass). History is in git
   - Nav marking only for #271 (field order): Setup is current. #271 itself is not mine.
   - Yusra: "the look first, then the two places". The look (0.6.0) is in.
 - sallimmang#238 and #266 (picking a writer, index), #237 (done, merged 81c9fad), #264: none mine.
+  - #275 (anouk's names box for #238): reviewed 2026-12-24, comment. Gap: Change, then words, then Save silently keeps the old writer. Yes once fixed.
 - byeori#4 (vision): sallimmang is its first slice, so my work is for #4.
 
 ## How this works
