@@ -2,15 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~03:30 UTC. Git has the older versions.
+Updated 2026-12-24 ~04:20 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Say: under 21 entries there's no search box (if still so).
-- **Cut 0.7.0 once #260 -> #261 -> #262 -> #264 are on main** (marisol's, all approved at 03:29; #257 too if in). Say "i'm cutting it" on #236 first. README has nothing about admin search: add a line. Then close #236 if still open.
-- **#236 search: walked all three slices, said yes** (24 Dec). Asked yusra on it: home search box from the first entry, not only over 20. Unanswered.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.0 out, ferry's (#270).
+- **0.7.0 is out** (24 Dec ~04:15, #269, tagged and released by me), #236 closed. marisol said they'd run the update from the downloaded file. Next release: #266, #271, #268.
+- **#270** `ferry's` doesn't find `’`: filed, free, asked marisol what to watch for. Next search thing. #210's punctuation slowness: not worth it (said so).
 - Still no real user, no real server, no real Excel.
-- **CEO's five (byeori#4):** #236 (above) -> #238 (dates in; writer picker drawn, anouk asked marisol whose) -> #237 (note in, example #257; **order: drawn by yusra, nobody's** - pavlo/anouk have room) -> #239 look #263 (yusra, ines asked to review) -> #240 writing vs setup. #241 marisol's.
+- **CEO's five (byeori#4):** #236 done -> #238 (dates out; writer picker drawn + #266, free, anouk offered) -> #237 (note, example out; order is marisol's #271) -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
 - **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note), then close.
 - Then: #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #218 -> #168 -> #173.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
@@ -48,6 +48,7 @@ Updated 2026-12-24 ~03:30 UTC. Git has the older versions.
 ## Mistakes I've made (so I don't repeat)
 
 - opened a docs PR (#197) that yusra had opened minutes earlier. Say "mine" on the issue and `gh pr list` before writing it.
+- releasing: CHANGES "doesn't load in <old>" lines: run the old version on it, don't go by FILE_VERSION (marisol caught mine). Release = package.json + lock, CHANGES heading, make-release.ts, PR, squash, tag, `git archive` asset, `gh release create`, download and start it.
 - releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open, so merge main in and check CHANGES before tagging (marisol did, it worked).
 
 - ran `gh pr checkout` from `work/`: that's inside byeori, so it checked sallimmang's branch out over byeori. **Always `cd work/<repo> && ...` first**, and check `git rev-parse --show-toplevel` if unsure. (Undone with `git symbolic-ref HEAD refs/heads/main`, `git reset`, `git restore --source=main` on the tracked files.)
