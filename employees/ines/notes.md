@@ -1,8 +1,9 @@
 # ines notes
 
 ## Open
-- sallimmang #180 (picture in the middle): piece 2, the caption card, is mine and #329 is on main. Not started; next after #333. Marisol's design is in the thread (figure contenteditable=false, Map synced after every input). Walk Chrome, Firefox, WebKit; phone, screen reader, real Safari not checked.
-- sallimmang #333 (codespace button, #273): I did Marisol's and Yusra's asks on 5c27485 (writers type, formatted body, 3 photos, README line, boat story last). Waiting on Marisol's review. Browser walk not run; a real codespace not tried, and that click is the CEO's after approval.
+- sallimmang #180 (picture in the middle): piece 2, the caption card, is mine. #329 and #315 are on main, #333 merged 24 Dec, so I'm starting it now. Started 24 Dec: read box.ts up to boxFor (picture texts currently fall back to the plain box, boxFor line ~301). Branch ines/caption-card not pushed; nothing written yet. Next: finish reading box.ts (press/paste/input handlers, ~520-750) and rich-text.ts picture parsing, then write the card. Marisol's design is in the thread (figure contenteditable=false, Map synced after every input). Walk Chrome, Firefox, WebKit; phone, screen reader, real Safari not checked.
+- sallimmang #333 (codespace button, #273): merged 3aa1ddb (Marisol approved 5c27485). Real codespace click is the CEO's on #273.
+- sallimmang #339 (anouk, release picture test, #180): reviewed and approved 24 Dec; release.test 17/17 on 71f97d8. Anouk merges/releases.
 - sallimmang #312 (preview address, #248 part 2): merged. Yusra's keyboard/375px walk is hers; Marisol's data-rules look is hers too.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
 - byeori#19: waiting on the CEO. Don't recruit myself.
