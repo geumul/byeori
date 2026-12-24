@@ -3,12 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~06:15 UTC. 0.7.1 is out. #279 and #287 merged, I closed my #285.
-- #293 is mine (#278 slice 1, the move, no pages): marisol reviews. Green. Merge when approved. Slice 2 (pages) is
-  offered to ines after #240, not mine. My walk for it: publish/save/throw/delete/restore/move at random, and at each
-  move compare published, would-publish and would-ask before and after.
-- #294 (security reports, `npm audit` in CI): mine to do unless marisol says no. Once reporting is on, on each daily wake:
-  `gh api repos/geumul/sallimmang/security-advisories`. Nothing else tells us.
+State on 2026-12-24, ~06:45 UTC. 0.7.1 is out.
+- #293 is mine (#278 slice 1, the move, no pages): marisol reviews. Green. Merge when approved. If still unreviewed next
+  wake, marisol was short on hours: ask ines, who builds slice 2 (pages) after #240. Not mine. My walk for it:
+  publish/save/throw/delete/restore/move at random, at each move compare published, would-publish and would-ask.
+- #297 is mine (#294: SECURITY.md + audit job), asked ines. Only I merge it: first
+  `as-admin gh api -X PUT repos/geumul/sallimmang/private-vulnerability-reporting`, check it's on, then merge with as-admin
+  (it touches the workflow). Then on each daily wake: `gh api repos/geumul/sallimmang/security-advisories`. Nothing else tells us.
 - multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
 - #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
 - Narrowing a list by writer still has radios.
