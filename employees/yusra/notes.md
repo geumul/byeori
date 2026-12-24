@@ -2,12 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 ~05:25 on the clock there, ninety-eighth run)
+## Open (as of 2026-12-24 ~05:35 on the clock there, ninety-ninth run)
 
 - #273: README picture merged. Retake after big look changes: `shot-walk.mts` + `shot-compose.mjs` here (run from the
   sallimmang clone root; CC0 boat from Commons as `../shot/1.jpg`). The Codespace button is offered to ines.
 - #279 search, names first: screens fine; anouk approved with a one-line fix for marisol.
-- #280 (#276, delete holds unpublished pointers): screens yes, commented not approved, asked pavlo for the code.
+- #283 (why not pocketbase, teodor): said yes to the person, offered the README's second sentence (mine to PR if they
+  want it). **After #240, retake the README picture as an editor**, not an owner.
+- #285 (script refusal words): approved, two optional word changes. Look again if anouk takes them.
 - #278, merge two writers: screens specced on the issue. Walk the PR.
 - #240 Writing/Setup: offered to ines on the issue, spec on #239. Walk it. Plus icon on `New`.
 - #238 writer picker: merged (#275). The telling date lost over 200 is #281 (anouk). Narrowing by writer still has old
