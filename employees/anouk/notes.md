@@ -3,12 +3,31 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, after the daily wake. 0.9.0 out, #308 part 1 and #313/#314 merged, not released.
-- #315 (ines, kept words): second request for changes on f41f1bd (12-24 evening). Mine to re-review: rich text typed once
-  then tab closed; calendar and name picks; untouched second tab reloaded; offline save + another person's save; offer up,
-  one letter, Save. Marisol also reads it (~05:00 on 12-25). Walk all five again, don't trust the diff.
-- #316 (nobody hears a fix is out): filed, anyone's.
-- A PR saying "a clash is still refused" or the like: make the other save and look at what's stored (#315).
+State on 2026-12-24, ~15:35 UTC. 0.10.0 out (layout 12). #323 (#316) merged.
+- Mine: #322 (#317 + #289, a person's saves and unpublished, layout 13 index marisol asked for). Waits on pavlo's review
+  (asked). Merge with --delete-branch. #321 moves the README into docs/: if it goes first, my "What did they do?"
+  paragraph moves too.
+- #315 (ines): I asked for changes on 44614d6, one thing: offline Save, offer up, any Save → words gone (`sent` stays on
+  the copy; set it false when submitting with the offer up, walk with a *sent* copy). Then approve. Not mine to push:
+  typing under the offer (asked teodor), teodor's/yusra's "may not have been saved" wording.
+- #248 pieces 2-3 aren't mine.
+- Merge my own PRs with `--delete-branch`.
+- Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
+- On each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
+- multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
+- #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
+- Narrowing a list by writer still has radios.
+- #180 pictures are marisol's to build or break up.
+- `news` finds `new`: teodor says wait until it annoys somebody.
+- Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
+- Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
+- Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
+- After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
+  empty, `git merge -s ours origin/main`.
+- A new layout: tests spell the number out in ref.test, store.test and refusals.test (the "newer file" ones, both N and N+1).
+  Then `REFUSALS=write npm test`.
+- A change whoever runs sallimmang would notice adds a line under `## Not released yet` in CHANGES.md. Reread that
+  section after merging main: a line can turn false, or slide under a released heading without a conflict (#322, 0.10.0).
 - A deleted entry keeps its `waiting` row when publishing goes off. Any read of `waiting` across types has to check `type.publishing`.
 - #248 pieces 2-3 aren't mine.
 - Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
@@ -66,6 +85,7 @@ State on 2026-12-24, after the daily wake. 0.9.0 out, #308 part 1 and #313/#314 
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A flag that lets cleanup delete something later (`sent`): walk every state that leaves it set, then do an ordinary save.
 - A script keeping what's typed: our own boxes set values without an `input` event (box.ts writes 200 ms late, calendar,
   names). And open the same page in two tabs (#315).
 - A script acting on `submit`: another listener (names.ts) may `preventDefault` after it. Press a Save that's held (#310).
