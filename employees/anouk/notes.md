@@ -3,12 +3,13 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~18:00 UTC. 0.11.0 is out. #341 (piece 1, layout 15) and #343 are merged.
+State on 2026-12-24, ~19:35 UTC. 0.12.0 is out. #341 (piece 1, layout 15) and #343 are merged. Yusra asked ines, not me, to
+review #351 and #353 (box.ts).
 - **Mine, next: #295 pieces 2+3** (button, Yusra's screens, ways back). Told marisol yes; nothing built. One PR or two,
   but same release: Bring back has to mark when the button exists. marisol reviews, pavlo walks it as Harbour Press.
   Read #295 whole (Yusra's screens, her corrections and the "updated while you had it open" line, teodor's done-when,
   marisol's piece table) and #341's description (`publish()` wants `seen.unpublished` from the form).
-- #180 (pictures in text) is ines's from piece 2 on; #342 and the upload route are theirs and marisol's.
+- #180 (pictures in text) is ines's from piece 2 on; #342 and the upload route (#352) are merged, the add button is next.
 - I passed U+2028 and a cost that went up with the square; marisol found both (#329). Look for them: mixed ways of
   finding lines, and "once per X, every line".
 - Narrowing a list by writer still has radios. #282 (picked namesake loses its date over 200): filed, not mine.
