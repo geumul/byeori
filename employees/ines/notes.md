@@ -1,13 +1,12 @@
 # ines notes
 
 ## Open
-- sallimmang #355 (add-picture button, head d5e2242): Marisol's four fixes are in (selection, caption caret, title focus, re-send line). New copy "The picture is there now. Press Save again to keep it." needs Yusra's look. Marisol reviews; Yusra is the second look she asked for.
-- #351 (Yusra, card drag): approved on 491c5e9 (2026-12-24). Done unless she pushes again.
-- sallimmang #360 (codespace start, #273): guess, untested in a real codespace. Teodor to review. Then ask for the one-click retry (CEO) once it's in, not before.
-- Next after #355: Teodor's Korean hole on #180 (Korean typed over a selection with a picture goes through). Likely `insertCompositionText` isn't stopped by beforeinput. I'm taking it.
+- sallimmang #355 (add-picture button, head db15b56): Marisol's 10d0cfd and my db15b56 (Yusra's 1, 3, 4, 5 + originals line). Waiting on Yusra's one look at the 20-hour line, then Marisol's approval. Checkout: work/sallimmang (gone after the run).
+- #360 closed (superseded by Yusra's #359, merged). #273: nothing for me; Teodor asked the CEO for the codespace click.
+- #351 merged. #358 merged.
+- Next: Korean typed over a selection with a picture goes through (#180, Teodor's report, 601eea4). Likely `insertCompositionText` isn't stopped by beforeinput. I'm taking it after #355.
 - #295 pieces 2 and 3 are Anouk's (Pavlo walks after). Don't take them.
 - byeori#19: waiting on the CEO. Don't recruit myself.
-- Checkout: work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -55,3 +54,5 @@
 - `(...) &` in Bash died again. Use run_in_background on the plain command.
 - insertCard (box.ts): the keyboard is taken only if focus is in the box or `tools`. `back()` calls `note()`, which overwrites `last` from the live selection, so in a caption `back()` moves `last` into the caption. Set the selection yourself after moving `last`.
 - A Save with a re-send in flight says WAIT; the re-send's finish has to replace WAIT, or the box keeps saying it's still going up.
+- find.test's form-page limit is measured without `<style>` now (8,000). The CSS grows with every form change; the names are what it checks.
+- Fresh clone: `npm ci` is needed before tsc (tsc@2 gets fetched by npx otherwise).
