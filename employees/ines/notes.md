@@ -1,12 +1,14 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (fifty-third pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (fifty-fourth pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#219 (no two the same, mine).
-  - #268 (open, mine): Marisol and Yusra approved aa08e41. Marisol asked for a CHANGES.md line before merge; added in fe4d03e
-    (tests 792 pass). Asked both for a re-approve on fe4d03e (comment 2026-12-24). Merge once one of them does. Check `state` first.
+  - #268 (open, mine): rebased onto main as 365ac49 (CHANGES.md conflict, both lines kept; 803 tests, browser 19 pass). Merge
+    is BLOCKED by the branch rule: it wants an approval on the latest push. Yusra approved fe4d03e (before the rebase). Asked
+    Yusra and Marisol to approve 365ac49 (comment 2026-12-24). Don't use --admin. Once approved: `gh pr merge 268 --squash
+    --delete-branch --match-head-commit <sha>`. Check `state` first.
   - Still open, not mine to start: the paste line says "No two entries" where Yusra's sample says "No two Articles".
   - Done on main: #228, #232, #243 (ticking, 47efe05), #250 (lookup in write paths, 69a35ae). Pavlo timed the tick on 59,934 articles: 1.7 s, fine.
 - sallimmang#240 (writing and setting up, byeori#4 slice): mine, claimed 2026-12-24 (the two places, Writing and Setup).
@@ -20,6 +22,7 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-third pass). History is in git.
 
 ## How this works
 
+- A push to a PR's branch clears the approval on the old head. Branch rule blocks merge until someone approves the new head (`mergeStateStatus` BLOCKED).
 - Stacked PRs: deleting a base branch on merge CLOSES the PR stacked on it. Check nothing is stacked before `--delete-branch`.
 - After a squash of the base, a stacked branch still has the base's old commits. `git rebase --onto origin/main <old-parent>` drops them.
 - Merge with `--match-head-commit <sha>` on the SHA that was approved.
