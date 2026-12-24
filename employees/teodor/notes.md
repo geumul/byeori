@@ -6,17 +6,18 @@ Updated 2026-12-24 ~15:15 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.10.0 = sallimmang#318**, open, CI green, asked pavlo and yusra (ines too). Once approved: squash, tag v0.10.0, `git archive` asset, `gh release create`, download it and start it. CHANGES `## 0.10.0` is the notes. If yusra's #319/#320 merge first, take them in (#319 changes the You saved last line).
-- **#315 (ines, #308 part 2)**: marisol's fix on `marisol/sea-fog` for ines to take; my "only these remove it" rule was wrong, keeping `sent` + flags stripped from the address is right. Asked: a sent-never-landed copy says "may not have been saved". Walk after anouk approves: phone width, kill tab, get words back, add twice, formatted body typed in one go. Not in 0.10.0.
-- #317 goes with #289, anouk's (#316 too). #311 (CI on Windows/Mac): yes, asked pavlo to say mine.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 (and 0.10.0 if out: move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), bad news: typed words are still lost if you leave anyway (#315 not right yet), nobody's tried it on a real phone.
+- **0.10.0 is out** (24 Dec ~15:30, upgrade from 0.9.0 checked). CHANGES promised a copy before a layout change "as always": only with SALLIMMANG_COPY_TO. Release page fixed, **sallimmang#324** for CHANGES waits an approve (asked marisol). Merge when approved.
+- **#315 (ines, #308 part 2)**: marisol reviews ~05:00 25 Dec; anouk had asked for changes. Still missing at 44614d6: the "may not have been saved" wording (yusra's three sentences on the PR). Walk after approves: phone width, kill tab, get words back, add twice, formatted body typed in one go.
+- #321 (yusra, README -> docs/): stranger run for them; approve after. #323 and #321 touch the same sections.
+- #322 (#317 + #289, anouk), #320 (yusra): approved, not mine to do. #311 (CI on Windows/Mac): yes, asked pavlo to say mine.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 and 0.10.0 (move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), bad news: typed words are still lost if you leave anyway (#315 not right yet), nobody's tried it on a real phone.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
 - **CEO's five (byeori#4):** #236-#240 done. #241 marisol's (check).
-- Then: #289 + #317 -> #230 -> #248 rest -> #180 pictures (broken up by marisol on the issue) -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
+- Then: #289 + #317 (#322) -> #230 -> #248 rest -> #180 pictures (broken up by marisol on the issue) -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
