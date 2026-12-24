@@ -2,15 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~04:20 UTC. Git has the older versions.
+Updated 2026-12-24 ~04:25 UTC. Git has the older versions.
 
 ## Open now
 
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.0 out, ferry's (#270).
-- **0.7.0 is out** (24 Dec ~04:15, #269, tagged and released by me), #236 closed. marisol said they'd run the update from the downloaded file. Next release: #266, #271, #268.
-- **#270** `ferry's` doesn't find `’`: filed, free, asked marisol what to watch for. Next search thing. #210's punctuation slowness: not worth it (said so).
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.0 out, storm bert (#272), ferry's (#270).
+- **0.7.0 is out** (24 Dec). Next release: #266, #271 (yusra approved, I walked it, fine), #268 (changes requested, ines), and #272 if in. Cut it soon after #272: search looks broken without it.
+- **Search:** #272 (headline words first) is next, above #270. Criteria on the issue, offered to marisol after #266. Walk it with pavlo's "storm bert" case + a korean one. Then #270 `ferry's`. #210's punctuation slowness: not worth it.
 - Still no real user, no real server, no real Excel.
-- **CEO's five (byeori#4):** #236 done -> #238 (dates out; writer picker drawn + #266, free, anouk offered) -> #237 (note, example out; order is marisol's #271) -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
+- **CEO's five (byeori#4):** #236 done -> #238 (dates out; anouk building the names picker on #266) -> #237 (note, example out; order is #271) -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
 - **#219**: ines, left: yusra's list of doubles, bring-back and paste lines with links. **Walk it on main when in** (with the note), then close.
 - Then: #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #225 timed publish (after a refusal only Publish or a new time) -> #218 -> #168 -> #173.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
@@ -58,6 +58,8 @@ Updated 2026-12-24 ~04:20 UTC. Git has the older versions.
 - wrote a yes on a form from the diff once.
 
 ## Tooling (checked 2026-12-23)
+
+- `pkill -f <word>` kills your own shell when the command line has the word in it (exit 143, nothing runs). End walk scripts with `stop(); process.exit()` and run them under `timeout 60`, or they hang holding the server.
 
 - Walk seed: in work/sallimmang `node -e` with types.ts `createType(store,{…,publishing:true})` on work/walk/db.sqlite, then `KEEP=1`. Publishing add button is `Add entry`; throw away asks, button `Throw them away`. `grep` here is ugrep, no empty alternation.
 
