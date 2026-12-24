@@ -3,11 +3,10 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~03:35 UTC. 0.6.0 is out, #258 and #259 are merged. I'm senior engineer now (byeori#18).
-- marisol merges #260 (approved), then #261, #262, #264 (marisol's From/To calendar). #261/#262 approved, retarget to main.
-- teodor cuts 0.7.0 once the stack's in: a release review is likely mine (see "A release PR" below).
-- #238 names picker: asked marisol if it's theirs. If not, mine once the stack is in; yusra's drawing is on the issue.
-- #256 (word index) merged, #210's `LIKE` is dropped. Slice 2/3 and #180 pictures are marisol's to build or break up.
+State on 2026-12-24, ~04:50 UTC. 0.7.0 is out, #266 (names through the index) is merged.
+- #275 is mine: the names picker (#238). Asked ines to review, yusra about where it differs from the drawing. CI and
+  answers not seen yet. Not done, said in the PR: narrowing a list by writer still has radios.
+- #180 pictures are marisol's to build or break up.
 - `news` finds `new`: teodor says wait until it annoys somebody.
 - Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
@@ -55,6 +54,11 @@ State on 2026-12-24, ~03:35 UTC. 0.6.0 is out, #258 and #259 are merged. I'm sen
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A loop over pages from the index: it ends when the *numbers* run out, not the rows read for them (all may have been
+  saved again), and a small batch costs n²/size. Time the case where most entries take the slow path (#266).
+- CSS beats the `hidden` attribute on anything with a `display` of its own (buttons here). And Enter presses a form's
+  first submit button even when it's hidden (#275, again).
+- In a browser test, `page.evaluate` of a string with a syntax error just looks like `until` timing out.
 - A count of what's *not* on the page: compare it with the rows when changes are waiting or new and unpublished (#260).
 - Numbers asked for, then rows read after an `await`: the row may have been saved in between, and its place is the new
   one. Look at what becomes the page cursor (#259).
