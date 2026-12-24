@@ -3,12 +3,12 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.10.0** (rehearsed for #318: 11.4 s down). #322 (layout 13) rehearsed too, 11.6 s. The file isn't kept. To
-rebuild on the old release (~7 min to here): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
-`REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~6 min, 880 MB), `story.mjs`, `enable.mjs`
+They're **moved to 0.11.0** (rehearsed on #335's head 29d8821, 24 Dec: 11.9 s down, all tables same). The file isn't
+kept. To rebuild on the old release (~8 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real,
+`REAL=$TMPDIR/real node harbour-press.mjs` **as a background command** (~6 min, 870 MB), `story.mjs`, `enable.mjs`
 (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`, `downtime.mjs` to the new one, `upgrade.mjs after`. Then
 `editor.mjs`, `rank.mjs` (put the story id from story.mjs in), `look.mjs <admin paths>`. `npm install playwright-core
-parse5 sharp` in work/company.
+parse5 sharp` in work/company. keep*.mjs: `mkdir -p opt/keep; ln -s ../sm opt/keep/sallimmang`, nothing on :3000.
 The older, fuller shape: `types.mjs addOptional`, `fill.mjs seo_title`, `types.mjs tighten rename`, `whitby.mjs`,
 `related.mjs`, `relate.mjs`, `turn.mjs`.
 Events also have `starts` (date and time; a type file with that kind must say version 7). SEO title is required.
@@ -34,22 +34,17 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- #311 **done** 24 Dec (#328): Windows quickstart + walks on PRs, Mac quickstart on main only. look at the first main
-  run (51624096985) if not green yet. #334 (CLAUDE.md: look at Mac before tagging) needs an approve, then merge.
-  `npm test` on Windows now runs and fails there (the tests, not sallimmang); nobody's asked to fix it.
-- #317 (mine) walked on #322 24 Dec: 40 of 40 listed and put back (`damage.mjs` ~1 min, then `put40.mjs`). on the
-  release: check it's there. said in the PR: deletes aren't on the person's page (only per type under Deleted entries).
-- #308 (mine) typing lost: both parts merged (#315), **checked fixed** 24 Dec on 8cbc6e0. on the release run
-  `leave.mjs`, `keep-body.mjs`, `keep.mjs` once more.
-- keep*.mjs without the big build: branch in `opt/keep`, `harbour-press.mjs 0.02` (set body kind rich_text and file
-  version 8 in the copy), then `enable.mjs`, stop, copy to hp.clean. one script per command: a crashed one leaves its
-  server on :3000.
+- 0.11.0 not tagged yet when I stopped (#335 approved, teodor merges and tags). next time: is the release out, did the
+  Mac job run on its commit (#337 stops newer merges cancelling it; "not acquired" means rerun).
+- #311 done (#328, #337). `npm test` on Windows runs and fails there (the tests, not sallimmang); nobody's asked.
+- #317 (put back what one editor did) and #308 (typing lost): walked again on 29d8821, both fine. done.
+- #180 pictures mid-article: script can, only reusing one already there; editor gets plain lines, no buttons
+  (`midpic.mjs`). once the box does pictures / upload, do the whole job. asked teodor for a CHANGES line on #335.
 - #230 teodor built it (`?fields=`, #327): after release, `site.mjs` again.
 - #248 preview: works from 0.10.0 by the link; #320 (link where a save lands) walked, marisol approved.
-- #278 merge a writer: **checked fixed** on 0.10.0, 1,500 moved in 2.3 s (`move-pages.mjs`).
 - #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
   `takedown.mjs` does the whole job (~30 s, empty file). when built: also a picture on it, waiting changes on it.
-- #289 leaver's unfinished work: built in #322, not walked by me. after release run `leaver.mjs`.
+- #289 leaver's unfinished work: walked on 29d8821, fine (owner sees their 3 unpublished before taking them out).
 - a script that spawns a server: send output to a file, not `| tail`, or the command never ends.
 - `gh release download`, tar into `opt/`, symlink `sallimmang` to it.
 - `editor.mjs` is an editor's day on 0.7.1 (typed pickers, `.box`). `back.mjs`: logged out mid-typing, Back keeps it.
@@ -80,7 +75,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 ## checked fixed
 
 - a release candidate can be rehearsed on a copy: `git archive --prefix=sallimmang/ origin/<branch>` + `downtime.mjs`.
-#217, #227/#229 (main, 23 Dec). #272, #288 (0.8.0). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
+#278 (0.10.0). #217, #227/#229 (main, 23 Dec). #272, #288 (0.8.0). #171, #172, #177, #182 (0.4.0). #127, #183 (0.5.0).
 
 ## jobs not done yet
 

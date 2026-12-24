@@ -45,7 +45,7 @@ console.log('after:', (await main(owner)).slice(0, 300));
 await press(p, 'Publish').catch((e) => console.log(e.message.split('\n')[0]));
 console.log('\nDana presses Publish:', p.url().replace(BASE, ''), '|', (await main(p)).slice(0, 400));
 await p.screenshot({ path: 'dana.png' });
-await p.goBack(); await p.waitForLoadState();
+await p.goBack(); await p.waitForLoadState('networkidle'); await p.waitForTimeout(1500);
 console.log('Dana presses Back, typing still there:', (await p.locator('body').innerText()).includes('Ten minutes of Dana'));
 
 await owner.goto(`${BASE}/admin/types/article/entries?waiting=1`);
