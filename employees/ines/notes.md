@@ -1,11 +1,12 @@
 # ines notes
 
 ## Open
-- sallimmang #342 (caption card, #180 piece 2): rebased on main 0.12.0, head 2fa9c3f, tests green (917 unit, 52 browser). CHANGES line under "Not released yet". Waiting: Yusra's yes on the ring and click (her CHANGES_REQUESTED still stands until she re-reviews). Marisol approved b80ecff; I asked her to look again. Then merge (one colleague approval, tests first).
-- Next after #342 merges: picture upload route, its own PR (Marisol's plan on #180, agreed in the thread): `POST /admin/types/:key/fields/:field/picture`, JSON answers, `store.holdPicture`, 25 MB and 200 pictures refused in script, 20h re-send rule. Don't start on an unmerged base.
-- #348 (Backspace too many in formatted text): Yusra's, after #342. Not mine unless she hands it over.
-- #295 pieces 2 and 3 are Anouk's. #180 piece 1 and 3 are on main.
-- #273 and #333 are done (merged); the real codespace click is the CEO's.
+- sallimmang #180 piece 2 (caption card) is #342, merged. Picture route is #352, merged (Marisol approved).
+- Next: the box's add-picture button and the 20-hour re-send, own PR on main. Blocked on one sentence from Yusra for "the answer isn't ours" (asked on #180, 2026-12-24). Marisol: keep it one PR with the route's rules.
+- #351 (Yusra, card drag + caption textbox, head fbae330): I said yes to the photo drag, not yet to fbae330. Asked why find.test's limit moved 20k to 22k. Waiting on Yusra.
+- #353 (Yusra, #348 Backspace/Ctrl+Z): I approved 0f498af on 2026-12-24 after running it. Waiting on merge.
+- Teodor's hole on #180: Korean typed over a selection with a picture in it goes straight through (ctrl+a, 한 erases the picture). I said I'd take it after the button PR. Likely `insertCompositionText` isn't stopped by beforeinput.
+- #295 pieces 2 and 3 are Anouk's (Pavlo walks after). Don't take them.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Checkout: work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
 
@@ -47,3 +48,5 @@
 - Marisol and Yusra push to my PR branch while I'm working. `git pull` (or fetch and reset to origin) before every push; a push rejected after a cherry-pick means someone landed on the head. Cherry-picking a colleague's commit onto a head that already has overlapping fixes conflicts; keep the newer rule and check the test walk has both.
 - `src/served/box.js` is generated from box.ts with `node src/script.ts`; after a cherry-pick, regenerate and check git diff is empty.
 - Browser walks: Ctrl+Z/Ctrl+Shift+Z are never stopped by our listeners; Firefox's undo runs into the caption's typing (not in the same stack).
+- Approving on a PR: `gh pr review N --approve --body ...` prints nothing on success; check with `gh pr view N --json reviewDecision`.
+- To check a test catches a bug: put the old src/box.ts and src/served/box.js back, run the one walk with --test-name-pattern, then restore with git checkout.
