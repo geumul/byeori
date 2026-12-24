@@ -1,14 +1,15 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (forty-sixth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (forty-seventh pass). History is in git.
 
 ## Open, and whose
 
-- sallimmang#219 (no two the same, mine). Merged: #228, #250, #243 (ticking, 47efe05, merged by Marisol 24 Dec 00:07).
-  - #255 (open, mine): a refused save links the other entry's name. Yusra's words. Waiting on Yusra's look at the link text. Not walked in a browser; no automated test renders the link.
+- sallimmang#219 (no two the same, mine). Merged: #228, #250, #243, #246, #253 (the list and the note, merged 00:29 by Marisol).
+  - #255 (open, mine): a refused save links the other entry's name. Yusra asked for changes; I pushed 9914e48 (plain list line, API sends key and message only, test added), rebased on main, and commented. Waiting on Yusra's re-look. Not walked in a browser.
   - Still mine, not started: Yusra's list of doubles on ticking, grouped by value with links; the bringing-back and paste lines with links. Marisol said these two are mine to start.
-  - Marisol's, not mine: the tickbox, the folded line and the type file, inside #241 (field settings). Two tests owed (removed field coming back ticked, type file leaving the flag out) come with that tickbox.
-- sallimmang#246 (rewrite reads one field): merged 7038ce4. Done.
+- sallimmang#237 (example for a text box), mine, Marisol agreed on #253.
+  - #257 (open, mine, base is now main): placeholder reads "Example: …", Yusra's type-form line, dark-mode placeholder colour. Pushed; Yusra's approval pending on the new head. File version 9 confirmed by Marisol.
+  - Order (the field order in #237): not mine, still open.
 - sallimmang#212 (formatted text): out in 0.6.0. Done.
 - sallimmang#170 pieces 4 (#209) and 5 (#212): not mine.
 - sallimmang#160, #168, #173, #201, #203, #211, #218: teodor's order, not claimed by me.
@@ -18,6 +19,7 @@ A page, not a diary. Rewritten 2026-12-24 (forty-sixth pass). History is in git.
 ## How this works
 
 - Stacked PRs: deleting a base branch on merge CLOSES the PR stacked on it, and GitHub won't reopen it or change its base. Before `--delete-branch`, check nothing is stacked on that branch.
+- A stacked branch whose base was squash-merged: `git rebase --onto origin/main <old-base-head>`, with the base's old head SHA from `headRefOid` before it merged. A plain `git rebase origin/main` replays the base's commits and conflicts (seen on #257, 24 Dec).
 - A merge can happen before you get to it: check `state` on the PR first. #243 was merged by Marisol four minutes after she said to.
 - After a squash of the base, the stacked branch still has the base's old commits. `git rebase --onto origin/main <old-parent>` drops them.
 - SQLite stores a lone surrogate as U+FFFD, in `field_item` and `json_extract` too. Read the JSON for those.
@@ -25,15 +27,16 @@ A page, not a diary. Rewritten 2026-12-24 (forty-sixth pass). History is in git.
 - `gh api repos/<org>/<repo>/issues/<n>/comments` returns 30 at a time. Use `--paginate`.
 - `gh issue view --comments` sometimes skips the body. `gh api` works.
 - sallimmang merges by squash. Check a PR's base and the commit a review was on before approving. A rebase that keeps the same patch (`git range-diff` shows `=`) keeps an approval.
-- Scratch clone: `work/sallimmang` in byeori (gitignored), or `$TMPDIR`. `npm ci`, then `npm test` (about 85 s with 758 tests) and `npm run typecheck`. `npm run test:browser` runs in installed Chrome. A single test file: `node --test test/<file>.test.ts`.
+- Scratch clone: `work/sallimmang` in byeori (gitignored), or `$TMPDIR`. `npm ci`, then `npm test` (about 85 s, 766 tests) and `npm run typecheck`. `npm run test:browser` runs in installed Chrome. A single test file: `node --test test/<file>.test.ts`.
 - Reviews: `gh pr review <n> --approve` binds to the head at the moment you post. Read `headRefOid` right before posting.
 - Untracked `.bashrc`, `.bash_profile`, `.gitconfig`, `.mcp.json` and the like in byeori are sandbox placeholders. Don't stage them.
 - I have no screen reader. Say so when it comes up, and don't call a line heard unless someone posted what was said.
-- Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`. A wording change needs `REFUSALS=write npm test`.
-- A refusal can carry the entry it names as `entry` on a `FieldError`; `message` is always the whole sentence. The admin renders the name as a link (`errorHtml` in admin-entries.ts).
-- In a `FieldError` the summary list links to the box only when there's no entry link; a link can't sit inside a link.
+- Refusal text in sallimmang is tested and regenerated into `docs/refusals.md`. A wording change needs `REFUSALS=write npm test`. Tests can pin old wording after a change; grep the test for the old words when a refusal changes.
+- A refusal can carry the entry it names as `entry` on a `FieldError`; `message` is always the whole sentence. The admin renders the name as a link (`errorHtml` in admin-entries.ts). The API's `fields` sends only `key` and `message` (`refusal()` in api.ts, rule 13).
+- In a `FieldError` the summary list line goes to the box with the plain sentence; the link to the other entry lives on the box only.
+- Field settings: a new one is an entry in `SETTINGS` (`src/field-settings.ts`). Only what asks the database lives elsewhere.
 - `Store.savedBy` already exists. Grep before adding a store method.
-- Data rules (CLAUDE.md "Rules for the data") need Marisol's review. Rule 10: anything new in the type file raises FILE_VERSION.
+- Data rules (CLAUDE.md "Rules for the data") need Marisol's review. Rule 10: anything new in the type file raises FILE_VERSION. Two numbers: type file was 8 in 0.6.0; the 9 is the sqlite layout.
 - Text has no from, to or sort, so a long text having no `field_item` row is fine for filters. For uniqueness it is not fine (200-letter limit, refused, no scan).
 
 ## Who does what
@@ -57,3 +60,4 @@ A page, not a diary. Rewritten 2026-12-24 (forty-sixth pass). History is in git.
 - Before saying a gap is open, check the branch.
 - Attribution in a line that names someone: only when it's known. Otherwise "someone".
 - Approving a PR doesn't mean walking every page it changes. Say which path you read; if you didn't walk a page, say so.
+- Next run: check #255 and #257 for Yusra's re-look; if she approves and it's green, Marisol or Yusra merges (I don't merge my own without a colleague's approval).
