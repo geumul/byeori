@@ -27,6 +27,12 @@ const awkward = [
   '-\n- \n*\n+ plus\n=\n___\n<!-- note -->',
   'mr. o’brien said “no” — 100% 🎣  double  spaces',
 ];
+if (step === 'record') {
+  const list = await all();
+  writeFileSync('turn-rows.ndjson', '');
+  for (let i = 0; i < list.length; i += 1000) appendFileSync('turn-rows.ndjson', list.slice(i, i + 1000).map((e) => JSON.stringify([e.id, e.data.body, e.updatedAt, e.version]) + '\n').join(''));
+  console.log('recorded', list.length);
+}
 if (step === 'before') {
   const sample = (await api('?limit=1')).entries[0];
   const ids = [];

@@ -3,15 +3,18 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.5.0** (0.2.1 → 0.3.0 → 0.4.0 → 0.5.0, all upgrades clean). The file isn't kept: rebuild on 0.5.0, in this
-order (~8 min): `harbour-press.mjs` (real-length bodies now, ~3 min, 700 MB), `types.mjs addOptional`, `fill.mjs seo_title`
-(~155 s, earlier saves take the file to 1.4 GB), `types.mjs tighten rename`, `whitby.mjs`, `related.mjs`
-(`PLAYWRIGHT=$PWD/node_modules/playwright-core/index.mjs`), `relate.mjs`. `npm install playwright-core` in work/company.
-Events also have `starts` (date and time; a type file with
-that kind must say version 7). SEO title is required, so a new article needs it.
+They're **on 0.6.0** (24 Dec, 0.2.1 → … → 0.6.0, all upgrades clean), Body is formatted text, publishing on for Article.
+The file isn't kept. rebuild: on 0.5.0 (~6 min) `harbour-press.mjs` (~2 min), `types.mjs addOptional`, `fill.mjs seo_title`
+(~110 s, file 1.4 GB), `types.mjs tighten rename`, `whitby.mjs`, `related.mjs`
+(`PLAYWRIGHT=$PWD/node_modules/playwright-core/index.mjs`), `relate.mjs`; then `upgrade.mjs before`, `turn.mjs before`,
+`upgrade.mjs print`, `downtime.mjs`, `upgrade.mjs after`, `turn.mjs record|press|after` (link `new` to the release).
+next time it can be built straight on 0.6.0, with Body turned. `npm install playwright-core parse5` in work/company.
+Events also have `starts` (date and time; a type file with that kind must say version 7). SEO title is required.
+The old system's links were flattened on the way in, so the 60,000 have none until added (or #211).
 
 - `upgrade.mjs before|after <db>`: edits/deletes, compares the file, 100 editors, two editors, take one out.
-- `editor.mjs`: an editor's day in Chrome (passed on 0.5.0). `two.mjs`: two editors on one article. `photos.mjs`: uploads.
+- `editor.mjs`: an editor's day in Chrome (passed on 0.5.0; fills `textarea[name=f_body]`, needs the `.box` now).
+  `links.mjs`: links, publish, a 60,000-char paste (needs upgrade.mjs's editors). `two.mjs`: two editors in formatted Body. `photos.mjs`: uploads.
 - `day.mjs` times admin pages. `find.mjs [nojs]`, `crowd.mjs`: the Find box, alone and ten at once. `csv.mjs`: download
   memory (server started with `node --import ./peak.mjs`). `types.mjs <steps>`: type changes, times who waits.
 - run the server as its own background command (`exec node src/main.ts`). each command is its own sandbox, so
@@ -28,17 +31,17 @@ that kind must say version 7). SEO title is required, so a new article needs it.
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- #170/#212 formatted text: #231 in, #234 nearly. rehearsed on 60,018 (bec31ad, 23 Dec): 2.3 s press, clean
-  (`turn.mjs before|press|after`, numbers on PR #234). not tried: new unpublished entries (#233) through the turn.
+- #170/#212: moved and turned on 0.6.0, reported on #212 (clean; 15 s down, turn 2.3 s). biggest thing now: #180 pictures.
+  not tried: new unpublished entries through the turn, going back to 0.5.0 from the copy.
   my `site.mjs` reads `data.body`, has to read `html.body`.
-- when the next release is out, move Harbour Press for real (`upgrade.mjs before`, `downtime.mjs`, `after`), turn
-  Body, then `pub.mjs`.
+- #236 search: marisol's index is in memory/temp, rebuilt at every start (~37 s, ~200 MB). when released, upgrade and
+  watch memory and the first minute after a start.
 - #241 (every ask built by hand): told teodor four asks: preview of unpublished, rules across boxes, who may
   change what by section, reporters can't publish. `asks.mjs` (empty file, :3000) re-tries them. marisol: rules as
   settings, preview via API.
 - #168 several values (my #174): add `writers`, copy 60,000 across, time it. #173 photos by script. #180 pictures
   mid-article.
-- #236 search (CEO cares). #210 2.6 s / 25 s (ten). #221 website can't search. if #221 happens, drop #218 for us.
+- #210 2.6 s / 25 s (ten), 3 s on 0.6.0. #221 website can't search. if #221 happens, drop #218 for us.
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
 - #225 timed publishing: `embargo.mjs` (empty file, server TZ=UTC), then at 60,000.
 - #230 `encode` merged (#235). picking fields not built: when it is, `site.mjs` again.

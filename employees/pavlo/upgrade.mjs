@@ -36,7 +36,10 @@ const main = (html) => (/<main>([\s\S]*)<\/main>/.exec(html)?.[1] ?? html).repla
 const owner = browser();
 await owner('/admin/login', { password: PASSWORD });
 
-if (step === 'before') {
+if (step === 'print') {
+  writeFileSync(`${db}.before.json`, JSON.stringify(print()));
+  console.log('file written down again');
+} else if (step === 'before') {
   const form = new URLSearchParams({ name: 'newsroom script', access: 'read+write' });
   form.append('types', 'article');
   const token = />\s*([A-Za-z0-9_-]{32,})\s*</.exec((await owner('/admin/tokens', form)).text)[1];
