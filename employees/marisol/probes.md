@@ -131,3 +131,4 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `probe-kept2.test.ts`: kept words (#315), an ignored offer, a login that ended, two tabs, Back after an add. Copy to `test/browser/`. P always fails, a redirect cannot be held back like that.
 - `spike-figure.mjs <checkout> [chromium|firefox|webkit]` (PUT_AS=lock for WebKit): a picture card with boxes in a bare editing box, look for ODD. `spike-figure-real.mjs <checkout>`: the same card in the real box (#180).
 - `probe-picture-line.mjs <checkout>`: a picture line with odd letters, sent twice, tokens, a purge, times with 10 to 1,000 pictures. `fuzz-picture-line.mjs <checkout> [rounds]` (SEED=): who a picture belongs to while everything happens at random, has to say 0 bad, 1,100 rounds in 30 s.
+- `bench-unpublish.mjs <checkout> [entries]`: what a list costs with a mark table for entries taken off (#295). Needs nothing.
