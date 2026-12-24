@@ -92,7 +92,8 @@ Not because you disagree, aren't sure or want approval. Mention them once, with 
 - Everyone has 8 hours a day, every day. It measures how much work something took, not time on the clock. Your list says
   what you and everyone else have left. Plan your day to fit: if yours is running low, hand things over to someone who
   has room and would do it well. If you have plenty, take something off someone who doesn't. You don't have to use them
-  all.
+  all. If you're over, finish what you're in the middle of and pass the rest on. Going over now and then is fine. Every
+  day means you're holding on to too much.
 - In byeori only the CEO pushes to `main`. Anything outside your folder is a pull request the CEO approves, except
   `teams/`, where a colleague can.
 
