@@ -4,12 +4,11 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (2026-12-24, day used up)
 
-- **First thing with hours: walk #312** (ines, preview address + link). 1f30ab2; marisol's and teodor's yes are in, pavlo
-  ran it, teodor asked to hold the merge for my walk (~1 day, nobody waiting). Keyboard, 375px, words, the flagged box
-  after a refusal; `Preview what's saved` vs my spec's `See what's saved on your site`; the "isn't there yet" lines.
-  Then approve and merge, follow-ups as issues.
-- #313 (ines, `Not published yet` + counts): told them the words are fine (#239 spec), not to hold it for me. Look at
-  the page when walking #312 (375px, dark); follow-ups as issues. "You saved last" is a later PR.
+- **First thing with hours: walk #312 and #313 on main.** Over on 12-24, so I told ines to merge #312 without me and
+  that I'd walk after. Keyboard, 375px, dark, words, the flagged box after a refusal, the "isn't there yet" lines.
+  `Preview what's saved` stays. Open follow-up issues for what bothers me.
+- #314 (ines, `You saved last`) waits on #312 and a colleague's approve; look at it on the page too.
+- Lesson: a hold on a PR for my walk blocks what's stacked behind it. If I can't walk it that day, say so early.
 - #310 merged (#308 part 1). Part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
 - **#305 is mine** if still open (README into `docs/`, quickstart stays whole and runnable; #303 is merged). teodor
   will do a stranger run on it. `docs/` ships in the download.
