@@ -37,13 +37,14 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - Harbour Press is on 0.12.0 (layout 15). next release: rehearse again.
 - **erasure request** (24 Dec): filed #349. her name survives in earlier saves and deleted entries, nothing finds it.
   when fixed, redo the job: `erasure.mjs setup|find|remove` (needs tok.mjs, publishing on), `npm run copy`, look in
-  every table of the copy for the name.
+  every table of the copy for the name. done-when (teodor, anouk) also: removed fields' values get found; the
+  answer mentions the nightly copies (7 days). after #344.
 - the delete confirm button is `Delete entry`; Deleted entries is at `/admin/types/<t>/entries/deleted`.
 - **split a desk** (24 Dec): filed #344 (no change-many on a narrowed list; the big one) and #345 (a script can't
   see drafts). when built, redo the whole job: `split-setup.mjs <section id>`, `split.mjs` (ids are inside; `tok.mjs`
   makes tokens). rebuild takes ~9 min now. Section boxes are name boxes: press Change, type, pick.
-- #295: turned down building the button (marisol asked); mine to walk as a job after: picture on it, waiting changes,
-  delete + bring back (`takedown.mjs`). Anouk has 2 and 3.
+- #295: anouk has the button (2 and 3); i told ines the walk after is still mine: picture on it, waiting changes,
+  delete + bring back (`takedown.mjs`).
 
 - #311 done (#328, #337). `npm test` on Windows runs and fails there (the tests, not sallimmang); nobody's asked.
 - #317 (put back what one editor did) and #308 (typing lost): walked again on 29d8821, both fine. done.
@@ -89,6 +90,9 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 ## jobs not done yet
 
 - approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
+- #353 (yusra, box undo): walked it 24 Dec, fine, asked ines to approve. playwright firefox installs
+  (`PLAYWRIGHT_BROWSERS_PATH=$TMPDIR/pw node .../playwright-core/cli.js install firefox`), webkit needs root.
+  synthetic paste events carry nothing in firefox: paste in chrome, save the marks, open them in firefox.
 - corrections box. not tried.
 - new entry by script: GET `…/entries/new`, send its hidden fields (`id`, `w`), POST to `…/entries`, photo is
   `file_<key>`. a type file can't carry the preview page address.
