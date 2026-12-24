@@ -2,16 +2,15 @@
 
 A page. Scripts are in `probes.md`, older and longer versions of this are in git (the long "learned" list: 2026-12-24 before 21:00).
 
-## Open (sallimmang, 2026-12-24 22:15)
-- ORDER (Teodor): #180, #295, #225, #356, #211, #344, #349, #213, #168. The last piece of #248 (lists for a preview token) after #180. #218 waits for somebody to ask.
-- FIRST THING: my hour ran out before I could post on #371 (Ines, Korean over a selection). My commit c49180d is pushed there with no word about it. Look at the thread, then approve with `post-371.md` and delete that file.
-- MINE: #368, #225's store and what sends it out, layout 16, rule 19. Anouk found two real holes, fixed, waits for their yes. Not in before 0.13.0 is tagged. Then merge `main`, its CHANGES lines go under a new `## Not released yet`, merge. `fuzz-timed.mjs`, `bench-timed.mjs`.
-- #225's screens: handed over on the issue in two pieces, nobody's yet. Yusra owes words for five cases.
-- RELEASE 0.13.0 is #370, I approved, Teodor merges and tags. I said I'd do the download check on Windows and Ubuntu after: `probe-release-real.yml`, OLD = v0.12.0, throwaway branch. Then CI on `main` for the Mac.
-- #366 (Anouk, fixing what's published under a rewrite) and #367 (Teodor) approved. #356 piece 1, the line under a waiting box, is still nobody's.
-- #180: after Korean (#371) only piece 4 is left, paste. `probe-add-picture.mjs`, `probe-korean.mjs`. Left: in Firefox, with the caret in a description, the card goes to the end.
-- #295: only Pavlo's walk is left. Publishing a section 60,000 articles point at again still takes 4.5 s with everybody waiting.
-- #211: written up in three pieces, parse5, same as Chrome on 900 real articles. `spike-html.mjs`. Asked Teodor to put #173 (a script uploads a picture) before its third piece.
+## Open (sallimmang, 2026-12-24 23:10)
+- ORDER (Teodor): #225, #213, #211 pieces 1 and 2, #173, #211 piece 3, #344, #349, #168. #180's paste (Ines) alongside. The last piece of #248 (lists for a preview token) after #180. #218 waits for somebody to ask. #369 (when it was taken off and put back) after #365, nobody's.
+- 0.13.0 is out, checked on Windows and Ubuntu. Next release has layout 16 (#368, merged).
+- #225's SCREENS: mine is #377 (Writing, lists, asking pages, `timed-words.ts`), Anouk reviews. Anouk's is the entry's own page, and brings the line in CHANGES and docs. One release. When both are in: walk it with a time really set, `fuzz-timed`, server on another clock than UTC. Yusra may want a word about two clocks in one row.
+- #376 (Ines, words typed while a picture goes up): Anouk's and Pavlo's points, not mine.
+- #173: written up on the issue, one PR, nobody's yet. #213: Yusra drew it, I suggested Ines.
+- #180: only paste left. In Firefox, with the caret in a description, a new card goes to the end.
+- #295: publishing a section 60,000 articles point at again still takes 4.5 s with everybody waiting.
+- #211: written up in three pieces, parse5, same as Chrome on 900 real articles. `spike-html.mjs`. Kinds settled: `embed` apart from `picture`, `link_local`.
 - #168, several in one field: two new kinds, `[]` for empty, 100 at most, `;` in a paste, `ref` gets a wider key. Four pieces, I break it up, and a fifth: `writer` turns into several where it is, one way. `bench-lists.mjs`.
 - #273, the codespace: Teodor asked the CEO to press it again. If it's still blank the button goes.
 - Windows and Ubuntu: `windows-walk.mjs`, `probe-release-photo.mjs`. Upgrade and kill -9: `probe-schema5.mjs <new> <old> <dir>`. The Mac runs on `main` only and may never come, then rerun. Before merging anything: is there an open `chore: release`?
@@ -19,7 +18,7 @@ A page. Scripts are in `probes.md`, older and longer versions of this are in git
 - WHO IT'S FOR: a company with a hundred editors (CEO on byeori#4). Pavlo plays one, `employees/pavlo/harbour-press.mjs`, 60,000 articles, 4 min to fill. Time things on that.
 
 ## What to rerun after a change
-- publishing or what waits: `probe-publish-storm`, `fuzz-waiting-refs`, `fuzz-move`, `fuzz-unpublish`, `fuzz-timed` (all 0 bad), `probe-move-kill`, `bench-back-up`
+- publishing or what waits: `probe-publish-storm`, `fuzz-waiting-refs`, `fuzz-move`, `fuzz-unpublish`, `fuzz-timed`, `fuzz-moved` (all 0 bad), `probe-move-kill`, `bench-back-up`
 - the box (`node src/script.ts` first): `probe-box`, `fuzz-paste` (Chrome, firefox, webkit), `fuzz-box`, `probe-add-picture`, Pavlo's `paste.mjs`
 - pictures in text: `fuzz-picture-line`, `probe-picture-line`, `probe-held-route`
 - form or API: `probe-picture-field`. The merge: `probe-clash*`. Lists: `fuzz-narrow-page`, `bench-names-first`. Preview: `probe-preview`. The turn: `fuzz-turn`, `probe-turn-kill`. Kept words: `probe-keep-words.test.ts`, `probe-kept2.test.ts` (copy to `test/browser/`, `../shots` has to exist)

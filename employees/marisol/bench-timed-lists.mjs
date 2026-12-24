@@ -1,0 +1,12 @@
+// bench-timed-lists.mjs <absolute checkout> [entries] [waiting] [timed]: how long the pages that say when something goes out take (#225): the list of what waits, a type's list, Writing, over HTTP in one process, articles of 8 KB.
+const [co, n = '60000', w = '10000', td = '3000'] = process.argv.slice(2); const { mkdtempSync } = await import('node:fs'); const m = (f) => import(`${co}/src/${f}`);
+const { openStore } = await m('store.ts'), { createType } = await m('types.ts'), { buildApp } = await m('app.ts'), { valueMark } = await m('marks.ts');
+const s = openStore(mkdtempSync(process.env.TMPDIR + '/tl-') + '/a.db'), f = (label, kind) => ({ label, kind, required: false });
+createType(s, { label: 'Article', publishing: true, fields: [f('Title', 'text'), f('Body', 'long_text')] }); const body = 'The harbour master said. '.repeat(330);
+s.transaction(() => { for (let i = 0; i < Number(n); i++) { const e = s.createEntry('article', { title: 'Number ' + i, body }); if (i < Number(w)) s.putWaiting({ type: 'article', id: e.id, isNew: false, data: { body: body + i }, was: { body: { mark: valueMark(body), by: 'admin', at: new Date().toISOString() } } }, false); if (i < Number(td)) s.putTimed({ id: e.id, type: 'article', due: '2031-01-16T06:00:00.000Z', by: 'admin', ...(i % 10 === 0 && { refused: { at: '2031-01-16T06:00:00.000Z', reason: 'clash', keys: ['body'] } }) }); } });
+const app = buildApp({ store: s, password: 'pw', wrongGuessDelayMs: 0 }); await app.ready();
+const login = await app.inject({ method: 'POST', url: '/admin/login', payload: 'password=pw', headers: { 'content-type': 'application/x-www-form-urlencoded', 'sec-fetch-site': 'same-origin' } }); const cookie = String(login.headers['set-cookie']).split(';')[0];
+const L = '/admin/types/article/entries'; let next = L + '?waiting=1';
+const time = async (name, url) => { const ts = []; let r; for (let i = 0; i < 6; i++) { const a = performance.now(); r = await app.inject({ url, headers: { cookie } }); ts.push(performance.now() - a); } console.log(name.padEnd(22), r.statusCode, ts.map((x) => x.toFixed(0)).join(' ')); return r.payload; };
+const first = await time('waiting, first page', next); const more = /href="([^"]*rank=[^"]*)"/.exec(first)?.[1].replaceAll('&amp;', '&'); if (more) await time('waiting, second', more); await time('waiting, far down', L + '?waiting=1&before=9000&rank=0');
+await time("the type's list", L); await time('Writing', '/admin'); process.exit(0);
