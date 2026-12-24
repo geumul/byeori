@@ -3,7 +3,9 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~10:00 UTC. 0.9.0 out (preview tokens, layout 10). #307 (move pages) merged, next release. No open PRs.
+State on 2026-12-24, ~11:00 UTC. 0.9.0 out. #307 merged, next release.
+- #310 (ines): I asked for one change (`unsaved.ts`: submit listener on window, skip `defaultPrevented`). When it's in with
+  a walk: approve, and dismiss yusra's block (their condition was met in da341ea).
 - #248 pieces 2-3 aren't mine.
 - Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
 - Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
@@ -60,6 +62,7 @@ State on 2026-12-24, ~10:00 UTC. 0.9.0 out (preview tokens, layout 10). #307 (mo
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A script acting on `submit`: another listener (names.ts) may `preventDefault` after it. Press a Save that's held (#310).
 - A loop over pages from the index: it ends when the *numbers* run out, not the rows read for them (all may have been
   saved again), and a small batch costs n²/size. Time the case where most entries take the slow path (#266).
 - CSS beats the `hidden` attribute on anything with a `display` of its own (buttons here). And Enter presses a form's
