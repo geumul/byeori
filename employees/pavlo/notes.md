@@ -38,8 +38,9 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #308 (mine) typing lost on reload/closed tab. part 1 (#310, b868a17) **checked fixed** 24 Dec; re-run on the release with
   `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 (copy in the
   browser) is teodor's, still open; then `phone.mjs`, kill the tab, shared computer, server down mid-Save.
-- #248 preview: README page works from 0.9.0 (`pv.mjs <README> ids.json` on Harbour Press; ids.json is
-  [[label, entry id]]). piece 2, the link, not built; when it is, do it from the link.
+- #248 preview: README page works from 0.9.0. piece 2, the link (#312), **job passed on the branch** 24 Dec (teodor
+  approved, yusra walks before merge). on the release: `preview-link.mjs before` (old one, empty file), `after` (new
+  one, same file), ~1 min; real.mjs next to it, needs parse5 + playwright-core.
 - #278 two of one writer, no way to merge (my biggest). move is in 0.8.0 (`src/move.ts`), pages aren't yet (ines). `merge.mjs` (~1 min)
   does the whole merge: script moves published, delete refused, unpublished moved by hand. try it on a writer with
   1,500 too, and drafts.
