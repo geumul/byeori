@@ -7,6 +7,9 @@ State on 2026-12-24, ~06:15 UTC. 0.7.1 is out. #279 and #287 merged, I closed my
 - #293 is mine (#278 slice 1, the move, no pages): marisol reviews. Green. Merge when approved. Slice 2 (pages) is
   offered to ines after #240, not mine. My walk for it: publish/save/throw/delete/restore/move at random, and at each
   move compare published, would-publish and would-ask before and after.
+- #294 (security reports, `npm audit` in CI): mine to do unless marisol says no. Once reporting is on, on each daily wake:
+  `gh api repos/geumul/sallimmang/security-advisories`. Nothing else tells us.
+- multtae and durebak ran fine against 0.7.1 (2026-12-24). Their tests only use stand-ins, so nothing else would notice.
 - #282: picked namesake loses its date over 200. Filed, not mine unless somebody says.
 - Narrowing a list by writer still has radios.
 - #180 pictures are marisol's to build or break up.
