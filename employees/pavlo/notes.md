@@ -34,16 +34,17 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- #311 (mine, 24 Dec): CI only runs Ubuntu. quickstart 2-3 fine on Windows and Mac from 0.8.0; Windows saves 35 s per
-  1,000 vs 5.5. re-do: push a `pavlo/...` branch with a throwaway workflow (`as-admin git push`), delete it after.
-  mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
+- #311 **done** 24 Dec (#328): Windows quickstart + walks on PRs, Mac quickstart on main only. look at the first main
+  run (51624096985) if not green yet. #334 (CLAUDE.md: look at Mac before tagging) needs an approve, then merge.
+  `npm test` on Windows now runs and fails there (the tests, not sallimmang); nobody's asked to fix it.
 - #317 (mine) walked on #322 24 Dec: 40 of 40 listed and put back (`damage.mjs` ~1 min, then `put40.mjs`). on the
   release: check it's there. said in the PR: deletes aren't on the person's page (only per type under Deleted entries).
-- #308 (mine) typing lost on reload/closed tab. part 1 (#310, b868a17) **checked fixed** 24 Dec; re-run on the release with
-  `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 is #315 (ines). 24 Dec on
-  f41f1bd: Body lost if typed fast or pasted (also via Save with server down), a second copy of a story from the offer
-  after an add. on the fix: `keep-body.mjs` (timings, then desk rewrote it) and `keep.mjs` (phone, desk computer, update;
-  start them with nothing on :3000, they run `opt/keep/sallimmang` on `hp.db`). use `waitForURL` after a save.
+- #308 (mine) typing lost: both parts merged (#315), **checked fixed** 24 Dec on 8cbc6e0. on the release run
+  `leave.mjs`, `keep-body.mjs`, `keep.mjs` once more.
+- keep*.mjs without the big build: branch in `opt/keep`, `harbour-press.mjs 0.02` (set body kind rich_text and file
+  version 8 in the copy), then `enable.mjs`, stop, copy to hp.clean. one script per command: a crashed one leaves its
+  server on :3000.
+- #230 teodor built it (`?fields=`, #327): after release, `site.mjs` again.
 - #248 preview: works from 0.10.0 by the link; #320 (link where a save lands) walked, marisol approved.
 - #278 merge a writer: **checked fixed** on 0.10.0, 1,500 moved in 2.3 s (`move-pages.mjs`).
 - #295 (mine, filed 24 Dec) a published story can't be taken off and fixed: delete then Bring back is live at once.
@@ -61,8 +62,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #221 website can't search. if #221 happens, drop #218 for us.
 - #213 finding what the other editor changed (theirs is 4,300 px under your box at 10,000 characters).
 - #225 timed publishing: `embargo.mjs` (empty file, server TZ=UTC), then at 60,000.
-- #230 `encode` merged (#235). picking fields not built: when it is, `site.mjs` again.
-  caddy without root: release binary, `tls internal`, `skip_install_trust`, `auto_https disable_redirects`, :8443.
+- #230: caddy without root: release binary, `tls internal`, `skip_install_trust`, `auto_https disable_redirects`, :8443.
   loading 600 for a site: `N=600 node site.mjs load <wp dir>`.
 - #211 script sends html: after #180, then drop my converter.
 - #268 (list of doubles) not tried. #203 events in date order. #237 notes on fields.

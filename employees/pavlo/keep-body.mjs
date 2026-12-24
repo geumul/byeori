@@ -1,5 +1,4 @@
-// A week of losing and finding words, on #315. A reporter on a phone, a shared newsroom computer, an upgrade while
-// somebody is typing.   node keep.mjs   (nothing on :3000; runs the branch itself on hp.db)
+// Is formatted Body kept (slow typing, paste), and no offer after a save that arrived.   node keep-body.mjs   (nothing on :3000; runs the branch itself on hp.db)
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 const BASE = 'http://127.0.0.1:3000';
@@ -75,8 +74,5 @@ await Promise.all([p.waitForURL(/back=/), press(p, "Save, don't publish")]);
 const made = p.url().replace(/\?.*/, ''); console.log('reporter saved', made.replace(BASE, ''));
 await owner.goto(made); await owner.fill('[name=f_headline]', `Desk headline ${tag}`); await Promise.all([owner.waitForURL(/back=/), press(owner, 'Publish')]); console.log('desk published');
 await newArticle(p); await p.waitForTimeout(800);
-console.log('offered:', await p.getByRole('button', { name: 'Get them back' }).count());
-await getBack(p); await state(p, 'got them back');
-await Promise.all([p.waitForNavigation(), press(p, "Save, don't publish")]); await state(p, 'save'); console.log('page says:', (await p.locator('main').innerText()).replace(/\n+/g, ' | ').slice(0, 500));
-await owner.goto(made); console.log('desk sees headline:', await owner.inputValue('[name=f_headline]'), '|', (await owner.locator('main').innerText()).replace(/\n+/g, ' | ').slice(0, 200));
+console.log('offered (0 is right, the save arrived):', await p.getByRole('button', { name: 'Get them back' }).count());
 await browser.close(); await stop();
