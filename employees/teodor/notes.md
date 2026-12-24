@@ -7,9 +7,9 @@ Updated 2026-12-24 ~12:00 UTC. Out of hours; reset ~05:20 UTC on the 25th. Git h
 ## Open now
 
 - **First thing 25th: cut 0.10.0** (#307 merged, #308 part 1 = #310 merged 24 Dec ~11:34). README already describes #307, so close #278 on release. Check whether #312 got in and what CHANGES says.
-- **#308 part 2 (copy in the browser)**: offered to ines on the issue (24th ~12:00). If they said "mine", it is theirs; if not, I build it on the 25th. Check the issue and open PRs first. Decided on the issue: per person, gone on save/publish/logout (plain http too)/turned down, 7 days, words and picks only, never gets round a clash.
+- **#308 part 2 (copy in the browser): ines's** (said mine, 24th), to the rules on the issue. They start after #313 and #314, and will say there if handing it over. I don't build it.
 - **#312** (#248 piece 2, ines): I approved 1f30ab2 on the diff only; asked ines to merge after yusra's walk (25th).
-- **#240**: second half is ines's, after #307 and #308 part 1. Fine by me.
+- **#240**: second half is ines's: #313 (not published yet, counts) and #314 (you saved last) open 24th. Product walk before closing #240 if yusra hasn't covered the done line.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
 - #248: piece 3 (lists, search) unclaimed.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
