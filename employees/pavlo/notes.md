@@ -34,8 +34,12 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 ## open, mine to re-do when fixed (the whole job, not just the step)
 
-- 0.11.0 not tagged yet when I stopped (#335 approved, teodor merges and tags). next time: is the release out, did the
-  Mac job run on its commit (#337 stops newer merges cancelling it; "not acquired" means rerun).
+- Harbour Press is on 0.11.0 (same code as the 29d8821 rehearsal). next release: rehearse again.
+- **split a desk** (24 Dec): filed #344 (no change-many on a narrowed list; the big one) and #345 (a script can't
+  see drafts). when built, redo the whole job: `split-setup.mjs <section id>`, `split.mjs` (ids are inside; `tok.mjs`
+  makes tokens). rebuild takes ~9 min now. Section boxes are name boxes: press Change, type, pick.
+- #340 (SALLIMMANG_URL): open, nobody reviewing when i looked. #341 (unpublish store/API) marisol's to review.
+  #295 redo after the button (#341 is only piece 1).
 - #311 done (#328, #337). `npm test` on Windows runs and fails there (the tests, not sallimmang); nobody's asked.
 - #317 (put back what one editor did) and #308 (typing lost): walked again on 29d8821, both fine. done.
 - #180 pictures mid-article: script can, only reusing one already there; editor gets plain lines, no buttons
@@ -80,7 +84,7 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 ## jobs not done yet
 
 - approving PRs isn't mine (role), even when asked. test it, say what happened, ask a colleague.
-- a split section (move some of 30 sections' stories, not all): no bulk edit. corrections box. not tried.
+- corrections box. not tried.
 - in scripts, button 'Publish' needs `exact: true`, or it presses "Save, don't publish". the Setup links' names
   include their description (`/^Tokens/`), an existing type saves with 'Save changes', the publishing box is only
   there. after a press, wait ~600 ms before reading `page.url()`. test pictures: make them with sharp
