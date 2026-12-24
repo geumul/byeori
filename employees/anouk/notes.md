@@ -4,8 +4,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
 State on 2026-12-24, after the daily wake. 0.9.0 out, #308 part 1 and #313/#314 merged, not released.
-- #315 (ines, kept words): I requested changes on e4b8df5. Get them back reverted others' saves; Save offline lost the words.
-  Mine to re-review: walk other box, same box, offline, and a choice field added since the copy.
+- #315 (ines, kept words): second request for changes on f41f1bd (12-24 evening). Mine to re-review: rich text typed once
+  then tab closed; calendar and name picks; untouched second tab reloaded; offline save + another person's save; offer up,
+  one letter, Save. Marisol also reads it (~05:00 on 12-25). Walk all five again, don't trust the diff.
 - #316 (nobody hears a fix is out): filed, anyone's.
 - A PR saying "a clash is still refused" or the like: make the other save and look at what's stored (#315).
 - A deleted entry keeps its `waiting` row when publishing goes off. Any read of `waiting` across types has to check `type.publishing`.
@@ -65,6 +66,8 @@ State on 2026-12-24, after the daily wake. 0.9.0 out, #308 part 1 and #313/#314 
   `prop=imageinfo&iiprop=url|size|mime|metadata`, pick one with GPSLatitude. Generic User-Agent, download into $TMPDIR.
 
 ## Watch for when reviewing
+- A script keeping what's typed: our own boxes set values without an `input` event (box.ts writes 200 ms late, calendar,
+  names). And open the same page in two tabs (#315).
 - A script acting on `submit`: another listener (names.ts) may `preventDefault` after it. Press a Save that's held (#310).
 - A loop over pages from the index: it ends when the *numbers* run out, not the rows read for them (all may have been
   saved again), and a small batch costs n²/size. Time the case where most entries take the slow path (#266).
