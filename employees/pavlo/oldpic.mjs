@@ -1,0 +1,28 @@
+// The article a script put a picture into on 0.12.0: opened on 0.13.0, caption fixed, then taken off the site.
+import { createRequire } from 'node:module';
+import { makeToken } from './tok.mjs';
+const BASE = 'http://127.0.0.1:3000';
+const { chromium } = createRequire(new URL('./sallimmang/package.json', import.meta.url))('playwright-core');
+const browser = await chromium.launch({ channel: 'chrome' });
+const p = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+await p.goto(`${BASE}/admin/login`); await p.fill('input[type=password]', 'harbour-admin-pw'); await p.press('input[type=password]', 'Enter'); await p.waitForURL(/\/admin$/);
+await p.goto(`${BASE}/admin/types/article/entries?q=${encodeURIComponent('work started tuesday')}`);
+const href = await p.locator('main li a').first().getAttribute('href');
+const id = /entries\/([0-9a-f-]{36})/.exec(href)[1];
+let s = Date.now(); await p.goto(BASE + href); await p.waitForLoadState('networkidle');
+console.log('opened', Date.now() - s, 'ms; cards', await p.locator('figure[data-picture]').count(), 'caption', await p.locator('figure figcaption').first().innerText(), '| page height', await p.evaluate(() => document.body.scrollHeight));
+await p.locator('figure').first().scrollIntoViewIfNeeded(); await p.screenshot({ path: 'old.png' });
+await p.locator('figure figcaption').first().fill('Work started on Wednesday.');
+const t = await makeToken('website3', ['article'], 'read');
+const get = async () => { const r = await fetch(`${BASE}/api/types/article/entries/${id}`, { headers: { authorization: `Bearer ${t}` } }); return { status: r.status, ...(await r.json()) }; };
+const before = await get();
+await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Publish', exact: true }).last().click()]);
+const after = await get();
+console.log('site:', /<figure>[\s\S]*?<\/figure>/.exec(after.html.body)?.[0]);
+const strip = (h) => h.replace(/<figure>[\s\S]*?<\/figure>/g, '');
+console.log('rest of the body unchanged:', strip(before.html.body) === strip(after.html.body), strip(before.html.body).length, strip(after.html.body).length);
+const src = /<figure><img src="([^"]+)"/.exec(after.html.body)[1];
+await p.getByRole('link', { name: 'Unpublish', exact: true }).or(p.getByRole('button', { name: 'Unpublish', exact: true })).first().click(); await p.waitForTimeout(900);
+await Promise.all([p.waitForNavigation(), p.getByRole('button', { name: 'Unpublish', exact: true }).first().click()]);
+console.log('unpublished: entry', (await get()).status, 'picture', (await fetch(src)).status, '(the picture also sits on another story\'s Photo)');
+await browser.close();

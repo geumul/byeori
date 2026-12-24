@@ -3,7 +3,7 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're on main 24c43aa (from 0.12.0, 6.7 s down, all tables same). The file isn't kept. To rebuild on the old release
+They're on **0.13.0** (0.12.0 -> 0.13.0: 11 s down, all tables same). The file isn't kept. To rebuild on the old release
 (~9 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real
 (`<site>/wp-json/wp/v2/posts?per_page=100&page=N&_fields=id,title,content`), `REAL=$TMPDIR/real node harbour-press.mjs`
 **as a background command** (~6 min, 870 MB), `story.mjs`, `enable.mjs`, `upgrade.mjs before`, `downtime.mjs`,
@@ -13,7 +13,9 @@ Real article bodies are ~8,200 characters, 4x mine: size up next rebuild.
 
 ## open, mine to re-do when fixed (the whole job)
 
-- next release: rehearse the upgrade.
+- next release: rehearse the upgrade (0.13.0 -> it; #366, #368 layout 16).
+- **#372** (filed, 0.13.0): typing lost while a picture goes up; Save then says so off screen. `pictures.mjs` (UP=MB/s).
+  `oldpic.mjs` for a script-placed picture. **PR #373** mine (one docs line): merge once ines or anyone approves.
 - **#369** (24 Dec, filed): nothing shows what the site said on a given day (unpublish leaves no record; busy stories
   lose first versions). `complaint.mjs setup|ask`, `off.mjs`, server with `node --import ./clock.mjs`,
   `CLOCK=$PWD/clock` (days ago, so old saves are cheap to make).
@@ -22,8 +24,7 @@ Real article bodies are ~8,200 characters, 4x mine: size up next rebuild.
 - **#349 erasure**: `erasure.mjs setup|find|remove` (tok.mjs, publishing on), `npm run copy`, look in every table of the
   copy for the name. done-when also: removed fields' values, picture descriptions, file names; mentions nightly copies.
 - **#344/#345 split a desk**: `split-setup.mjs <section id>`, `split.mjs`.
-- **#180** pictures mid-article: #355 added a picture button on main (24 Dec). when released, do the whole job
-  (`midpic.mjs` is the old way). then #211: drop my converter.
+- **#180** job done on 0.13.0. biggest: scripts can't upload (#173, queued behind #211). moving a picture is piece 4.
 - **#218** what changed: teodor wrote done-when (incl. unpublish). when built, the site job: `site.mjs load $TMPDIR/real`
   (own empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. #230 `?fields=` too.
 - **#225** timed publishing (marisol building): `embargo.mjs` (empty file, TZ=UTC), then at 60,000.
@@ -42,6 +43,8 @@ Real article bodies are ~8,200 characters, 4x mine: size up next rebuild.
 - `setUp(types, 8)` in real.mjs loads types and gives a token; version 6 for 0.4.0.
 - scripts: 'Publish' needs `exact: true`; after a press wait ~600 ms; login page redirects if the session's alive;
   find rows by id (headlines repeat); test pictures from sharp; delete button is `Delete entry`.
+- `downtime.mjs` installs with --omit=dev: `npm install` again in the app dir before browser scripts.
+- `again.mjs` is the unpublished + waiting-changes walk (#367, fixed in 0.13.0).
 - `upgrade.mjs after` edits the newest article: run it before making a story to walk.
 - nginx https no root: `nginx.conf` :8443, `NODE_EXTRA_CA_CERTS`, `sec-fetch-site: same-origin`. caddy: release binary,
   `tls internal`, `skip_install_trust`, `auto_https disable_redirects`.

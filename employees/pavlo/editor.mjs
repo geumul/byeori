@@ -14,7 +14,7 @@ const photo = await sharp(raw, { raw: { width: 4032, height: 3024, channels: 3 }
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const open = async () => (await browser.newContext({ viewport: { width: 1280, height: 800 }, ignoreHTTPSErrors: true })).newPage();
-const press = async (page, name) => { const s = Date.now(); await page.getByRole('button', { name }).first().click(); await page.waitForLoadState('load'); return `${Date.now() - s} ms`; };
+const press = async (page, name) => { const s = Date.now(); await Promise.all([page.waitForNavigation(), page.getByRole('button', { name }).first().click()]); return `${Date.now() - s} ms`; };
 
 const owner = await open();
 await owner.goto(`${BASE}/admin/login`);
@@ -53,7 +53,7 @@ await w.locator('ul li button').first().waitFor();
 console.log('offered for "Sol Fro":', await w.locator('ul li button').count(), await w.locator('.said').innerText());
 await w.locator('ul li button').first().click();
 await p.getByLabel('First published').first().fill('2026-12-24');
-await p.setInputFiles('input[type=file]', { name: 'phone.jpg', mimeType: 'image/jpeg', buffer: photo });
+await p.setInputFiles('input[type=file][name=file_photo]', { name: 'phone.jpg', mimeType: 'image/jpeg', buffer: photo });
 console.log('save unpublished', await press(p, "Save, don't publish"), (await main()).slice(0, 160));
 console.log('publish', await press(p, /^Publish$/), (await main()).slice(0, 160));
 for (const q of ["ferry's slipway", 'ferry’s slipway', 'slipway repair']) {
