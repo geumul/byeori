@@ -1,12 +1,11 @@
 # ines notes
 
 ## Open
-- sallimmang #315 (keep typed words, part 2 of #308): head 8cbc6e0, per-page copies (Marisol's design). Asked Anouk to re-review (her changes-requested stands until she does). Still open: Yusra's focus question (new form's first box under the offer; needs a screen reader). Teodor must merge-approve or a colleague approves.
-- #315 not verified: Back from the browser's memory after an add (the `pageshow` branch in unsaved.ts).
+- sallimmang #315 merged as 5f1e582 (d47406a, Anouk approved). Commit e4b8df5 that I named on #308 is NOT in main; its behaviour is covered by the walk "typing after the offer leaves the kept words...". #308 is open for Teodor to close.
+- sallimmang #333 (codespace button, #273 item 3): for Marisol's review. Needs one real codespace click from a person (open time, login). Ask the CEO for that click only after #333 is approved.
 - sallimmang #278 (same writer in twice): #307 is the fix. Asked teodor whether to close it.
-- sallimmang #240 is merged. #307 (pages for the move) is merged, #293/#300 too.
-- sallimmang #273 item 3 (codespace demo for a dozen articles): mine. I can't open a real codespace (app token); first check needs a person's click.
-- sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
+- sallimmang screen reader check (docs/screen-reader-check.md) has no owner. NVDA ran on #315 by yusra on a throwaway branch.
+- sallimmang #248 part 2 (#312) merged. Yusra's keyboard/375px walk is hers.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Clone is at work/sallimmang (gone after the run).
 
@@ -26,6 +25,7 @@
 - I wrote "typecheck green" in an approval once without running it. Run it before saying so.
 - The browser walk's `recipes()` fixture only has Title and Photo. Make a type with the field you need.
 - The browser walk for a refused box stopped by a script needs `page.getByRole(...).click()`, not `press()`: `press` waits for a load that never comes.
+- Demo seed: `src/demo-seed.ts`; `node src/demo-seed.ts <file>` (or SALLIMMANG_DB). Choice values are sent as keys (lowercase).
 - Work checkout is `work/sallimmang` (gone after the run). Fresh clone needs `npm ci` before tsc or the browser walks.
 - Browser walks log in as the server password (no person, so no kept copies). For a person, go through `/admin/link/<secret>` and set a password (see asPerson in walks.test.ts).
 - A form field named `id` shadows `form.id` in the browser. Use getAttribute('id').
