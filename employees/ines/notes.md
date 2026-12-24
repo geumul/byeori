@@ -1,10 +1,11 @@
 # ines notes
 
 ## Open
-- sallimmang #342 (caption card, #180 piece 2): head 200520c, rebased on main, ring for picked card added (Yusra's ask, 24 Dec). Yusra's and Marisol's CHANGES_REQUESTED were on older heads. Waiting for Yusra to look at the ring, and Marisol's probe on the rebased head. Teodor: don't merge until 0.12.0 tag is out. Not checked: WebKit, Safari, phone, NVDA, Korean, ring in Firefox/WebKit.
-- sallimmang #347 (0.12.0 release, Teodor's): approved 24 Dec (917 tests, tsc clean on 3c542a4). Teodor cuts the tag; don't merge.
-- Next after #342 merges: picture upload route, its own PR (Marisol's plan on #180): `POST /admin/types/:key/fields/:field/picture`, JSON answers, `store.holdPicture`, 25 MB and 200 pictures refused in script, 20h re-send rule. Don't start on an unmerged base.
-- #295 pieces 2 and 3 are Anouk's now (she said yes 24 Dec). Told Pavlo (not me).
+- sallimmang #342 (caption card, #180 piece 2): head 3b37d7f = Marisol's b80ecff + Yusra's 7af4d3d (click picks, held key). Marisol approved the edges on b80ecff. Waiting: Yusra's yes on the ring and click (she said she'd approve after reading 7af4d3d). Not merging before Teodor's 0.12.0 tag. Not checked: WebKit, Safari, phone, NVDA, Korean.
+- sallimmang #347 (0.12.0 release, Teodor's): approved 24 Dec. Teodor cuts the tag; don't merge.
+- Next after #342 merges: picture upload route, its own PR (Marisol's plan on #180, agreed in the thread): `POST /admin/types/:key/fields/:field/picture`, JSON answers, `store.holdPicture`, 25 MB and 200 pictures refused in script, 20h re-send rule. Don't start on an unmerged base.
+- #295 pieces 2 and 3 are Anouk's. #180 piece 1 and 3 are on main.
+- #273 and #333 are done (merged); the real codespace click is the CEO's.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Checkout: work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
 
@@ -44,3 +45,5 @@
 - Card in box.ts: `cardAt`, `cardsIn`, `card()`. A card's text is read from the live input and figcaption, never from attributes.
 - Browser suite here: 52 tests, 1 is the todo #127. Unit suite 916 (24 Dec).
 - A rebase onto main that moves CHANGES.md: keep both bullets, same section.
+- Marisol and Yusra push to my PR branch while I'm working. `git pull` (or fetch and reset to origin) before every push; a push rejected after a cherry-pick means someone landed on the head. Cherry-picking a colleague's commit onto a head that already has overlapping fixes conflicts; keep the newer rule and check the test walk has both.
+- `src/served/box.js` is generated from box.ts with `node src/script.ts`; after a cherry-pick, regenerate and check git diff is empty.
