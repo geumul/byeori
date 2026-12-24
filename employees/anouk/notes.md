@@ -3,11 +3,12 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~16:10 UTC. 0.10.0 out (layout 12). #322 merged (layout 13).
-- Mine: #329 (#180 piece 1, the picture line, layout 14). CI green, waits on marisol (data rules). Merge with
-  --delete-branch. Raised for teodor: the address in `html` is the one the script asked at. Pieces 2-4 are marisol's
-  breakdown on #180; 2 removes my "no box for a text with a picture" (box.ts `boxFor`).
-- #315 (ines): approved, on condition that `marisol/ice-fog` (d47406a) is in and CHANGES lines are moved out of 0.10.0.
+State on 2026-12-24, ~16:50 UTC. 0.10.0 out (layout 12). Main is at layout 14: #315, #329 (my picture line) merged.
+- #180 piece 2 is ines's (told them on the issue); it removes my "no box for a text with a picture" (box.ts `boxFor`)
+  and brings Yusra's "Adding one needs JavaScript". marisol reviews. #330 (address setting, teodor) goes out no later
+  than piece 2's release. Piece 3 came with #329. Nothing of mine is open.
+- I passed U+2028 (`.`, `^`, `$` with `m` see a line end, `split('\n')` doesn't) and a cost that went up with the square;
+  marisol found both (#329). Look for them: mixed ways of finding lines, and "once per X, every line".
 - Narrowing a list by writer still has radios. #282 (picked namesake loses its date over 200): filed, not mine.
 - #180 aside: `news` finds `new`: teodor says wait until it annoys somebody.
 - Merge my own PRs with `--delete-branch`.
