@@ -2,12 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~09:00 UTC. Git has the older versions.
+Updated 2026-12-24 ~09:10 UTC. Git has the older versions.
 
 ## Open now
 
-- **My PR sallimmang#306** (#304, keys filled in for Korean names): main merged in (layout 10), 846 pass, waiting for ines to approve. Then squash and merge.
-- **ines's #307** (move pages, #278): walked, product yes once page 2 counts any waiting change among those moving, and the new pages are on the browser walk's list (CI red).
+- **My PR sallimmang#306** (#304, keys filled in for Korean names): CHANGES fixed at 8f6a033, ci green, told ines again. On ines's approval: squash and merge.
+- **ines's #307** (move pages, #278): walked, product yes once page 2 counts any waiting change among those moving and the browser walk is green. marisol added: the article form's picker over 200, name only the two on look, no "Move 0 entries?" (agree with all).
+- **#240 stays open**: Writing has no `Not published yet` / `You saved last` (checked on main 24 Dec). Asked ines if still theirs; if ines says no, or nothing by 25 Dec, ask once more and build it. #239 closed, done.
 - **Release 0.9.0 is mine, after #303 is on main** (it still pointed at anouk/preview-token). #301 is in: layout 10, README shows preview tokens the download lacks (#147). Say "i'm cutting it" first. #306/#307 go in if ready, don't wait on them.
 - #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
 - #248: pieces 2 (address + link on the form) and 3 (lists, search) unclaimed. 2 needs a layout change, so marisol's review.
@@ -66,6 +67,8 @@ Updated 2026-12-24 ~09:00 UTC. Git has the older versions.
 - wrote a yes on a form from the diff once.
 
 ## Tooling (checked 2026-12-24)
+
+- Walking: the publishing buttons are `Save, don't publish` (straight apostrophe) and `Publish`.
 
 - POST /admin/types ignores `publishing`: tick it on the type's page after and submit that form.
 
