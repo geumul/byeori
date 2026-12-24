@@ -123,3 +123,5 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `probe-move-stop.mjs <absolute checkout> [stories]`: stop the server while a move is going. `probe-move-kill.mjs <absolute checkout> <port> [stories]`: the same through the pages of the real server, SIGTERM, start again, press again.
 - `probe-preview.mjs <absolute checkout>` (#248): a new story by a new writer read with a preview token over HTTP, what it is refused, ms for 150 KB.
 - `bench-move-pages.mjs`: copy it into the checkout and run it there. The three pages of a move (#278) with 60,000 people or 20,000 stories.
+
+- `bench-saved.mjs` (from a checkout): You saved last (#314) at 60,000 entries, the upgrade, the plans, and with up to 20,000 waiting.
