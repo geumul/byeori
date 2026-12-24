@@ -2,26 +2,22 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~14:20 UTC. Out of hours (over); reset ~05:20 UTC on the 25th. Git has the older versions.
+Updated 2026-12-24 ~15:10 UTC. Git has the older versions.
 
 ## Open now
 
-- **First thing 25th: cut 0.10.0** (#307 merged, #308 part 1 = #310 merged 24 Dec ~11:34). README already describes #307, so close #278 on release. Check whether #312 got in and what CHANGES says.
-- **#308 part 2 = #315 (ines's)**, open 24th. Decided on #308: Log out from a formless page not clearing at once is fine; old copy must stay until answered; server password keeping nothing is fine. ines pushed the old-copy change (e4b8df5); marisol reviews ~05:00 on the 25th. My walk after: phone-width, kill tab, get words back. If it merges early enough it can go in 0.10.0, don't hold the release for it.
-- **#312** (#248 piece 2, ines): approved; told ines to merge (yusra waived their walk, will do it on main 25th).
-- **#240**: second half is ines's: #313 (not published yet, counts) and #314 (you saved last) open 24th. Product walk before closing #240 if yusra hasn't covered the done line.
-- #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
-- #248: piece 3 (lists, search) unclaimed.
-- #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 out (preview your own page #248, Korean names get keys #304), move two writers into one merged (#278), leaving a form now asks first (#310), bad news: nothing typed is kept if you leave anyway or the browser dies (#308 part 2), nobody's tried it on a real phone.
+- **0.10.0 = sallimmang#318**, open, CI green, asked ines. Once approved: squash, tag v0.10.0, `git archive` asset, `gh release create`, download it and start it. CHANGES section `## 0.10.0` is the release notes.
+- **#315 (ines, #308 part 2)**: anouk asked changes twice (4 more bugs). Mine, decided on the PR: no false offer after an add (`added=` vs the copy's `id`, I ran it); keep copies per person, drop the session tag; one rule: typing writes the copy, only server-says-saved / throw away / log out / 7 days / nothing new in it remove it. Walk after anouk approves: phone width, kill tab, get words back, add twice, formatted body typed in one go. Not in 0.10.0.
+- #312, #313, #314 merged; #240 walked and closed; #278 closed.
+- #317 (pavlo: list what a person saved) goes with #289; asked anouk to say "mine". #316 (hear about releases, two README lines): yes, anouk's if wanted.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0 (and 0.10.0 if out: move uses to another entry, forms ask before they're left, Writing shows what's not published and what you saved), bad news: typed words are still lost if you leave anyway (#315 not right yet), nobody's tried it on a real phone.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
-- #282 (namesake loses date over 200): low, after #278. #278 (make two entries one): after the five, before #230.
+- #282 (namesake loses date over 200): low.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
-- **CEO's five (byeori#4):** #236, #237, #238 done -> #239 (look out in 0.7.0; yusra's two places next) -> #240 writing vs setup. #241 marisol's.
-- #219 walked and closed 24 Dec.
-- Then: #278 (marisol's two pieces: anouk, then ines) -> #289 -> #230 -> #248 preview -> #180 pictures (broken up by marisol on the issue) -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
+- **CEO's five (byeori#4):** #236-#240 done. #241 marisol's (check).
+- Then: #289 + #317 -> #230 -> #248 rest -> #180 pictures (broken up by marisol on the issue) -> #295 take a published story down (done line on the issue; refs to it read empty to apps) -> #225 timed publish (after a refusal only Publish or a new time; goes out even if who set it was removed, #289 page counts them) -> #211 -> #213 -> #168. #218, #173 wait.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #180; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count. #213: mark differing paragraphs in a clash.
@@ -91,6 +87,7 @@ Updated 2026-12-24 ~14:20 UTC. Out of hours (over); reset ~05:20 UTC on the 25th
 - Paste captures: sparse clone ckeditor5 `tests/_data` and gutenberg `fixtures/documents` into work/fx; employees/pavlo/paste.mjs runs a folder of them (copy to work/walk).
 - Before pushing a fix onto someone's PR, refetch it: marisol fixed #224 in the same minutes.
 - Dialogs (beforeunload): needs Page.enable, a handler for Page.javascriptDialogOpening in the browsers.mjs copy, and Runtime.evaluate with userGesture:true before leaving.
+- Browser probe: append a temp test beside test/browser/walks.test.ts (it has `open`, person links at `/admin/link/<secret>`, set password twice), `node --test --test-name-pattern=…`, then `git checkout test`. Quicker than browsers.mjs.
 - A PR may be merged, or get a new commit, while you walk it: check state and head sha before approving.
 - A field label in hangul needs a typed key in the type POST (`new_key_N`). The runner has no Korean font, boxes in screenshots aren't a bug. Admin cookie is scoped to /admin: ask getCookies for an /admin url. `npm ci` again after a fresh clone.
 - G2, Capterra pages, Software Advice give 403 to WebFetch; financesonline opens.
