@@ -186,9 +186,6 @@ jobs:
           GH_ENTERPRISE_TOKEN: ${{ steps.admin-token.outputs.token }}
           # Hides every other credential, such as the Claude token, from the commands they run.
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
-          # Saving what was read for 5 minutes costs less than for an hour. Not on Opus, whose runs wait on the
-          # longest tests: past 5 minutes, everything is read and saved again. Empty keeps the hour.
-          FORCE_PROMPT_CACHING_5M: ${{ !contains(inputs.model, 'opus') && '1' || '' }}
         with:
           claude_code_oauth_token: ${{ secrets.claude-code-oauth-token }}
           github_token: ${{ steps.app-token.outputs.token }}
