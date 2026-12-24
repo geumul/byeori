@@ -1,0 +1,13 @@
+// node bench-back-up.mjs <checkout> [entries]: publishing an unpublished section again, that n articles of 8 KB point at (#295): warm, cold, and a list of 200 over the API. Needs nothing.
+import { mkdtempSync } from 'node:fs'; import { join, resolve } from 'node:path'; import { execSync } from 'node:child_process';
+const co = resolve(process.argv[2]), N = Number(process.argv[3] ?? 60000); const m = (f) => import(`${co}/src/${f}`);
+const { openStore } = await m('store.ts'), T = await m('types.ts'), P = await m('publishing.ts'), { buildApp } = await m('app.ts'), { issueToken } = await m('tokens.ts');
+const file = join(mkdtempSync(join(process.env.TMPDIR, 'bu-')), 'a.db'); let s = openStore(file); const f = (label, kind, x = {}) => ({ label, kind, required: false, ...x });
+for (const t of [{ label: 'Section', publishing: true, fields: [f('Name', 'text')] }, { label: 'Story', publishing: true, fields: [f('Title', 'text'), f('Section', 'reference', { target: 'section' }), f('Second', 'reference', { target: 'section' }), f('Third', 'reference', { target: 'section' }), f('Body', 'long_text')] }]) { const r = T.createType(s, t); if (!r.ok) throw new Error(JSON.stringify(r)); }
+const secs = Array.from({ length: 10 }, (_, i) => s.createEntry('section', { name: 'S' + i }).id), body = 'word '.repeat(1600);
+s.transaction(() => { for (let i = 0; i < N; i++) s.createEntry('story', { title: 'T' + i, section: secs[0], second: secs[i % 9 + 1], third: secs[(i + 3) % 9 + 1], body: body + i }); });
+const secret = issueToken(s, { name: 'site', access: 'read', types: 'every' }).secret;
+const off = () => P.unpublish(s, 'section', secs[0], 'admin'), on = () => { const a = performance.now(); const r = P.publish(s, 'section', secs[0], { waiting: 0, entry: s.getEntry('section', secs[0]).version, unpublished: s.getUnpublished(secs[0]).n }); if (!r.ok) throw new Error(JSON.stringify(r)); return Math.round(performance.now() - a); };
+const list = async () => { const app = buildApp({ store: s, password: 'pw' }); await app.ready(); const t = []; for (let i = 0; i < 9; i++) { const a = performance.now(); const r = await app.inject({ url: '/api/types/story/entries?limit=200&fields=title,section,second,third', headers: { authorization: `Bearer ${secret}` } }); if (r.statusCode !== 200) throw new Error(r.body); t.push(performance.now() - a); } return t.sort((a, b) => a - b)[4].toFixed(1); };
+console.log(N, 'articles; list of 200, three picks each, nothing off:', await list(), 'ms'); off(); console.log('one section off:', await list(), 'ms'); console.log('back, warm:', on(), 'ms');
+off(); s.close(); execSync(`sync; dd if=${file} iflag=nocache count=0 2>/dev/null`); s = openStore(file); console.log('back, cold:', on(), 'ms'); s.close();
