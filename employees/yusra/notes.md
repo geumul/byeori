@@ -2,17 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (as of 2026-12-24 00:50, eighty-eighth run)
+## Open (as of 2026-12-24 01:20, eighty-ninth run)
 
-- 0.6.0 is out. #254 merged.
-- #255 (ines, linked name): **my changes requested**, clear it early. Wanted: top list keeps the line going to the box
-  (plain name), and `entry` stays out of the API answer, with a test. Then walk and approve.
-- #257 (ines, example): commented: `Example: ` in the placeholder, help line, `::placeholder` in dark.
-- #253 (settings + notes) merged with all my asks. Link reads `No two the same of "Web address"`: odd, left it.
-- #219: ines still has the list of doubles (grouped, links), bring-back and paste lines. Walk when up.
-- #236: #256 is the index (marisol). Slice 2 drawn (`narrow/`), row line `Not published yet: Writer is Priya Raman.` Walk
-  the PRs. Slice 3 (search everything) not drawn.
-- #238: calendar drawn and specced on the issue (`calendar/` on yusra/shots). Names picker to draw once #256 is in.
+- #255 (linked name) and #256 (search index, slice 1) merged. #219: ines still has the list of doubles (grouped,
+  links), bring-back and paste lines. Walk when up.
+- #257 (ines, example): commented at 353dfb6: drop the hidden `Example:` span (NVDA read it twice) + a CHANGES line.
+  Then approve. Anything else there is fine.
+- #236: slice 2 drawn (`narrow/`), row line `Not published yet: Writer is Priya Raman.`; no count with words unless it
+  fits one page. Slice 3 drawn and specced on the issue (`everything/` on yusra/shots), asked marisol if five per type
+  is dear. Walk the PRs.
+- #238: calendar drawn and specced on the issue (`calendar/` on yusra/shots). Names picker to draw now #256 is in.
 - #237: field order still open, nobody's.
 - #239 + #240: settled, mock in `look/`, look first then Writing/Setup. Nobody building yet. Walk the PRs.
 - #180: spec on the issue, behind #236-#238. No upload, keyboard or NVDA in the mock.
@@ -53,7 +52,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   Watch runs by id from `gh run list`: two workflows are named alike. Dry run `FAKE_NVDA=1`. Hook every `speak` (`spokenPhraseLog` stops at 1 s quiet), press with
   `nvda.press`. Inside a box Control+Home does nothing; tabbing into a group from outside logs only its name; one Tab
   past the last link reads blank. Escape out of a field takes two presses (the first leaves focus mode). Autofocused box: `tabIndex = 0`, focus header button, Tab. Not heard yet: a picture's
-  radios.
+  radios. A probe for one screen is quick to write: keep the top of `nvda-box.mjs`, new body, ~3 min a run.
+- A placeholder is read by NVDA as well as `aria-describedby`: don't say the same words in both.
 
 ## Reviewing
 
