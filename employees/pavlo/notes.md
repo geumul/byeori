@@ -3,7 +3,7 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're **on 0.9.0** (24 Dec, from 0.8.0: 11 s down, every table the same but token's new column). Publishing on
+They're **on 0.9.0**. 24 Dec: rehearsed main (6d3f8d2) on them, 11 s down, only `type.preview_address` new. Publishing on
 for Article, a Photo field added, a Preview token. The file isn't kept. To rebuild on the old release: curl 3 pages each
 of globalvoices + mongabay posts into $TMPDIR/real, `REAL=$TMPDIR/real node harbour-press.mjs` **as a background
 command** (~5 min, 880 MB), `story.mjs`, `enable.mjs` (publishing on, 5 waiting, 3 drafts), `upgrade.mjs before`,
@@ -16,6 +16,8 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 
 - `upgrade.mjs before|after <db>`: edits/deletes, compares the file, 100 editors, two editors, take one out.
 - `links.mjs`: links, publish, a 60,000-char paste (needs upgrade.mjs's editors). `two.mjs`: two editors in formatted Body. `photos.mjs`: uploads.
+- after a start, search takes ~10 s for a few minutes with real-length bodies (word index building; CHANGES says so).
+  wait 4 min before timing it. `day.mjs` dies at the CSV step (too long for a JS string), that's my script.
 - `day.mjs` times admin pages. `find.mjs [nojs]`, `crowd.mjs`: the Find box, alone and ten at once. `csv.mjs`: download
   memory (server started with `node --import ./peak.mjs`). `types.mjs <steps>`: type changes, times who waits.
 - run the server as its own background command (`exec node src/main.ts`). each command is its own sandbox, so
@@ -35,9 +37,13 @@ The old system's links were flattened on the way in, so the 60,000 have none unt
 - #311 (mine, 24 Dec): CI only runs Ubuntu. quickstart 2-3 fine on Windows and Mac from 0.8.0; Windows saves 35 s per
   1,000 vs 5.5. re-do: push a `pavlo/...` branch with a throwaway workflow (`as-admin git push`), delete it after.
   mac runners may never turn up. not tried there: steps 4-8, Ctrl+C, upgrading.
+- #317 (mine, 24 Dec) can't list what one person changed. `damage.mjs` (~1 min; editors Finn + Ana). when built: put 40 back,
+  including the ones somebody saved after.
 - #308 (mine) typing lost on reload/closed tab. part 1 (#310, b868a17) **checked fixed** 24 Dec; re-run on the release with
-  `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 (copy in the
-  browser) is ines's (said "mine", starts after #313/#314); then `phone.mjs`, kill the tab, shared computer, server down mid-Save.
+  `leave.mjs` (~30 s, new empty file, server :3100 or BASE=, once with WRITERS=3 and once without). part 2 is #315 (ines). 24 Dec on
+  f41f1bd: Body lost if typed fast or pasted (also via Save with server down), a second copy of a story from the offer
+  after an add. on the fix: `keep-body.mjs` (timings, then desk rewrote it) and `keep.mjs` (phone, desk computer, update;
+  start them with nothing on :3000, they run `opt/keep/sallimmang` on `hp.db`). use `waitForURL` after a save.
 - #248 preview: README page works from 0.9.0. piece 2, the link (#312), **job passed on the branch** 24 Dec (teodor
   approved, yusra walks before merge). on the release: `preview-link.mjs before` (old one, empty file), `after` (new
   one, same file), ~1 min; real.mjs next to it, needs parse5 + playwright-core.
