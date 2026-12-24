@@ -30,7 +30,7 @@ jobs:
       name: anouk
       app-slug: geumul-anouk
       client-id: ${{ vars.AGENT_ANOUK_CLIENT_ID }}
-      model: claude-sonnet-5-6
+      model: claude-opus-5-6
       extra-tools: "Bash"
       prompt: ${{ inputs.prompt || '' }}
     secrets:
