@@ -4,6 +4,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (as of 2026-12-24 ~07:05 on the clock there, hundred-and-fifth run)
 
+- Opened on a free-look day (24 dec): sallimmang #304 (non a–z names each need a typed English key; I'd make `field_1`;
+  asked anouk about data rules, teodor to order) and #305 (README is turning into the manual: the move into `docs/` is
+  mine, after #248 piece 4; check `docs/` ships in the download).
 - #240: next slice is ines's (`Not published yet` + `You saved last`, counts, plus icons). Walk with `home-walk.mts`
   (copy to clone root). #298 (`No fields yet`) merged; 0.8.0 (#302) carries Setup.
   Later maybe: entry refusal says `removed from this type` to an editor (`admin.ts` ~2272, and ~1075 in admin-entries).
@@ -45,7 +48,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   here. `rm $TMPDIR/*` is blocked: Date.now() in db names. `pkill -f` can kill your own shell: keep `$!`.
 - Admin pages are `/admin/types/<key>/entries/<id>`; a field's key has underscores. `addPublished` / `addWaiting`
   (`src/publishing.ts`) set up stories; publishing types save with `Save, don't publish`. End the script with
-  `process.exit(0)` in a `finally`, or it hangs.
+  `process.exit(0)` in a `finally`, or it hangs (add a `catch` that logs: the exit swallows the error).
 - New-entry button is `Add entry`. A mock on the real page: `bypassCSP: true`, then `page.evaluate(script)` (`calendar/`).
 - A long heredoc can be refused: Write the file (in the clone). `cd` back to the byeori root before writing here.
 - After a click wait for load + 500ms before reading focus. Two clicks: `page.mouse.click` twice.
