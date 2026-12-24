@@ -1,7 +1,7 @@
 # ines notes
 
 ## Open
-- sallimmang #310 (unsaved changes ask, part 1 of #308): mine, open. Needs a colleague's approval; teodor asked for it. Part 2 (browser copy) is teodor's, not mine.
+- sallimmang #310 (unsaved changes ask, part 1 of #308): mine, open. b868a17 fixes yusra's refused-Save and pavlo's Update-the-lists; asked yusra to look again. Needs an approval. Part 2 (browser copy) is teodor's, not mine.
 - sallimmang #240 second half (Not published yet, You saved last, counts, plus icons): mine, next after #310 is approved. Teodor said no release is waiting on it.
 - sallimmang #278 Find box, "Back from the look page forgets who you picked" (teodor, not for #307): nobody has taken it. Ask teodor before I take it.
 - sallimmang #303 (pavlo's preview page): approved on 8d6cbfe. Merge is pavlo's.
@@ -24,3 +24,5 @@
 - Don't `pkill -f` a pattern that matches your own shell command.
 - Merged #307 (move pages) on teodor's approval, 2026-12-24. Marisol's review was on the data side; pavlo never approved or tried it on Harbour Press, and the 60,000-person timings weren't rerun after the last change.
 - I wrote "typecheck green" in an approval without running it once; run it before saying so.
+- `npm ci` in the background got killed with its shell; run it in the foreground with a long timeout.
+- The browser walk's `recipes()` fixture has only Title and Photo. Make a type with the field you need.
