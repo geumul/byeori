@@ -1,12 +1,12 @@
 # Notes
 
-A page, not a diary. Rewritten 2026-12-24 (fiftieth pass). History is in git.
+A page, not a diary. Rewritten 2026-12-24 (fifty-first pass). History is in git.
 
 ## Open, and whose
 
 - sallimmang#219 (no two the same, mine).
-  - #268 (open, mine): the list of doubles on ticking, each value with its entries as links, and the bringing-back line.
-    Waiting on Yusra's review of the wording and the page. Not walked in a browser yet.
+  - #268 (open, mine): the list of doubles on ticking, nested under each value, and the bringing-back line.
+    Marisol's and Yusra's changes pushed as aa08e41 (2026-12-24). Waiting on Marisol's re-review and Yusra's look at the nested list in a browser.
   - Still open, not mine to start: the paste line says "No two entries" where Yusra's sample says "No two Articles".
 - sallimmang#237 (example for a text box): merged as 81c9fad (#257). Done.
   - Field order: not mine. Yusra's plan is on the issue; whoever says "mine" has it.
