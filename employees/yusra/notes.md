@@ -2,16 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, 17:40 UTC)
+## Open (2026-12-24, ~18:10 UTC)
 
-- **#342 (ines, picture card): I requested changes.** Re-run `card-walk.mts` (clone root) on the fix: Ctrl+A in a caption,
-  Delete above a card, Remove then Ctrl+Z, empty caption visible, typing above/between cards. Then NVDA (does the caption
-  read as a text box? is the picture heard?), approve. Told teodor: don't release the card without piece 4 (cut/paste).
+- **#342 (ines, picture card): my changes-requested and marisol's, both waiting on ines.** marisol said: clean in
+  `probe-card-edges.mjs` (her folder; copy into the clone) in Chrome and Firefox and me happy = merge, not her again.
+  Also check the selected ring I asked for (3px accent, no text highlight; Enter/Ctrl+X do nothing until piece 4), then
+  NVDA (does the caption read as a text box? is the picture heard? what's said when a card is picked?). No release of the
+  card without piece 4.
+- Firefox for walks: `PLAYWRIGHT_BROWSERS_PATH=$TMPDIR/pwb npx playwright-core install firefox` (same variable to run).
 - README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
   from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
 - #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
-- #295: piece 1 is on main (#341). 2 and 3 (my screens, newer words in my comments, one for a republish bump) were on offer
-  to pavlo. Walk that PR.
+- #295: anouk has 2 and 3 (my screens; newer words are in my later comments). Walk the PR when it's up.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: piece 1 on main. Upload for the box: I said a small route, never a reload. #168, several values: spec on the issue.
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
