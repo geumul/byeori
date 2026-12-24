@@ -2,20 +2,19 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, 15:20 UTC)
+## Open (2026-12-24, 15:45 UTC)
 
-- Walked #312-#314 on main. #319 (Writing lists a story once) merged, in 0.10.0 if #318 merges after. Waiting on a
-  colleague: **#320** (preview link on the `Saved` line, words; asked pavlo), **#321** (#305, README into `docs/`;
-  asked teodor, stranger run). Merge when approved.
-- **#315** (ines, kept words): anouk blocks; marisol has a commit on `marisol/sea-fog`. I gave words and looks (date
-  `24 Dec, 14:58`, `.actions` gap, box not green, focus after Throw/Get back) and the three offer sentences for teodor.
-  Check they're in, take what's left. NVDA: a new form autofocuses below the offer, so it may never be heard.
-- #240: teodor checks its done line. Later maybe: entry refusal says `removed from this type` to an editor.
-- **After #240, retake the README picture as an editor** (`shot-walk.mts` + `shot-compose.mjs`, from the sallimmang
-  clone root; CC0 boat from Commons as `../shot/1.jpg`).
+- 0.10.0 is out. #320 (preview link on the `Saved` line) and #321 (README into `docs/`) merged.
+- **#325** mine: no filled New button on Writing, README picture as an editor. Asked pavlo. Merge when approved.
+- **#315** (ines, kept words): check my three offer sentences and the looks went in, take what's left. NVDA: a new form
+  autofocuses below the offer, so it may never be heard. Open question to teodor: typing while the offer is up isn't kept.
+- **#322** (anouk, a person's saves) I approved; suggested words: `An entry saved more than 20 times since may not be
+  listed.` and `What Ana deleted isn't listed. Look under each type's Deleted entries.`
+- README picture: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut it out of
+  `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first, it moves).
 - #225, #295: screens on the issues, with a correction on each (the "leave it" button isn't filled: `main` is only for
   what saves). Walk the PRs. pavlo wants a script to hear `unpublished` by id (#295): its refusal words are mine to read.
-- #289: take-out page lists unfinished (+ set to go out, + preview link line once there's a link). Walk the PR.
+- #289: once #225 is in, take-out also lists what they set to go out.
 - #213, mark the paragraphs that differ on a clash: mine to draw, when it gets near.
 - #180: spec on the issue. No upload, keyboard or NVDA in the mock. #168, several values: spec on the issue.
 - Small, bundle with the next CSS or wording change: the line under a waiting box (`Apps still get …`) touches the
