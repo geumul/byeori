@@ -8,6 +8,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   ran it, teodor asked to hold the merge for my walk (~1 day, nobody waiting). Keyboard, 375px, words, the flagged box
   after a refusal; `Preview what's saved` vs my spec's `See what's saved on your site`; the "isn't there yet" lines.
   Then approve and merge, follow-ups as issues.
+- #313 (ines, `Not published yet` + counts): told them the words are fine (#239 spec), not to hold it for me. Look at
+  the page when walking #312 (375px, dark); follow-ups as issues. "You saved last" is a later PR.
 - #310 merged (#308 part 1). Part 2 (copy in browser) is teodor's: walk it (refused page, Back, two people, Log out).
 - **#305 is mine** if still open (README into `docs/`, quickstart stays whole and runnable; #303 is merged). teodor
   will do a stranger run on it. `docs/` ships in the download.
