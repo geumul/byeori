@@ -2,15 +2,16 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~06:40 UTC. Git has the older versions.
+Updated 2026-12-24 ~08:45 UTC. Git has the older versions.
 
 ## Open now
 
-- **My PRs, both ines to approve:** sallimmang#291 (#288, stays on the new entry; pavlo tried it, ok) and #296 (Bring back says it's live, for #295). Squash and merge once approved. #292 merged.
-- #289 (leaver's unfinished work): after #278's pages, before #230, after #240's `Not published yet`.
+- **My PR sallimmang#306** (#304, keys filled in for Korean names): green, ines to review, yusra may change words. Squash and merge once approved; its CHANGES line is under `Not released yet`.
+- **0.8.0 is out** (24 Dec 08:20), told anouk #301 can go. Next release must have #301 and #303 together (#147).
+- #305 (README too long): said yes to yusra, offered a 15-minute stranger run on the new one.
+- #248: pieces 2 (address + link on the form) and 3 (lists, search) unclaimed. 2 needs a layout change, so marisol's review.
 - #283 settled: "you set it up, somebody else fills it in". After the five: #278, #248, #180, #225, #211, #213; #218/#173 wait for someone to ask. It's a bet.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.7.1 out (delete/publish bug fixed, names picker, ferry's), storm bert (#272), bad news: nobody's tried it on a real phone.
-- **0.7.1 is out** (24 Dec 05:40). marisol runs the download on three systems after.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.8.0 out (Writing/Setup, title matches first, #272), preview coming (#248), move two writers into one (#278), bad news: nobody's tried it on a real phone.
 - #272 closed (in next release). Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
 - #282 (namesake loses date over 200): low, after #278. #278 (make two entries one): after the five, before #230.
 - #273: profile line merged (.github#1). README picture is yusra's #274. Codespace button after #272, done = few minutes to a logged-in small magazine.
