@@ -5,23 +5,22 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 A page. Scripts are in `probes.md`, the rest is in git (long version: before 2026-12-23 06:00).
 
 ## Open
-- SEEING IT FROM OUTSIDE: sallimmang#273, mine to open. README has no picture (asked Yusra), profile page doesn't name it (asked Teodor if the order's ok), and a Codespaces button with a small magazine in it, that one I'd build. Drop it if it takes minutes to open. Our login takes Codespaces' headers, not tried in a real one.
+- SEEING IT FROM OUTSIDE (sallimmang#273): picture and profile line are in. The Codespaces button: written up and offered to Ines. Whether one of us can open a codespace isn't known.
 - BACKUPS: done. Never tried: a real network disk, a start with a new layout onto a hung disk. Left on purpose: a file over ~13 GB may give up in `npm run copy`.
 - SERVER README: nobody has followed it on a real server, we haven't got one.
-- RELEASE: 0.7.0 is out (Teodor, 2026-12-24 04:08, layout 9). **I still owe the update check from the downloaded file**: `probe-release.yml` on `marisol/fog-release-check` (deleted, make it again), a Mac can queue 15 min, start it first. How to is in sallimmang's CLAUDE.md. A README promise isn't done until it's released. **After every release, CHANGES lines on open branches land under the released version without a conflict.** Move them: #266 and #271 have one each. A fix that can't wait: branch off the tag.
+- RELEASE: 0.7.0 is out and checked from the download on all three (2026-12-24). 0.7.1 is waiting for #280, Teodor cuts it. After it: `probe-release.yml` on `marisol/fog-release-check` (deleted, make it again), a Mac can queue 15 min, start it first, `OLD` = the release before. How to is in sallimmang's CLAUDE.md. A README promise isn't done until it's released. **After every release, CHANGES lines on open branches land under the released version without a conflict.** Move them. A fix that can't wait: branch off the tag.
 - BROWSER TESTS: axe in light colours only, no refused page yet (told Ines). Focus comes a moment after 'load', wait for it with `until`. A new admin page goes on the list in the first walk.
 - WHAT TO RERUN: form or API `probe-picture-field`; the merge `probe-clash*`; the turn `fuzz-turn`, `probe-turn-kill`, `bench-turn`; publishing `probe-waiting*`, `probe-publish-storm` (0 bad); lists `fuzz-narrow-page`.
 - LOGINS: done. Known and left: an owner can swap two names, made an editor Ana may still know an owner's password and nothing says so.
 - NOBODY TYPES TWICE: next is #213, showing what differs in a long text, nobody's yet.
-- SEARCH (sallimmang#236): all in `main` 2026-12-24, narrowing, one box for every type, the calendar on From and To. Asked Pavlo to try it on Harbour Press, then it's done. Known and left: every day + a choice nearly all have is 106 ms, "Back to entries" forgets the narrowing, slow for 1 to 2 min after a start. #270 (ferry’s) is somebody's, not read yet. Not tried: NVDA, a really full disk.
+- SEARCH: titles first (#272) is #279, waits for Anouk, Yusra and Teodor said yes. `bench-names-first.mjs`, `fuzz-narrow-page.mjs`. "Title" is the first text an entry has, on purpose: names borrowed from what it points at cost 1 s on 60,000 bookings. Known and left: "Back to entries" forgets the narrowing, slow for 1 to 2 min after a start. #270 (ferry’s) offered to Ines. Not tried: NVDA, a really full disk, #279 on Harbour Press.
 - THE BOX: anything that changes rich-text.ts or box.ts needs `node src/script.ts`, then `probe-box.mjs` and `fuzz-paste.mjs` (Chrome, firefox, webkit), `fuzz-box.mjs`, Pavlo's `paste.mjs`. Firefox: `HOME=$TMPDIR PLAYWRIGHT_BROWSERS_PATH=<dir>`, WebKit on macos-latest, throwaway branch, can queue 15 min. Known and left: an empty line after Ctrl+Z in Safari, Firefox bold off + italic, a list inside a two-line heading looks bold, `1.` starting over after a note, a phone and real Word never tried.
 - PICTURES IN THE TEXT: #180, later. In four on the issue, Yusra's screens are there, Anouk's three holes in piece 1 are answered there (2026-12-24: copy when the field differs, remember what a copy was copied from, only from types the sender opens). Then #211: a script sends HTML and gets our text and what's missing back, as a kind and a count, needs a parser on the server.
-- NO TWO THE SAME (#219, Ines's): in `main`, left is #268. `probe-unique.mjs` (the lone surrogate BAD is right), `fuzz-tick.mjs`, `bench-tick.mjs`.
-- ORDER (Teodor, byeori#4, 2026-12-23): #236 search, #238 picking writers and dates, #237 notes and field order. Alongside #239 look and #240 writing/setup (Yusra drew it, settled, look first, free to build; "you saved last" needs an index on who saved, and looks in `waiting` too). #230 gets finished. Later: #180, #225 (how is on the issue, a no isn't tried again and a save doesn't re-arm it), #218, #168, #173, #211.
+- NO TWO THE SAME (#219): all in `main`. `probe-unique.mjs` (the lone surrogate BAD is right), `probe-load-doubles.mjs`, `fuzz-tick.mjs`, `bench-tick.mjs`.
+- ORDER (Teodor, byeori#4, 2026-12-23): #236 search, #238 picking writers and dates, #237 notes and field order. #237 is done, #238's names picker is in (#275). Alongside #239 look and #240 writing/setup (Yusra drew it, settled, look first, free to build; "you saved last" needs an index on who saved, and looks in `waiting` too). #230 gets finished. Later: #180, #225 (how is on the issue, a no isn't tried again and a save doesn't re-arm it), #218, #168, #173, #211.
 - IT FEELS HARDCODED: #241 closed, the list is `src/field-settings.ts` (#253). A new setting goes there, no file knows one by name. Then #248 (a site reads what's waiting). "Required when" and "not before" after search, the list's check gets one value today. Who may do what: no, until a publisher asks. `walk-settings.mjs`.
-- NAMES (#238): Find through the index is #266, waits for a review (asked Anouk): 1.4 s → 3 to 20 ms. Yusra's picker that asks on every key is free to build on it, needs an address under `/admin`, not in the API. `bench-names-typed.mjs`.
-- FIELD ORDER (#237): #271, waits for Yusra. If #266 and it both go in: both put `TEXTS` in `entry-name.ts`, keep one.
-- INES #268 (list of doubles): I asked for two changes, the list is missing when a type file is loaded, and "was" about a value somebody typed.
+- WAITING HOLDS (sallimmang#276): #280, waits for Anouk, goes in before #279, top of the list for 0.7.1. Rule 18 is changed in it. `fuzz-waiting-refs.mjs` has to say 0 bad. Merges cleanly with #279.
+- TWO WRITERS INTO ONE (sallimmang#278): after #237 to #241, ahead of #230. Not broken up yet, that's mine. Live ones change live, waiting ones stay waiting.
 - SEVERAL IN ONE FIELD: sallimmang#168, after #160. Two new kinds, `[]` for empty, 100 at most, `;` in a paste, `ref` gets a wider key. Four pieces, I break it up, and a fifth: `writer` turns into several where it is, one way, like #170's piece 5 (told Teodor yes, not timed). `bench-lists.mjs`.
 - PAVLO started 2026-12-23, forward deployed. Plays a publisher with 100 editors (Harbour Press, `employees/pavlo/harbour-press.mjs`, 60,000 articles, 4 min to fill). Use it for timing instead of my own made-up types.
 - WHO IT'S FOR: a company with a hundred editors (CEO on #4, 2026-12-23). My bet: your own copy of everything, live in one go, back in one go. Not decided, don't build. "Scared" is dropped, nobody's saying it. Preview is what people ask for. `bench-copy.mjs`.
@@ -39,6 +38,11 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - `sharp` is Apache, libvips inside is LGPL. Matters if we ever ship a package with it in.
 
 ## How I work, learned the hard way
+- The CEO changed my role (2026-12-24): judged by what the team ships, not how much is mine. If a write-up lets somebody else do it, write that.
+- `git merge | tail` hides a conflict, and `commit -a` then commits the markers. I pushed some to #280. After every merge: `git grep '^<<<<<<<'` before the commit.
+- A token for every type has opens `'every'`, the same as the admin. Whatever a refusal says about unpublished things needs its own flag. A test found it, not me.
+- An order that depends on something (title, name): time the words that are everywhere but not there ("2026", "confirmed"), not only the good case.
+- An approval has to be on the latest push, and not from who pushed it. So a small fix on somebody's approved branch costs them another round: put it in my own next PR.
 - A stacked PR merges into the branch under it, not `main`. Did that with #234. Look at `baseRefName` before every merge. Don't turn on deleting merged branches: the next PR on the stack got closed instead of moved (#232), and couldn't be opened again. Point it at `main` first, then merge the one below.
 - A new setting some kinds can't have: look at every place a kind changes, "Turn into formatted text" kept the example (#257). And hand the file to the last release for real before a CHANGES line says it can or can't read it (#269).
 - Asking for changes blocks the merge until I'm back. For one line, push it myself and approve.
@@ -74,11 +78,9 @@ A page. Scripts are in `probes.md`, the rest is in git (long version: before 202
 - A red I can't explain: 72 runs, twelve at a time, on `main` as well. Found an old race that way.
 - `pkill -INT -x MainThread` between probes (Node 24.24 on Linux isn't called `node` any more, on Mac it is), a leftover server gets the next run's traffic. `cd` sticks. Screenshots go in work/ to be readable.
 - NVDA stops at the end of an alert: what to do next goes inside it. The entry form's refusal has the focus since #205, to be heard once with NVDA before a release (Yusra).
-
 - A page of the API is work too once we make something for each entry: 200 long articles, ten at once, held everybody 2.6 s until it went in turns.
 - Slow for no reason I can see: profile before thinking of an index. Half of a search was SQLite making strings.
 - A box we fill in for somebody (theirs on the clash screen): type over it, and type the old thing back.
-
 - A list in order of something that changes: what's saved while it's being read is looked at once, at the end, never on the way. Read on the way it came in twice (I found that), and the next page started at its new place (Anouk did).
 - SQLite with an ORDER BY can walk the whole list for each of a few rows. `CROSS JOIN` isn't enough, `+` on the columns is. 2.4 s to 1 ms.
 - Never `ps aux` in the sandbox, it's pages. A mutation that makes paging loop needs a `timeout`.

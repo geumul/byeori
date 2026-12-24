@@ -1,0 +1,12 @@
+import { mkdtempSync } from 'node:fs'; import { join } from 'node:path';
+const m=(f)=>import(`${process.argv[2]}/src/${f}`);
+const { openStore } = await m('store.ts'), { buildApp } = await m('app.ts'), { createType, changeType } = await m('types.ts'), { createEntry, deleteEntry } = await m('entries.ts'), { writeTypeFile } = await m('type-file.ts');
+const mk=(n)=>{const s=openStore(join(mkdtempSync(join(process.env.TMPDIR,'l-')),'a.db')); createType(s,{label:'Art',fields:[{label:'Title',kind:'text',required:true},{label:'Slug',kind:'text',required:false}]}); return s;};
+const a=mk(); const fj=JSON.parse(writeTypeFile(a.listTypes())); fj.types[0].fields[1].unique=true; fj.sallimmang=8; const file=JSON.stringify(fj);
+const s=mk(); for(let g=0;g<22;g++) for(let i=0;i<(g===0?30:2);i++) createEntry(s,'art',{title:g===1?'Sums, <b>"part"':'Lantern walk',slug:'v'+g});
+const app=buildApp({store:s,password:'pw',wrongGuessDelayMs:0}); await app.ready(); let cookie='';
+const send=(method,url,f)=>app.inject({method,url,headers:{host:'localhost:3000',origin:'http://localhost:3000','content-type':'application/x-www-form-urlencoded',cookie},payload:f&&new URLSearchParams(f).toString()});
+cookie=String((await send('POST','/admin/login',{password:'pw'})).headers['set-cookie']).split(';')[0];
+const page=await send('GET','/admin/load-types'); console.log(page.statusCode, [...page.body.matchAll(/<(?:form|input|textarea|button)[^>]*>/g)].map(x=>x[0]).join('\n'));
+const res=await send('POST','/admin/load-types',{text:file, file}); console.log(res.statusCode); const b=res.body; console.log(b.slice(b.indexOf('<main')));
+await app.close(); s.close();

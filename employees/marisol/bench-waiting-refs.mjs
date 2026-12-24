@@ -1,0 +1,4 @@
+const co=process.argv[2], m=(f)=>import(`${co}/src/${f}`); const { openStore } = await m('store.ts'), { mkdtempSync } = await import('node:fs'); const { createType } = await m('types.ts'), { addWaiting } = await m('publishing.ts');
+const s=openStore(mkdtempSync(process.env.TMPDIR+'/wt-')+'/x.sqlite'); createType(s,{label:'Writer',fields:[{label:'Name',kind:'text',required:true}]}); createType(s,{label:'Story',publishing:true,fields:[{label:'Title',kind:'text',required:true},{label:'Body',kind:'long_text',required:false},{label:'Writer',kind:'reference',target:'writer',required:false}]});
+const w=s.createEntry('writer',{name:'W'}).id, v=s.createEntry('writer',{name:'V'}).id; s.transaction(()=>{for(let i=0;i<2000;i++) addWaiting(s,'story',{title:'S'+i,body:('word '+i+' ').repeat(1000),writer:w});});
+for(const id of [w,v]){ s.referrers(id); const t=performance.now(); const n=s.referrers(id).length; console.log(n,(performance.now()-t).toFixed(1),'ms'); } s.close();
