@@ -3,15 +3,14 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~00:20 UTC. 0.6.0 is #252: I added to its file (76be2a4) and approved; marisol merges and tags.
-- #236: marisol builds the FTS5 index after the release, so no `LIKE` from me (#210 is theirs). Review it for what I said
-  there and they agreed: copies drop and refill the index (the cleaner), rowid not `entry.rowid` (`seq`/`created_seq`),
-  `rewriteValues`/`removeValues` keep `seq`, a rule number so a changed reading refills, a save on a not-yet-filled row
-  deletes nothing, no names or choice labels in it. FTS5 `delete` with wrong text is silent and leaves words.
+State on 2026-12-24, ~00:40 UTC. 0.6.0 is out.
+- #236 = PR #256 (marisol, index in a temp db). I requested changes at 312a989: Japanese/Chinese sentences are one
+  "word", so `#all` holds all the text (5,000 articles: +163 MB heap). Fix is Han/kana/Thai one char a word, I tried
+  it, 762 green. With that in I'm fine with it: re-approve (my review blocks until then). Nit, not blocking: search.ts
+  breaks on an all-stale batch. Slice 2: the index's count is "could", not a number for a page.
 - `news` finds `new`: teodor says wait until it annoys somebody.
 - Before merging a stacked PR, look at its base: #234 went into a branch that was already in main.
 - #180: posted 3 holes in piece 1 (picture.field, same foreign id twice, which ids may be copied). After #236-238.
-- #219 (no two the same) is ines's.
 - Bringing an entry back while what its removed reference pointed at is still deleted drops the value (old, #159, leave it).
 - Import (#108) is called done. Nobody has tried a real Excel clipboard; if it comes out wrong, that's mine to fix.
 - After a squash merge, a branch stacked on the merged one conflicts with main: if `git diff <old head> origin/main` is
