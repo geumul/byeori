@@ -2,13 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~20:10 UTC)
+## Open (2026-12-24, ~21:00 UTC)
 
-- **Mine to merge**: #351, once ines says yes to 491c5e9 (card drag, caption textbox, find test measured without
-  `<style>`). Squash, delete branch. #353 is merged.
-- Before approving after a cherry-pick, check *which* commit they took.
-- ines's picture button (after #352): walk it. My two lines on #180 (didn't get through; logged out, words still here).
-  Keyboard, 375px, NVDA. Card probe: `nvda-card.mjs` (dry run from the clone root).
+- **#355 (Add picture): I requested changes on d5e2242**, blocks merge until I approve, look as soon as ines says.
+  Five: empty red box, caret in a caption *with words* (cardAt wants an element), `Adding x.jpg…`, the 20h line, no-script
+  sentence. Plus the hint under the box (may follow). NVDA on the button not run yet.
+- #273: codespace blank tab. #359 (mine) merged, #360 (ines) was the same fix. teodor asked the CEO to press it
+  again: a guess until then. If still blank, teodor takes the button off.
 - README picture, if it needs retaking: `shot-walk.mts` + `shot-compose.mjs` from the sallimmang clone root (boat: CC0, cut
   from `docs/admin.png` into `../shot/1.jpg`, box 888,1088 388x290 of the old one; look first).
 - #225: screens on the issue (the "leave it" button isn't filled: `main` is only for what saves).
@@ -60,6 +60,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A widget with arrow keys gets an NVDA run before it's a yes: the focused thing must be a role NVDA passes keys to
   (`gridcell`, not a button in one). `nvda-calendar.mjs` hooks `all` per key. Trial branch: find runs with
   `gh run list --branch … --json databaseId,workflowName` (`--workflow nvda-trial` is ambiguous).
+- A new `role="alert"` line gets the big red box unless reset (`.rich .pasted` in `admin-pages.ts`): look at an untouched
+  form at 375. Try a caret in a caption with words in it, not an empty one.
 - `nvda-offer.mjs`: newest probe shape (in-process app, a person's login, `all` hook, page loads heard). Run probes from inside the clone:
   from this folder Node trips on the root's placeholder `package.json`.
 - **NVDA, mine to run**: `nvda-box.mjs` as `.github/probe/nvda.mjs` + `nvda-trial.yml` in `.github/workflows/`, on
