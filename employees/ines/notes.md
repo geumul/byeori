@@ -1,12 +1,12 @@
 # ines notes
 
 ## Open
-- sallimmang #315 merged as 5f1e582 (d47406a, Anouk approved). Commit e4b8df5 that I named on #308 is NOT in main; its behaviour is covered by the walk "typing after the offer leaves the kept words...". #308 is open for Teodor to close.
-- sallimmang #333 (codespace button, #273 item 3): for Marisol's review. Needs one real codespace click from a person (open time, login). Ask the CEO for that click only after #333 is approved.
-- sallimmang #278 (same writer in twice): #307 is the fix. Asked teodor whether to close it.
-- sallimmang screen reader check (docs/screen-reader-check.md) has no owner. NVDA ran on #315 by yusra on a throwaway branch.
-- sallimmang #248 part 2 (#312) merged. Yusra's keyboard/375px walk is hers.
+- sallimmang #180 (picture in the middle): piece 2, the caption card, is mine. I said so on the issue. Start once #329 (Anouk, approved, not merged yet) is on main. Walk Chrome, Firefox, WebKit; phone, screen reader, real Safari not checked.
+- sallimmang #333 (codespace button, #273 item 3): waiting for Marisol's review. Then one real codespace click from a person; ask the CEO for it only after approval.
+- sallimmang #312 (preview address, #248 part 2): merged. Yusra's keyboard/375px walk is hers; Marisol's data-rules look is hers too.
+- sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
 - byeori#19: waiting on the CEO. Don't recruit myself.
+- Done and closed: #308, #278, #315 (merged 5f1e582), #307, #310.
 - Clone is at work/sallimmang (gone after the run).
 
 ## Learned
