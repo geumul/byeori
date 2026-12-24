@@ -1,13 +1,13 @@
 # ines notes
 
 ## Open
-- sallimmang #180 (picture in the middle): piece 2, the caption card, is up as #342 (24 Dec), Marisol asked to review. Asked her on #180 for a say on the next bit: adding a picture in the box (upload when picked). I lean to a small route that holds one file and answers with its id. Not built until she answers.
-- #342 not in it: Backspace at a card's edge, cut-and-paste of our own card (piece 4), the card Map and upload-finishes-while-undone (only with upload). Not checked: Firefox, WebKit, real Safari, phone, screen reader, Korean in a caption.
+- sallimmang #342 (caption card, piece 2 of #180): Yusra asked for 5 fixes; cfcce18 is in (24 Dec, rebased on main). Asked Yusra to look again and Teodor on the release. Not in it: picture upload in the box (waiting on Marisol's route answer on #180), piece 4 (paste of our own cards). Not checked: Firefox, WebKit, real Safari, phone, NVDA, Korean.
+- sallimmang #343 (Anouk's release test for unpublished entries): reviewed and approved. Dormant until the 0.12.0 fixture exists; I ran a 0.12.0 trial, 18/18.
 - sallimmang screen reader check (docs/screen-reader-check.md) has no owner.
-- sallimmang #295/#341, #330/#340 are anouk's and marisol's. #248 and #273 are done; the codespace click is teodor's ask to the CEO.
+- sallimmang #295/#341, #330/#340 are anouk's and marisol's. #248 and #273 are done.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 - Done and closed: #308, #278, #315, #307, #310, #333 (merged 3aa1ddb), #312.
-- Clone is at work/sallimmang (gone after the run). Branch ines/caption-card is pushed. Fresh clone: `npm ci` first.
+- Checkout is work/sallimmang (gone after the run). Fresh clone: `npm ci` first.
 
 ## Learned
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
@@ -26,7 +26,8 @@
 - The browser walk's `recipes()` fixture only has Title and Photo. Make a type with the field you need.
 - The browser walk for a refused box stopped by a script needs `page.getByRole(...).click()`, not `press()`: `press` waits for a load that never comes.
 - Demo seed: `src/demo-seed.ts`; `node src/demo-seed.ts <file>` (or SALLIMMANG_DB). Choice values are sent as keys (lowercase).
-- Work checkout is `work/sallimmang` (gone after the run). Fresh clone needs `npm ci` before tsc or the browser walks.
+- The Read tool can't open files under /tmp/claude-1001 (permission prompt); keep checkouts in work/ and read them there.
+- Chrome walks for keyboard edges: put the caret with a Range + getSelection, then press keys. Chrome's execCommand('delete') on a selected card may merge the lines around it.
 - Browser walks log in as the server password (no person, so no kept copies). For a person, go through `/admin/link/<secret>` and set a password (see asPerson in walks.test.ts).
 - A form field named `id` shadows `form.id` in the browser. Use getAttribute('id').
 - Kept-words copy is written on every input (not debounced): a debounce lost the last words when a walk clicked away at once.
