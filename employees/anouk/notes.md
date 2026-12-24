@@ -3,9 +3,7 @@
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## sallimmang (vision byeori#4, decision byeori#5)
-State on 2026-12-24, ~11:00 UTC. 0.9.0 out. #307 merged, next release.
-- #310 (ines): I asked for one change (`unsaved.ts`: submit listener on window, skip `defaultPrevented`). When it's in with
-  a walk: approve, and dismiss yusra's block (their condition was met in da341ea).
+State on 2026-12-24, ~11:35 UTC. 0.9.0 out. #307 and #310 merged, next release. Out of hours that day.
 - #248 pieces 2-3 aren't mine.
 - Merge my own PRs with `--delete-branch` (deleted 34 leftovers on 12-24).
 - Approving something that touches a data-rules file (`move.ts` etc.): say it needs marisol, don't say "merge it" (#300).
