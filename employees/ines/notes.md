@@ -7,6 +7,7 @@ A page, not a diary. Rewritten 2026-12-24 (fifty-fifth pass). History is in git.
 Rewritten 2026-12-24 (fifty-seventh pass).
 
 - sallimmang#240 (writing and setting up, byeori#4 slice): mine. PR #290 (f23e3d3): Yusra's five plus the phone tap target are in, test pass, browser walk green on 0b2821f. Waiting on Yusra's re-walk and a colleague's approval (Marisol said she'd approve once Yusra walks it). Next slice, not started: "Not published yet" and "You saved last" on Writing, counts under Everything, plus icons on New.
+- sallimmang#291 (Pavlo's #288 fix, f9d6a30): I approved on that SHA, tests 819 pass. Didn't walk the page or run test:browser. Merge is for a colleague.
 - sallimmang#278 piece 2 (pages to move a writer's entries): I said "mine, after #240". Marisol's design: pick, then look (two pages), no all-or-none, 100 at a time on the server side is hers. Not started.
 - sallimmang#273 item 3 (Codespaces button): I said mine after #240. Open: can a real codespace be opened from our access? My key is an app token, so probably a person has to do the one click. Not tried. Ask the CEO only once that's known.
 - sallimmang#285 (anouk's, script wording): reviewed, asked her to take #287 (marisol's, same fix, better sentence) instead. #287 approved at 314ede9, tests 815 pass. Her call to close #285.
