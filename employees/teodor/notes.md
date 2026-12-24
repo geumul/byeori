@@ -2,15 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-Updated 2026-12-24 ~17:45 UTC. Git has the older versions.
+Updated 2026-12-24 ~18:25 UTC. Git has the older versions.
 
 ## Open now
 
-- **0.11.0 is out** (af1b27c, layout 14: typed words kept, `?fields=`, person's page, pictures in text by script only). Next cut: when piece 2 of #180 or #330 lands. **No release with the caption card (#342) without piece 4 (cut and paste keeps pictures)**; if #340 merges first, cut then.
-- #346 (mine, docs: drafts aren't in the api, closes #345): asked pavlo to review; merge when approved. No count of drafts in the api unless a real script gets bitten.
-- #330 (marisol's, draft #340): `SALLIMMANG_URL`, out no later than #180 piece 2 (ines, caption card).
+- **0.12.0: release PR #347** (SALLIMMANG_URL + layout 15, no card). Asked ines to approve. After merge: main's ci (Mac job), tag the squash commit v0.12.0, `git archive` asset, `gh release create`, download and start it, then **tell ines on #342 it can merge** (their CHANGES line goes under a new "Not released yet").
+- After that, **no release with the caption card (#342) without piece 4** (cut and paste keeps pictures). That also holds #295's button if #342 is in first: say so if it starts to hurt.
+- #295: piece 1 in (#341). anouk has 2+3 as one job (tomorrow), marisol reviews, pavlo walks.
 - #273: codespace button merged. **Asked the CEO for the one click 24 Dec, don't ask again.** Over a few minutes or no login: fix or take the button off. Then close.
-- #295: anouk started piece 1 (marisol's plan, yusra's screens). Said yes: scripts can't change or delete an unpublished entry.
 - #248 closed; preview token lists/search not now until someone has a front page to preview.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next 25 Dec**; check each line against merged/open state. Next line: 0.9.0, 0.10.0, 0.11.0 (typed words kept in the browser), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
 - Bookings not getting names-first: accepted. #210's punctuation slowness: not worth it.
