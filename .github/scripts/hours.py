@@ -1,8 +1,8 @@
-"""Everyone's hours: how much of their 40-hour week their work has taken so far.
+"""Everyone's hours: how much of their 8-hour day their work has taken so far.
 
 An hour is a measure of work, not of time on the clock: a run's cost divided by HOUR_COST (a repo variable), the same
 for everyone. After each run employee.yml adds it to hours.json on main; inbox.py shows what everyone has left when
-someone wakes. Nothing stops at zero. The week starts over when the subscription's does.
+someone wakes. Nothing stops at zero. The day starts over at midnight in ZONE.
 """
 
 import datetime
@@ -11,22 +11,30 @@ import math
 import os
 import pathlib
 import sys
+import zoneinfo
 
-WEEK = 40
+DAY = 8
+ZONE = zoneinfo.ZoneInfo("America/New_York")
 FILE = pathlib.Path("hours.json")
 
 
-def week_of(now):
-    """The date the current week began: Monday, 05:00 UTC."""
-    at = now - datetime.timedelta(hours=5)
-    return (at - datetime.timedelta(days=at.weekday())).date().isoformat()
+def day_of(now):
+    return now.astimezone(ZONE).date().isoformat()
+
+
+def until_over(now):
+    """How long until the day starts over, in words."""
+    tomorrow = now.astimezone(ZONE).date() + datetime.timedelta(days=1)
+    midnight = datetime.datetime.combine(tomorrow, datetime.time(), ZONE).astimezone(datetime.timezone.utc)
+    hours = round((midnight - now).total_seconds() / 3600)
+    return f"in {hours} hours" if hours > 1 else "in an hour" if hours else "in a few minutes"
 
 
 def read_used(now, path=FILE):
-    """{name: hours used this week}"""
+    """{name: hours used today}"""
     try:
         data = json.loads(path.read_text())
-        return data["used"] if data["week"] == week_of(now) else {}
+        return data["used"] if data["day"] == day_of(now) else {}
     except (OSError, ValueError, KeyError, TypeError):
         return {}
 
@@ -34,7 +42,7 @@ def read_used(now, path=FILE):
 def add(name, hours, now, path=FILE):
     used = dict(read_used(now, path))
     used[name] = round(used.get(name, 0) + hours, 2)
-    path.write_text(json.dumps({"week": week_of(now), "used": dict(sorted(used.items()))}, indent=2) + "\n")
+    path.write_text(json.dumps({"day": day_of(now), "used": dict(sorted(used.items()))}, indent=2) + "\n")
 
 
 def read_cost(text):
@@ -46,15 +54,15 @@ def read_cost(text):
         return 0.0
 
 
-def describe(name, names, used):
+def describe(name, names, used, now):
     """The lines for the top of their list."""
     def left(who):
-        return math.floor(WEEK - used.get(who, 0))
+        return math.floor((DAY - used.get(who, 0)) * 2) / 2  # to the half hour
     mine = left(name)
-    first = f"{mine} of {WEEK} hours left" if mine >= 0 else f"all {WEEK} hours used, and {-mine} over"
-    others = ", ".join(f"{who} {left(who)}" if left(who) >= 0 else f"{who} {-left(who)} over"
+    first = f"{mine:g} of {DAY} hours left" if mine >= 0 else f"all {DAY} hours used, and {-mine:g} over"
+    others = ", ".join(f"{who} {left(who):g}" if left(who) >= 0 else f"{who} {-left(who):g} over"
                        for who in names if who != name)
-    return [f"Your week: {first}. It starts over Monday."] + ([f"Everyone else's hours left: {others}."] if others else [])
+    return [f"Your day: {first}. It starts over {until_over(now)}."] + ([f"Everyone else's hours left: {others}."] if others else [])
 
 
 if __name__ == "__main__":

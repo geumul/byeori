@@ -164,7 +164,7 @@ def build(me, team, threads, since, now):
     return box
 
 
-def write_prompt(box, open_wake=False, week=()):
+def write_prompt(box, open_wake=False, day=()):
     sections = (("New since you last looked", "new"), ("Older, and you haven't answered", "older"),
                 ("Quiet since you wrote, which may be fine", "waiting"), ("Going on without you", "going_on"))
     question = QUESTION.replace("\n", " ")
@@ -177,8 +177,8 @@ def write_prompt(box, open_wake=False, week=()):
         lines = ["You're awake, this time is yours, and nothing new is waiting for you.", "", question]
         if any(box[key] for _, key in sections):
             lines += ["", "If you'd rather pick something up, here is what is around, put together from GitHub:"]
-    if week:
-        lines = [*week, "", *lines]
+    if day:
+        lines = [*day, "", *lines]
     for title, key in sections:
         if box[key]:
             lines += ["", f"{title}:"] + [f"- {line}" for line in box[key]]
@@ -239,8 +239,8 @@ def main():
     started = next((parse_time(run["created_at"]) for run in runs if str(run["id"]) == os.environ["GITHUB_RUN_ID"]), now)
     box = build(login, team, fetch_threads(team), last_look(runs, now, hour), now)
     names = [name for name, _, ceo in team.values() if not ceo]
-    week = hours.describe(os.environ["NAME"], names, hours.read_used(now))
-    prompt = write_prompt(box, is_open(started, runs, hour), week)
+    day = hours.describe(os.environ["NAME"], names, hours.read_used(now), now)
+    prompt = write_prompt(box, is_open(started, runs, hour), day)
     print(prompt)
     mark = secrets.token_hex(16)
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:

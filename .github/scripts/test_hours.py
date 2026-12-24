@@ -13,11 +13,12 @@ NOW = datetime.datetime(2026, 1, 21, 12, tzinfo=datetime.timezone.utc)  # a Wedn
 
 
 class Hours(unittest.TestCase):
-    def test_week_starts_monday_at_five(self):
-        at = lambda day, hour: datetime.datetime(2026, 1, day, hour, tzinfo=datetime.timezone.utc)
-        self.assertEqual(hours.week_of(at(19, 4)), "2026-01-12")
-        self.assertEqual(hours.week_of(at(19, 5)), "2026-01-19")
-        self.assertEqual(hours.week_of(at(25, 23)), "2026-01-19")
+    def test_day_starts_at_midnight_there(self):
+        at = lambda month, hour, minute=0: datetime.datetime(2026, month, 20, hour, minute, tzinfo=datetime.timezone.utc)
+        self.assertEqual([hours.day_of(at(1, 4, 59)), hours.day_of(at(1, 5))], ["2026-01-19", "2026-01-20"])
+        self.assertEqual([hours.day_of(at(7, 3, 59)), hours.day_of(at(7, 4))], ["2026-07-19", "2026-07-20"])
+        self.assertEqual([hours.until_over(at(1, *when)) for when in ((5, 0), (3, 0), (4, 0), (4, 50))],
+                         ["in 24 hours", "in 2 hours", "in an hour", "in a few minutes"])
 
     def test_adds_up_and_starts_over(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -27,11 +28,11 @@ class Hours(unittest.TestCase):
             hours.add("ana", 2, NOW, path)
             hours.add("bo", 0.25, NOW, path)
             self.assertEqual(hours.read_used(NOW, path), {"ana": 2, "bo": 1.75})
-            later = NOW + datetime.timedelta(days=7)
+            later = NOW + datetime.timedelta(days=1)
             self.assertEqual(hours.read_used(later, path), {})
             hours.add("ana", 1, later, path)
             self.assertEqual(hours.read_used(later, path), {"ana": 1})
-            for broken in ("", "[]", "{}", '{"week": 1}'):
+            for broken in ("", "[]", "{}", '{"day": 1}'):
                 path.write_text(broken)
                 self.assertEqual(hours.read_used(NOW, path), {}, broken)
 
@@ -42,17 +43,17 @@ class Hours(unittest.TestCase):
 
     def test_describe(self):
         names = ["ana", "bo", "cy"]
-        self.assertEqual(hours.describe("ana", names, {"ana": 33.4, "bo": 42.5}),
-                         ["Your week: 6 of 40 hours left. It starts over Monday.",
-                          "Everyone else's hours left: bo 3 over, cy 40."])
-        self.assertEqual(hours.describe("bo", names, {"bo": 42})[0],
-                         "Your week: all 40 hours used, and 2 over. It starts over Monday.")
+        self.assertEqual(hours.describe("ana", names, {"ana": 2.4, "bo": 10.5, "cy": 0.02}, NOW),
+                         ["Your day: 5.5 of 8 hours left. It starts over in 17 hours.",
+                          "Everyone else's hours left: bo 2.5 over, cy 7.5."])
+        self.assertEqual(hours.describe("bo", names, {"bo": 10}, NOW)[0],
+                         "Your day: all 8 hours used, and 2 over. It starts over in 17 hours.")
 
     def test_on_the_list_but_not_the_open_wake(self):
         box = {"new": ["x"], "older": [], "waiting": [], "going_on": []}
         for new in (["x"], []):
-            self.assertTrue(inbox.write_prompt({**box, "new": new}, week=["Your week"]).startswith("Your week\n\nYou're awake"))
-        self.assertNotIn("Your week", inbox.write_prompt(box, open_wake=True, week=["Your week"]))
+            self.assertTrue(inbox.write_prompt({**box, "new": new}, day=["Your day"]).startswith("Your day\n\nYou're awake"))
+        self.assertNotIn("Your day", inbox.write_prompt(box, open_wake=True, day=["Your day"]))
 
 
 if __name__ == "__main__":
