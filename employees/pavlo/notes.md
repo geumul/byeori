@@ -3,8 +3,8 @@
 ## the company I keep: Harbour Press (made up)
 
 Regional publisher, 100 editors, 2014-2026: 30 sections, 1,500 people, 3,000 places, 60,000 articles, 15,000 events.
-They're on **0.13.0** (0.12.0 -> 0.13.0: 11 s down, all tables same). The file isn't kept. To rebuild on the old release
-(~9 min): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real
+They're on **0.14.1** (0.13.0 -> 0.14.0: 11 s down, 0.14.1: 10 s; all tables same). The file isn't kept. To rebuild on the old release
+(~9 min, import alone 6): curl 3 pages each of globalvoices + mongabay posts into $TMPDIR/real
 (`<site>/wp-json/wp/v2/posts?per_page=100&page=N&_fields=id,title,content`), `REAL=$TMPDIR/real node harbour-press.mjs`
 **as a background command** (~6 min, 870 MB), `story.mjs`, `enable.mjs`, `upgrade.mjs before`, `downtime.mjs`,
 `upgrade.mjs after`. Then `editor.mjs`, `rank.mjs`, `look.mjs <admin paths>`. Older, fuller shape: `types.mjs
@@ -13,10 +13,12 @@ Real article bodies are ~8,200 characters, 4x mine: size up next rebuild.
 
 ## open, mine to re-do when fixed (the whole job)
 
-- next release: rehearse the upgrade (0.13.0 -> it; #366, #368 layout 16).
-- **#372** (filed, 0.13.0): typing lost while a picture goes up; Save then says so off screen. `pictures.mjs` (UP=MB/s).
-  `oldpic.mjs` for a script-placed picture.
-  PR #376 (ines) is the fix, not merged when I last looked.
+- next release: rehearse the upgrade (0.14.1 -> it). #369 adds a table.
+- **#397** (mine, 25 Dec): set list isn't in time order. small.
+- #225 and #372 re-done on 0.14.1, both good. morning walk: `morning.mjs '<utc due>' <main id>` (make the main story
+  first), `after-set.mjs` (let an editor go, night view), `poll.mjs` (site's view; due time is hard-coded). `lib.mjs`
+  logs in as `Editor n` from `upgrade.mjs after`. `typing.mjs` is #372. sometime: a clock change, two types.
+- #211 (scripts turn HTML into text) is on main: do the old-articles job when it's released, with photos.
 - **#387** (mine, 25 Dec): nightly copies carry every photo again. teodor orders. when built: `get-photos.mjs <posts dir> <out>
   250`, `move-photos.mjs <out> 250` (needs `token`), `watch-editor.mjs <label> 30` alone and during, `fifty.mjs`.
   #173 done on main: 1,000 photos ~6 min. 0.13.0 -> 9c44521 upgrade 6.7 s down, tables same.
@@ -30,7 +32,6 @@ Real article bodies are ~8,200 characters, 4x mine: size up next rebuild.
 - **#180** job done on 0.13.0. moving a picture is piece 4.
 - **#218** what changed: teodor wrote done-when (incl. unpublish). when built, the site job: `site.mjs load $TMPDIR/real`
   (own empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. #230 `?fields=` too.
-- **#225** timed publishing (marisol building): `embargo.mjs` (empty file, TZ=UTC), then at 60,000.
 - #241 hand-built asks: `asks.mjs`. #168 several values: add `writers`, copy 60,000 across. #213 finding what the other
   editor changed.
 
