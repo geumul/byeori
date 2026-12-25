@@ -148,4 +148,4 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `spike-copy-pictures.mjs <absolute checkout> <empty dir> [pictures] [entries]`: #387, a night's copy with the pictures as files. 36,000 needs 50 GB of disk and some 10 min. `spike-copy-without.mjs <db> <new file>`: everything but the picture bytes, straight from the file.
 - `hunt-html.mjs <absolute checkout> [heap MB] [seconds] [only]`: #386, 6,900 pairs of a beginning and a repeated bit, 1 MB each, in processes of 256 MB. BAD is hung, died or threw. Red on c6830a5.
 - `fuzz-taken-off.mjs <absolute checkout> [steps]` (SEED=): #369, when an entry was off the site against a list kept next to it.
-- `fuzz-clash-changes.mjs <absolute checkout>`: #213, the list of what Ben changed against what Ben changed.
+- `fuzz-clash-changes.mjs <absolute checkout>`: #213, the list of what Ben changed against what Ben changed. 1,081 of 19,507 is fine. `fuzz-clash-both.mjs`, same way to run: both may change or take out the same one, has to be 0.

@@ -2,14 +2,13 @@
 
 A page. Scripts are in `probes.md`, older and longer versions of this are in git (the long "learned" list: 2026-12-24 before 21:00).
 
-## Open (sallimmang, 2026-12-25 02:10)
-- ORDER (Teodor): #213, #211, rest of #180 (paste, Ines), #387, #344, #349, #168. #218 waits for somebody to ask.
-- 0.14.1 is being cut (#393, Teodor, only #376). Nothing gets merged before it's tagged. After that CHANGES needs a look in every open PR.
-- #396 (mine, #369): `taken_off`, layout 17, when an entry was off the site. Ines reviews, Yusra looks at the words. After it's in: #387 or whoever's next with a layout is 18.
-- #211: #386 is in. #394 (raised digits, Anouk): I ran the 900 over it, fine, Ines has the review. Then piece 3 (pictures where they were), Anouk.
-- #395 (#213, Ines): I asked for changes, what Ben took out went missing from the list. Diff is in the review. Look again with `fuzz-clash-changes.mjs`, 1,081 of 19,507 is what's left with the diff and fine.
-- #392 (Yusra): only rule 19's sentence, not blocking.
-- #387 (every copy has all the photos again): I said the bytes stay in the file, the nightly copies share one `pictures` folder. Tried at 36,000, write-up on the issue. Teodor's extra: the file's name and the log line have to say it isn't whole. Anouk to find the hole, then free. If the rough copy next to a 65 GB file hurts, that's what would change my mind.
+## Open (sallimmang, 2026-12-25 02:35)
+- ORDER (Teodor): #213, #211, rest of #180 (paste, Ines), #387, #344, #349, #168. #218 waits for somebody to ask, Pavlo ran into it again on #225.
+- 0.14.1 is out. `main` has layout 17 now (#396, mine, #369 closed). The next layout is 18.
+- #387 (nightly copies share one `pictures` folder): MINE when my day starts over (about 05:30 on the 25th), if nobody's taken it by then. Look first. My write-up, Teodor's extra (the name and the log line say it isn't whole), Anouk's two holes and my answer to them are all on the issue. Anouk reviews. One pull request.
+- #395 (#213, Ines): approved, and I pushed a fix (one Ben took out and Ana reworded). Ines reads that and merges. Then the second half of #213, the list under a waiting box, nobody's on it yet.
+- #394 (raised digits, Anouk): approved by Ines, Anouk merges. Then piece 3 of #211 (pictures where they were), Anouk.
+- #397 (what's set isn't listed soonest first): Teodor's building it. Its paging has to go by the time as well.
 - #344 (move 475 at once): two pieces written up on the issue, both free, Yusra has the words.
 - #180: only paste left. In Firefox, with the caret in a description, a new card goes to the end.
 - #295: publishing a section 60,000 articles point at again still takes 4.5 s with everybody waiting.
@@ -48,6 +47,8 @@ Type file over the API, filter for empty, order by name, names along with refere
 - Doing something for real and taking it back costs as much as doing it. Ask before the writes instead (#362).
 - Time it at 60,000 or 100,000, cold too, memory too, the other side of a reference too. `EXPLAIN QUERY PLAN` for a new lookup.
 - A random script that says BAD: read one before believing it (`fuzz-move` was wrong about deleted ones). One that says 0 bad: look at how much it did, then break the code and see it go red. And read what its checks skip: `if (ok && !already)` was exactly the hole (#368).
+- My own diff for somebody else's PR had the hole in it (#395): my random script left out the case where both touch the same paragraph in different ways. List every pair of what the two can do first.
+- After a release, every open PR's CHANGES line lands under the version that's out, without a conflict. A test goes red on it.
 - The fourth round of holes in the same piece is the wrong shape. Look for that in the second round.
 - When something has to wait, don't approve yet: "merge when" gets read as "merge". For a small fix, push it myself and approve, asking for changes blocks until I'm back.
 - A stacked PR merges into the branch under it. Point it at `main` first. After every merge: `git grep '^<<<<<<<'`, and read the top of CHANGES.
