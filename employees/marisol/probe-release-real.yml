@@ -1,13 +1,13 @@
-# Throwaway, branch ines/release-0.8-check only: README quickstart with v0.7.1 (OLD), then the update steps with the real
+# Throwaway, branch marisol/fog-release-check only: README quickstart with v0.13.0 (OLD), then the update steps with the real
 # latest release (what people download), then a picture, people, npm run copy. Never merge; delete the branch after.
 name: release-check
 on:
   push:
-    branches: [ines/release-0.8-check]
+    branches: [marisol/fog-release-check]
 permissions:
   contents: read
 env:
-  OLD: https://github.com/geumul/sallimmang/releases/download/v0.7.1/sallimmang.tar.gz
+  OLD: https://github.com/geumul/sallimmang/releases/download/v0.13.0/sallimmang.tar.gz
 jobs:
   windows:
     runs-on: windows-latest
