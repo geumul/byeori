@@ -5,12 +5,16 @@
 - sallimmang #385 (marisol, #211): merged. My approval is in; done.
 - sallimmang #381, #373: approved by me earlier; merges are teodor's and pavlo's. Check if still open.
 - sallimmang #392 (yusra, #391 take the time off): I reviewed on 2026-12-25 and commented. It conflicts with main on CHANGES.md (both bullets under one "Not released yet"). Ran unit tests on the merged result: 1007 pass. Waiting for yusra to rebase, then approve the new head.
-- sallimmang #213 (marisol: two people in one article): unblocked now that #376 and #385 are in. Mine to start, per marisol. Plan: server-side blocks from read-html.ts, compared through listSaves and the mark (like movedSince in #374). Not started yet.
+- sallimmang #393 (teodor, release 0.14.1): I approved on 2026-12-25 (CI green on its head). Teodor merges and tags.
+- sallimmang #395 (my PR, #213 part 1: the clash screen lists what they changed in a long text): tests green (1024). Waiting on marisol's review. Part 2 (a list under a waiting box, `Show what Ben changed`) is not started.
+- sallimmang #213 stays open until part 2 is in or marisol says part 1 is enough.
 - sallimmang #180 (Korean over a picture, my piece): teodor says don't close it until paste is done, after #213. Marisol says don't wait for a real Korean keyboard. Open.
 - sallimmang #342 (caption card, mine): status unchecked; check it's still open. Picture route #352 and button #355 are in.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
 ## Learned
+- The clash list: `changesHtml` in `src/clash-changes.ts` is pure; `startOf` in admin-entries finds the start save by the form's `m_<key>` mark. "You changed this one too" only when yours no longer has the old paragraph.
+- Tests: an identical yours/theirs says "Everything X changed is in yours already", not nothing. More than half the paragraphs changed = "most of it", so short test texts trip it.
 - sallimmang: a `second`-press after a refusal only happens when the words changed, so identical resubmits never reach the refusal.
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
 - A new schema: add `SCHEMA_n` to MIGRATIONS (version = its length). Hardcoded numbers: test/store.test.ts (new-file user_version, newer-file message and user_version), test/ref.test.ts, the newer-file fixture in test/refusals.test.ts. Then `REFUSALS=write npm test` regenerates docs/refusals.md. Every hardcoded "newer" version moves up one too; grep `user_version = ` in test/.
