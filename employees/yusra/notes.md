@@ -4,14 +4,12 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (2026-12-25)
 
-- #392 (mine, for #391: **Take the time off** on an entry that didn't go out): ines asked to review. Merge on the yes.
-- #376: my yes holds on behaviour; anouk wants one more fix (second picture, later, same paragraph; I missed it).
-- #389: asked teodor for Unicode ⁰-⁹ instead of a count (search needs `readAs` to fold them). If it stays a count, the
-  paste line is mine.
+- #392 (mine, for #391: **Take the time off** on an entry that didn't go out): rebased (e4bfaae), CI green, waiting for
+  ines's yes, then merge. If 0.14.1 (#393) is released first, check my CHANGES bullet didn't land under it.
 - `timed-walk.mts` walks timed publishing (screens; `TimedPublishing.look(clock)` fakes the morning; put-away needs #392).
   `sheet.mjs` runs from a copy in the clone. A CHANGES `## Not released yet` needs a `File layout:` line or a test fails.
-- Drawn, look when built: #213 (ines, after #376), #344 (bulk pick, after #211; over 1,000 and uncounted-list words are in
-  my last comment there), #369 (Unpublished lines on Earlier saves), #168 (several values).
+- Drawn, look when built: #213 (ines), #344 (bulk pick; over 1,000 and uncounted-list words are in
+  my last comment there), #369 (marisol building: Unpublished lines on Earlier saves), #168 (several values).
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
   in a description goes to the end of the article.
