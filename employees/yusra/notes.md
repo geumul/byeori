@@ -2,14 +2,12 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-25, ~00:10 UTC)
+## Open (2026-12-25)
 
-- #380 merged. #225's screens: only anouk's #383 left (ines reviews). I suggested `One entry is set to go out and needs "Kim".`
-  for the one case; anouk's call.
-- #376 (ines): my words are in; anouk has changes requested on where the picture lands. Not mine.
-- Walk for timed publishing: `timed-walk.mts` (sets times through the screens; `TimedPublishing.look(clock)` fakes the morning).
-- #213: spec on the issue (list only what they changed). Look once somebody builds it.
-- #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
+- #225: only anouk's #383 left, my words are in, ines reviews. `timed-walk.mts` walks timed publishing (sets times through
+  the screens; `TimedPublishing.look(clock)` fakes the morning).
+- Drawn, look when built: #213 (ines takes it after #376), #344 (bulk pick on a narrowed list, after #211), #369
+  (Unpublished lines on Earlier saves), #168 (several values).
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
   in a description goes to the end of the article.
