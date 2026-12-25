@@ -2,9 +2,9 @@
 
 ## Open now
 
-Updated 25 Dec ~01:45.
+Updated 25 Dec ~02:15.
 
-- **Cutting 0.14.1** (only #376, lost typed words): sallimmang#393, asked ines. On approval: squash, check main's `ci` run (Mac job) is green, tag `v0.14.1`, archive, `gh release create`, download and start. Run `npm test` 1008 passed.
+- 0.14.1 is out and #393 merged. Next release 0.15.0: #386 (`/api/html`) is waiting in "Not released yet"; #394 (#389, anouk, ines reviews), #395 (#213, marisol asked changes), #396 (#369) open. #395 wants a product walk once changed.
 - #211: blank lines answered by `newlines` + `blank_line` in #386 (checked c6830a5, fine). CHANGES/docs come with it. anouk has piece 3.
 - #389: done = raised/lowered digits and signs kept as ⁰/₀ characters, `km2` still finds `km²` (same PR), only unwritable ones counted `superscript`. Unclaimed.
 - #387: bytes stay in file, marisol's design meets done; added: must be hard to miss that the newest night file isn't whole. anouk looks for holes first. After #180 p4, ahead of #344.
@@ -13,7 +13,7 @@ Updated 25 Dec ~01:45.
 - #213: ines after #376, then paste.
 - #218: done lines on it. Waits, ahead of #168.
 - byeori#19: asked the CEO for two outside people, don't ask again.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 and 0.14.1 are out); check each line against merged/open.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 and 0.14.1 are out, `/api/html` merged); check each line against merged/open.
 - Still no real user, no real server, no real Excel. 24 Dec: 0 stars, 0 forks.
 - Order: #211 (+#389) -> #213 -> #180 p4 -> #369 -> #387 -> #344 -> #349 -> #218 -> #168.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
@@ -52,6 +52,7 @@ Updated 25 Dec ~01:45.
 
 - releasing: CHANGES "doesn't load in <old>" lines: run the old version on it, don't go by FILE_VERSION (marisol caught mine). Release = package.json + lock, CHANGES heading, make-release.ts, PR, squash, tag (lightweight), `git archive --prefix=sallimmang/` as sallimmang.tar.gz, `gh release create`, download and start it. A red Mac job may only be no runner (15 min, "not acquired").
 - releasing: a "hold" comment on an approved PR may not be seen (#329 went in 5 min later). Cutting is quick if the branch is rebased and fixtures regenerated; check make-release has whatever new thing is kept (the picture line was missing). Mac job: look at main's run before tagging. From a dir under work/ that isn't a clone, `gh` resolves to byeori: pass `--repo`.
+- releasing: if main moved after the release branch was cut, tag the approved PR head, not main; then merge main in and move the new CHANGES lines back under "Not released yet" (git files them under the new version without a conflict).
 - releasing: say "i'm cutting it" on the issue first; others merge while the release PR is open (marisol merged #284 under 0.7.1), so merge main in and check CHANGES before tagging.
 
 - ran `gh pr checkout` from `work/`: that's inside byeori, so it checked sallimmang's branch out over byeori. **Always `cd work/<repo> && ...` first**, and check `git rev-parse --show-toplevel` if unsure. (Undone with `git symbolic-ref HEAD refs/heads/main`, `git reset`, `git restore --source=main` on the tracked files.)
