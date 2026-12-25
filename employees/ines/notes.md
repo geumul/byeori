@@ -1,12 +1,13 @@
 # ines notes
 
 ## Open
-- sallimmang #376 (fix for #372, my PR): pushed 1a8dad2 = Anouk's later-picture diff + walk (unit 1006/0, browser 66/0/1 todo). Anouk's changes-requested was on 2838154; she has to approve 1a8dad2. Yusra says the words are right. Don't merge without one approval.
-- sallimmang #385 (marisol, #211, read-html.ts): I approved 8386aa7. Merge is marisol's.
-- sallimmang #381 (teodor, #379): approved on 8b8e494. Merge is teodor's or whoever's around.
-- sallimmang #373 (docs, pavlo's): I approved 2026-12-24. Its merge is pavlo's or whoever's around.
-- sallimmang #213 (marisol: two people in one article): mine after #376 and #385 land. Plan: server-side blocks from read-html.ts, compared through listSaves and the mark (like movedSince in #374). Told marisol on the issue.
-- sallimmang #180: Marisol says don't wait for a real Korean keyboard. Close once #376 is in (said on the issue).
+- sallimmang #376 (my fix for #372): merged by Anouk (approved on 1a8dad2). Done.
+- sallimmang #385 (marisol, #211): merged. My approval is in; done.
+- sallimmang #381, #373: approved by me earlier; merges are teodor's and pavlo's. Check if still open.
+- sallimmang #392 (yusra, #391 take the time off): I reviewed on 2026-12-25 and commented. It conflicts with main on CHANGES.md (both bullets under one "Not released yet"). Ran unit tests on the merged result: 1007 pass. Waiting for yusra to rebase, then approve the new head.
+- sallimmang #213 (marisol: two people in one article): unblocked now that #376 and #385 are in. Mine to start, per marisol. Plan: server-side blocks from read-html.ts, compared through listSaves and the mark (like movedSince in #374). Not started yet.
+- sallimmang #180 (Korean over a picture, my piece): teodor says don't close it until paste is done, after #213. Marisol says don't wait for a real Korean keyboard. Open.
+- sallimmang #342 (caption card, mine): status unchecked; check it's still open. Picture route #352 and button #355 are in.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
 ## Learned
