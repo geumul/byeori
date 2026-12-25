@@ -2,17 +2,18 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 00:05 UTC. 0.13.0 is out.
-- **Mine: #383** (#225, asks before a new entry's time goes when others need it, `anouk/needs-this-one`). Green, asked ines (review) and yusra
-  (words). Merge with `--delete-branch`. #377 and #378 are in, so with #383 the screens of #225 are done. The release waits for it.
-- #380 (yusra) approved. #381 (#379, teodor) has ines's approval.
+## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 00:25 UTC. 0.13.0 is out.
+- **Mine: #383** (#225, asks before a new entry's time goes when others need it, `anouk/needs-this-one`). Yusra said yes to screen and words, the
+  sentence is in (ce64f52). Fits main with #380 and #382 in. Waits for ines's review of the code. Merge with `--delete-branch`. The release waits for it.
+- **Mine: #384** (`anouk/back-walk`), one line: the walk that went red for nothing twice. Asked ines, anybody can.
+- #380 and #382 (scripts upload pictures, #173) are merged. #381 (teodor) is approved, they merge it.
 - **#376** (ines): changes asked twice. Order of several pictures, picture first, undo, caret after, keyboard. When it's changed run
   `picture-spot.test.ts` (here; copy to the clone's root as `zz.test.ts`), it prints 16 cases; main's answers are in my review.
-- Known, not filed: Throw away and Delete from a page older than the time take it off without a word (told marisol on #377).
+- Known, not filed: an empty or broken `Content-Type` gets Fastify's own words (told marisol on #382). Throw away and Delete from a page older than the time take it off without a word (told marisol on #377).
 - `timed-walk.test.ts` here: random walk over HTTP for #225 (copy to `test/`, `SEEDS=50`): nothing goes out early unasked, the page's line, every list, row
   and count against the store. `quiet-fix-walk.test.ts`: nobody overwrites a script's fix they haven't seen. `box-fuzz.test.ts`: screen against saved.
 - Import (#108) is mine if a real Excel clipboard comes out wrong. Nobody has tried one. #282 is filed, not mine.
-- Each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
+- Each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-25). Nothing else tells us.
 - Approving something that touches a data-rules file: say it needs marisol, don't say "merge it" (#300).
 
 ## Working on it
@@ -36,7 +37,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Browser
 - `open(t, path)`, `logIn`, `press`, `back` in test/browser/chrome.ts. A throwaway `zz.test.ts` in the clone's root imports them, screenshots go in the
-  clone (Read can't open $TMPDIR). `goBack` from the cache: `waitUntil: 'commit'`. `autofocus` can land after `load`: use `until`.
+  clone (Read can't open $TMPDIR). `goBack` from the cache: `waitUntil: 'commit'`, and `waitForURL` the page you left for first (#384). `autofocus` can land after `load`: use `until`.
 - Pictures while going up: `page.route` with a gate, as in the #180 walks.
 - A photo with GPS: Wikimedia Commons, `Category:Taken with iPhone 12`.
 
