@@ -44,7 +44,36 @@ const cases: Record<string, string> = {
   ignored: '<h2>' + '<span style="mso-list:Ignore">'.repeat(480) + '1' + 'a '.repeat(490000),
   tablesNl: '<table><tr><td>'.repeat(120) + 'x\n\n'.repeat(330000),
   tablesBig: '<table><tr><td>'.repeat(160) + 'x'.repeat(990000),
+  // Pictures (#211): each comes along, `pics` below says so. Run these with `long` too, and an `nl`.
+  img: many('<img src=/a.jpg>'),
+  imgAll: Array.from({ length: 60000 }, (_, i) => `<img src=${i}>`).join(''),
+  imgRel: '<img src=a>'.repeat(90000),
+  frames: '<figure><img src=/a.jpg><figcaption>'.repeat(240) + 'x'.repeat(900000),
+  framesFlat: '<figure><img src=/a.jpg><figcaption>x</figcaption></figure>'.repeat(16000),
+  framesOut: '<figure>'.repeat(480) + '<img src=/a.jpg><figcaption>x</figcaption>'.repeat(20000),
+  framesWp: '<div class=wp-caption><img src=/a.jpg><div class=wp-caption-text>'.repeat(160) + '<p>x'.repeat(90000),
+  framesTwo: '<figure><img src=/a.jpg><img src=/a.jpg><figcaption>'.repeat(160) + '<p>x'.repeat(90000),
+  framesTable: '<figure><img src=/a.jpg><figcaption><table><tr><td>'.repeat(80) + '<p>x'.repeat(90000),
+  imgInLink: '<a href="https://a.example/' + 'p'.repeat(400000) + '">' + '<img src=/a.jpg>'.repeat(30000),
+  imgInLinkP: '<a href="https://a.example/' + 'p'.repeat(4000) + '">' + '<p><img src=/a.jpg>'.repeat(30000),
+  capLink: '<figure><img src=/a.jpg><figcaption><a href="https://a.example/' + 'p'.repeat(400000) + '">' + 'a<b>b</b>'.repeat(40000),
+  capBr: '<figure><img src=/a.jpg><figcaption>' + 'a<br>'.repeat(99000),
+  capNl: '<figure><img src=/a.jpg><figcaption>' + 'a\n\n'.repeat(300000),
+  capPre: '<figure><img src=/a.jpg><figcaption><pre>' + 'a\n\n'.repeat(300000),
+  srcset: '<img srcset="' + 'a 1w,'.repeat(190000) + '">',
+  srcsetCommas: '<img srcset="' + ','.repeat(990000) + '">',
+  srcsetCommas2: '<img srcset="' + 'a' + ','.repeat(990000) + '">',
+  srcsetWords: '<img srcset="' + 'a '.repeat(490000) + '">',
+  srcsetMixed: '<img srcset="' + 'a, '.repeat(330000) + '">',
+  srcSpaces: '<img src="' + ' '.repeat(990000) + 'a">',
+  alt: '<img src=/a.jpg alt="' + '[ '.repeat(490000) + '">',
+  altBig: '<img src=/a.jpg alt="' + 'x '.repeat(2000) + '">'.repeat(1) + '<img src=/a.jpg>'.repeat(50000),
+  href: '<a href="' + '.jpg'.repeat(240000) + '?">x<img src=/a.jpg></a>',
+  hrefHash: '<a href="' + '?#'.repeat(480000) + '">x<img src=/a.jpg></a>',
+  listImg: '<ul><li>' + '<img src=/a.jpg>'.repeat(60000),
+  tablesImg: '<table><tr><td>'.repeat(120) + '<img src=/a.jpg>'.repeat(60000),
+  pictureDeep: '<picture>'.repeat(480) + '<img src=/a.jpg>'.repeat(60000),
 };
 const started = performance.now();
-const made = fromHtml(cases[process.argv[2]!]!, { site: process.argv[4] === 'long' ? 'https://a.example/' + 'q'.repeat(Number(process.argv[5] ?? 450000)) + '/' : 'https://a.example/', newlines: process.argv[3] === 'nl' });
+const made = fromHtml(cases[process.argv[2]!]!, { site: process.argv[4] === 'long' ? 'https://a.example/' + 'q'.repeat(Number(process.argv[5] ?? 450000)) + '/' : 'https://a.example/', newlines: process.argv[3] === 'nl', pictures: new Map([['https://a.example/a.jpg', 'A'.repeat(32)]]) } as object);
 console.log(process.argv[2], performance.now() - started | 0, 'ms', made.ok ? 'OK' : made.reason, process.memoryUsage().rss / 1e6 | 0, 'MB');

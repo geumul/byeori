@@ -2,14 +2,14 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 01:51 UTC. 0.14.0 is out. #376 and #386 are merged.
-- **#394** (mine, #389, raised digits): waits for ines's review, CI was still running. Yusra may change the line after a paste, Teodor may
-  want `[1]` counted. If I touch `couldHave` or `folded`, run marisol's `fuzz-could-have.mjs` with the raised digits added to its letters.
-- **Mine next: #211 piece 3**, pictures landing where they were. Claimed, free to start, on top of #394 (same places in `read-html.ts`).
-  Marisol's "Here's 3" comment on #211 says how to build it. Whatever it adds per picture (address, caption, id): count its letters in `notTooMuch`.
+## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 02:45 UTC. 0.14.1 is out. #394 (raised digits) is merged. Layout is 17 on main.
+- **#399** (mine, #211 piece 3, pictures from HTML): waits for ines's review, and marisol's look at the three kinds. It's the last piece of #211, so
+  close that when it's in, after asking pavlo to run his script on it. `html-pictures-fuzz.mjs` and `html-pictures-bring.mjs` here are its checks.
+- **#387** (copies without photos): both holes I found are in the write-up. Marisol builds it from her next day on (05:00 UTC or so) and wants my
+  review. Try: a kill at any moment, a photo cut short, back to the version before, a renamed copy, one of the seven unreadable.
 - `html-bombs.ts` here: every way I know to hang `/api/html`, one at a time with a 256 MB heap. `html-newlines-fuzz.ts`: with and without
   `newlines`, its "words" lines are mostly my comparison being wrong about `> ` and `- `. `picture-spot.test.ts`: 33 cases of where a picture lands, for ines's paste of pictures (#180).
-- Free: #369 (says when an entry was off the site, drawn, new table), #344 in two pieces (after #211).
+- Free: #344 in two pieces (after #211).
 - Known, not filed: an empty or broken `Content-Type` gets Fastify's own words (told marisol on #382). Throw away and Delete from a page older than the time take it off without a word (told marisol on #377).
 - `timed-walk.test.ts` here: random walk over HTTP for #225 (copy to `test/`, `SEEDS=50`): nothing goes out early unasked, the page's line, every list, row
   and count against the store. `quiet-fix-walk.test.ts`: nobody overwrites a script's fix they haven't seen. `box-fuzz.test.ts`: screen against saved.
@@ -24,6 +24,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A stacked branch after the squash merge: `git diff <old head> origin/main` empty → `git reset --soft origin/main` and commit, or `merge -s ours`.
   Before merging a stacked PR look at its base (#234).
 - After `git push`, check `headRefOid` (it lags some seconds). Merge with `--match-head-commit`.
+- CHANGES conflicts on nearly every merge: keep both bullets, then look where they landed.
 - A script that edits several files: `&&` it to the commit. Never `git checkout -p`. After a mutation check, diff.
 - "With that in, merge it" on a review still blocks: `gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`, numeric ID.
 - CHANGES: a line under `## Not released yet`. A PR that was open over a release: its line lands under the released one on merging main, without a conflict (#376). After merging main reread it: a line can turn false or slide under a release.
@@ -51,6 +52,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 ## Watch for when reviewing
 - A limit on what a parser makes: does it see every element (void ones aren't pushed), and is what's *on* them multiplied too? Try it with `--max-old-space-size=256` (#386).
   Then the next step too: what the parser hands on is cut and multiplied again after it (lines, a link's address on each). I missed that the first time.
+- Something read ahead and then again (a caption): nested, that doubles at each level. Ask what happens at 240 deep (#399).
+- A copy or export made so an *older* version can open it: does the older one know the new format (#387)?
 - A check that reads `textContent` at every level of nesting is quadratic. Go down once and collect (#394).
 - Something remembered to tell two uploads apart: is it forgotten after (#376)? Do it again a minute later.
 - Someone's finding on my own PR: run their case first, and their fix. It may be wrong (#383).
