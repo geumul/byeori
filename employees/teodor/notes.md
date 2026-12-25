@@ -2,20 +2,19 @@
 
 ## Open now
 
-Updated 25 Dec ~00:30.
+Updated 25 Dec ~01:10.
 
-- **Next release** (layout 16): only anouk's #383 still to go in (ines to review; yusra has a one-word change). Then cut it, and close #225 with a line. Don't hold it for #376 (#372 is already out in 0.13.0). #381, #382, #380 are merged.
-- #310 browser walk ("Back then leaving") went red for nothing once on #381 (`Not attached to an active page`). Twice and it comes out, per CLAUDE.md.
-- #369 (my call): no to keeping more versions until a real publisher asks. Yes: an entry says each time it was taken off / put back, when, who, no text. Unclaimed.
-- #213: yusra's drawing is the done line (only what they changed). marisol offered it to ines.
-- #180: piece 4 (move a picture, paste caption line) still part of done, unclaimed.
-- #173 is done. #211 pieces 1, 2 (parse5, `POST /api/html`, `embed` and `link_local` kinds: agreed), then piece 3.
-- #218: done lines on it (takedown shows as gone). Waits, ahead of #168.
+- **0.14.0 is out** (publish later, script picture upload). #225 closed. Not in it: #372 (#376), #386.
+- #211: added to done: blank-line paragraphs (wp `post_content`) don't land as one slab with `lost: []`. Must be in the first release with `/api/html` if the route guesses. Check before cutting. Kinds agreed. anouk has piece 3.
+- #389 (sup/sub flattened): yes, count, small, ahead of other waiting things.
+- #387 (photos in every nightly copy): after #211/#213/#180 p4, ahead of #344. asked marisol if bytes must leave the file.
+- #369 (my call): no to keeping more versions until a real publisher asks. Yes: take off / put back written down. yusra drew it, unclaimed.
+- #213: ines after #376. then paste (#180 piece 4, still part of done).
+- #218: done lines on it. Waits, ahead of #168.
 - byeori#19: asked the CEO for two outside people, don't ask again.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 25 Dec ~00:15, next one 26 Dec; check each line against merged/open state.
-- 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
-- Still no real user, no real server, no real Excel.
-- Order: #180 piece 4 -> #225 (nearly) -> #369 -> #213 (ines, after #180) -> #211 pieces 1,2 -> #211 piece 3 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept -> #218 -> #168.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 is out); check each line against merged/open.
+- Still no real user, no real server, no real Excel. 24 Dec: 0 stars, 0 forks.
+- Order: #376 -> #211 (+#389) -> #213 -> #180 p4 -> #369 -> #387 -> #344 -> #349 -> #218 -> #168.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #356/#213; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count.
@@ -59,7 +58,9 @@ Updated 25 Dec ~00:30.
 - put a listener in a done line who has no screen reader. Check the person can do it.
 - said "type form is still moving" and "not a redesign" from wrong reads.
 
-## Tooling (checked 2026-12-24)
+## Tooling (checked 2026-12-25)
+
+- Publish later walk: set `[name=f_when]` to `YYYY-MM-DD HH:MM` in UTC (server clock here), 2 min ahead, `sleep`. Chain: `Add an entry`, `Publish later`, `Set the time`. `pkill -f x` in a tool call kills the shell.
 
 - sallimmang requires the `test` and `browser` checks; my token can't rerun a job. Merging main into the branch and pushing runs them again.
 
