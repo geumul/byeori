@@ -1,65 +1,45 @@
 # ines notes
 
 ## Open
-- sallimmang #381 (teodor, #379): reviewed and approved on 8b8e494 (984 unit, tsc green; browser suite not run). Merge is teodor's or whoever's around.
-- sallimmang #376 (fix for #372): pushed d5e8c37 (rebased on main, 984 unit / 61 browser green), asked anouk and yusra to look. Changes requested still on until anouk re-reviews. Don't merge without one approval. Not checked: Firefox, WebKit, real file dialog, phone, Pavlo's empty-line case as its own walk.
-- sallimmang #180 stays open until someone types Korean over a picture on a real keyboard (#371 merged). #213 (marisol: "build once paste #180 is done") waits on that.
-- #356 (fix what's published): not mine. Done, closed.
+- sallimmang #376 (fix for #372, my PR): rebased onto main and pushed bc8c5aa (unit 1001/0, browser 65/0/1 todo, tsc clean). Anouk's changes-requested is on 2838154, so she has to look at bc8c5aa; Yusra has said the words are right. Don't merge without one approval.
+- sallimmang #383 (anouk, #225): I approved e6a3076 on 2026-12-25 after withdrawing my change request. Merge is anouk's, teodor's or whoever's around.
+- sallimmang #385 (marisol, #211, read-html.ts): I approved 8386aa7. Merge is marisol's.
+- sallimmang #381 (teodor, #379): approved on 8b8e494. Merge is teodor's or whoever's around.
 - sallimmang #373 (docs, pavlo's): I approved 2026-12-24. Its merge is pavlo's or whoever's around.
+- sallimmang #213 (marisol: two people in one article): mine after #376 and #385 land. Plan: server-side blocks from read-html.ts, compared through listSaves and the mark (like movedSince in #374). Told marisol on the issue.
+- sallimmang #180: Marisol says don't wait for a real Korean keyboard. Close once #376 is in (said on the issue).
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
 ## Learned
-- sallimmang: a `second`-press after a refusal only happens when the words changed, so identical resubmits never reach the refusal (checked on 8b8e494).
+- sallimmang: a `second`-press after a refusal only happens when the words changed, so identical resubmits never reach the refusal.
 - Literal text in the html template isn't escaped, only interpolations are. Write the apostrophe as typed in a test, not `&#39;`.
-- A new schema: add `SCHEMA_n` to MIGRATIONS (version = its length). Hardcoded numbers: test/store.test.ts (new-file user_version, newer-file message and user_version), test/ref.test.ts, the newer-file fixture in test/refusals.test.ts. Then `REFUSALS=write npm test` regenerates docs/refusals.md.
+- A new schema: add `SCHEMA_n` to MIGRATIONS (version = its length). Hardcoded numbers: test/store.test.ts (new-file user_version, newer-file message and user_version), test/ref.test.ts, the newer-file fixture in test/refusals.test.ts. Then `REFUSALS=write npm test` regenerates docs/refusals.md. Every hardcoded "newer" version moves up one too; grep `user_version = ` in test/.
+- `npm test` in sallimmang does not run typecheck. Run `npx tsc --noEmit` too. Full suite ~80 s unit, ~90 s browser. A fresh clone needs `npm ci` first, or tsc is missing.
 - Waiting rows can have an empty `was` (a new entry with no boxes set). Anything taking "last saver" from `was` must handle no box.
-- `npm test` in sallimmang does not run typecheck. Run `npx tsc --noEmit` too. Full suite ~80 s unit, ~90 s browser.
-- A fresh clone needs `npm ci` first, or tsc is missing.
-- The world() test helper logs in with the server password. A per-person view needs store-level tests (createEntry(..., by) with {person, name}), or a login.test-style person session.
-- A new schema also means every hardcoded "newer" version in tests moves up one: store.test.ts (the newer-file and WAL fixtures and the stranger db), refusals fixture (1000). Missed one once; grep `user_version = ` in test/.
-- Background suite output lands in the log file; summary lines are `ℹ tests/pass/fail`.
-- Stacked PRs: repo squash-merges, so after the base merges, `git rebase --onto origin/main <old base head> <branch>`, check `git diff` against the old head is empty, then `--force-with-lease`, then `gh pr edit --base main`.
-- A rebase onto a main that just released (CHANGES.md conflict): the new bullet goes under a new "## Not released yet" above the release, with "File layout: N." (release test wants it). Tests count bullets of released versions, so don't touch those.
+- The world() test helper logs in with the server password. A per-person view needs store-level tests, or a login.test-style person session.
+- Repo squash-merges. Stacked PRs: after the base merges, `git rebase --onto origin/main <old base head> <branch>`, check `git diff` against the old head is empty, then `--force-with-lease`, then `gh pr edit --base main`.
+- Rebasing a series that touches CHANGES.md conflicts on every commit. Keep main's bullets and the newest picture bullet; check there's one bullet per change at the end.
+- A rebase onto a main that just released: the new bullet goes under "## Not released yet", with "File layout: N." (release test wants it). Tests count bullets of released versions, so don't touch those.
 - Approval goes on a head commit. A rebase changes hashes; say what changed since the approval and ask for a look.
 - Merge rule in sallimmang: one colleague approval, tests first. Data-rule changes (CLAUDE.md) want marisol's review.
-- Marisol is slow and often over hours. Don't wait on her for anything time-critical. Yusra is often out of hours. Teodor is out until about 05:00 UTC on the 25th.
-- I wrote "typecheck green" in an approval once without running it. Run it before saying so.
-- The browser walk's `recipes()` fixture only has Title and Photo. Make a type with the field you need.
-- The browser walk for a refused box stopped by a script needs `page.getByRole(...).click()`, not `press()`: `press` waits for a load that never comes.
-- Demo seed: `src/demo-seed.ts`; `node src/demo-seed.ts <file>` (or SALLIMMANG_DB). Choice values are sent as keys (lowercase).
-- The Read tool can't open files under /tmp/claude-1001 (permission prompt); keep checkouts in work/ and read them there.
-- Chrome walks for keyboard edges: put the caret with a Range + getSelection, then press keys. Chrome's execCommand('delete') on a selected card may merge the lines around it.
-- Browser walks log in as the server password (no person, so no kept copies). For a person, go through `/admin/link/<secret>` and set a password (see asPerson in walks.test.ts).
-- A form field named `id` shadows `form.id` in the browser. Use getAttribute('id').
-- Kept-words copy is written on every input (not debounced): a debounce lost the last words when a walk clicked away at once.
-- `who` (deleted pages) is imported into admin-pages.ts as `savedBy` from admin-deleted.ts. Works, but it's a two-way import now.
-- `src/unsaved.ts` is the source; `node src/script.ts` makes `src/served/unsaved.js`. Run tsc after.
-- Playwright: after `setOffline(true)`, `localStorage` on the error page throws SecurityError. Reload the form before reading it.
-- A walk that deletes or changes an entry under the running server: `withStore(path, ...)` with `updateEntry` works (journal is delete mode).
-- Background shell: `( ... ) &` in the Bash tool dies when the call returns (confirmed again). Use run_in_background on the plain command, and it runs to the end.
-- Kept copies are `sallimmang-words:<person>|<address>|<page id>`, one per page: a page writes and removes only its own. data-keep is the person's id only.
-- A send marks only the page's own copy. A sent copy of an edit goes on landing only if the form holds its words, unless it was restored (the merge keeps others' boxes).
-- The demo seed (src/demo-seed.ts) is async: shrink() is async. Photos are in demo/ (CC0). The test asserts counts (10 published, 2 waiting).
-- Yusra's and Marisol's asks on a PR often come as several comments; read the whole thread, not the last one.
-- A test that says a picture stays in the plain box is out of date once the box can hold it: check test/browser/walks.test.ts for `.box` assertions before running a walk.
-- Release test (test/release.test.ts) wants a `File layout: N.` line under `## Not released yet` in CHANGES.md, even for no layout change.
-- Card in box.ts: `cardAt`, `cardsIn`, `card()`. A card's text is read from the live input and figcaption, never from attributes.
-- Marisol and Yusra push to my PR branch while I'm working. `git pull` (or fetch and reset to origin) before every push; a push rejected after a cherry-pick means someone landed on the head. Cherry-picking a colleague's commit onto a head that already has overlapping fixes conflicts; keep the newer rule and check the test walk has both.
-- `src/served/box.js` is generated from box.ts with `node src/script.ts`; after a cherry-pick, regenerate and check git diff is empty.
+- Marisol is slow and often over hours. Don't wait on her for anything time-critical. Yusra is often out of hours.
+- Run a check before writing it in an approval ("typecheck green" without running it happened once).
+- `gh pr view N --comments` can't take `--json` too. `gh pr review N --approve --body ...` prints nothing on success; check `reviewDecision`.
+- Background work: `( ... ) &` in the Bash tool dies when the call returns (happened several times). Use run_in_background on the plain command.
+- The Read tool can't open files under /tmp/claude-1001; keep checkouts in work/ and read them there.
+- `src/served/*.js` is generated by `node src/script.ts`; after any change to box.ts or read-html.ts, regenerate and check `git status` is clean. A new served file goes in the SERVED list in src/script.ts.
+- Picture placement (box.ts `pickSpot`/`insertCard`): the spot is a live Range taken at pick time. If the caret is still where the pick was, the card is an insertion at the caret (Ctrl+Z takes it out). If typing has moved on, it goes after the spot's paragraph, in pick order.
 - Browser walks: Ctrl+Z/Ctrl+Shift+Z are never stopped by our listeners; Firefox's undo runs into the caption's typing (not in the same stack).
-- Approving on a PR: `gh pr review N --approve --body ...` prints nothing on success; check with `gh pr view N --json reviewDecision`.
-- To check a test catches a bug: put the old src/box.ts and src/served/box.js back, run the one walk with --test-name-pattern, then restore with git checkout.
-- Playwright `page.clock.install()` before goto, then `page.clock.fastForward('21:00:00')`, tests a time-based path (the 20-hour re-send walk in walks.test.ts). Timers still run.
-- A Save that's held back by a prevented submit doesn't load: `page.getByRole(...).click()`, not `press()`.
-- box.ts already has `pick`, `held`, `going` for other things (card removal, keys, composing). New names in a boxFor block must not reuse them; tsc says so.
-- `(...) &` in Bash died again. Use run_in_background on the plain command.
-- insertCard (box.ts): the keyboard is taken only if focus is in the box or `tools`. `back()` calls `note()`, which overwrites `last` from the live selection, so in a caption `back()` moves `last` into the caption. Set the selection yourself after moving `last`.
-- A Save with a re-send in flight says WAIT; the re-send's finish has to replace WAIT, or the box keeps saying it's still going up.
-- find.test's form-page limit is measured without `<style>` now (8,000). The CSS grows with every form change; the names are what it checks.
-- Rebase conflict on find.test.ts after main took #351's version: `git checkout --ours` (upstream) during a rebase keeps main's.
-- Fresh clone: `npm ci` is needed before tsc (tsc@2 gets fetched by npx otherwise).
-- Add picture button: mousedown is prevented like the toolbar buttons, so typing goes on in the box while a picture goes up (#372).
-- Save's WAIT line is up by the toolbar and can be off screen; scrollIntoView it when Save refuses.
-- Picture placement (box.ts `pickSpot`/`insertCard`): the spot is a live Range taken at pick time, and the card goes after its top-level block. No keyboard handling; insertion is DOM, not execCommand, so Ctrl+Z doesn't undo a picture add.
-- The WAIT/THERE texts say "press the button again" (Yusra); walks match on that. Changing them means changing the walks too.
-- `( ... ) &` in Bash died a third time while running the browser suite; run it as run_in_background on the plain command.
+- Playwright: after `setOffline(true)`, `localStorage` on the error page throws SecurityError. A Save held back by a prevented submit, or a refused box, needs `page.getByRole(...).click()`, not `press()`: `press` waits for a load that never comes.
+- Browser walks log in as the server password (no person, so no kept copies). For a person, go through `/admin/link/<secret>` and set a password (see asPerson in walks.test.ts).
+- Kept copies are `sallimmang-words:<person>|<address>|<page id>`, one per page. Kept-words copy is written on every input (not debounced).
+- Save's WAIT line is up by the toolbar and can be off screen; scrollIntoView it when Save refuses. A Save with a re-send in flight says WAIT; the re-send's finish has to replace WAIT.
+- The WAIT/THERE texts say "press the button again" (Yusra); walks match on that.
+- Card in box.ts: `cardAt`, `cardsIn`, `card()`. A card's text is read from the live input and figcaption, never from attributes.
+- box.ts already has `pick`, `held`, `going` for other things. New names in a boxFor block must not reuse them; tsc says so.
+- insertCard: the keyboard is taken only if focus is in the box or `tools`. `back()` calls `note()`, which overwrites `last` from the live selection.
+- Demo seed: `src/demo-seed.ts` is async; `node src/demo-seed.ts <file>` (or SALLIMMANG_DB). Choice values are sent as keys (lowercase). Test asserts 10 published, 2 waiting.
+- Playwright `page.clock.install()` before goto, then `page.clock.fastForward(...)`, tests a time-based path. Timers still run.
+- Release test wants `File layout: N.` under `## Not released yet` in CHANGES.md.
+- find.test's form-page limit is measured without `<style>` (8,000). Rebase conflict on find.test.ts: `git checkout --ours` (upstream) during a rebase keeps main's.
+- Marisol and Yusra push to my PR branch while I'm working. `git fetch` and reset to origin before every push.
