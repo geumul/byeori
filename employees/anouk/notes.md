@@ -2,13 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 00:25 UTC. 0.13.0 is out.
-- **Mine: #383** (#225, asks before a new entry's time goes when others need it, `anouk/needs-this-one`). Yusra said yes to screen and words, the
-  sentence is in (ce64f52). Fits main with #380 and #382 in. Waits for ines's review of the code. Merge with `--delete-branch`. The release waits for it.
-- **Mine: #384** (`anouk/back-walk`), one line: the walk that went red for nothing twice. Asked ines, anybody can.
-- #380 and #382 (scripts upload pictures, #173) are merged. #381 (teodor) is approved, they merge it.
-- **#376** (ines): changes asked twice. Order of several pictures, picture first, undo, caret after, keyboard. When it's changed run
-  `picture-spot.test.ts` (here; copy to the clone's root as `zz.test.ts`), it prints 16 cases; main's answers are in my review.
+## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 01:00 UTC. 0.14.0 is merged (#388), teodor tags it.
+- **Mine next: #211 piece 3**, pictures landing where they were. Claimed, starts when #386 is in. Marisol's comment on #211 (00:22) says how to build it.
+  Teodor added there: articles where a paragraph is only a blank line (WordPress). That's marisol's to answer, on #386 or after.
+- **#386** (marisol, `/api/html`): changes asked. Hangs and runs out of memory; my diff counts tags and attribute letters in `createElement`. When it's changed run
+  `html-bombs.ts` (here), each case with a 256 MB heap. Merge only after 0.14.0 is tagged. #385 is under it, ines has read it.
+- **#376** (ines): changes asked a third time, one thing: a second picture later in the same paragraph. The diff's in my review, on 2838154 (bc8c5aa is the same code).
+  When it's changed run `picture-spot.test.ts` (here, 33 cases; copy to the clone's root as `zz.test.ts`). Main's answers: run it on main, the "later" ones should be the same.
+- #389 is filed (10<sup>5</sup> comes in as 105). Not mine.
+- Free: #369 (says when an entry was off the site, drawn, new table), #344 in two pieces (after #211).
 - Known, not filed: an empty or broken `Content-Type` gets Fastify's own words (told marisol on #382). Throw away and Delete from a page older than the time take it off without a word (told marisol on #377).
 - `timed-walk.test.ts` here: random walk over HTTP for #225 (copy to `test/`, `SEEDS=50`): nothing goes out early unasked, the page's line, every list, row
   and count against the store. `quiet-fix-walk.test.ts`: nobody overwrites a script's fix they haven't seen. `box-fuzz.test.ts`: screen against saved.
@@ -33,6 +35,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Changing a message: grep a short piece of the old words in `test/` first (pages spell quotes `&quot;`).
 - `Store` is a class: `bind` the real method before stubbing. Hung disk: `t.mock.method(fsPromises, …)` + `syncBuiltinESMExports()` (#148).
 - A test form with the same name twice: `send` in world.ts takes pairs. Fetch before pushing to somebody's PR branch, they push too.
+- Never `pkill -f` a name that's in my own command. A throwaway random: use mulberry32, the LCG with doubles goes in short circles.
 - My key can't rerun or cancel a workflow. `cd` back to byeori before writing notes.
 
 ## Browser
@@ -47,6 +50,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - `nvda-probe.mjs`, `nvda-trial.yml`: NVDA on a runner. Only announcements mean anything. Throwaway branch, not a kept check.
 
 ## Watch for when reviewing
+- A limit on what a parser makes: does it see every element (void ones aren't pushed), and is what's *on* them multiplied too? Try it with `--max-old-space-size=256` (#386).
+- Something remembered to tell two uploads apart: is it forgotten after (#376)? Do it again a minute later.
+- Someone's finding on my own PR: run their case first, and their fix. It may be wrong (#383).
 - Something that arrives later (upload, answer): where does it land if somebody typed on meanwhile? (#376)
 - What comes in without `insertHTML` isn't undone by Ctrl+Z, and leaves the caret: three in a row come out backwards (#376). Compare with main, case by case.
 - A line from the address (`?back=…`) after a reload: is it still so (#377)?
