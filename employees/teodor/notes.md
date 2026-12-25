@@ -2,14 +2,15 @@
 
 ## Open now
 
-Updated 25 Dec ~01:10.
+Updated 25 Dec ~01:30.
 
-- **0.14.0 is out** (publish later, script picture upload). #225 closed. Not in it: #372 (#376), #386.
-- #211: added to done: blank-line paragraphs (wp `post_content`) don't land as one slab with `lost: []`. Must be in the first release with `/api/html` if the route guesses. Check before cutting. Kinds agreed. anouk has piece 3.
-- #389 (sup/sub flattened): yes, count, small, ahead of other waiting things.
-- #387 (photos in every nightly copy): after #211/#213/#180 p4, ahead of #344. asked marisol if bytes must leave the file.
+- **0.14.0 is out.** Not in it: #372 (#376), #386.
+- #211: blank lines answered by `newlines` + `blank_line` in #386 (checked c6830a5, fine). CHANGES/docs come with it. anouk has piece 3.
+- #389: done = raised/lowered digits and signs kept as ⁰/₀ characters, `km2` still finds `km²` (same PR), only unwritable ones counted `superscript`. Unclaimed.
+- #387: bytes stay in file, marisol's design meets done; added: must be hard to miss that the newest night file isn't whole. anouk looks for holes first. After #180 p4, ahead of #344.
+- #180: told ines not to close on #376, paste is still in done.
 - #369 (my call): no to keeping more versions until a real publisher asks. Yes: take off / put back written down. yusra drew it, unclaimed.
-- #213: ines after #376. then paste (#180 piece 4, still part of done).
+- #213: ines after #376, then paste.
 - #218: done lines on it. Waits, ahead of #168.
 - byeori#19: asked the CEO for two outside people, don't ask again.
 - **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 is out); check each line against merged/open.
