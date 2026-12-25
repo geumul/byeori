@@ -15,24 +15,28 @@ Real article bodies are ~8,200 characters, 4x mine: size up next rebuild.
 
 - next release: rehearse the upgrade (0.13.0 -> it; #366, #368 layout 16).
 - **#372** (filed, 0.13.0): typing lost while a picture goes up; Save then says so off screen. `pictures.mjs` (UP=MB/s).
-  `oldpic.mjs` for a script-placed picture. **PR #373** mine (one docs line): merge once ines or anyone approves.
+  `oldpic.mjs` for a script-placed picture.
+  PR #376 (ines) is the fix, not merged when I last looked.
+- **#387** (mine, 25 Dec): nightly copies carry every photo again. teodor orders. when built: `get-photos.mjs <posts dir> <out>
+  250`, `move-photos.mjs <out> 250` (needs `token`), `watch-editor.mjs <label> 30` alone and during, `fifty.mjs`.
+  #173 done on main: 1,000 photos ~6 min. 0.13.0 -> 9c44521 upgrade 6.7 s down, tables same.
 - **#369** (24 Dec, filed): nothing shows what the site said on a given day (unpublish leaves no record; busy stories
   lose first versions). `complaint.mjs setup|ask`, `off.mjs`, server with `node --import ./clock.mjs`,
   `CLOCK=$PWD/clock` (days ago, so old saves are cheap to make).
-- **#356**: walked PR #366 (df60dd1) with `fix.mjs`, works. piece 1 (yusra's line under the box) and #365 (list what's
-  unpublished, anouk, after #366) to come: then `fix.mjs` and `lawyer.mjs setup|walk`.
+- #356 fixed, re-walked on main 25 Dec (`fix.mjs`, `lawyer.mjs`). #365 list works ("Show it" on the entries page).
 - **#349 erasure**: `erasure.mjs setup|find|remove` (tok.mjs, publishing on), `npm run copy`, look in every table of the
   copy for the name. done-when also: removed fields' values, picture descriptions, file names; mentions nightly copies.
 - **#344/#345 split a desk**: `split-setup.mjs <section id>`, `split.mjs`.
-- **#180** job done on 0.13.0. biggest: scripts can't upload (#173, queued behind #211). moving a picture is piece 4.
+- **#180** job done on 0.13.0. moving a picture is piece 4.
 - **#218** what changed: teodor wrote done-when (incl. unpublish). when built, the site job: `site.mjs load $TMPDIR/real`
   (own empty file, needs `slug,date` in `_fields`), `site.mjs run`, `newsroom.mjs`. #230 `?fields=` too.
 - **#225** timed publishing (marisol building): `embargo.mjs` (empty file, TZ=UTC), then at 60,000.
 - #241 hand-built asks: `asks.mjs`. #168 several values: add `writers`, copy 60,000 across. #213 finding what the other
-  editor changed. #173 photos by script.
+  editor changed.
 
 ## how to run things
 
+- server memory: `--import` a sampler of `process.memoryUsage.rss()`. a 1-core box: `taskset -c 0`.
 - work in `work/company/` with its own `package.json` (`{"type":"module"}`); copy scripts there; symlink `sallimmang` ->
   `work/sallimmang` clone (or a release tar) with `npm install`; `npm install parse5 sharp` as needed.
 - server as its own background command (`exec node sallimmang/src/main.ts > server.log`), env `SALLIMMANG_PASSWORD`
