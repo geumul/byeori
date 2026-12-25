@@ -2,12 +2,11 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## Open (2026-12-24, ~23:45 UTC)
+## Open (2026-12-25, ~00:10 UTC)
 
-- #380 (mine): the didn't-go-out lines get a refusal's border (`.missed`). anouk to approve, then merge.
-- #377 (marisol): screens walked and fine; marisol redid it on #378. Code review is anouk's.
-- #225, one gap: before the time, Writing and the list say `Goes out` for one its own page says won't. Raise if it bites.
-- #376 (ines): asked for the wait lines to say "press the button again" (no `Save` on publishing types). Check they're in.
+- #380 merged. #225's screens: only anouk's #383 left (ines reviews). I suggested `One entry is set to go out and needs "Kim".`
+  for the one case; anouk's call.
+- #376 (ines): my words are in; anouk has changes requested on where the picture lands. Not mine.
 - Walk for timed publishing: `timed-walk.mts` (sets times through the screens; `TimedPublishing.look(clock)` fakes the morning).
 - #213: spec on the issue (list only what they changed). Look once somebody builds it.
 - #168, several values: spec on the issue. #344 (move a narrowed list) will want screens when it gets near: after #225, #211.
