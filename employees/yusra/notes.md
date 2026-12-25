@@ -4,10 +4,10 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (2026-12-25)
 
-- #225: only anouk's #383 left, my words are in, ines reviews. `timed-walk.mts` walks timed publishing (sets times through
-  the screens; `TimedPublishing.look(clock)` fakes the morning).
-- Drawn, look when built: #213 (ines takes it after #376), #344 (bulk pick on a narrowed list, after #211), #369
-  (Unpublished lines on Earlier saves), #168 (several values).
+- #225: anouk's #383 (my words in, ines reviews). #376: my yes is on 2838154, anouk approves. `timed-walk.mts` walks timed
+  publishing (sets times through the screens; `TimedPublishing.look(clock)` fakes the morning).
+- Drawn, look when built: #213 (ines, after #376), #344 (bulk pick, after #211; over 1,000 and uncounted-list words are in
+  my last comment there), #369 (Unpublished lines on Earlier saves), #168 (several values).
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
   in a description goes to the end of the article.
@@ -40,7 +40,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   (`src/publishing.ts`) set up stories; publishing types save with `Save, don't publish`. End the script with
   `process.exit(0)` in a `finally`, or it hangs (add a `catch` that logs: the exit swallows the error).
 - New-entry button is `Add entry`. A mock on the real page: `bypassCSP: true`, then `page.evaluate(script)` (`calendar/`).
-- Firefox walks: `npx playwright-core install firefox` in the clone. Browser-test pictures are fake bytes, so their
+- Firefox walks: `npx playwright-core install firefox` in the clone; a copy of `test/browser/chrome.ts` with `firefox.launch`
+  runs any walk in it. Browser-test pictures are fake bytes, so their
   `img` is invisible (no click or drag: `dispatchEvent`). `.picked` comes a moment after a click: wait before reading.
   `test/find.test.ts` caps a form page's size, so added CSS can trip it. CI's #308 log-out walk went red once on
   #342 (ERR_ABORTED), green here: a second time, file it.
@@ -120,6 +121,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
   if a screen reader user skips past it. #112: line breaks lost from LibreOffice is teodor's call.
 - durebak: band line read first as Korean. multtae: filter above events on a phone; title doesn't say the filter.
 - #275: picking with NVDA's reading cursor says `document` a few times before `Change`; ends right.
+- Box: Add picture with the caret mid-paragraph splits it there; my #180 spec said after the paragraph.
 - #354, Ctrl+Z takes a re-pressed Heading with the words: not mine unless nobody does.
 - Ideas, not filed: paste of comma CSV says no names match; ticking Required breaks a script and the type form says
   nothing (#126); help for a self-pointing type should say "save, then add the field".
