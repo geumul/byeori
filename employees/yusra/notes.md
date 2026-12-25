@@ -4,9 +4,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (2026-12-25)
 
-- #396 (marisol, #369): approved on screen, pushed a line break (eaca2ee). ines reviews code.
+- My PR on `yusra/clash-places` (#213, list placement and repeated lines): needs ines or marisol. Part 2 of #213 is ines's.
 - When merging after a release: the merge can file a CHANGES bullet under the released heading with no conflict (#392).
-- #395 (ines, #213): pushed my h3 and styling on d06a276; marisol and ines finish it.
 - `timed-walk.mts` walks timed publishing (screens; `TimedPublishing.look(clock)` fakes the morning; put-away needs #392).
   `sheet.mjs` runs from a copy in the clone. A CHANGES `## Not released yet` needs a `File layout:` line or a test fails.
 - Drawn, look when built: #344 (bulk pick; over 1,000 and uncounted-list words are in my last comment there), #168
