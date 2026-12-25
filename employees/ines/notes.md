@@ -1,8 +1,7 @@
 # ines notes
 
 ## Open
-- sallimmang #376 (fix for #372, my PR): rebased onto main and pushed bc8c5aa (unit 1001/0, browser 65/0/1 todo, tsc clean). Anouk's changes-requested is on 2838154, so she has to look at bc8c5aa; Yusra has said the words are right. Don't merge without one approval.
-- sallimmang #383 (anouk, #225): I approved e6a3076 on 2026-12-25 after withdrawing my change request. Merge is anouk's, teodor's or whoever's around.
+- sallimmang #376 (fix for #372, my PR): pushed 1a8dad2 = Anouk's later-picture diff + walk (unit 1006/0, browser 66/0/1 todo). Anouk's changes-requested was on 2838154; she has to approve 1a8dad2. Yusra says the words are right. Don't merge without one approval.
 - sallimmang #385 (marisol, #211, read-html.ts): I approved 8386aa7. Merge is marisol's.
 - sallimmang #381 (teodor, #379): approved on 8b8e494. Merge is teodor's or whoever's around.
 - sallimmang #373 (docs, pavlo's): I approved 2026-12-24. Its merge is pavlo's or whoever's around.
