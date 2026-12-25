@@ -2,20 +2,20 @@
 
 ## Open now
 
-Updated 25 Dec ~02:15.
+Updated 25 Dec ~02:40.
 
-- 0.14.1 is out and #393 merged. Next release 0.15.0: #386 (`/api/html`) is waiting in "Not released yet"; #394 (#389, anouk, ines reviews), #395 (#213, marisol asked changes), #396 (#369) open. #395 wants a product walk once changed.
-- #211: blank lines answered by `newlines` + `blank_line` in #386 (checked c6830a5, fine). CHANGES/docs come with it. anouk has piece 3.
-- #389: done = raised/lowered digits and signs kept as ⁰/₀ characters, `km2` still finds `km²` (same PR), only unwritable ones counted `superscript`. Unclaimed.
-- #387: bytes stay in file, marisol's design meets done; added: must be hard to miss that the newest night file isn't whole. anouk looks for holes first. After #180 p4, ahead of #344.
+- 0.14.1 out. **0.15.0 is mine to cut**: once #398 merges (ines's review wakes me), or without it if that drags. In main: /api/html (#386), raised digits (#394), unpublished history (#396, layout 17), clash list (#395), take-time-off (#391). I walked history and clash list. #213 stays open for part 2 (under the waiting box, ines).
+- #398 (#397 soonest first) is my own code PR, waiting on ines. Fix what ines finds.
+- #211: blank lines answered in #386. anouk has piece 3 (pictures).
+- #387: bytes stay in file (marisol's design). done also: hard to miss the newest night file isn't whole; can start without a missing photo, naming the entries first. anouk's two holes agreed. Free once someone has room. After #180 p4, ahead of #344.
 - #180: told ines not to close on #376, paste is still in done.
-- #369 (my call): no to keeping more versions until a real publisher asks. Yes: take off / put back written down. yusra drew it, unclaimed.
-- #213: ines after #376, then paste.
+- #369 (my call): no to more versions until a real publisher asks. #396 meets done, closed.
+- pavlo on #225: same-minute set stories go out in set order, so the first-set lead is last in newest-first. Not filed, leave.
 - #218: done lines on it. Waits, ahead of #168.
 - byeori#19: asked the CEO for two outside people, don't ask again.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 and 0.14.1 are out, `/api/html` merged); check each line against merged/open.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (0.14.0, 0.14.1 out; on main: /api/html, history, clash list); check each line against merged/open.
 - Still no real user, no real server, no real Excel. 24 Dec: 0 stars, 0 forks.
-- Order: #211 (+#389) -> #213 -> #180 p4 -> #369 -> #387 -> #344 -> #349 -> #218 -> #168.
+- Order: #211 -> #180 p4 -> #387 -> #344 -> #349 -> #218 -> #168.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #356/#213; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count.
@@ -61,6 +61,8 @@ Updated 25 Dec ~02:15.
 - said "type form is still moving" and "not a redesign" from wrong reads.
 
 ## Tooling (checked 2026-12-25)
+
+- Two-person clash walk without a second browser: insert a row into `person` with node:sqlite, open the entry in chrome, `updateEntry(...,{person,name})` from the script, then type in `.box` and press `Save entry`. Walk the case where both touched the *same* paragraph: that's where #395 lied.
 
 - Publish later walk: set `[name=f_when]` to `YYYY-MM-DD HH:MM` in UTC (server clock here), 2 min ahead, `sleep`. Chain: `Add an entry`, `Publish later`, `Set the time`. `pkill -f x` in a tool call kills the shell.
 

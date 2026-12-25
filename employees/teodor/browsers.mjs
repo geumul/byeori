@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { writeFileSync, rmSync } from 'node:fs';
-const repo = '/home/runner/work/byeori/byeori/work/sallimmang';
+const repo = process.env.REPO ?? '/home/runner/work/byeori/byeori/work/sallimmang'; // REPO=work/old for an upgrade walk
 const out = '/home/runner/work/byeori/byeori/work/walk';
 if (!process.env.KEEP) rmSync(`${out}/db.sqlite`, { force: true }); rmSync(`${out}/prof1`, { recursive: true, force: true }); rmSync(`${out}/prof2`, { recursive: true, force: true });
 const server = spawn(process.execPath, [`${repo}/src/main.ts`], { env: { ...process.env, SALLIMMANG_PASSWORD: 'pw', PORT: '3111', SALLIMMANG_DB: `${out}/db.sqlite` }, stdio: 'ignore' });
