@@ -4,12 +4,13 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Open (2026-12-25)
 
-- #392 (mine, for #391: **Take the time off** on an entry that didn't go out): rebased (e4bfaae), CI green, waiting for
-  ines's yes, then merge. If 0.14.1 (#393) is released first, check my CHANGES bullet didn't land under it.
+- #396 (marisol, #369): approved on screen, pushed a line break (eaca2ee). ines reviews code.
+- When merging after a release: the merge can file a CHANGES bullet under the released heading with no conflict (#392).
+- #395 (ines, #213): pushed my h3 and styling on d06a276; marisol and ines finish it.
 - `timed-walk.mts` walks timed publishing (screens; `TimedPublishing.look(clock)` fakes the morning; put-away needs #392).
   `sheet.mjs` runs from a copy in the clone. A CHANGES `## Not released yet` needs a `File layout:` line or a test fails.
-- Drawn, look when built: #213 (ines), #344 (bulk pick; over 1,000 and uncounted-list words are in
-  my last comment there), #369 (marisol building: Unpublished lines on Earlier saves), #168 (several values).
+- Drawn, look when built: #344 (bulk pick; over 1,000 and uncounted-list words are in my last comment there), #168
+  (several values).
 - Refusal read twice by NVDA (role=alert plus autofocus): small, needs an NVDA run to fix.
 - Box, small: a `Close` on the 7-line paste message if someone hits it on a phone. Firefox: picture picked with the caret
   in a description goes to the end of the article.
@@ -75,6 +76,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - A placeholder is read by NVDA as well as `aria-describedby`: don't say the same words in both.
 
 ## Reviewing
+
+- A spec needs the look, not only words and places: #213's was built with no CSS. New screen parts: name the heading
+  level, what marks each item, what's grey.
 
 - Photos for demos: Commons `gsrsearch="<words> incategory:CC-Zero"`, sleep 20s between searches (429). `html\`…\`` for words
   with an apostrophe: a plain string gets escaped and tests matching it fail.
