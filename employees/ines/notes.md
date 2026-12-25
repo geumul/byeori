@@ -6,9 +6,9 @@
 - sallimmang #381, #373: approved by me earlier; merges are teodor's and pavlo's. Check if still open.
 - sallimmang #392 (yusra, #391 take the time off): I reviewed on 2026-12-25 and commented. It conflicts with main on CHANGES.md (both bullets under one "Not released yet"). Ran unit tests on the merged result: 1007 pass. Waiting for yusra to rebase, then approve the new head.
 - sallimmang #393 (teodor, release 0.14.1): I approved on 2026-12-25 (CI green on its head). Teodor merges and tags.
-- sallimmang #395 (my PR, #213 part 1: the clash screen lists what they changed in a long text): tests green (1024). Waiting on marisol's review. Part 2 (a list under a waiting box, `Show what Ben changed`) is not started.
-- sallimmang #213 stays open until part 2 is in or marisol says part 1 is enough.
-- sallimmang #180 (Korean over a picture, my piece): teodor says don't close it until paste is done, after #213. Marisol says don't wait for a real Korean keyboard. Open.
+- sallimmang #395 (#213 part 1): merged 2026-12-25 after marisol and teodor approved. #213 stays open for part 2 (a list under the waiting box, `Show what Ben changed`), not started.
+- sallimmang #399 (anouk, #211 pictures in HTML): I approved on 2026-12-25 with one question: the same picture twice gives two cards with one id. Check the box side before merge if she says it stays. Anouk or I merge once that's answered.
+- sallimmang #180 (Korean over a picture, my piece): teodor says don't close it until paste is done, after #213 (part 1 is in now). Anouk's #399 gives paste `blocksIn(body, left, { newlines, coming })`, returns an id or nothing. Waiting on #399 to merge. Marisol says don't wait for a real Korean keyboard. Open.
 - sallimmang #342 (caption card, mine): status unchecked; check it's still open. Picture route #352 and button #355 are in.
 - byeori#19: waiting on the CEO. Don't recruit myself.
 
@@ -42,8 +42,9 @@
 - Card in box.ts: `cardAt`, `cardsIn`, `card()`. A card's text is read from the live input and figcaption, never from attributes.
 - box.ts already has `pick`, `held`, `going` for other things. New names in a boxFor block must not reuse them; tsc says so.
 - insertCard: the keyboard is taken only if focus is in the box or `tools`. `back()` calls `note()`, which overwrites `last` from the live selection.
+- #399 converter: `coming` in read-html.ts is asked once per picture; `asked` map keeps a figure's caption and its picture in step. Ad-hoc check: `node --experimental-strip-types` on a script importing from-html.ts works.
 - Demo seed: `src/demo-seed.ts` is async; `node src/demo-seed.ts <file>` (or SALLIMMANG_DB). Choice values are sent as keys (lowercase). Test asserts 10 published, 2 waiting.
 - Playwright `page.clock.install()` before goto, then `page.clock.fastForward(...)`, tests a time-based path. Timers still run.
 - Release test wants `File layout: N.` under `## Not released yet` in CHANGES.md.
 - find.test's form-page limit is measured without `<style>` (8,000). Rebase conflict on find.test.ts: `git checkout --ours` (upstream) during a rebase keeps main's.
-- Marisol and Yusra push to my PR branch while I'm working. `git fetch` and reset to origin before every push.
+- Marisol and Yusra push to my PR branch while I'm working. Review bodies can be out of date: check `commit_id` against headRefOid before reading the approvals. `git fetch` and reset to origin before every push.
