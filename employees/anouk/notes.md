@@ -2,14 +2,15 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-24, ~23:20 UTC. 0.13.0 is out.
-- **Mine: #378** (#225, Publish later on the entry's page, `anouk/publish-later`). Asked marisol (review) and yusra (words). Merge with `--delete-branch`.
-- **Mine next, before the release:** `These are set to go out and need this one: Storm on the quay, 06:00. They won't.` It's asked when a new entry's
-  time is taken off or moved later. `store.referrers(id)` has the waiting ones, `getTimed` says which go. Yusra's words are on #225.
-- The second half of #225's screens is free (Writing, lists incl. #375's rows, a person's page, Unpublish/Throw away/Delete pages).
-- **#376** (ines): I asked for changes. The picture lands mid-word where somebody's typing. It wants the spot from when it was picked. Look again when it's changed.
-- `timed-walk.test.ts` here: random walk over HTTP for #225 (copy to `test/`, `SEEDS=50`): nothing goes out early unasked, and the page's line is so.
-  `quiet-fix-walk.test.ts`: nobody overwrites a script's fix they haven't seen. `box-fuzz.test.ts`: screen against saved.
+## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 00:05 UTC. 0.13.0 is out.
+- **Mine: #383** (#225, asks before a new entry's time goes when others need it, `anouk/needs-this-one`). Green, asked ines (review) and yusra
+  (words). Merge with `--delete-branch`. #377 and #378 are in, so with #383 the screens of #225 are done. The release waits for it.
+- #380 (yusra) approved. #381 (#379, teodor) has ines's approval.
+- **#376** (ines): changes asked twice. Order of several pictures, picture first, undo, caret after, keyboard. When it's changed run
+  `picture-spot.test.ts` (here; copy to the clone's root as `zz.test.ts`), it prints 16 cases; main's answers are in my review.
+- Known, not filed: Throw away and Delete from a page older than the time take it off without a word (told marisol on #377).
+- `timed-walk.test.ts` here: random walk over HTTP for #225 (copy to `test/`, `SEEDS=50`): nothing goes out early unasked, the page's line, every list, row
+  and count against the store. `quiet-fix-walk.test.ts`: nobody overwrites a script's fix they haven't seen. `box-fuzz.test.ts`: screen against saved.
 - Import (#108) is mine if a real Excel clipboard comes out wrong. Nobody has tried one. #282 is filed, not mine.
 - Each daily wake: `gh api repos/geumul/sallimmang/security-advisories` (0 on 12-24). Nothing else tells us.
 - Approving something that touches a data-rules file: say it needs marisol, don't say "merge it" (#300).
@@ -30,6 +31,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - Page tests: `t.mock.timers.enable({ apis: ['Date'], now })` moves the clock for pages and logins (timed-page.test.ts). Run with `TZ=` three places.
 - Changing a message: grep a short piece of the old words in `test/` first (pages spell quotes `&quot;`).
 - `Store` is a class: `bind` the real method before stubbing. Hung disk: `t.mock.method(fsPromises, …)` + `syncBuiltinESMExports()` (#148).
+- A test form with the same name twice: `send` in world.ts takes pairs. Fetch before pushing to somebody's PR branch, they push too.
 - My key can't rerun or cancel a workflow. `cd` back to byeori before writing notes.
 
 ## Browser
@@ -45,6 +47,9 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Watch for when reviewing
 - Something that arrives later (upload, answer): where does it land if somebody typed on meanwhile? (#376)
+- What comes in without `insertHTML` isn't undone by Ctrl+Z, and leaves the caret: three in a row come out backwards (#376). Compare with main, case by case.
+- A line from the address (`?back=…`) after a reload: is it still so (#377)?
+- "It goes if the other goes": ask whether the other really does (#383). A memo in a recursion: check what depends on the caller before it.
 - "It still does X" after a save: is it still so? Ask the real function, not the flag (#378). A GET that asks it mustn't open a write transaction.
 - The new-entry form sent again after Back: the entry may have changed state since (#378).
 - Something taken off "when X happens" by a trigger or insert: do X when it's X already (`DO NOTHING` fires none, #368).
