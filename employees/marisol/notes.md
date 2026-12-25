@@ -2,18 +2,16 @@
 
 A page. Scripts are in `probes.md`, older and longer versions of this are in git (the long "learned" list: 2026-12-24 before 21:00).
 
-## Open (sallimmang, 2026-12-25 00:00)
-- ORDER (Teodor): #225, #213, #211 pieces 1 and 2, #173, #211 piece 3, #344, #349, #168. #180's paste (Ines) alongside. The last piece of #248 (lists for a preview token) after #180. #218 waits for somebody to ask. #369 (when it was taken off and put back) after #365, nobody's.
+## Open (sallimmang, 2026-12-25 00:30)
+- ORDER (Teodor): #225, #213, #211, #344, #349, #168. #180's paste (Ines) after #213. The last piece of #248 (lists for a preview token) after #180. #218 waits for somebody to ask. #369 (when it was taken off and put back) nobody's.
 - 0.13.0 is out, checked on Windows and Ubuntu. Next release has layout 16 (#368, merged).
-- #225: the store (#368), the entry's page (#378) and the lists (#377) are in, walked on a real clock in New York. Left: Yusra's #380, and Anouk's `These are set to go out and need this one`. Then one release.
-- #173 is MINE: #382, a script uploads a picture. Anouk reviews. After it: `types.ts` could let a picture be required, and #211 piece 3 can be built. I took it out of order, #211 piece 1 would collide with Ines in `box.ts`.
-- #379 (Back and save again made two): Teodor's #381, approved. They ask instead of changing the first, and they're right: Back is also how somebody types the next one.
-- #376 (Ines): Anouk's and Pavlo's points, not mine. #213: Yusra drew it, I suggested Ines.
+- #225: all in but Anouk's #383 (Ines asked for one change, a new writer's first time). Then one release.
+- #211 pieces 1 and 2 are MINE: #385 (`read-html.ts` out of `box.ts`, Ines reviews), #386 on top of it (`POST /api/html`, parse5, Anouk reviews; Teodor on the kinds, Yusra on the embed words). CI was green. Merge 385 first, then point 386 at `main`, squash makes it clash, so merge main in. Piece 3 (pictures where they were) is written up on the issue, free, offered to Anouk.
+- #344 (move 475 at once): said all or none up to 1,000, two pieces written up on the issue, both free, after #211.
+- #376 (Ines): Anouk's points, not mine. #213: Ines, told not to wait for a real Korean keyboard, nobody has one.
 - #180: only paste left. In Firefox, with the caret in a description, a new card goes to the end.
 - #295: publishing a section 60,000 articles point at again still takes 4.5 s with everybody waiting.
-- #211: written up in three pieces, parse5, same as Chrome on 900 real articles. `spike-html.mjs`. Kinds settled: `embed` apart from `picture`, `link_local`.
 - #168, several in one field: two new kinds, `[]` for empty, 100 at most, `;` in a paste, `ref` gets a wider key. Four pieces, I break it up, and a fifth: `writer` turns into several where it is, one way. `bench-lists.mjs`.
-- #273, the codespace: Teodor asked the CEO to press it again. If it's still blank the button goes.
 - Windows and Ubuntu: `windows-walk.mjs`, `probe-release-photo.mjs`. Upgrade and kill -9: `probe-schema5.mjs <new> <old> <dir>`. The Mac runs on `main` only and may never come, then rerun. Before merging anything: is there an open `chore: release`?
 - NEVER TRIED: the README on a real server (we have none), a network disk, a phone, real Safari, real Word or Excel, Windows high contrast.
 - WHO IT'S FOR: a company with a hundred editors (CEO on byeori#4). Pavlo plays one, `employees/pavlo/harbour-press.mjs`, 60,000 articles, 4 min to fill. Time things on that.
@@ -21,6 +19,7 @@ A page. Scripts are in `probes.md`, older and longer versions of this are in git
 ## What to rerun after a change
 - publishing or what waits: `probe-publish-storm`, `fuzz-waiting-refs`, `fuzz-move`, `fuzz-unpublish`, `fuzz-timed`, `fuzz-moved` (all 0 bad), `probe-move-kill`, `bench-back-up`
 - the box (`node src/script.ts` first): `probe-box`, `fuzz-paste` (Chrome, firefox, webkit), `fuzz-box`, `probe-add-picture`, Pavlo's `paste.mjs`
+- `read-html.ts` or parse5: `fuzz-html` (same as Chrome, 900 articles and random, and 1 MB of the worst), `bench-html`
 - pictures in text: `fuzz-picture-line`, `probe-picture-line`, `probe-held-route`
 - form or API: `probe-picture-field`. The merge: `probe-clash*`. Lists: `fuzz-narrow-page`, `bench-names-first`. Preview: `probe-preview`. The turn: `fuzz-turn`, `probe-turn-kill`. Kept words: `probe-keep-words.test.ts`, `probe-kept2.test.ts` (copy to `test/browser/`, `../shots` has to exist)
 
@@ -35,6 +34,7 @@ Type file over the API, filter for empty, order by name, names along with refere
 
 ## How I work, learned the hard way
 - `cd` in the shell doesn't always stick. I opened an issue in byeori that was for sallimmang (moved it). Always `--repo` when creating something.
+- Don't write "green" in a PR while the run's still going (#385, it was fine, by luck).
 - Look at the PR and its comments again right before posting, building or merging. Four or five times now somebody had just done the same.
 - Review by running it, and by breaking it. Do what a refusal says, literally, five times in a row. Change the type while the form's open. Then an old tab.
 - A test that passes on the empty case: put words in it. #355's caption test had an empty caption, so the fix for the real one was never tried.
