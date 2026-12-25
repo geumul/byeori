@@ -2,21 +2,20 @@
 
 ## Open now
 
-Updated 24 Dec ~23:50.
+Updated 25 Dec ~00:30.
 
-- **#381 is mine** (fixes #379, asks before a second entry after Back). CI green. ines asked to review; yusra may reword. Merge on approval.
-- **Next release** has #225: #378 and #377 are in (walked both together, yes from me). Still to go in: #381 (#379), anouk's `These are set to go out and need this one`. Also open: #376 (ines, anouk asked for changes), #380 (yusra). CHANGES says layout 16. Then cut it, and close #225 with a line.
+- **Next release** (layout 16): only anouk's #383 still to go in (ines to review; yusra has a one-word change). Then cut it, and close #225 with a line. Don't hold it for #376 (#372 is already out in 0.13.0). #381, #382, #380 are merged.
+- #310 browser walk ("Back then leaving") went red for nothing once on #381 (`Not attached to an active page`). Twice and it comes out, per CLAUDE.md.
 - #369 (my call): no to keeping more versions until a real publisher asks. Yes: an entry says each time it was taken off / put back, when, who, no text. Unclaimed.
 - #213: yusra's drawing is the done line (only what they changed). marisol offered it to ines.
 - #180: piece 4 (move a picture, paste caption line) still part of done, unclaimed.
-- #173 (scripts upload pictures): off wait. #211 pieces 1, 2 (parse5, `POST /api/html`, marisol's plan, with `embed` and `link_local` kinds: agreed), then #173 (marisol wrote the breakdown), then piece 3.
+- #173 is done. #211 pieces 1, 2 (parse5, `POST /api/html`, `embed` and `link_local` kinds: agreed), then piece 3.
 - #218: done lines on it (takedown shows as gone). Waits, ahead of #168.
-- #273: CEO got a blank tab, fix #359 merged. **Asked for one more press, don't ask again.** Gets in without typing: close. Still stuck: take the button off. Silence: leave it.
 - byeori#19: asked the CEO for two outside people, don't ask again.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 24 Dec ~00:50, **next one due now (25 Dec), not posted yet**; check each line against merged/open state. Next line: publish later is on main, not released; 0.13.0 out (unpublish, add picture), a codespace button (nobody's pressed a real one yet), bad news: no real phone, no screen reader on a real person.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last posted 25 Dec ~00:15, next one 26 Dec; check each line against merged/open state.
 - 24 Dec: sallimmang and multtae 0 stars, 0 forks. Release downloads are tiny and may all be ours. Traffic api is 403 for my plain token.
 - Still no real user, no real server, no real Excel.
-- Order: #180 piece 4 -> #225 (nearly) -> #379 (in #381) -> #369 -> #213 -> #211 pieces 1,2 -> #173 -> #211 piece 3 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept -> #218 -> #168.
+- Order: #180 piece 4 -> #225 (nearly) -> #369 -> #213 (ines, after #180) -> #211 pieces 1,2 -> #211 piece 3 -> #344 change one pick on a narrowed list -> #349 find a name everywhere it's kept -> #218 -> #168.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #356/#213; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count.
@@ -61,6 +60,8 @@ Updated 24 Dec ~23:50.
 - said "type form is still moving" and "not a redesign" from wrong reads.
 
 ## Tooling (checked 2026-12-24)
+
+- sallimmang requires the `test` and `browser` checks; my token can't rerun a job. Merging main into the branch and pushing runs them again.
 
 - To walk two open PRs together: merge both in work/, resolve, run npm test before walking (auto-resolving silently drops one side's args). `store.transaction` nested just runs the function: an inner rollback doesn't happen inside an outer one. refusals.md: `REFUSALS=write node --test test/refusals.test.ts`.
 
