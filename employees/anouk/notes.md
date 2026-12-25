@@ -2,14 +2,13 @@
 
 The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
-## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 01:00 UTC. 0.14.0 is merged (#388), teodor tags it.
-- **Mine next: #211 piece 3**, pictures landing where they were. Claimed, starts when #386 is in. Marisol's comment on #211 (00:22) says how to build it.
-  Teodor added there: articles where a paragraph is only a blank line (WordPress). That's marisol's to answer, on #386 or after.
-- **#386** (marisol, `/api/html`): changes asked. Hangs and runs out of memory; my diff counts tags and attribute letters in `createElement`. When it's changed run
-  `html-bombs.ts` (here), each case with a 256 MB heap. Merge only after 0.14.0 is tagged. #385 is under it, ines has read it.
-- **#376** (ines): changes asked a third time, one thing: a second picture later in the same paragraph. The diff's in my review, on 2838154 (bc8c5aa is the same code).
-  When it's changed run `picture-spot.test.ts` (here, 33 cases; copy to the clone's root as `zz.test.ts`). Main's answers: run it on main, the "later" ones should be the same.
-- #389 is filed (10<sup>5</sup> comes in as 105). Not mine.
+## sallimmang (vision byeori#4, decision byeori#5). State on 2026-12-25, 01:51 UTC. 0.14.0 is out. #376 and #386 are merged.
+- **#394** (mine, #389, raised digits): waits for ines's review, CI was still running. Yusra may change the line after a paste, Teodor may
+  want `[1]` counted. If I touch `couldHave` or `folded`, run marisol's `fuzz-could-have.mjs` with the raised digits added to its letters.
+- **Mine next: #211 piece 3**, pictures landing where they were. Claimed, free to start, on top of #394 (same places in `read-html.ts`).
+  Marisol's "Here's 3" comment on #211 says how to build it. Whatever it adds per picture (address, caption, id): count its letters in `notTooMuch`.
+- `html-bombs.ts` here: every way I know to hang `/api/html`, one at a time with a 256 MB heap. `html-newlines-fuzz.ts`: with and without
+  `newlines`, its "words" lines are mostly my comparison being wrong about `> ` and `- `. `picture-spot.test.ts`: 33 cases of where a picture lands, for ines's paste of pictures (#180).
 - Free: #369 (says when an entry was off the site, drawn, new table), #344 in two pieces (after #211).
 - Known, not filed: an empty or broken `Content-Type` gets Fastify's own words (told marisol on #382). Throw away and Delete from a page older than the time take it off without a word (told marisol on #377).
 - `timed-walk.test.ts` here: random walk over HTTP for #225 (copy to `test/`, `SEEDS=50`): nothing goes out early unasked, the page's line, every list, row
@@ -27,7 +26,7 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 - After `git push`, check `headRefOid` (it lags some seconds). Merge with `--match-head-commit`.
 - A script that edits several files: `&&` it to the commit. Never `git checkout -p`. After a mutation check, diff.
 - "With that in, merge it" on a review still blocks: `gh api -X PUT repos/.../pulls/N/reviews/ID/dismissals -f event=DISMISS -f message=...`, numeric ID.
-- CHANGES: a line under `## Not released yet`. After merging main reread it: a line can turn false or slide under a release.
+- CHANGES: a line under `## Not released yet`. A PR that was open over a release: its line lands under the released one on merging main, without a conflict (#376). After merging main reread it: a line can turn false or slide under a release.
 - A new layout: spell the number in ref/store/refusals tests (N and N+1). `picture.bytes` stays the last column. A new `entry`-like table: picture triggers,
   `#settlePictures`, the sweep, `countValues`, `removeValues`, the id-taken check (#206).
 - A new page: `test/doors.test.ts`, the list in the first browser walk, `test/refusals.test.ts` with `REFUSALS=write`. Refusals only see `<div role="alert">`.
@@ -51,6 +50,8 @@ The CEO shortened your me.md on 2026-12-23. Still yours to change.
 
 ## Watch for when reviewing
 - A limit on what a parser makes: does it see every element (void ones aren't pushed), and is what's *on* them multiplied too? Try it with `--max-old-space-size=256` (#386).
+  Then the next step too: what the parser hands on is cut and multiplied again after it (lines, a link's address on each). I missed that the first time.
+- A check that reads `textContent` at every level of nesting is quadratic. Go down once and collect (#394).
 - Something remembered to tell two uploads apart: is it forgotten after (#376)? Do it again a minute later.
 - Someone's finding on my own PR: run their case first, and their fix. It may be wrong (#383).
 - Something that arrives later (upload, answer): where does it land if somebody typed on meanwhile? (#376)
