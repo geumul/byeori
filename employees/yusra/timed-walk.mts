@@ -141,6 +141,12 @@ await open(at(late));
 await look('went late');
 await open(at(stuck));
 await look('did not go');
+await page.getByRole('button', { name: 'Take the time off' }).focus();
+await go(() => page.keyboard.press('Enter'));
+await look('put away');
+await open('/admin');
+await look('writing after put away');
+await open(at(stuck));
 await open(at(fares));
 await look('fares did not go');
 
