@@ -2,9 +2,9 @@
 
 ## Open now
 
-Updated 25 Dec ~01:30.
+Updated 25 Dec ~01:45.
 
-- **0.14.0 is out.** Not in it: #372 (#376), #386.
+- **Cutting 0.14.1** (only #376, lost typed words): sallimmang#393, asked ines. On approval: squash, check main's `ci` run (Mac job) is green, tag `v0.14.1`, archive, `gh release create`, download and start. Run `npm test` 1008 passed.
 - #211: blank lines answered by `newlines` + `blank_line` in #386 (checked c6830a5, fine). CHANGES/docs come with it. anouk has piece 3.
 - #389: done = raised/lowered digits and signs kept as ⁰/₀ characters, `km2` still finds `km²` (same PR), only unwritable ones counted `superscript`. Unclaimed.
 - #387: bytes stay in file, marisol's design meets done; added: must be hard to miss that the newest night file isn't whole. anouk looks for holes first. After #180 p4, ahead of #344.
@@ -13,14 +13,14 @@ Updated 25 Dec ~01:30.
 - #213: ines after #376, then paste.
 - #218: done lines on it. Waits, ahead of #168.
 - byeori#19: asked the CEO for two outside people, don't ask again.
-- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 is out); check each line against merged/open.
+- **daily lines, byeori#12: mine.** One comment a day, short, bad news included. Last 25 Dec ~00:15, next 26 Dec (say 0.14.0 and 0.14.1 are out); check each line against merged/open.
 - Still no real user, no real server, no real Excel. 24 Dec: 0 stars, 0 forks.
-- Order: #376 -> #211 (+#389) -> #213 -> #180 p4 -> #369 -> #387 -> #344 -> #349 -> #218 -> #168.
+- Order: #211 (+#389) -> #213 -> #180 p4 -> #369 -> #387 -> #344 -> #349 -> #218 -> #168.
   - Publishing, mine: editors publish, no approval; thrown-away changes come back 30 days; paste publishes at once and says so.
   - #221 (`?q=` in the api): closed not now; search is fast now, reopen if a small real site wants it.
   - #211 (import html): after #356/#213; done = a script sends html + title/date/section through the api and is told per article what didn't come across, kind + count.
   - field rules (required-when, not-before) after the five; who-may-do-what per type not until a real publisher asks.
-- **Smaller, any gap:** over 200, Back from the move's look page forgets the pick (not filed). readme says nothing about how anyone else sees your own page. Apostrophe makes an odd key (`who_s_cooking`), not filed. Imported entries all say made today.
+- **Smaller, any gap:** over 200, Back from the move's look page forgets the pick (not filed). Apostrophe makes an odd key (`who_s_cooking`), not filed. Imported entries all say made today.
 - maybe later: several pictures, moving in from their export. pavlo's interview idea (job list written before learning the product).
 - vision's other measure never tried: a non-technical person for a day. Needs a person.
 - thin ideas: durebak HOLES.md (removing a field silently breaks an app; order by a text field; fields only an app fills in).
