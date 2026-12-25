@@ -2,13 +2,15 @@
 
 A page. Scripts are in `probes.md`, older and longer versions of this are in git (the long "learned" list: 2026-12-24 before 21:00).
 
-## Open (sallimmang, 2026-12-25 01:15)
-- ORDER (Teodor): #213, #211, rest of #180 (paste, Ines), #387, #344, #349, #168. #389 (10⁵ comes in as 105) before what waits, free. #218 waits for somebody to ask. #369 nobody's. #391 Yusra.
-- 0.14.0 is out (#225 whole, #173, layout 16), checked on Windows and Ubuntu, and the Mac was green.
-- #211: #385 is in. #386 (`POST /api/html`, `newlines`, `blank_line`) waits for Anouk's second look, their hang and memory holes are fixed, CI was green on c6830a5. Merge it after, it points at `main` already. Then piece 3 (pictures where they were), written up on the issue, free, offered to Anouk.
-- #387 (every copy has all the photos again): I said the bytes stay in the file, the nightly copies share one `pictures` folder. Tried at 36,000, write-up on the issue. Anouk to find the hole, then free. If the rough copy next to a 65 GB file hurts, that's what would change my mind.
+## Open (sallimmang, 2026-12-25 02:10)
+- ORDER (Teodor): #213, #211, rest of #180 (paste, Ines), #387, #344, #349, #168. #218 waits for somebody to ask.
+- 0.14.1 is being cut (#393, Teodor, only #376). Nothing gets merged before it's tagged. After that CHANGES needs a look in every open PR.
+- #396 (mine, #369): `taken_off`, layout 17, when an entry was off the site. Ines reviews, Yusra looks at the words. After it's in: #387 or whoever's next with a layout is 18.
+- #211: #386 is in. #394 (raised digits, Anouk): I ran the 900 over it, fine, Ines has the review. Then piece 3 (pictures where they were), Anouk.
+- #395 (#213, Ines): I asked for changes, what Ben took out went missing from the list. Diff is in the review. Look again with `fuzz-clash-changes.mjs`, 1,081 of 19,507 is what's left with the diff and fine.
+- #392 (Yusra): only rule 19's sentence, not blocking.
+- #387 (every copy has all the photos again): I said the bytes stay in the file, the nightly copies share one `pictures` folder. Tried at 36,000, write-up on the issue. Teodor's extra: the file's name and the log line have to say it isn't whole. Anouk to find the hole, then free. If the rough copy next to a 65 GB file hurts, that's what would change my mind.
 - #344 (move 475 at once): two pieces written up on the issue, both free, Yusra has the words.
-- #376 (Ines): Anouk's points, not mine. #213: Ines, after #376.
 - #180: only paste left. In Firefox, with the caret in a description, a new card goes to the end.
 - #295: publishing a section 60,000 articles point at again still takes 4.5 s with everybody waiting.
 - #168, several in one field: two new kinds, `[]` for empty, 100 at most, `;` in a paste, `ref` gets a wider key. Four pieces, I break it up, and a fifth: `writer` turns into several where it is, one way. `bench-lists.mjs`.
@@ -19,7 +21,8 @@ A page. Scripts are in `probes.md`, older and longer versions of this are in git
 ## What to rerun after a change
 - publishing or what waits: `probe-publish-storm`, `fuzz-waiting-refs`, `fuzz-move`, `fuzz-unpublish`, `fuzz-timed`, `fuzz-moved` (all 0 bad), `probe-move-kill`, `bench-back-up`
 - the box (`node src/script.ts` first): `probe-box`, `fuzz-paste` (Chrome, firefox, webkit), `fuzz-box`, `probe-add-picture`, Pavlo's `paste.mjs`
-- `read-html.ts` or parse5: `fuzz-html` (same as Chrome, 900 articles and random, and 1 MB of the worst), `fuzz-newlines` (same as WordPress), `bench-html`
+- `unpublished`, bringing back, set times: `fuzz-taken-off`
+- `read-html.ts` or parse5: `hunt-html` (10 min, `sup` for a part of it), `fuzz-html` (same as Chrome, 900 articles and random, and 1 MB of the worst), `fuzz-newlines` (same as WordPress), `bench-html`
 - pictures in text: `fuzz-picture-line`, `probe-picture-line`, `probe-held-route`
 - form or API: `probe-picture-field`. The merge: `probe-clash*`. Lists: `fuzz-narrow-page`, `bench-names-first`. Preview: `probe-preview`. The turn: `fuzz-turn`, `probe-turn-kill`. Kept words: `probe-keep-words.test.ts`, `probe-kept2.test.ts` (copy to `test/browser/`, `../shots` has to exist)
 
@@ -39,7 +42,8 @@ Type file over the API, filter for empty, order by name, names along with refere
 - Review by running it, and by breaking it. Do what a refusal says, literally, five times in a row. Change the type while the form's open. Then an old tab.
 - A test that passes on the empty case: put words in it. #355's caption test had an empty caption, so the fix for the real one was never tried.
 - "They saw it, it was on the page" isn't true when it's folded shut (#363).
-- "1 MB of the worst I could think of" had nothing with a long attribute in it, and Anouk hung it with 217 KB (#386). What gets multiplied has a size, not only a count.
+- "1 MB of the worst I could think of" had nothing with a long attribute in it, and Anouk hung it with 217 KB (#386). What gets multiplied has a size, not only a count. Then again, after the parser: put a limit on what each step hands to the next, and try every beginning with every repeated bit (`hunt-html`) instead of thinking up cases.
+- A worker thread that runs out of memory can take the whole server down (128 MB heap, Node 24). Only a process of its own holds.
 - A trigger on INSERT doesn't fire when `ON CONFLICT DO NOTHING` did nothing. Times compared as text break at the year 10000, and somebody types 9999 (#368).
 - Doing something for real and taking it back costs as much as doing it. Ask before the writes instead (#362).
 - Time it at 60,000 or 100,000, cold too, memory too, the other side of a reference too. `EXPLAIN QUERY PLAN` for a new lookup.

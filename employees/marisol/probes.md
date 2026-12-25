@@ -146,3 +146,6 @@ NVDA ones: script to `.github/probe/nvda.mjs`, `nvda-focus.yml` to `.github/work
 - `fuzz-newlines.mjs <absolute checkout> <dir of posts> <dir with node_modules/@wordpress/autop> [random]` (SHOW=, SEED=): #211, `newlines` against WordPress's own wpautop. 0 of 900 differ, 2 of 20,000 random are known. `npm i --ignore-scripts @wordpress/autop` in $TMPDIR, never in the repo.
 - `probe-release-real.yml` was last used for 0.13.0 to 0.14.0, both green in 1 min: change `OLD` and go.
 - `spike-copy-pictures.mjs <absolute checkout> <empty dir> [pictures] [entries]`: #387, a night's copy with the pictures as files. 36,000 needs 50 GB of disk and some 10 min. `spike-copy-without.mjs <db> <new file>`: everything but the picture bytes, straight from the file.
+- `hunt-html.mjs <absolute checkout> [heap MB] [seconds] [only]`: #386, 6,900 pairs of a beginning and a repeated bit, 1 MB each, in processes of 256 MB. BAD is hung, died or threw. Red on c6830a5.
+- `fuzz-taken-off.mjs <absolute checkout> [steps]` (SEED=): #369, when an entry was off the site against a list kept next to it.
+- `fuzz-clash-changes.mjs <absolute checkout>`: #213, the list of what Ben changed against what Ben changed.
